@@ -524,10 +524,14 @@ export default function CampDialog({ open, onClose }) {
   useFocusTrap(dialogRef, open);
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open) return;
     setText('');
     setCampFollowerList(readCampFollowers());
     nameRef.current?.focus({ preventScroll: true });
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
     const onKey = (event) => {
       if (event.key === 'Escape') onClose?.();
     };

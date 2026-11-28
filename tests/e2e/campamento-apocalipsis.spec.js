@@ -57,6 +57,31 @@ test('el campamento de Apocalipsis muestra y guarda el registro de historia', as
   await expect(camp.getByTestId('camp-unfolding-first').getByText('El grupo escapó de la ciudad')).toBeVisible();
 });
 
+test('mantiene el foco al interactuar con el registro de historia', async ({ page }) => {
+  await seedStorage(page, buildSeed({
+    mainBox: JSON.stringify('apocalypse'),
+    expansions: JSON.stringify(['base', 'apocalypse_adventures']),
+  }));
+  await openTracker(page);
+
+  const camp = await openCamp(page);
+  const name = camp.getByLabel('Nombre del grupo');
+  await expect(name).toBeFocused();
+
+  const redeemer = camp.getByTestId('camp-daren-redeemer');
+  await redeemer.click();
+  await expect(redeemer).toBeFocused();
+  await expect(name).not.toBeFocused();
+
+  const firstAct = camp.getByTestId('camp-unfolding-first');
+  const lineInput = firstAct.getByRole('textbox', { name: /Primer Acto: Escribe una línea/ });
+  await lineInput.fill('Una línea de prueba');
+  const addLine = firstAct.getByRole('button', { name: /Primer Acto: Añadir línea/ });
+  await addLine.click();
+  await expect(firstAct.getByText('Una línea de prueba')).toBeVisible();
+  await expect(name).not.toBeFocused();
+});
+
 test('los orígenes Héroe Popular y Caballero de Amira son excluyentes', async ({ page }) => {
   await seedStorage(page, buildSeed({
     mainBox: JSON.stringify('apocalypse'),

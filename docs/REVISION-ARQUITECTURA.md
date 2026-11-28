@@ -6518,6 +6518,22 @@ Unit       290 tests
 E2E        188/188
 ```
 
+### 385.ª tanda — El foco del Seguimiento de Historia no salta al nombre
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Causa** | El efecto de apertura dependía de `onClose`; cada cambio de estado del padre creaba una función nueva y volvía a enfocar el nombre del grupo | `CampDialog` |
+| **Separación** | El autocampo de apertura se ejecuta solo al abrir; el listener de Escape conserva su propia dependencia | `CampDialog` |
+| **Resultado** | Se puede escribir, mover el foco y seleccionar controles sin que vuelva al nombre del grupo | `CampDialog` |
+| **Pruebas** | E2E que comprueba el foco inicial, mantiene el foco al alternar un rasgo y no vuelve al nombre al añadir una línea | `campamento-apocalipsis.spec` |
+
+**Medición**
+
+```text
+Unit       290 tests
+E2E        189/189
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).
