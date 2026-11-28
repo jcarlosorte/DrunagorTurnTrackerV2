@@ -670,7 +670,7 @@ Los estados se muestran junto a la vida del héroe y en la ficha ampliada. La fi
 
 En partidas del **juego base**, cada héroe puede tener **una sola aura**. Al recibir un cubo de Trauma o al elegir otra, el aura anterior se elimina. El líder puede escoger las 20 auras base; el resto de héroes, solo las individuales. Algunas auras del líder son privadas y otras se muestran a todo el grupo. Durante el turno del héroe, el track muestra un aviso con su nombre, el aura y la capacidad; las auras de grupo aparecen también en los turnos de los demás héroes. Fuera del juego base no se muestran; cada expansión tendrá sus propias auras.
 
-Las **consecuencias (Outcomes)** del juego base son compartidas por todo el grupo. Se pueden anotar sin límite, no se repiten y viven en el **Seguimiento de Historia**; el mismo panel aparece en el Diario de Campaña de cada héroe para consultarlas o cambiarlas. El juego base incluye 15, entre ellas *Héroe corrupto*, marcada como especial. Solo aparecen en campañas del juego base; las expansiones añadirán las suyas.
+Las **consecuencias (Outcomes)** del juego base son compartidas por todo el grupo. Se pueden anotar sin límite, no se repiten y viven en el **Seguimiento de Historia**; el mismo panel aparece en el Diario de Campaña de cada héroe para consultarlas o cambiarlas. El juego base incluye 15, entre ellas *Héroe corrupto*, marcada como especial: al seleccionarla se completa con el héroe que ocupa el rol de Líder («Héroe Corrupto - Vorn»). Solo aparecen en campañas del juego base; las expansiones añadirán las suyas.
 
 ### Cubos de acción
 

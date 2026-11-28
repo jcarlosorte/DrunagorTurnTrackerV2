@@ -24,6 +24,7 @@ import {
   getConsecuenciasForCampaign,
   getHeroEffectDescription,
   getHeroEffectName,
+  isLeaderRole,
 } from '@/data/heroes/index';
 import SharedConsequencesPanel from '@/components/track/SharedConsequencesPanel';
 import { readCampFollowers, removeCampFollower } from '@/utils/campFollowers';
@@ -542,6 +543,10 @@ export default function CampDialog({ open, onClose }) {
   ])).filter(Boolean);
   const selectedHeroId = heroIds.includes(activeHeroId) ? activeHeroId : (heroIds[0] || '');
   const extras = selectedHeroId ? getExtras(selectedHeroId) : null;
+  const leaderEntry = (trackerData.placedHeroes || []).find((hero) => isLeaderRole(hero.role));
+  const leaderName = leaderEntry
+    ? (translations.heroes?.[leaderEntry.id] || leaderEntry.id)
+    : '';
   const campaign = mainBox || 'core';
   const showConsequences = getConsecuenciasForCampaign(campaign).length > 0;
   const campaignExpansionIds = CAMPAIGN_EXPANSIONS[campaign] || [];
@@ -706,6 +711,7 @@ export default function CampDialog({ open, onClose }) {
                   onUpdate={updateCampRecord}
                   language={language}
                   campaign={campaign}
+                  leaderName={leaderName}
                   t={t}
                   testId="camp-consequences"
                 />

@@ -18,6 +18,7 @@ import {
   ESTADOS_HEROE,
   getHeroEffectName,
   getHeroEffectDescription,
+  isLeaderRole,
 } from '@/data/heroes/index';
 import { useExpansions } from '@/context/ExpansionContext';
 import { CUBE_META, MAX_HERO_VIDA, MOD_STATS, SKILLS, DUNGEON_SKILL_COLORS, addAlmacenItem, changeHeroActionCube, changeHeroActionCubeMax, changeHeroCubes, changeHeroVida, changeHeroVidaMax, getEquipmentBonus, getHeroExtras, getHeroExtraId, recobrarCubos, removeAlmacenItem, removeHeroExtra, resetHero, setHeroAura, toggleCapacidadNivel, setCapacidadNombre, setDungeonSkillColor, setEquipmentMod, setHeroEquipment, setHeroSkill, setHeroStat, stepHeroEstadoAlterado, toggleHeroExtra } from '@/utils/heroExtras';
@@ -127,6 +128,10 @@ export default function ModalHeroCard({ heroId, role, onClose, onChanged, onOpen
 
   const hero = useMemo(() => HEROES.find((item) => item.id === heroId), [heroId]);
   const heroName = translations.heroes?.[heroId] || heroId;
+  const leaderEntry = (trackerData.placedHeroes || []).find((entry) => isLeaderRole(entry.role));
+  const leaderName = leaderEntry
+    ? (translations.heroes?.[leaderEntry.id] || leaderEntry.id)
+    : '';
   const classColor = getHeroClass(heroId)?.color || '#9f1239';
   const roleName = translations.roles?.[role] || role || '';
   const profession = hero?.profession
@@ -923,6 +928,7 @@ export default function ModalHeroCard({ heroId, role, onClose, onChanged, onOpen
             onUpdate={updateCampRecord}
             language={language}
             campaign={campaign}
+            leaderName={leaderName}
             t={t}
             testId="hero-consequences"
           />

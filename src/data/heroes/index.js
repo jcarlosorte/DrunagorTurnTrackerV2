@@ -57,6 +57,19 @@ export const getConsecuenciaName = (id, language = 'es') => {
   return consequence.name[language] || consequence.name.es || id;
 };
 
+/**
+ * Nombre para mostrar. «Héroe Corrupto» se completa con el héroe que ocupa
+ * el rol de líder: «Héroe Corrupto - Vorn».
+ */
+export const getConsecuenciaLabel = (id, language = 'es', leaderName = '') => {
+  const consequence = CONSECUENCIAS_BY_ID.get(id);
+  if (!consequence) return id;
+  const base = consequence.name[language] || consequence.name.es || id;
+  if (!consequence.special || !leaderName) return base;
+  const special = consequence.specialName?.[language] || consequence.specialName?.es || base;
+  return `${special} - ${leaderName}`;
+};
+
 /** Catálogo de consecuencias disponibles en una campaña. */
 export const getConsecuenciasForCampaign = (campaign = 'core') => (
   CONSECUENCIAS.filter((item) => item.campaign === (campaign || 'core'))

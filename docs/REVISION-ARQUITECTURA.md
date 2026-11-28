@@ -6502,6 +6502,22 @@ Unit       289 tests
 E2E        188/188
 ```
 
+### 384.ª tanda — Héroe Corrupto con el nombre del líder
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Nombre contextual** | La consecuencia especial se muestra como «Héroe Corrupto - Nombre» usando el héroe que ocupa el rol de Líder | `consecuencias.js`, `heroes/index.js` |
+| **Sin líder** | Si no hay ningún héroe con rol de Líder, se mantiene el nombre base «Héroe corrupto» | `getConsecuenciaLabel` |
+| **Panel compartido** | El sufijo se aplica en el Seguimiento de Historia y en el Diario de Campaña de todos los héroes | `SharedConsequencesPanel`, `CampDialog`, `ModalHeroCard` |
+| **Pruebas** | Unitario del nombre ES/EN con y sin líder; E2E del chip compartido con el líder de la partida | `consecuencias.test`, `consecuencias.spec` |
+
+**Medición**
+
+```text
+Unit       290 tests
+E2E        188/188
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).

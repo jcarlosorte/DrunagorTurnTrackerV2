@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GiScrollUnfurled } from 'react-icons/gi';
-import { getConsecuenciaName, getConsecuenciasForCampaign } from '@/data/heroes/index';
+import { getConsecuenciaLabel, getConsecuenciaName, getConsecuenciasForCampaign } from '@/data/heroes/index';
 import { normalizeCampRecord, withConsecuencia } from '@/utils/campRecord';
 
 /**
@@ -15,6 +15,7 @@ export default function SharedConsequencesPanel({
   onUpdate,
   language = 'es',
   campaign = 'core',
+  leaderName = '',
   t = {},
   testId = 'camp-consequences',
 }) {
@@ -113,7 +114,7 @@ export default function SharedConsequencesPanel({
               data-testid={`${testId}-item-${id}`}
               className="flex items-center gap-1 rounded-full border border-rose-900/60 bg-slate-900/80 px-1.5 py-0.5 text-[0.65rem] text-slate-200"
             >
-              <span className="max-w-52 truncate">{getConsecuenciaName(id, language)}</span>
+              <span className="max-w-52 truncate">{getConsecuenciaLabel(id, language, leaderName)}</span>
               {byId.get(id)?.special && (
                 <span className="shrink-0 rounded bg-rose-900/70 px-1 text-[0.5rem] uppercase tracking-wide text-rose-200">
                   {t.consecuenciasSpecial || 'Especial'}
@@ -122,7 +123,7 @@ export default function SharedConsequencesPanel({
               <button
                 type="button"
                 onClick={() => toggle(id)}
-                aria-label={`${getConsecuenciaName(id, language)}: ${t.remove || 'Quitar'}`}
+                aria-label={`${getConsecuenciaLabel(id, language, leaderName)}: ${t.remove || 'Quitar'}`}
                 className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-slate-700 text-[0.6rem] leading-none text-white hover:bg-red-700"
               >
                 ✕

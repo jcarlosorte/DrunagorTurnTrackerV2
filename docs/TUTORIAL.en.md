@@ -666,7 +666,7 @@ Conditions appear next to hero health and in the expanded sheet. The sheet is sp
 
 In **base-game** campaigns, each hero can have **only one aura**. When they receive a Trauma cube or choose another aura, the previous one is removed. The leader can choose all 20 base auras; other heroes can only choose individual ones. Some leader auras are private and others are shown to the whole party. During the hero's turn, the track shows a notice with their name, the aura and its capability; party auras also appear during every other hero's turn. They do not appear outside the base game; each expansion will have its own auras.
 
-Base-game **Outcomes** are shared by the whole party. They can be recorded without limit, are never duplicated and live in the **Story Record**; the same panel appears in every hero's Campaign Log to review or change them. The base game includes 15, including *Corrupted Hero*, flagged as special. They only appear in base-game campaigns; expansions will add their own.
+Base-game **Outcomes** are shared by the whole party. They can be recorded without limit, are never duplicated and live in the **Story Record**; the same panel appears in every hero's Campaign Log to review or change them. The base game includes 15, including *Corrupted Hero*, flagged as special: selecting it appends the hero in the Leader role (“Corrupted Hero - Vorn”). They only appear in base-game campaigns; expansions will add their own.
 
 ### Action cubes
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CONSECUENCIAS,
   getConsecuencia,
+  getConsecuenciaLabel,
   getConsecuenciaName,
   getConsecuenciasForCampaign,
 } from '@/data/heroes/index';
@@ -39,6 +40,13 @@ describe('consecuencias compartidas', () => {
   it('marca la consecuencia especial de Héroe corrupto', () => {
     expect(getConsecuencia('heroe_corrupto').special).toBe(true);
     expect(CONSECUENCIAS.filter((item) => item.special)).toHaveLength(1);
+  });
+
+  it('completa Héroe Corrupto con el nombre del líder', () => {
+    expect(getConsecuenciaLabel('heroe_corrupto', 'es', 'Vorn')).toBe('Héroe Corrupto - Vorn');
+    expect(getConsecuenciaLabel('heroe_corrupto', 'en', 'Vorn')).toBe('Corrupted Hero - Vorn');
+    expect(getConsecuenciaLabel('heroe_corrupto', 'es')).toBe('Héroe corrupto');
+    expect(getConsecuenciaLabel('humillacion', 'es', 'Vorn')).toBe('Humillación');
   });
 
   it('solo expone las consecuencias del juego base en la campaña base', () => {

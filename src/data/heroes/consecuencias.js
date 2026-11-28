@@ -55,6 +55,7 @@ export const CONSECUENCIAS = [
   {
     id: 'heroe_corrupto',
     name: { es: 'Héroe corrupto', en: 'Corrupted Hero' },
+    specialName: { es: 'Héroe Corrupto', en: 'Corrupted Hero' },
     campaign: 'core',
     special: true,
   },

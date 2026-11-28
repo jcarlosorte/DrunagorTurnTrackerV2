@@ -49,8 +49,9 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   propio para cada categoría.
 - **Consecuencias compartidas (Outcomes, solo juego base)**: las 15 del juego base se
   guardan en el **Seguimiento de Historia**, sin límite y una sola vez cada una. El panel es
-  común: se edita desde el Seguimiento o desde el Diario de Campaña de cualquier héroe. No
-  aparecen en otras campañas; cada expansión tendrá las suyas.
+  común: se edita desde el Seguimiento o desde el Diario de Campaña de cualquier héroe.
+  **Héroe corrupto** se marca como especial y se completa con el héroe que ocupa el rol de
+  Líder («Héroe Corrupto - Vorn»). No aparecen en otras campañas; cada expansión tendrá las suyas.
 - **Contenido compartido de Apocalipsis**: reutiliza la carta base de Oscuridad de Caza,
   el panel de Nodos de Oscuridad de Despertar y la incursión atroz, sin abrir el resto
   del contenido de otras campañas.
@@ -196,7 +197,7 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      289 tests
+unit      290 tests
 e2e       188 tests
 build     OK
 ```

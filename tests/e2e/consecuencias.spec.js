@@ -41,9 +41,11 @@ test('las consecuencias se comparten entre todos los héroes y el Seguimiento', 
   let camp = await openCamp(page);
   await addConsequence(camp, 'humillacion');
   await addConsequence(camp, 'inquebrantable');
+  await addConsequence(camp, 'heroe_corrupto');
   const panel = camp.getByTestId('camp-consequences');
   await expect(panel.getByTestId('camp-consequences-item-humillacion')).toBeVisible();
   await expect(panel.getByTestId('camp-consequences-item-inquebrantable')).toBeVisible();
+  await expect(panel.getByTestId('camp-consequences-item-heroe_corrupto')).toContainText('Héroe Corrupto - Maya');
   await camp.getByRole('button', { name: 'Cerrar', exact: true }).last().click();
 
   await page.locator('[role="button"][aria-label*="Vorn"]').first().click({ force: true });
