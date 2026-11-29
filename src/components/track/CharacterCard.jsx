@@ -23,6 +23,7 @@ export default function CharacterCard({
   campaign = 'core',
   badgeNames = {},
   statusLabels = {},
+  tooltipSide = 'right',
 }) {
   const estadosAlterados = extras?.estadosAlterados || [];
   const tieneAlterados = estadosAlterados.length > 0;
@@ -107,8 +108,9 @@ export default function CharacterCard({
             })}
 
             <div
-              className="pointer-events-none absolute right-full top-1/2 z-30 mr-1 hidden w-60 -translate-y-1/2 rounded-xl border border-slate-600 bg-slate-950/95 p-2 text-left shadow-2xl group-hover/hero-status:block group-focus-within/hero-status:block"
+              className={`pointer-events-none absolute top-1/2 z-30 hidden w-60 -translate-y-1/2 rounded-xl border border-slate-600 bg-slate-950/95 p-2 text-left shadow-2xl group-hover/hero-status:block group-focus-within/hero-status:block ${tooltipSide === 'left' ? 'right-full mr-1' : 'left-full ml-1'}`}
               data-testid="hero-status-names"
+              data-tooltip-side={tooltipSide}
             >
               {badges.map((badge) => (
                 <div key={badge.id} className="mb-1.5 last:mb-0">

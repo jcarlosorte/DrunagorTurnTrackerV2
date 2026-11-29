@@ -40,6 +40,10 @@ test.describe('Avisos flotantes de la carta de héroe', () => {
     await expect(card.getByTestId('hero-status-names')).toContainText('Corazón bravo');
     await expect(card.getByTestId('hero-status-names')).toContainText('Humillación');
     await expect(card.getByTestId('hero-status-names')).toContainText('Herido');
+    await expect(card.getByTestId('hero-status-names')).toHaveAttribute('data-tooltip-side', 'right');
+    const tooltip = await card.getByTestId('hero-status-names').boundingBox();
+    expect(tooltip.x).toBeGreaterThanOrEqual(0);
+    expect(tooltip.x + tooltip.width).toBeLessThanOrEqual(page.viewportSize().width);
   });
 
   test('no muestra avisos si no hay nada que contar', async ({ page }) => {

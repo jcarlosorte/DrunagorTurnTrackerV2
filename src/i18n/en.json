@@ -613,6 +613,7 @@
     "robaHuesped": "The enemy dies and the Darkness Host within it is unleashed!",
     "huespedActivo": "💀 Host Monster active",
     "auraNoticeTitle": "Active aura",
+    "statusNoticeTitle": "Active statuses",
     "auraPartyLabel": "Party",
     "hostMonsterTitle": "Host Monster",
     "hostMonsterSummary": "When a monster is defeated, draw 1 rune for small monsters and 2 for Large ones.",

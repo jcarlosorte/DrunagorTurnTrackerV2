@@ -66,6 +66,28 @@ test.describe('Estados de héroe', () => {
     await expect(other.getByTestId('hero-status-party-vorn-orgullo')).toContainText('Visible para el grupo');
   });
 
+  test('muestra los estados activos sobre el track durante el turno', async ({ page }) => {
+    const seed = twoHeroes({ vorn: 'lider', maya: 'defensor' });
+    const extras = JSON.parse(seed.heroExtras);
+    extras.vorn.estados = ['orgullo', 'invencible'];
+    extras.maya.estados = ['fuente_bendita'];
+    seed.heroExtras = JSON.stringify(extras);
+    await seedStorage(page, seed);
+    await openTracker(page);
+    await page.getByTestId('next-turn').click();
+
+    const notice = page.getByTestId('status-notice');
+    await expect(notice).toBeVisible();
+    await expect(notice.getByTestId('status-notice-status-fuente_bendita')).toBeVisible();
+    await expect(notice.getByTestId('status-notice-status-orgullo')).toBeVisible();
+    await notice.getByText('Detalles').click();
+    await expect(notice).toContainText('no recibes ningún cubo de Maldición');
+
+    await page.getByTestId('next-turn').click();
+    await expect(page.getByTestId('status-notice-status-invencible')).toBeVisible();
+    await expect(page.getByTestId('status-notice-status-orgullo')).toBeVisible();
+  });
+
   test('la fase de campamento retira todos los estados', async ({ page }) => {
     const seed = twoHeroes({ vorn: 'defensor', maya: 'lider' });
     const extras = JSON.parse(seed.heroExtras);

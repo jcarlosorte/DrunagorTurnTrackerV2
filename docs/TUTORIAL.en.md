@@ -668,7 +668,7 @@ In **base-game** campaigns, each hero can have **only one aura**. When they rece
 
 Base-game **Outcomes** are shared by the whole party. They can be recorded without limit, are never duplicated and live in the **Story Record**; the same panel appears in every hero's Campaign Log to review or change them. The base game includes 15, including *Corrupted Hero*, flagged as special: selecting it appends the hero in the Leader role (“Corrupted Hero - Vorn”). They only appear in base-game campaigns; expansions will add their own.
 
-**Statuses** are separate from altered states. Any number can be held, duplicates are prevented, and they are removed when the next **Camp Phase** starts. The base game includes 58: the leader can choose their own and party statuses; other heroes can only choose individual ones. The leader's party statuses are visible in every hero's sheet. Some have no capability and show only their name. Like auras, they only appear in base-game campaigns.
+**Statuses** are separate from altered states. Any number can be held, duplicates are prevented, and they are removed when the next **Camp Phase** starts. The base game includes 58: the leader can choose their own and party statuses; other heroes can only choose individual ones. The leader's party statuses are visible in every hero's sheet. Some have no capability and show only their name. During the hero's turn, their active statuses appear above the track with their names and a details dropdown. Like auras, they only appear in base-game campaigns.
 
 ### Action cubes
 

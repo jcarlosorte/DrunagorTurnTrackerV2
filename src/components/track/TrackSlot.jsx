@@ -334,6 +334,7 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
                   campaign={campaign}
                   badgeNames={badgeNamesByHero[item.id] || {}}
                   statusLabels={statusLabels}
+                  tooltipSide={index < 5 ? 'right' : 'left'}
                   onOpen={() => setSelectedHeroId(item.id)}
                 />
                 <CannonShotControl

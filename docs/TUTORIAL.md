@@ -672,7 +672,7 @@ En partidas del **juego base**, cada héroe puede tener **una sola aura**. Al re
 
 Las **consecuencias (Outcomes)** del juego base son compartidas por todo el grupo. Se pueden anotar sin límite, no se repiten y viven en el **Seguimiento de Historia**; el mismo panel aparece en el Diario de Campaña de cada héroe para consultarlas o cambiarlas. El juego base incluye 15, entre ellas *Héroe corrupto*, marcada como especial: al seleccionarla se completa con el héroe que ocupa el rol de Líder («Héroe Corrupto - Vorn»). Solo aparecen en campañas del juego base; las expansiones añadirán las suyas.
 
-Los **estados (Status)** son independientes de los estados alterados. Se pueden acumular sin límite, no se repiten y se retiran al iniciar la siguiente **Fase de Campamento**. El juego base incluye 58: el líder puede elegir los suyos y los de grupo; el resto solo los individuales. Los estados de grupo del líder se ven en la ficha de todos los héroes. Algunos no tienen capacidad y se muestran únicamente con su nombre. Como las auras, solo aparecen en campañas del juego base.
+Los **estados (Status)** son independientes de los estados alterados. Se pueden acumular sin límite, no se repiten y se retiran al iniciar la siguiente **Fase de Campamento**. El juego base incluye 58: el líder puede elegir los suyos y los de grupo; el resto solo los individuales. Los estados de grupo del líder se ven en la ficha de todos los héroes. Algunos no tienen capacidad y se muestran únicamente con su nombre. Durante el turno del héroe, sus estados activos aparecen sobre el track con sus nombres y un desplegable de detalles. Como las auras, solo aparecen en campañas del juego base.
 
 ### Cubos de acción
 

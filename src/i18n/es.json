@@ -614,6 +614,7 @@
     "robaHuesped": "¡Enemigo Muere y la Oscuridad Huesped en su interior se manifiesta!",
     "huespedActivo": "💀 Monstruo Huésped activo",
     "auraNoticeTitle": "Aura activa",
+    "statusNoticeTitle": "Estados activos",
     "auraPartyLabel": "Grupo",
     "hostMonsterTitle": "Monstruo Huésped",
     "hostMonsterSummary": "Al derrotar un monstruo se roba 1 Runa si es pequeño y 2 si es Grande.",

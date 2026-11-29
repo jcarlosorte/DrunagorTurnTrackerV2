@@ -53,12 +53,14 @@ import TurnTrackBoard from '@/components/track/TurnTrackBoard';
 import PassiveCardsPanel from '@/components/track/PassiveCardsPanel';
 import TrackWarningBanner from '@/components/track/TrackWarningBanner';
 import AuraNoticeBanner from '@/components/track/AuraNoticeBanner';
+import StatusNoticePanel from '@/components/track/StatusNoticePanel';
 import {
   getAura,
   getAuraName,
   getConsecuenciaLabel,
   getConsecuenciasForCampaign,
   getEstado,
+  getEstadoEffect,
   getEstadoName,
   getEstadosForCampaign,
   isLeaderRole,
@@ -5688,6 +5690,49 @@ const InitTracker = () => {
     return result;
   }, [currentTurnEntity?.id, currentTurnEntity?.type, trackerData.placedHeroes, mainBox, heroExtrasVersion, getHeroExtras]);
 
+  const statusNotices = useMemo(() => {
+    void heroExtrasVersion;
+    if (currentTurnEntity?.type !== 'hero' || !currentTurnEntity.id) return [];
+    const currentId = currentTurnEntity.id;
+    const heroes = trackerData.placedHeroes || [];
+    const campaign = mainBox || 'core';
+    const readStatuses = (heroId, ownerName = '') => {
+      const extras = getHeroExtras(heroId);
+      return (extras?.estados || []).flatMap((entry) => {
+        const id = typeof entry === 'string' ? entry : entry?.id;
+        if (!id) return [];
+        const estado = getEstado(id);
+        if (estado && estado.campaign !== campaign) return [];
+        if (!estado && entry?.manual !== true) return [];
+        const name = estado
+          ? getEstadoName(id, language)
+          : (entry?.name?.[language] || entry?.name?.es || entry?.nombre || id);
+        return [{
+          id,
+          name,
+          effect: estado ? getEstadoEffect(id, language) : '',
+          ownerName,
+        }];
+      });
+    };
+
+    const own = readStatuses(currentId);
+    const leader = heroes.find((hero) => isLeaderRole(hero.role));
+    const leaderName = leader ? (translations.heroes?.[leader.id] || leader.id) : '';
+    const party = leader && leader.id !== currentId
+      ? readStatuses(leader.id, leaderName)
+        .filter((entry) => getEstado(entry.id)?.visibility === 'party')
+      : [];
+    const seen = new Set();
+    const statuses = [...own, ...party].filter((entry) => {
+      const key = `${entry.ownerName}:${entry.id}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    return statuses.length > 0 ? [{ heroId: currentId, statuses }] : [];
+  }, [currentTurnEntity?.id, currentTurnEntity?.type, trackerData.placedHeroes, mainBox, language, heroExtrasVersion, getHeroExtras, translations.heroes]);
+
   return ( 
       <PageTransition>
        
@@ -5724,6 +5769,17 @@ const InitTracker = () => {
                       labels={{
                         title: ti.auraNoticeTitle || 'Aura activa',
                         party: ti.auraPartyLabel || 'Grupo',
+                        details: ti.details || 'Detalles',
+                      }}
+                    />
+                  ))}
+                  {statusNotices.map(({ heroId, statuses }) => (
+                    <StatusNoticePanel
+                      key={`status-${heroId}`}
+                      heroName={getHeroName(heroId)}
+                      statuses={statuses}
+                      labels={{
+                        title: ti.statusNoticeTitle || 'Estados activos',
                         details: ti.details || 'Detalles',
                       }}
                     />
