@@ -12,13 +12,13 @@ import {
 
 describe('efectos de héroe', () => {
   it('carga las auras, consecuencias y estados base', () => {
-    expect(AURAS).toHaveLength(20);
+    expect(AURAS).toHaveLength(21);
     expect(CONSECUENCIAS).toHaveLength(15);
-    expect(ESTADOS_HEROE).toHaveLength(58);
-    expect(ALL_HERO_EFFECTS).toHaveLength(93);
-    expect(HERO_EFFECT_GROUPS.find((group) => group.id === 'auras').items).toHaveLength(20);
+    expect(ESTADOS_HEROE).toHaveLength(65);
+    expect(ALL_HERO_EFFECTS).toHaveLength(101);
+    expect(HERO_EFFECT_GROUPS.find((group) => group.id === 'auras').items).toHaveLength(21);
     expect(HERO_EFFECT_GROUPS.find((group) => group.id === 'consecuencias').items).toHaveLength(15);
-    expect(HERO_EFFECT_GROUPS.find((group) => group.id === 'estados').items).toHaveLength(58);
+    expect(HERO_EFFECT_GROUPS.find((group) => group.id === 'estados').items).toHaveLength(65);
   });
 
   it('expone nombre y texto bilingües de las auras', () => {

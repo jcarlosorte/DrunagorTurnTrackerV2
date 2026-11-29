@@ -69,7 +69,7 @@ export default function ModalHeroCard({ heroId, role, onClose, onChanged, onOpen
   const { language, translations } = useLanguage();
   const { trackerData, setTrackerData } = useTracker();
   const { placedEnemies } = useInitEnemies();
-  const { mainBox } = useExpansions();
+  const { mainBox, selectedExpansions } = useExpansions();
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const titleId = useId();
@@ -894,6 +894,8 @@ export default function ModalHeroCard({ heroId, role, onClose, onChanged, onOpen
             t={t}
             extras={extras}
             campaign={campaign}
+            expansionIds={selectedExpansions}
+            expansionLabels={translations.expansions || {}}
             placedHeroes={trackerData.placedHeroes || []}
             onSelectAura={(auraId) => apply(setHeroAura(heroId, auraId))}
             onRemoveAura={() => apply(setHeroAura(heroId, null))}
@@ -919,6 +921,8 @@ export default function ModalHeroCard({ heroId, role, onClose, onChanged, onOpen
             t={t}
             extras={extras}
             campaign={campaign}
+            expansionIds={selectedExpansions}
+            expansionLabels={translations.expansions || {}}
             placedHeroes={trackerData.placedHeroes || []}
             onChange={(next) => apply(setHeroEstados(heroId, next))}
             getHeroName={(id) => translations.heroes?.[id] || id}

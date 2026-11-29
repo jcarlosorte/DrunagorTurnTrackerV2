@@ -76,26 +76,38 @@ export default function HeroAuraSection({
   t,
   extras,
   campaign = 'core',
+  expansionIds = [],
+  expansionLabels = {},
   placedHeroes = [],
   onSelectAura,
   onRemoveAura,
   getHeroName,
 }) {
   const [pickerOpen, setPickerOpen] = useState(false);
-  const campaignAuras = getAurasForCampaign(campaign);
+  const campaignAuras = getAurasForCampaign(campaign, expansionIds);
   const ownAuraCandidate = getAura((extras.auras || [])[0]);
-  const ownAura = ownAuraCandidate?.campaign === campaign ? ownAuraCandidate : null;
+  const ownAura = ownAuraCandidate?.campaign === campaign
+    && (!ownAuraCandidate.expansionId || expansionIds.includes(ownAuraCandidate.expansionId))
+    ? ownAuraCandidate
+    : null;
   const leader = isLeaderRole(role);
   const available = campaignAuras.filter((aura) => (
     canHeroChooseAura(aura, role) && aura.id !== ownAura?.id
   ));
+  const expansionGroups = [...new Set(available
+    .filter((aura) => aura.expansionId)
+    .map((aura) => aura.expansionId))];
   const partyAuras = (placedHeroes || [])
     .filter((hero) => hero.id !== heroId)
     .map((hero) => ({
       heroId: hero.id,
       aura: getAura((getHeroExtras(hero.id).auras || [])[0]),
     }))
-    .filter((entry) => entry.aura?.campaign === campaign && entry.aura?.visibility === 'party');
+    .filter((entry) => (
+      entry.aura?.campaign === campaign
+      && (!entry.aura?.expansionId || expansionIds.includes(entry.aura.expansionId))
+      && entry.aura?.visibility === 'party'
+    ));
 
   if (campaignAuras.length === 0) return null;
 
@@ -137,31 +149,76 @@ export default function HeroAuraSection({
               {t.allAdded || 'Todas añadidas.'}
             </p>
           )}
-          {available.map((aura) => (
-            <button
-              key={aura.id}
-              type="button"
-              data-testid={`hero-aura-option-${aura.id}`}
-              onClick={() => {
-                onSelectAura(aura.id);
-                setPickerOpen(false);
-              }}
-              className="block w-full rounded px-1.5 py-1 text-left text-[0.7rem] text-slate-200 hover:bg-slate-800"
-            >
-              <span className="flex flex-wrap items-center gap-1">
-                <span className="font-semibold">{getAuraName(aura.id, language)}</span>
-                <span className="rounded bg-slate-800 px-1 text-[0.55rem] text-amber-300">
-                  {t[GROUP_LABEL_KEYS[aura.group]] || ''}
-                </span>
-              </span>
-              <span className="block text-[0.65rem] text-amber-300/90">
-                {getAuraCapability(aura.id, language)}
-              </span>
-              <span className="block text-[0.65rem] text-slate-400">
-                {getAuraEffect(aura.id, language)}
-              </span>
-            </button>
-          ))}
+          {[
+            ['leader-private', 'auraGroupLeaderPrivate'],
+            ['leader-party', 'auraGroupLeaderParty'],
+            ['hero-private', 'auraGroupHeroPrivate'],
+          ].map(([group, labelKey]) => {
+            const items = available.filter((aura) => !aura.expansionId && aura.group === group);
+            if (items.length === 0) return null;
+            return (
+              <div key={group}>
+                <p className="px-1 pb-0.5 pt-1 text-[0.55rem] font-bold uppercase tracking-wider text-amber-300/80">
+                  {t[labelKey] || group}
+                </p>
+                {items.map((aura) => (
+                  <button
+                    key={aura.id}
+                    type="button"
+                    data-testid={`hero-aura-option-${aura.id}`}
+                    onClick={() => {
+                      onSelectAura(aura.id);
+                      setPickerOpen(false);
+                    }}
+                    className="block w-full rounded px-1.5 py-1 text-left text-[0.7rem] text-slate-200 hover:bg-slate-800"
+                  >
+                    <span className="flex flex-wrap items-center gap-1">
+                      <span className="font-semibold">{getAuraName(aura.id, language)}</span>
+                      <span className="rounded bg-slate-800 px-1 text-[0.55rem] text-amber-300">
+                        {t[labelKey] || ''}
+                      </span>
+                    </span>
+                    <span className="block text-[0.65rem] text-amber-300/90">
+                      {getAuraCapability(aura.id, language)}
+                    </span>
+                    <span className="block text-[0.65rem] text-slate-400">
+                      {getAuraEffect(aura.id, language)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            );
+          })}
+          {expansionGroups.map((expansionId) => {
+            const items = available.filter((aura) => aura.expansionId === expansionId);
+            return (
+              <div key={expansionId}>
+                <p className="px-1 pb-0.5 pt-1 text-[0.55rem] font-bold uppercase tracking-wider text-amber-300/80">
+                  {expansionLabels[expansionId] || expansionId}
+                </p>
+                {items.map((aura) => (
+                  <button
+                    key={aura.id}
+                    type="button"
+                    data-testid={`hero-aura-option-${aura.id}`}
+                    onClick={() => {
+                      onSelectAura(aura.id);
+                      setPickerOpen(false);
+                    }}
+                    className="block w-full rounded px-1.5 py-1 text-left text-[0.7rem] text-slate-200 hover:bg-slate-800"
+                  >
+                    <span className="font-semibold">{getAuraName(aura.id, language)}</span>
+                    <span className="block text-[0.65rem] text-amber-300/90">
+                      {getAuraCapability(aura.id, language)}
+                    </span>
+                    <span className="block text-[0.65rem] text-slate-400">
+                      {getAuraEffect(aura.id, language)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            );
+          })}
         </div>
       )}
 

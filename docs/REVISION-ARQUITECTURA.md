@@ -6551,6 +6551,23 @@ Unit       296 tests
 E2E        193/193
 ```
 
+### 387.ª tanda — Auras y estados de expansión
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Catálogo** | Determinación (Un Mundo Sombrío) y siete estados: Llamas azules, Protección de la Ciudadela, Llave, Maldición, Ruido, Pasaje secreto y Fragmento de llave | `auras.js`, `estados.js` |
+| **Filtro** | Las auras y estados se incluyen solo si su `expansionId` está activo; el juego base conserva 20 auras y 58 estados | `heroes/index.js` |
+| **UI** | Los selectores separan el contenido base de cada expansión con su nombre; las fichas y el campamento reciben las expansiones activas | `HeroAuraSection`, `HeroStatusSection`, `ModalHeroCard`, `CampDialog` |
+| **Avisos** | Los badges y los paneles sobre el track ignoran auras/estados de expansiones no activas | `InitTracker` |
+| **Pruebas** | Catálogos, filtros por expansión, agrupación visual y selección persistente | `auras.test.js`, `estados.test.js`, `efectos-expansion.spec.js` |
+
+**Medición**
+
+```text
+Unit       297 tests
+E2E        195/195
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).

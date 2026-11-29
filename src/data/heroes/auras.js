@@ -289,6 +289,21 @@ export const AURAS = [
       en: 'As long as you have it, whenever a Companion ends its turn adjacent to you, they gain SHIELD 4.',
     },
   },
+  {
+    id: 'determinacion',
+    name: { es: 'Determinación', en: 'Determined' },
+    group: 'hero-private',
+    eligibility: 'any',
+    visibility: 'owner',
+    scope: 'self',
+    campaign: 'core',
+    expansionId: 'dark_world',
+    capability: { es: 'Inmune a LENTITUD y ATURDIMIENTO', en: 'Immune to SLOW and STUN' },
+    effect: {
+      es: 'Mientras lo tengas, eres inmune a LENTITUD y ATURDIMIENTO.',
+      en: 'As long as they have it, they are immune to SLOW and STUN.',
+    },
+  },
 ];
 
 export default AURAS;

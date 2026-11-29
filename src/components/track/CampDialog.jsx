@@ -363,7 +363,7 @@ export default function CampDialog({ open, onClose }) {
   const { language, translations } = useLanguage();
   const { campamento, addCampItem, removeCampItem, runes, usedTiles, availableTiles } = useGame();
   const { trackerData, setTrackerData } = useTracker();
-  const { mainBox } = useExpansions();
+  const { mainBox, selectedExpansions } = useExpansions();
   const { version, getExtras, updateExtras } = useHeroExtras();
   const t = translations.trackerInit || {};
   const rolesT = translations.roles || {};
@@ -585,6 +585,8 @@ export default function CampDialog({ open, onClose }) {
                   t={t}
                   extras={extras}
                   campaign={campaign}
+                  expansionIds={selectedExpansions}
+                  expansionLabels={translations.expansions || {}}
                   placedHeroes={trackerData.placedHeroes || []}
                   onChange={(next) => updateGroup(selectedHeroId, 'estados', next)}
                   getHeroName={(id) => translations.heroes?.[id] || id}

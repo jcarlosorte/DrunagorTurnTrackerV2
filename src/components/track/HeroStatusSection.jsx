@@ -101,6 +101,8 @@ export default function HeroStatusSection({
   t,
   extras,
   campaign = 'core',
+  expansionIds = [],
+  expansionLabels = {},
   placedHeroes = [],
   onChange,
   getHeroName,
@@ -108,13 +110,20 @@ export default function HeroStatusSection({
 }) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [manualText, setManualText] = useState('');
-  const campaignStatuses = getEstadosForCampaign(campaign);
-  const ownEntries = Array.isArray(extras?.estados) ? extras.estados : [];
+  const campaignStatuses = getEstadosForCampaign(campaign, expansionIds);
+  const allEntries = Array.isArray(extras?.estados) ? extras.estados : [];
+  const ownEntries = allEntries.filter((entry) => {
+    const estado = getEstado(getHeroExtraId(entry));
+    return !estado?.expansionId || expansionIds.includes(estado.expansionId);
+  });
   const ownIds = new Set(ownEntries.map((entry) => getHeroExtraId(entry)));
   const leader = isLeaderRole(role);
   const available = campaignStatuses.filter((estado) => (
     canHeroChooseEstado(estado, role) && !ownIds.has(estado.id)
   ));
+  const expansionGroups = [...new Set(available
+    .filter((estado) => estado.expansionId)
+    .map((estado) => estado.expansionId))];
 
   const partyStatuses = (placedHeroes || [])
     .filter((hero) => hero.id !== heroId)
@@ -122,7 +131,12 @@ export default function HeroStatusSection({
       (getHeroExtras(hero.id).estados || [])
         .map((entry) => {
           const estado = getEstado(getHeroExtraId(entry));
-          if (!estado || estado.campaign !== campaign || estado.visibility !== 'party') {
+          if (
+            !estado
+            || estado.campaign !== campaign
+            || (estado.expansionId && !expansionIds.includes(estado.expansionId))
+            || estado.visibility !== 'party'
+          ) {
             return null;
           }
           return { ownerId: hero.id, entry };
@@ -133,20 +147,20 @@ export default function HeroStatusSection({
   if (campaignStatuses.length === 0) return null;
 
   const add = (id) => {
-    onChange([...ownEntries, id]);
+    onChange([...allEntries, id]);
     setPickerOpen(false);
   };
 
   const remove = (entry) => {
     const id = getHeroExtraId(entry);
-    onChange(ownEntries.filter((item) => getHeroExtraId(item) !== id));
+    onChange(allEntries.filter((item) => getHeroExtraId(item) !== id));
   };
 
   const addManual = () => {
     const text = manualText.trim();
     if (!text) return;
     onChange([
-      ...ownEntries,
+      ...allEntries,
       {
         id: `manual_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
         manual: true,
@@ -195,27 +209,68 @@ export default function HeroStatusSection({
               {t.statusAllAdded || t.allAdded || 'Todos añadidos.'}
             </p>
           )}
-          {available.map((estado) => (
-            <button
-              key={estado.id}
-              type="button"
-              data-testid={`hero-status-option-${estado.id}`}
-              onClick={() => add(estado.id)}
-              className="block w-full rounded px-1.5 py-1 text-left text-[0.7rem] text-slate-200 hover:bg-slate-800"
-            >
-              <span className="flex flex-wrap items-center gap-1">
-                <span className="font-semibold">{getEstadoName(estado.id, language)}</span>
-                <span className="rounded bg-slate-800 px-1 text-[0.55rem] text-sky-300">
-                  {t[GROUP_LABEL_KEYS[estado.group]] || ''}
-                </span>
-              </span>
-              {getEstadoEffect(estado.id, language) && (
-                <span className="block truncate text-[0.65rem] text-slate-400">
-                  {getEstadoEffect(estado.id, language)}
-                </span>
-              )}
-            </button>
-          ))}
+          {[
+            ['leader-private', 'statusGroupLeaderPrivate'],
+            ['leader-party', 'statusGroupLeaderParty'],
+            ['hero-private', 'statusGroupHeroPrivate'],
+          ].map(([group, labelKey]) => {
+            const items = available.filter((estado) => !estado.expansionId && estado.group === group);
+            if (items.length === 0) return null;
+            return (
+              <div key={group}>
+                <p className="px-1 pb-0.5 pt-1 text-[0.55rem] font-bold uppercase tracking-wider text-sky-300/80">
+                  {t[labelKey] || group}
+                </p>
+                {items.map((estado) => (
+                  <button
+                    key={estado.id}
+                    type="button"
+                    data-testid={`hero-status-option-${estado.id}`}
+                    onClick={() => add(estado.id)}
+                    className="block w-full rounded px-1.5 py-1 text-left text-[0.7rem] text-slate-200 hover:bg-slate-800"
+                  >
+                    <span className="flex flex-wrap items-center gap-1">
+                      <span className="font-semibold">{getEstadoName(estado.id, language)}</span>
+                      <span className="rounded bg-slate-800 px-1 text-[0.55rem] text-sky-300">
+                        {t[labelKey] || ''}
+                      </span>
+                    </span>
+                    {getEstadoEffect(estado.id, language) && (
+                      <span className="block truncate text-[0.65rem] text-slate-400">
+                        {getEstadoEffect(estado.id, language)}
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            );
+          })}
+          {expansionGroups.map((expansionId) => {
+            const items = available.filter((estado) => estado.expansionId === expansionId);
+            return (
+              <div key={expansionId}>
+                <p className="px-1 pb-0.5 pt-1 text-[0.55rem] font-bold uppercase tracking-wider text-sky-300/80">
+                  {expansionLabels[expansionId] || expansionId}
+                </p>
+                {items.map((estado) => (
+                  <button
+                    key={estado.id}
+                    type="button"
+                    data-testid={`hero-status-option-${estado.id}`}
+                    onClick={() => add(estado.id)}
+                    className="block w-full rounded px-1.5 py-1 text-left text-[0.7rem] text-slate-200 hover:bg-slate-800"
+                  >
+                    <span className="font-semibold">{getEstadoName(estado.id, language)}</span>
+                    {getEstadoEffect(estado.id, language) && (
+                      <span className="block truncate text-[0.65rem] text-slate-400">
+                        {getEstadoEffect(estado.id, language)}
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            );
+          })}
         </div>
       )}
 

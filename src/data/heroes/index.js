@@ -97,9 +97,15 @@ export const getAuraCapability = (id, language = 'es') => {
   return aura.capability[language] || aura.capability.es || '';
 };
 
-/** Catálogo de auras disponibles en una campaña. */
-export const getAurasForCampaign = (campaign = 'core') => (
-  AURAS.filter((item) => item.campaign === (campaign || 'core'))
+const inSelectedExpansion = (item, expansionIds) => (
+  !item.expansionId || expansionIds.includes(item.expansionId)
+);
+
+/** Catálogo de auras disponibles en una campaña y sus expansiones activas. */
+export const getAurasForCampaign = (campaign = 'core', expansionIds = []) => (
+  AURAS.filter((item) => (
+    item.campaign === (campaign || 'core') && inSelectedExpansion(item, expansionIds)
+  ))
 );
 
 /** Un aura de líder solo puede elegirla un héroe que ocupe su posición. */
@@ -125,9 +131,11 @@ export const getEstadoEffect = (id, language = 'es') => {
   return estado.effect[language] || estado.effect.es || '';
 };
 
-/** Catálogo de estados disponibles en una campaña. */
-export const getEstadosForCampaign = (campaign = 'core') => (
-  ESTADOS_HEROE.filter((item) => item.campaign === (campaign || 'core'))
+/** Catálogo de estados disponibles en una campaña y sus expansiones activas. */
+export const getEstadosForCampaign = (campaign = 'core', expansionIds = []) => (
+  ESTADOS_HEROE.filter((item) => (
+    item.campaign === (campaign || 'core') && inSelectedExpansion(item, expansionIds)
+  ))
 );
 
 /** Un estado de líder solo puede elegirlo un héroe que ocupe su posición. */

@@ -31,6 +31,8 @@ const heroPrivate = (id, nameEs, nameEn, effectEs = null, effectEn = null) => ({
   effect: effectEs ? { es: effectEs, en: effectEn } : null,
 });
 
+const inExpansion = (expansionId, estado) => ({ ...estado, expansionId });
+
 /**
  * Estados del juego base.
  *
@@ -345,6 +347,29 @@ const ESTADOS_HEROE_SOURCE = [
   ),
   heroPrivate('advertencia', 'Advertencia', 'Warning'),
   heroPrivate('apatia', 'Apatía', 'Apathetic'),
+
+  // Un Mundo Sombrío
+  inExpansion('dark_world', heroPrivate(
+    'llamas_azules',
+    'Llamas azules',
+    'Blue Flame',
+    'Mientras lo tengas, no sufres daño de Oscuridad.',
+    'As long as you have it, you suffer no damage from Darkness.',
+  )),
+
+  // El Ascenso del Dragón No Muerto
+  inExpansion('undead_dragon', heroPrivate(
+    'proteccion_de_la_ciudadela',
+    'Protección de la Ciudadela',
+    'Protection of the Citadel',
+  )),
+  inExpansion('undead_dragon', heroPrivate('llave', 'Llave', 'Key')),
+  inExpansion('undead_dragon', heroPrivate('maldicion', 'Maldición', 'Curse')),
+
+  // La Ruina de Luccanor
+  inExpansion('luccanor', heroPrivate('ruido', 'Ruido', 'Noise')),
+  inExpansion('luccanor', heroPrivate('pasaje_secreto', 'Pasaje secreto', 'Secret Passage')),
+  inExpansion('luccanor', heroPrivate('fragmento_de_llave', 'Fragmento de llave', 'Key Shard')),
 ];
 
 export default ESTADOS_HEROE_SOURCE;
