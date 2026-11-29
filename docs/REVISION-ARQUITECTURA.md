@@ -6534,6 +6534,23 @@ Unit       290 tests
 E2E        189/189
 ```
 
+### 386.ª tanda — Estados base y avisos con listado
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Catálogo** | 58 estados base en tres grupos: 9 privados del líder, 14 de grupo y 35 individuales; 41 con capacidad y 17 solo nombre | `estados.js`, `heroes/index.js` |
+| **Reglas** | Sin límite ni duplicados; el líder elige todos, el resto solo individuales; los de grupo se ven en todas las fichas | `HeroStatusSection`, `CampDialog`, `ModalHeroCard` |
+| **Persistencia** | Los estados viven en `heroExtras.estados`; la fase de campamento los retira con el reinicio de héroe | `heroExtras.js`, `heroSanitize.js` |
+| **Avisos** | Los badges de la carta muestran la lista de nombres de auras, consecuencias y estados al enfocar o pasar el cursor | `CharacterCard`, `InitTracker` |
+| **Pruebas** | Catálogo, filtrado por rol/campaña, estados sin capacidad, límite ilimitado, fase de campamento y lista de avisos | `estados.test.js`, `estados.spec.js`, `hero-badges.spec.js` |
+
+**Medición**
+
+```text
+Unit       296 tests
+E2E        192/192
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).

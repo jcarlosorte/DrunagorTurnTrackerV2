@@ -23,8 +23,8 @@ test('el campamento de Apocalipsis muestra y guarda el registro de historia', as
   await expect(camp.getByText('Seguidores Reclutados')).toBeVisible();
   await expect(camp.getByText('Sin seguidores guardados.')).toBeVisible();
   await expect(camp.getByTestId('camp-consequences')).toHaveCount(0);
+  await expect(camp.getByTestId('hero-status-section')).toHaveCount(0);
   await expect(camp.getByTestId('camp-hero-effects').getByRole('heading', { name: 'Efectos del héroe' })).toBeVisible();
-  await expect(camp.getByTestId('camp-hero-effects').getByText('Estados', { exact: true })).toBeVisible();
   await expect(camp.getByText('Ruta del Legado')).toBeVisible();
   await expect(camp.getByText('Orígenes y Rasgos del Héroe de Darem')).toBeVisible();
   await expect(camp.getByText('Repercusiones')).toBeVisible();

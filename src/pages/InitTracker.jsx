@@ -53,7 +53,16 @@ import TurnTrackBoard from '@/components/track/TurnTrackBoard';
 import PassiveCardsPanel from '@/components/track/PassiveCardsPanel';
 import TrackWarningBanner from '@/components/track/TrackWarningBanner';
 import AuraNoticeBanner from '@/components/track/AuraNoticeBanner';
-import { getAura, getConsecuenciasForCampaign } from '@/data/heroes/index';
+import {
+  getAura,
+  getAuraName,
+  getConsecuenciaLabel,
+  getConsecuenciasForCampaign,
+  getEstado,
+  getEstadoName,
+  getEstadosForCampaign,
+  isLeaderRole,
+} from '@/data/heroes/index';
 import GenerationPointsBar from '@/components/track/GenerationPointsBar';
 import MagicCannonsBar from '@/components/track/MagicCannonsBar';
 import PilaStatusPanel from '@/components/track/PilaStatusPanel';
@@ -5232,10 +5241,65 @@ const InitTracker = () => {
 
   // Cada posición del tablero se renderiza en su propio componente.
   const activeCampaign = mainBox || 'core';
-  const sharedConsequencesCount = (() => {
+  const badgeNamesByHero = (() => {
     const record = normalizeCampRecord(trackerData.campRecord);
-    const allowed = new Set(getConsecuenciasForCampaign(activeCampaign).map((item) => item.id));
-    return record.consecuencias.filter((id) => allowed.has(id)).length;
+    const allowedConsequences = new Set(
+      getConsecuenciasForCampaign(activeCampaign).map((item) => item.id),
+    );
+    const leaderEntry = (trackerData.placedHeroes || []).find((hero) => isLeaderRole(hero.role));
+    const leaderExtras = leaderEntry ? getHeroExtras(leaderEntry.id) : null;
+    const consequenceNames = record.consecuencias
+      .filter((id) => allowedConsequences.has(id))
+      .map((id) => getConsecuenciaLabel(id, language, leaderEntry ? getHeroName(leaderEntry.id) : ''));
+
+    const leaderPartyAura = (() => {
+      const aura = getAura((leaderExtras?.auras || [])[0]);
+      return aura?.campaign === activeCampaign && aura.visibility === 'party' ? aura : null;
+    })();
+
+    const allowedStatuses = new Set(
+      getEstadosForCampaign(activeCampaign).map((item) => item.id),
+    );
+    const statusName = (entry) => {
+      const id = typeof entry === 'string' ? entry : entry?.id;
+      const estado = getEstado(id);
+      if (estado && !allowedStatuses.has(estado.id)) return null;
+      if (typeof entry === 'object' && entry) {
+        return entry.name?.[language] || entry.name?.es || entry.nombre || getEstadoName(id, language);
+      }
+      return getEstadoName(id, language);
+    };
+
+    const leaderPartyStatuses = (leaderExtras?.estados || []).filter((entry) => {
+      const estado = getEstado(typeof entry === 'string' ? entry : entry?.id);
+      return estado?.campaign === activeCampaign && estado.visibility === 'party';
+    });
+
+    return Object.fromEntries((trackerData.placedHeroes || []).map((hero) => {
+      const extras = getHeroExtras(hero.id);
+      const aura = getAura((extras?.auras || [])[0]);
+      const auraNames = [];
+      if (aura?.campaign === activeCampaign) auraNames.push(getAuraName(aura.id, language));
+      if (hero.id !== leaderEntry?.id && leaderPartyAura) {
+        const name = getAuraName(leaderPartyAura.id, language);
+        if (!auraNames.includes(name)) auraNames.push(name);
+      }
+
+      const statusNames = (extras?.estados || [])
+        .map(statusName)
+        .filter(Boolean);
+      if (hero.id !== leaderEntry?.id) {
+        leaderPartyStatuses.map(statusName).filter(Boolean).forEach((name) => {
+          if (!statusNames.includes(name)) statusNames.push(name);
+        });
+      }
+
+      return [hero.id, {
+        aura: [...new Set(auraNames)],
+        consequences: [...new Set(consequenceNames)],
+        statuses: [...new Set(statusNames)],
+      }];
+    }));
   })();
 
   const slotDeps = {
@@ -5277,7 +5341,7 @@ const InitTracker = () => {
     onOpenCompanion: setSelectedCompanionUid,
     RuneCard,
     campaign: activeCampaign,
-    sharedConsequencesCount,
+    badgeNamesByHero,
     statusLabels: ti,
   };
 

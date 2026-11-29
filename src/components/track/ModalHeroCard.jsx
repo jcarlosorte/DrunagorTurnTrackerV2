@@ -10,18 +10,14 @@ import { getHeroClass } from '@/data/heroClasses';
 import HeroPortrait from '@/components/HeroPortrait';
 import CannonShotControl from '@/components/track/CannonShotControl';
 import HeroAuraSection from '@/components/track/HeroAuraSection';
+import HeroStatusSection from '@/components/track/HeroStatusSection';
 import SharedConsequencesPanel from '@/components/track/SharedConsequencesPanel';
 import heroBackground from '@/assets/interactions/draconian-altar.avif';
 import { getCompanion, getCompanionImage } from '@/data/companions';
 import { ESTADOS_ALTERADOS, INMUNIDADES, getHeroStatusCatalog } from '@/data/estadosAlterados';
-import {
-  ESTADOS_HEROE,
-  getHeroEffectName,
-  getHeroEffectDescription,
-  isLeaderRole,
-} from '@/data/heroes/index';
+import { isLeaderRole } from '@/data/heroes/index';
 import { useExpansions } from '@/context/ExpansionContext';
-import { CUBE_META, MAX_HERO_VIDA, MOD_STATS, SKILLS, DUNGEON_SKILL_COLORS, addAlmacenItem, changeHeroActionCube, changeHeroActionCubeMax, changeHeroCubes, changeHeroVida, changeHeroVidaMax, getEquipmentBonus, getHeroExtras, getHeroExtraId, recobrarCubos, removeAlmacenItem, removeHeroExtra, resetHero, setHeroAura, toggleCapacidadNivel, setCapacidadNombre, setDungeonSkillColor, setEquipmentMod, setHeroEquipment, setHeroSkill, setHeroStat, stepHeroEstadoAlterado, toggleHeroExtra } from '@/utils/heroExtras';
+import { CUBE_META, MAX_HERO_VIDA, MOD_STATS, SKILLS, DUNGEON_SKILL_COLORS, addAlmacenItem, changeHeroActionCube, changeHeroActionCubeMax, changeHeroCubes, changeHeroVida, changeHeroVidaMax, getEquipmentBonus, getHeroExtras, recobrarCubos, removeAlmacenItem, resetHero, setHeroAura, setHeroEstados, toggleCapacidadNivel, setCapacidadNombre, setDungeonSkillColor, setEquipmentMod, setHeroEquipment, setHeroSkill, setHeroStat, stepHeroEstadoAlterado } from '@/utils/heroExtras';
 import { normalizeCampRecord } from '@/utils/campRecord';
 import { formatClock } from '@/utils/turnTimer';
 import ConfirmDialog from '@/components/ConfirmDialog';
@@ -60,21 +56,8 @@ const SKILL_BY_CUBE = {
   azul: SKILLS.find((skill) => skill.key === 'wisdom'),
 };
 
-const GROUPS = [
-  { key: 'estados', label: { es: 'Estados', en: 'Conditions' }, catalogue: ESTADOS_HEROE },
-];
-
 const ACTION_CUBES = CUBE_META.filter((cube) => !['trauma', 'maldicion'].includes(cube.key));
 const CONDITION_CUBES = CUBE_META.filter((cube) => ['trauma', 'maldicion'].includes(cube.key));
-
-
-const SOURCE_LABELS = {
-  core: 'Adv.',
-  desert: 'DH',
-  undead_dragon: 'UD',
-  shadow_world: 'SW',
-  luccanor: 'LU',
-};
 
 const STAT_LABELS = {
   movimiento: { es: 'Movimiento', en: 'Movement' },
@@ -91,7 +74,6 @@ export default function ModalHeroCard({ heroId, role, onClose, onChanged, onOpen
   const closeRef = useRef(null);
   const titleId = useId();
   const [extras, setExtras] = useState(() => getHeroExtras(heroId));
-  const [picker, setPicker] = useState(null);
   const [recobrado, setRecobrado] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [almacenInput, setAlmacenInput] = useState('');
@@ -99,10 +81,6 @@ export default function ModalHeroCard({ heroId, role, onClose, onChanged, onOpen
 
   const campaign = mainBox || 'core';
   const campRecord = normalizeCampRecord(trackerData.campRecord);
-  const heroEffectGroups = GROUPS.map((group) => ({
-    ...group,
-    catalogue: group.catalogue.filter((item) => (item.campaign || 'core') === campaign),
-  }));
 
   useFocusTrap(dialogRef, true);
 
@@ -933,98 +911,18 @@ export default function ModalHeroCard({ heroId, role, onClose, onChanged, onOpen
             testId="hero-consequences"
           />
 
-          {/* Estados del héroe */}
-          {heroEffectGroups.map((group) => {
-            const added = extras[group.key] || [];
-            const addedIds = new Set(added.map((entry) => getHeroExtraId(entry)));
-            const available = group.catalogue.filter((item) => !addedIds.has(item.id));
-            const hasCatalogue = group.catalogue.length > 0;
-            return (
-              <section key={group.key} className="rounded-xl border border-slate-700 bg-slate-950/60 p-2">
-                <div className="mb-1.5 flex items-center justify-between">
-                  <p className="text-[0.7rem] font-bold uppercase tracking-wide text-slate-300">
-                    {group.label[language] || group.label.es}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setPicker(picker === group.key ? null : group.key)}
-                    disabled={!hasCatalogue}
-                    className="min-h-7 rounded-lg bg-rose-800 px-2 text-[0.7rem] font-semibold text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    + {t.add || 'Añadir'}
-                  </button>
-                </div>
-
-                {picker === group.key && (
-                  <div className="mb-1.5 max-h-44 space-y-1 overflow-y-auto rounded-lg border border-slate-700 bg-slate-900 p-1">
-                    {available.length === 0 && (
-                      <p className="px-1 py-1 text-[0.7rem] text-slate-400">{t.allAdded || 'Todas añadidas'}</p>
-                    )}
-                    {available.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => {
-                          apply(toggleHeroExtra(heroId, group.key, item.id));
-                          setPicker(null);
-                        }}
-                        className="block w-full rounded px-1.5 py-1 text-left text-[0.7rem] text-slate-200 hover:bg-slate-800"
-                      >
-                        <span className="flex items-center gap-1">
-                          <span className="truncate font-semibold">{getHeroEffectName(item.id, language)}</span>
-                          <span className="shrink-0 rounded bg-slate-800 px-1 text-[0.55rem] text-slate-400">
-                            {SOURCE_LABELS[item.source?.book] || item.source?.book} {item.source?.page}
-                          </span>
-                        </span>
-                        <span className="block truncate text-[0.65rem] text-slate-400">
-                          {getHeroEffectDescription(item.id, language)}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                {added.length === 0 ? (
-                  <p className="px-1 text-[0.7rem] text-slate-400">{t.noneAdded || 'Ninguna añadida.'}</p>
-                ) : (
-                  <ul className="space-y-1">
-                    {added.map((entry) => {
-                      const id = getHeroExtraId(entry);
-                      const manualName = typeof entry === 'object'
-                        ? entry.name?.[language] || entry.name?.es || entry.nombre
-                        : null;
-                      const label = manualName || getHeroEffectName(id, language);
-                      const description = manualName
-                        ? ''
-                        : getHeroEffectDescription(id, language);
-                      return (
-                      <li key={id} className="flex items-start gap-1.5 rounded-lg border border-rose-900/60 bg-rose-950/30 px-1.5 py-1">
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[0.7rem] font-semibold text-slate-100">
-                            {label}
-                          </span>
-                          {description && (
-                            <span className="block text-[0.65rem] leading-snug text-slate-400">
-                              {description}
-                            </span>
-                          )}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => apply(removeHeroExtra(heroId, group.key, entry))}
-                          aria-label={`${label}: ${t.remove || 'Quitar'}`}
-                          className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-slate-700 text-xs text-white hover:bg-red-700"
-                        >
-                          ✕
-                        </button>
-                      </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </section>
-            );
-          })}
+          {/* Estados del héroe: sin límite, con visibilidad de líder/grupo. */}
+          <HeroStatusSection
+            heroId={heroId}
+            role={role}
+            language={language}
+            t={t}
+            extras={extras}
+            campaign={campaign}
+            placedHeroes={trackerData.placedHeroes || []}
+            onChange={(next) => apply(setHeroEstados(heroId, next))}
+            getHeroName={(id) => translations.heroes?.[id] || id}
+          />
 
           {/* Tiempo total jugado con este héroe */}
           <section

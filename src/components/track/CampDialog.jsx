@@ -20,13 +20,11 @@ import {
 } from '@/data/followers';
 import { CAMPAIGN_EXPANSIONS, getMainBox } from '@/data/boxes';
 import {
-  ESTADOS_HEROE,
   getConsecuenciasForCampaign,
-  getHeroEffectDescription,
-  getHeroEffectName,
   isLeaderRole,
 } from '@/data/heroes/index';
 import SharedConsequencesPanel from '@/components/track/SharedConsequencesPanel';
+import HeroStatusSection from '@/components/track/HeroStatusSection';
 import { readCampFollowers, removeCampFollower } from '@/utils/campFollowers';
 import {
   CAMP_ACTS,
@@ -39,8 +37,6 @@ import {
   withUnfoldingLine,
   withoutUnfoldingLine,
 } from '@/utils/campRecord';
-import { getHeroExtraId } from '@/utils/heroExtras';
-import { createId } from '@/utils/id';
 import useFocusTrap from '@/hooks/useFocusTrap';
 import act1Icon from '@/assets/apocalypse/act-1.webp';
 import act2Icon from '@/assets/apocalypse/act-2.webp';
@@ -55,9 +51,7 @@ const RUNE_COLORS = [
   { id: 'gris', color: '#999999' },
 ];
 
-const HERO_EFFECT_SECTIONS = [
-  { key: 'estados', label: { es: 'Estados', en: 'Conditions' }, catalogue: ESTADOS_HEROE },
-];
+
 
 const ACT_ICONS = {
   first: act1Icon,
@@ -360,147 +354,6 @@ function Repercussions({ t, language, record, onUpdate }) {
   );
 }
 
-function heroEntryName(entry, language) {
-  if (typeof entry === 'object' && entry) {
-    return entry.name?.[language] || entry.name?.es || entry.nombre || entry.id;
-  }
-  return getHeroEffectName(entry, language);
-}
-
-function HeroEffectSection({
-  heroId,
-  groupKey,
-  label,
-  catalogue,
-  extras,
-  language,
-  campaign,
-  onUpdate,
-}) {
-  const [pickerOpen, setPickerOpen] = useState(false);
-  const [manualText, setManualText] = useState('');
-  const added = extras[groupKey] || [];
-  const addedIds = new Set(added.map((entry) => getHeroExtraId(entry)));
-  const available = catalogue.filter((item) => (
-    (item.campaign || 'core') === campaign && !addedIds.has(item.id)
-  ));
-  const hasCatalogue = catalogue.length > 0;
-  const labels = {
-    add: language === 'en' ? 'Add' : 'Añadir',
-    manual: language === 'en' ? 'Write manually…' : 'Escribir manualmente…',
-    allAdded: language === 'en' ? 'All added' : 'Todas añadidas',
-    none: language === 'en' ? 'None added.' : 'Ninguna añadida.',
-    remove: language === 'en' ? 'Remove' : 'Quitar',
-  };
-
-  const update = (next) => onUpdate(heroId, groupKey, next);
-
-  const addCatalog = (id) => {
-    update([...added, id]);
-    setPickerOpen(false);
-  };
-
-  const addManual = () => {
-    const text = manualText.trim();
-    if (!text) return;
-    update([...added, {
-      id: `manual_${createId()}`,
-      manual: true,
-      name: { es: text, en: text },
-    }]);
-    setManualText('');
-  };
-
-  return (
-    <section className="rounded-xl border border-slate-700 bg-slate-950/60 p-2">
-      <div className="mb-1.5 flex items-center justify-between gap-2">
-        <h3 className="text-[0.7rem] font-bold uppercase tracking-wide text-slate-300">
-          {label[language] || label.es}
-        </h3>
-        <button
-          type="button"
-          onClick={() => setPickerOpen((value) => !value)}
-          disabled={!hasCatalogue}
-          aria-label={`${label[language] || label.es}: ${labels.add}`}
-          aria-expanded={pickerOpen}
-          className="min-h-7 rounded-lg bg-rose-800 px-2 text-[0.7rem] font-semibold text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          + {labels.add}
-        </button>
-      </div>
-
-      {pickerOpen && (
-        <div className="mb-2 max-h-40 space-y-1 overflow-y-auto rounded-lg border border-slate-700 bg-slate-900 p-1">
-          {available.length === 0 ? (
-            <p className="px-1 py-1 text-[0.7rem] text-slate-400">{labels.allAdded}</p>
-          ) : available.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => addCatalog(item.id)}
-              className="block w-full rounded px-1.5 py-1 text-left text-[0.7rem] text-slate-200 hover:bg-slate-800"
-            >
-              <span className="block truncate font-semibold">{getHeroEffectName(item.id, language)}</span>
-              <span className="block truncate text-[0.65rem] text-slate-400">
-                {getHeroEffectDescription(item.id, language)}
-              </span>
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div className="mb-2 flex gap-1">
-        <input
-          type="text"
-          value={manualText}
-          onChange={(event) => setManualText(event.target.value.slice(0, 60))}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter') {
-              event.preventDefault();
-              addManual();
-            }
-          }}
-          maxLength={60}
-          placeholder={labels.manual}
-          aria-label={`${label[language] || label.es}: ${labels.manual}`}
-          className="min-h-8 min-w-0 flex-1 rounded border border-slate-600 bg-slate-950 px-2 text-xs text-white placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
-        />
-        <button
-          type="button"
-          onClick={addManual}
-          disabled={!manualText.trim()}
-          className="min-h-8 rounded bg-slate-700 px-2 text-[0.65rem] font-bold text-white hover:bg-slate-600 disabled:opacity-40"
-        >
-          {labels.add}
-        </button>
-      </div>
-
-      {added.length === 0 ? (
-        <p className="px-1 text-[0.7rem] text-slate-400">{labels.none}</p>
-      ) : (
-        <ul className="space-y-1">
-          {added.map((entry) => {
-            const id = getHeroExtraId(entry);
-            return (
-              <li key={id} className="flex items-center justify-between gap-2 rounded-lg border border-rose-900/60 bg-rose-950/30 px-2 py-1 text-xs">
-                <span className="min-w-0 flex-1 truncate text-slate-100">{heroEntryName(entry, language)}</span>
-                <button
-                  type="button"
-                  onClick={() => update(added.filter((item) => getHeroExtraId(item) !== id))}
-                  aria-label={`${heroEntryName(entry, language)}: ${labels.remove}`}
-                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-slate-700 text-xs text-white hover:bg-red-700"
-                >
-                  ✕
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </section>
-  );
-}
-
 /**
  * Seguimiento de Historia: objetos compartidos, medidor de runas, efectos de los
  * héroes y seguidores. Todo vive en la partida salvo los seguidores, que se
@@ -546,6 +399,9 @@ export default function CampDialog({ open, onClose }) {
     ...(trackerData.heroes || []),
   ])).filter(Boolean);
   const selectedHeroId = heroIds.includes(activeHeroId) ? activeHeroId : (heroIds[0] || '');
+  const selectedHeroRole = (trackerData.placedHeroes || []).find((hero) => hero.id === selectedHeroId)?.role
+    || trackerData.roles?.[selectedHeroId]
+    || '';
   const extras = selectedHeroId ? getExtras(selectedHeroId) : null;
   const leaderEntry = (trackerData.placedHeroes || []).find((hero) => isLeaderRole(hero.role));
   const leaderName = leaderEntry
@@ -721,19 +577,19 @@ export default function CampDialog({ open, onClose }) {
                 />
               )}
               {extras ? (
-                HERO_EFFECT_SECTIONS.map((group) => (
-                  <HeroEffectSection
-                    key={`${selectedHeroId}-${group.key}-${version}`}
-                    heroId={selectedHeroId}
-                    groupKey={group.key}
-                    label={group.label}
-                    catalogue={group.catalogue}
-                    extras={extras}
-                    language={language}
-                    campaign={campaign}
-                    onUpdate={updateGroup}
-                  />
-                ))
+                <HeroStatusSection
+                  key={`${selectedHeroId}-${version}`}
+                  heroId={selectedHeroId}
+                  role={selectedHeroRole}
+                  language={language}
+                  t={t}
+                  extras={extras}
+                  campaign={campaign}
+                  placedHeroes={trackerData.placedHeroes || []}
+                  onChange={(next) => updateGroup(selectedHeroId, 'estados', next)}
+                  getHeroName={(id) => translations.heroes?.[id] || id}
+                  compact
+                />
               ) : (
                 <p className="flex items-center justify-center rounded-xl border border-slate-700 bg-slate-950/60 p-3 text-center text-xs text-slate-400">
                   {t.campNoHeroes || 'Sin héroes en la partida.'}

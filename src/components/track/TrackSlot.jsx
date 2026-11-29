@@ -61,7 +61,7 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
     onCannonShotEndRound,
     RuneCard,
     campaign = 'core',
-    sharedConsequencesCount = 0,
+    badgeNamesByHero = {},
     statusLabels = {},
   } = deps;
 
@@ -332,7 +332,7 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
                   extras={heroManagementEnabled ? getHeroExtras(item.id) : null}
                   estadosLabels={tea}
                   campaign={campaign}
-                  sharedConsequencesCount={sharedConsequencesCount}
+                  badgeNames={badgeNamesByHero[item.id] || {}}
                   statusLabels={statusLabels}
                   onOpen={() => setSelectedHeroId(item.id)}
                 />

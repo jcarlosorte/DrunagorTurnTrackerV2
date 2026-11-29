@@ -112,8 +112,8 @@ for (const campaign of ['awakenings', 'apocalypse']) {
 
     const camp = await openCamp(page);
     await expect(camp.getByTestId('camp-consequences')).toHaveCount(0);
+    await expect(camp.getByTestId('hero-status-section')).toHaveCount(0);
     await expect(camp.getByTestId('camp-hero-effects').getByRole('heading', { name: 'Efectos del héroe' })).toBeVisible();
-    await expect(camp.getByTestId('camp-hero-effects').getByText('Estados', { exact: true })).toBeVisible();
   });
 }
 

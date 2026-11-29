@@ -6,7 +6,9 @@ import {
   changeHeroVida,
   changeHeroVidaMax,
   getHeroExtras,
+  getHeroExtraId,
   setHeroAura,
+  setHeroEstados,
   toggleHeroExtra,
   patchHeroExtras,
   removeAlmacenItem,
@@ -199,5 +201,24 @@ describe('auras', () => {
 
     const cursed = changeHeroCubes('vorn', 'maldicion', 1);
     expect(cursed.auras).toEqual(['corazon_frio']);
+  });
+});
+
+describe('estados de héroe', () => {
+  it('guarda todos los estados, sin duplicados y conserva los manuales', () => {
+    patchHeroExtras('vorn', { estados: [] });
+    const manual = { id: 'manual_1', manual: true, name: { es: 'Herido', en: 'Wounded' } };
+
+    const saved = setHeroEstados('vorn', [
+      'invencible',
+      'orgullo',
+      'invencible',
+      manual,
+      { id: 'orgullo' },
+    ]);
+
+    expect(saved.estados.map(getHeroExtraId)).toEqual(['invencible', 'orgullo', 'manual_1']);
+    expect(saved.estados[2].manual).toBe(true);
+    expect(saved.estados[2].name.es).toBe('Herido');
   });
 });

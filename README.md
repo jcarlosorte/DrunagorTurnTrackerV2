@@ -44,14 +44,18 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   recibir Trauma o al elegir otra. Las de líder pueden ser privadas o visibles para todo el
   grupo, y el track muestra el aura y su capacidad durante el turno correspondiente. No
   aparecen en otras campañas; cada expansión tendrá su propio catálogo.
-- **Avisos en la carta del track**: la carta del héroe muestra iconos flotantes con el
-  número de auras, consecuencias compartidas y estados cuando tiene alguno, con un color
-  propio para cada categoría.
+- **Avisos en la carta del track**: la carta del héroe muestra iconos flotantes para
+  auras, consecuencias compartidas y estados. Al pasar el cursor o enfocar el aviso se
+  despliega la lista de nombres de cada categoría, con un color propio.
 - **Consecuencias compartidas (Outcomes, solo juego base)**: las 15 del juego base se
   guardan en el **Seguimiento de Historia**, sin límite y una sola vez cada una. El panel es
   común: se edita desde el Seguimiento o desde el Diario de Campaña de cualquier héroe.
   **Héroe corrupto** se marca como especial y se completa con el héroe que ocupa el rol de
   Líder («Héroe Corrupto - Vorn»). No aparecen en otras campañas; cada expansión tendrá las suyas.
+- **Estados base (Status, solo juego base)**: 58 estados sin límite y sin duplicados; se
+  retiran al iniciar la siguiente **Fase de Campamento**. El líder elige los suyos y los de
+  grupo; el resto solo los individuales. Los de grupo del líder se ven en la ficha de todos.
+  Algunos no tienen capacidad y se muestran solo con su nombre.
 - **Contenido compartido de Apocalipsis**: reutiliza la carta base de Oscuridad de Caza,
   el panel de Nodos de Oscuridad de Despertar y la incursión atroz, sin abrir el resto
   del contenido de otras campañas.
@@ -197,8 +201,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      290 tests
-e2e       189 tests
+unit      296 tests
+e2e       192 tests
 build     OK
 ```
 

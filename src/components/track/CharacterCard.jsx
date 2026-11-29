@@ -21,40 +21,40 @@ export default function CharacterCard({
   extras = null,
   estadosLabels = {},
   campaign = 'core',
-  sharedConsequencesCount = 0,
+  badgeNames = {},
   statusLabels = {},
 }) {
   const estadosAlterados = extras?.estadosAlterados || [];
-  const condiciones = extras?.estados || [];
   const tieneAlterados = estadosAlterados.length > 0;
   const classColor = getHeroClass(heroId)?.color || '#800020';
   const aura = getAura((extras?.auras || [])[0]);
-  const auraCount = aura && aura.campaign === campaign ? 1 : 0;
-  const consequencesCount = Math.max(0, Number(sharedConsequencesCount) || 0);
-  const statesCount = condiciones.length;
+  const auraNames = badgeNames.aura
+    || (aura?.campaign === campaign ? [aura.name?.es || aura.id] : []);
+  const consequenceNames = badgeNames.consequences || [];
+  const statusNames = badgeNames.statuses || [];
   const badges = [
     {
       id: 'aura',
-      count: auraCount,
+      names: auraNames,
       label: statusLabels.campAura || 'Aura',
       icon: GiAura,
       className: 'border-amber-300/80 bg-amber-950/90 text-amber-100',
     },
     {
       id: 'consequences',
-      count: consequencesCount,
+      names: consequenceNames,
       label: statusLabels.campConsequences || 'Consecuencias',
       icon: GiScrollUnfurled,
       className: 'border-rose-300/80 bg-rose-950/90 text-rose-100',
     },
     {
       id: 'states',
-      count: statesCount,
+      names: statusNames,
       label: statusLabels.campConditions || 'Estados',
       icon: GiHealthDecrease,
       className: 'border-sky-300/80 bg-sky-950/90 text-sky-100',
     },
-  ].filter((badge) => badge.count > 0);
+  ].filter((badge) => badge.names.length > 0);
 
   return (
     <div className="flex flex-col items-center mx-1">
@@ -83,25 +83,44 @@ export default function CharacterCard({
         {/* Avisos flotantes: aura, consecuencias compartidas y estados. */}
         {clickable && extras && badges.length > 0 && (
           <div
-            className="absolute right-0.5 top-1/2 z-20 flex -translate-y-1/2 flex-col items-end gap-0.5"
+            className="group/hero-status absolute right-0.5 top-1/2 z-20 flex -translate-y-1/2 flex-col items-end gap-0.5"
             data-testid="hero-status-badges"
           >
             {badges.map((badge) => {
               const Icon = badge.icon;
-              const text = `${badge.label}: ${badge.count}`;
+              const text = `${badge.label}: ${badge.names.join(', ')}`;
               return (
                 <span
                   key={badge.id}
+                  role="note"
+                  tabIndex={0}
                   data-testid={`hero-status-${badge.id}`}
                   title={text}
                   aria-label={text}
-                  className={`inline-flex h-[1.15rem] min-w-[1.15rem] items-center justify-center gap-0.5 rounded-full border px-1 text-[0.5rem] font-bold leading-none shadow-md backdrop-blur-sm ${badge.className}`}
+                  onClick={(event) => event.stopPropagation()}
+                  onKeyDown={(event) => event.stopPropagation()}
+                  className={`inline-flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded-full border px-1 shadow-md backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/90 ${badge.className}`}
                 >
-                  <Icon className="text-[0.65rem]" aria-hidden="true" />
-                  <span>{badge.count}</span>
+                  <Icon className="text-[0.7rem]" aria-hidden="true" />
                 </span>
               );
             })}
+
+            <div
+              className="pointer-events-none absolute right-full top-1/2 z-30 mr-1 hidden w-60 -translate-y-1/2 rounded-xl border border-slate-600 bg-slate-950/95 p-2 text-left shadow-2xl group-hover/hero-status:block group-focus-within/hero-status:block"
+              data-testid="hero-status-names"
+            >
+              {badges.map((badge) => (
+                <div key={badge.id} className="mb-1.5 last:mb-0">
+                  <p className={`text-[0.6rem] font-bold uppercase tracking-wide ${badge.className.split(' ').find((name) => name.startsWith('text-')) || 'text-slate-200'}`}>
+                    {badge.label}
+                  </p>
+                  <p className="text-[0.65rem] leading-snug text-slate-200">
+                    {badge.names.join(' · ')}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 

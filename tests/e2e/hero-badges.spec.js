@@ -25,14 +25,21 @@ const withExtras = (overrides = {}) => {
 };
 
 test.describe('Avisos flotantes de la carta de héroe', () => {
-  test('muestra aura, consecuencias y estados con su número', async ({ page }) => {
+  test('muestra los nombres de aura, consecuencias y estados', async ({ page }) => {
     await seedStorage(page, withExtras());
     await openTracker(page);
     const card = page.locator('[data-hero-id="vorn"]');
     await expect(card.getByTestId('hero-status-badges')).toBeVisible();
-    await expect(card.getByTestId('hero-status-aura')).toHaveAttribute('aria-label', 'Aura: 1');
-    await expect(card.getByTestId('hero-status-consequences')).toHaveAttribute('aria-label', 'Consecuencias: 2');
-    await expect(card.getByTestId('hero-status-states')).toHaveAttribute('aria-label', 'Estados: 1');
+    await expect(card.getByTestId('hero-status-aura')).toHaveAttribute('aria-label', 'Aura: Corazón bravo');
+    await expect(card.getByTestId('hero-status-consequences')).toHaveAttribute(
+      'aria-label',
+      'Consecuencias: Humillación, Inquebrantable',
+    );
+    await expect(card.getByTestId('hero-status-states')).toHaveAttribute('aria-label', 'Estados: Herido');
+    await card.getByTestId('hero-status-aura').hover();
+    await expect(card.getByTestId('hero-status-names')).toContainText('Corazón bravo');
+    await expect(card.getByTestId('hero-status-names')).toContainText('Humillación');
+    await expect(card.getByTestId('hero-status-names')).toContainText('Herido');
   });
 
   test('no muestra avisos si no hay nada que contar', async ({ page }) => {
@@ -50,6 +57,6 @@ test.describe('Avisos flotantes de la carta de héroe', () => {
     const card = page.locator('[data-hero-id="vorn"]');
     await expect(card.getByTestId('hero-status-aura')).toHaveCount(0);
     await expect(card.getByTestId('hero-status-consequences')).toHaveCount(0);
-    await expect(card.getByTestId('hero-status-states')).toHaveAttribute('aria-label', 'Estados: 1');
+    await expect(card.getByTestId('hero-status-states')).toHaveAttribute('aria-label', 'Estados: Herido');
   });
 });

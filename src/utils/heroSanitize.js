@@ -1,5 +1,5 @@
 import { ESTADOS_ALTERADOS } from '@/data/estadosAlterados';
-import { AURAS } from '@/data/heroes/index';
+import { AURAS, ESTADOS_HEROE } from '@/data/heroes/index';
 
 export const SCHEMA_VERSION = 3;
 export const MAX_TRAUMA_CUBES = 2;
@@ -9,6 +9,7 @@ export const CUBE_COLORS = ['amarillo', 'rojo', 'verde', 'azul'];
 const SKILL_COLORS = CUBE_COLORS;
 const SKILL_KEYS = ['melee', 'agility', 'ranged', 'wisdom'];
 const AURA_IDS = new Set(AURAS.map((aura) => aura.id));
+const ESTADO_IDS = new Set(ESTADOS_HEROE.map((estado) => estado.id));
 
 const isPlainObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 
@@ -19,6 +20,37 @@ const clamp = (value, min, max, fallback = 0) => {
 };
 
 const statusConfig = (id) => ESTADOS_ALTERADOS.find((item) => item.id === id);
+
+/**
+ * Estados de héroe: una lista sin límite de ids del catálogo o entradas
+ * manuales. Se conservan las entradas manuales antiguas con su nombre.
+ */
+function sanitizeEstados(raw) {
+  if (!Array.isArray(raw)) return [];
+  const result = [];
+  const seen = new Set();
+
+  raw.forEach((entry) => {
+    const id = typeof entry === 'string' ? entry : entry?.id;
+    if (typeof id !== 'string' || seen.has(id)) return;
+
+    if (ESTADO_IDS.has(id)) {
+      seen.add(id);
+      result.push(id);
+      return;
+    }
+
+    if (entry?.manual === true && id.startsWith('manual_')) {
+      const es = typeof entry.name?.es === 'string' ? entry.name.es.slice(0, 60) : '';
+      const en = typeof entry.name?.en === 'string' ? entry.name.en.slice(0, 60) : es;
+      if (!es && !en) return;
+      seen.add(id);
+      result.push({ id, manual: true, name: { es: es || en, en: en || es } });
+    }
+  });
+
+  return result;
+}
 
 /**
  * Normaliza las fichas de estado alterado de un héroe:
@@ -138,11 +170,7 @@ export function sanitizeHeroEntry(raw) {
     consecuencias: Array.isArray(raw.consecuencias)
       ? raw.consecuencias.filter((id) => typeof id === 'string')
       : [],
-    estados: Array.isArray(raw.estados)
-      ? raw.estados
-        .filter((entry) => typeof entry?.id === 'string')
-        .map((entry) => ({ id: entry.id, count: clamp(entry.count, 1, 20, 1) }))
-      : [],
+    estados: sanitizeEstados(raw.estados),
     estadosAlterados: sanitizeEstadosAlterados(raw.estadosAlterados),
     habilidades,
     capacidadesClase,

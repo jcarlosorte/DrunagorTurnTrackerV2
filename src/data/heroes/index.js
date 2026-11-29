@@ -17,7 +17,7 @@ export const ESTADOS_HEROE = withCampaign(ESTADOS_HEROE_SOURCE);
 export const HERO_EFFECT_GROUPS = [
   { id: 'auras', label: { es: 'Auras', en: 'Auras' }, items: AURAS },
   { id: 'consecuencias', label: { es: 'Consecuencias', en: 'Outcomes' }, items: CONSECUENCIAS },
-  { id: 'estados', label: { es: 'Estados', en: 'Conditions' }, items: ESTADOS_HEROE },
+  { id: 'estados', label: { es: 'Estados', en: 'Statuses' }, items: ESTADOS_HEROE },
 ];
 
 export const ALL_HERO_EFFECTS = [...AURAS, ...CONSECUENCIAS, ...ESTADOS_HEROE];
@@ -105,4 +105,32 @@ export const getAurasForCampaign = (campaign = 'core') => (
 /** Un aura de líder solo puede elegirla un héroe que ocupe su posición. */
 export const canHeroChooseAura = (aura, role) => (
   Boolean(aura) && (aura.eligibility !== 'leader' || isLeaderRole(role))
+);
+
+export const ESTADO_GROUP_IDS = ['leader-private', 'leader-party', 'hero-private'];
+
+const ESTADOS_BY_ID = new Map(ESTADOS_HEROE.map((item) => [item.id, item]));
+
+export const getEstado = (id) => ESTADOS_BY_ID.get(id) || null;
+
+export const getEstadoName = (id, language = 'es') => {
+  const estado = ESTADOS_BY_ID.get(id);
+  if (!estado) return id;
+  return estado.name[language] || estado.name.es || id;
+};
+
+export const getEstadoEffect = (id, language = 'es') => {
+  const estado = ESTADOS_BY_ID.get(id);
+  if (!estado?.effect) return '';
+  return estado.effect[language] || estado.effect.es || '';
+};
+
+/** Catálogo de estados disponibles en una campaña. */
+export const getEstadosForCampaign = (campaign = 'core') => (
+  ESTADOS_HEROE.filter((item) => item.campaign === (campaign || 'core'))
+);
+
+/** Un estado de líder solo puede elegirlo un héroe que ocupe su posición. */
+export const canHeroChooseEstado = (estado, role) => (
+  Boolean(estado) && (estado.eligibility !== 'leader' || isLeaderRole(role))
 );

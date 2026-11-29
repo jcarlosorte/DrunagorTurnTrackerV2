@@ -23,6 +23,22 @@ describe('sanitizeHeroEntry', () => {
     expect(result.cubos.rojo).toBe(0);
   });
 
+  it('conserva estados conocidos y manuales, y descarta el resto', () => {
+    const result = sanitizeHeroEntry({
+      estados: [
+        'invencible',
+        { id: 'invencible' },
+        { id: 'desconocido' },
+        { id: 'manual_1', manual: true, name: { es: 'Herido', en: 'Wounded' } },
+      ],
+    });
+
+    expect(result.estados).toEqual([
+      'invencible',
+      { id: 'manual_1', manual: true, name: { es: 'Herido', en: 'Wounded' } },
+    ]);
+  });
+
   it('descarta estados desconocidos y limita los existentes', () => {
     const result = sanitizeHeroEntry({
       estadoAlterados: [],
