@@ -2,9 +2,12 @@
  * Campos de historia del campamento.
  * Se guardan dentro de trackerData.campRecord para que viajen con la partida.
  */
-import { CONSECUENCIAS } from '@/data/heroes/index';
+import { CONSECUENCIAS, ESTADOS_HEROE } from '@/data/heroes/index';
 
 const CONSECUENCIA_IDS = new Set(CONSECUENCIAS.map(({ id }) => id));
+const SHARED_ESTADO_IDS = new Set(
+  ESTADOS_HEROE.filter((estado) => estado.group === 'shared').map(({ id }) => id),
+);
 
 export const LEGACY_TRAILS = [
   { id: 'perseverancia', label: { es: 'Perseverancia', en: 'Perseverance' } },
@@ -53,12 +56,18 @@ function normalizeConsecuencias(value) {
   return [...new Set(value.map((id) => String(id ?? '')).filter((id) => CONSECUENCIA_IDS.has(id)))];
 }
 
+function normalizeEstadosCompartidos(value) {
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.map((id) => String(id ?? '')).filter((id) => SHARED_ESTADO_IDS.has(id)))];
+}
+
 export function createCampRecord() {
   return {
     legacyTrail: Object.fromEntries(LEGACY_TRAILS.map(({ id }) => [id, 0])),
     darenTraits: Object.fromEntries(DAREN_TRAITS.map(({ id }) => [id, false])),
     unfoldings: Object.fromEntries(CAMP_ACTS.map(({ id }) => [id, []])),
     consecuencias: [],
+    estadosCompartidos: [],
   };
 }
 
@@ -82,6 +91,7 @@ export function normalizeCampRecord(raw) {
     record.unfoldings[id] = normalizeLines(raw.unfoldings?.[id]);
   });
   record.consecuencias = normalizeConsecuencias(raw.consecuencias);
+  record.estadosCompartidos = normalizeEstadosCompartidos(raw.estadosCompartidos);
 
   return record;
 }
@@ -136,6 +146,22 @@ export function withConsecuencia(record, consecuenciaId, enabled = true) {
   }
   if (!next.consecuencias.includes(consecuenciaId)) {
     next.consecuencias = [...next.consecuencias, consecuenciaId];
+  }
+  return next;
+}
+
+/**
+ * Añade o quita un estado compartido del Seguimiento de Historia.
+ */
+export function withEstadoCompartido(record, estadoId, enabled = true) {
+  const next = normalizeCampRecord(record);
+  if (!SHARED_ESTADO_IDS.has(estadoId)) return next;
+  if (enabled === false) {
+    next.estadosCompartidos = next.estadosCompartidos.filter((id) => id !== estadoId);
+    return next;
+  }
+  if (!next.estadosCompartidos.includes(estadoId)) {
+    next.estadosCompartidos = [...next.estadosCompartidos, estadoId];
   }
   return next;
 }

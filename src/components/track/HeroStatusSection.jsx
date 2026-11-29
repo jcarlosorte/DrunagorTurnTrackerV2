@@ -110,7 +110,8 @@ export default function HeroStatusSection({
 }) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [manualText, setManualText] = useState('');
-  const campaignStatuses = getEstadosForCampaign(campaign, expansionIds);
+  const campaignStatuses = getEstadosForCampaign(campaign, expansionIds)
+    .filter((estado) => estado.group !== 'shared');
   const allEntries = Array.isArray(extras?.estados) ? extras.estados : [];
   const ownEntries = allEntries.filter((entry) => {
     const estado = getEstado(getHeroExtraId(entry));

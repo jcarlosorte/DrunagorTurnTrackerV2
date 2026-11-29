@@ -15,18 +15,27 @@ export default function SharedConsequencesPanel({
   onUpdate,
   language = 'es',
   campaign = 'core',
+  expansionIds = [],
+  expansionLabels = {},
   leaderName = '',
   t = {},
   testId = 'camp-consequences',
 }) {
   const [pickerOpen, setPickerOpen] = useState(false);
-  const catalogue = getConsecuenciasForCampaign(campaign);
+  const catalogue = getConsecuenciasForCampaign(campaign, expansionIds);
   const catalogueIds = new Set(catalogue.map((consequence) => consequence.id));
   const normalized = normalizeCampRecord(record);
   const selected = normalized.consecuencias.filter((id) => catalogueIds.has(id));
   const selectedSet = new Set(selected);
   const byId = new Map(catalogue.map((consequence) => [consequence.id, consequence]));
   const available = catalogue.filter((consequence) => !selectedSet.has(consequence.id));
+  const groups = [];
+  available.forEach((consequence) => {
+    const key = consequence.expansionId || '';
+    const group = groups.find((item) => item.id === key);
+    if (group) group.items.push(consequence);
+    else groups.push({ id: key, items: [consequence] });
+  });
 
   const toggle = (id) => {
     if (!catalogueIds.has(id)) return;
@@ -78,26 +87,35 @@ export default function SharedConsequencesPanel({
         >
           {available.length === 0 ? (
             <p className="px-1 py-1 text-[0.7rem] text-slate-400">{t.allAdded || 'Todas añadidas.'}</p>
-          ) : available.map((consequence) => (
-            <button
-              key={consequence.id}
-              type="button"
-              data-testid={`${testId}-option-${consequence.id}`}
-              onClick={() => {
-                toggle(consequence.id);
-                setPickerOpen(false);
-              }}
-              className="flex w-full items-center gap-1 rounded px-1.5 py-1 text-left text-[0.7rem] text-slate-200 hover:bg-slate-800"
-            >
-              <span className="min-w-0 flex-1 truncate font-semibold">
-                {getConsecuenciaName(consequence.id, language)}
-              </span>
-              {consequence.special && (
-                <span className="shrink-0 rounded bg-rose-900/70 px-1 text-[0.55rem] uppercase tracking-wide text-rose-200">
-                  {t.consecuenciasSpecial || 'Especial'}
-                </span>
+          ) : groups.map((group) => (
+            <div key={group.id || 'base'} className="space-y-0.5">
+              {group.id && (
+                <p className="px-1 pt-1 text-[0.55rem] font-bold uppercase tracking-wide text-rose-300/80">
+                  {expansionLabels[group.id] || group.id}
+                </p>
               )}
-            </button>
+              {group.items.map((consequence) => (
+                <button
+                  key={consequence.id}
+                  type="button"
+                  data-testid={`${testId}-option-${consequence.id}`}
+                  onClick={() => {
+                    toggle(consequence.id);
+                    setPickerOpen(false);
+                  }}
+                  className="flex w-full items-center gap-1 rounded px-1.5 py-1 text-left text-[0.7rem] text-slate-200 hover:bg-slate-800"
+                >
+                  <span className="min-w-0 flex-1 truncate font-semibold">
+                    {getConsecuenciaName(consequence.id, language)}
+                  </span>
+                  {consequence.special && (
+                    <span className="shrink-0 rounded bg-rose-900/70 px-1 text-[0.55rem] uppercase tracking-wide text-rose-200">
+                      {t.consecuenciasSpecial || 'Especial'}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
           ))}
         </div>
       )}

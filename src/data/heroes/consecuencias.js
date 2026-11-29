@@ -79,6 +79,91 @@ export const CONSECUENCIAS = [
     name: { es: 'Dúo Dinámico', en: 'Dynamic Duo' },
     campaign: 'core',
   },
+  // Despertar (Awakenings)
+  {
+    id: 'recuento_de_gatitos',
+    name: { es: 'Recuento de Gatitos', en: 'Counting Kittens' },
+    campaign: 'awakenings',
+    expansionId: 'apocalypse_awakenings',
+  },
+  {
+    id: 'al_completo',
+    name: { es: 'Al completo', en: 'Full House' },
+    campaign: 'awakenings',
+    expansionId: 'apocalypse_awakenings',
+  },
+  {
+    id: 'recompensa_prometida',
+    name: { es: 'Recompensa prometida', en: 'Promised Reward' },
+    campaign: 'awakenings',
+    expansionId: 'apocalypse_awakenings',
+  },
+  {
+    id: 'libro_antiguo',
+    name: { es: 'Libro antiguo', en: 'Ancient Book' },
+    campaign: 'awakenings',
+    expansionId: 'apocalypse_awakenings',
+  },
+  {
+    id: 'diario_de_minerva',
+    name: { es: 'Diario de Minerva', en: "Minerva's Diary" },
+    campaign: 'awakenings',
+    expansionId: 'apocalypse_awakenings',
+  },
+  {
+    id: 'despedida',
+    name: { es: 'Despedida', en: 'Farewell' },
+    campaign: 'awakenings',
+    expansionId: 'apocalypse_awakenings',
+  },
+  {
+    id: 'destino_del_defensor',
+    name: { es: 'Destino del Defensor', en: "Defender's Fate" },
+    campaign: 'awakenings',
+    expansionId: 'apocalypse_awakenings',
+  },
+  {
+    id: 'reunidos',
+    name: { es: 'Reunidos', en: 'Reunited' },
+    campaign: 'awakenings',
+    expansionId: 'apocalypse_awakenings',
+  },
+  {
+    id: 'reto_o_trato',
+    name: { es: 'Reto o trato', en: 'Threats or Treats' },
+    campaign: 'awakenings',
+    expansionId: 'apocalypse_awakenings',
+  },
+  {
+    id: 'companero_de_juergas',
+    name: { es: 'Compañero de juergas', en: 'Drinking Pal' },
+    campaign: 'awakenings',
+    expansionId: 'apocalypse_awakenings',
+  },
+  {
+    id: 'espectador',
+    name: { es: 'Espectador', en: 'Watcher' },
+    campaign: 'awakenings',
+    expansionId: 'apocalypse_awakenings',
+  },
+  {
+    id: 'altruista',
+    name: { es: 'Altruista', en: 'Selfless' },
+    campaign: 'awakenings',
+    expansionId: 'apocalypse_awakenings',
+  },
+  {
+    id: 'egoista',
+    name: { es: 'Egoísta', en: 'Selfish' },
+    campaign: 'awakenings',
+    expansionId: 'apocalypse_awakenings',
+  },
+  {
+    id: 'desenredado',
+    name: { es: 'Desenredado', en: 'Untangled' },
+    campaign: 'awakenings',
+    expansionId: 'apocalypse_awakenings',
+  },
 ];
 
 export default CONSECUENCIAS;

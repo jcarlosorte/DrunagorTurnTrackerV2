@@ -33,6 +33,24 @@ const heroPrivate = (id, nameEs, nameEn, effectEs = null, effectEn = null) => ({
 
 const inExpansion = (expansionId, estado) => ({ ...estado, expansionId });
 
+const sharedStatus = (id, nameEs, nameEn, effectEs = null, effectEn = null) => ({
+  id,
+  name: { es: nameEs, en: nameEn },
+  group: 'shared',
+  eligibility: 'any',
+  visibility: 'party',
+  scope: 'party',
+  campaign: 'awakenings',
+  expansionId: 'apocalypse_awakenings',
+  effect: effectEs ? { es: effectEs, en: effectEn } : null,
+});
+
+const awakening = (estado) => ({
+  ...estado,
+  campaign: 'awakenings',
+  expansionId: 'apocalypse_awakenings',
+});
+
 /**
  * Estados del juego base.
  *
@@ -370,6 +388,135 @@ const ESTADOS_HEROE_SOURCE = [
   inExpansion('luccanor', heroPrivate('ruido', 'Ruido', 'Noise')),
   inExpansion('luccanor', heroPrivate('pasaje_secreto', 'Pasaje secreto', 'Secret Passage')),
   inExpansion('luccanor', heroPrivate('fragmento_de_llave', 'Fragmento de llave', 'Key Shard')),
+
+  // Despertar (Awakenings): estados compartidos por todo el grupo
+  sharedStatus(
+    'grupo_de_busqueda',
+    'Grupo de Búsqueda',
+    'Search Party',
+    'Mientras esté anotado, cada vez que un Héroe reciba una carta de evento especial «Sorpresas de Eradren», ese Héroe gana CONCENTRACIÓN 2.',
+    'As long as your party has it, whenever a Hero in your party draws an Eradren Surprises Special Event card, that Hero gains FOCUS 2.',
+  ),
+  sharedStatus(
+    'ayuda_de_christi',
+    'Ayuda de Christi',
+    "Christi's Aid",
+    'Mientras esté anotado, cada vez que un Héroe de tu Grupo realice una acción de Recobrar, ese Héroe obtiene 1 ficha de Inspiración.',
+    'As long as your party has it, whenever a Hero in your party takes a Recall Action, that Hero gains an Inspiration token.',
+  ),
+  sharedStatus('reliquia_familiar', 'Reliquia Familiar', 'Heirloom'),
+  sharedStatus('pasado_oscuro', 'Pasado Oscuro', 'Dark Past'),
+  sharedStatus('familiarizado', 'Familiarizado', 'Acquainted'),
+  sharedStatus('reliquia_hundida', 'Reliquia Hundida', 'Sunken Relic'),
+  sharedStatus(
+    'soldado_marino',
+    'Soldado Marino',
+    'Sea Fighter',
+    'Mientras esté anotado, al final del turno de Runa, después de resolver sus efectos, cada Héroe puede BALANCEARSE. Es un efecto de MOVER 1 no afectado por bonificaciones o penalizaciones de Movimiento; puede usarse con LENTITUD o DERRIBADO, sin retirar esas condiciones.',
+    'As long as your party has it, at the end of the Rune turn, after the Rune card effects are resolved, each Hero may take a SIDESTEP. A SIDESTEP is a MOVE 1 effect unaffected by movement bonuses or penalties; it can be taken even if SLOWED or KNOCKED DOWN, without removing those Conditions.',
+  ),
+  sharedStatus(
+    'la_x_marca_el_lugar',
+    'La X Marca el Lugar',
+    'The X Marks the Spot',
+    'Mientras esté anotado, cada vez que un Héroe logre un Golpe de Gracia con un Crítico, el Monstruo derrotado suelta 1 ficha de Botín en su casilla.',
+    'As long as your party has it, whenever a Hero delivers a killing blow through a Critical Hit, the defeated Monster drops a Loot token on its space.',
+  ),
+  sharedStatus(
+    'sudor_de_salamandra',
+    'Sudor de Salamandra',
+    "Salamander's Sweat",
+    'Mientras esté anotado, cada vez que un Héroe obtenga 16+ en un Ataque con Arma o Hechizo, el ataque gana QUEMADURA 2.',
+    'As long as your party has it, whenever a Hero rolls 16+ during a Weapon or Spell Attack, the attack gains BURN 2.',
+  ),
+  sharedStatus(
+    'desconfiado',
+    'Desconfiado',
+    'Suspicious',
+    'Mientras esté anotado, cada vez que un Héroe abra un Cofre, roba 1 carta adicional, escoge 1 para quedarse y devuelve la otra al fondo del mazo.',
+    'As long as your party has it, whenever a Hero searches a Chest, they draw an additional card, choose one to keep, and put the other on the bottom of the deck.',
+  ),
+  sharedStatus(
+    'darte_la_vuelta',
+    'Darte la Vuelta',
+    'Turn Around',
+    'Mientras esté anotado, cualquier bonificación a IMPACTAR de Ataque con Arma se convierte en bonificación de DAÑO. Ejemplo: HENDEDURA 2, IMPACTAR +3 pasa a HENDEDURA 2, IMPACTAR +0, DAÑO +3. También se convierten las bonificaciones de Equipo, Capacidad de Clase o efectos especiales.',
+    'As long as your party has it, any Weapon Attack bonus to HIT becomes a DMG bonus instead. Example: CLEAVE 2, +3 HIT becomes CLEAVE 2, +0 HIT, +3 DMG. HIT bonuses from Equipment, Class Abilities or special effects also become damage bonuses.',
+  ),
+  sharedStatus('mal_pie', 'Mal Pie', 'Wrong Foot'),
+  sharedStatus('brazo_libre', 'Brazo Libre', 'Loose Arm'),
+  sharedStatus('karsten_liberado', 'Karsten liberado', 'Karsten Freed'),
+  sharedStatus('empatia_nautica', 'Empatía Náutica', 'Nautical Empathy'),
+  sharedStatus('regalo_del_pirata', "Regalo del Pirata", "Pirate's Gift"),
+  sharedStatus('pusilanime', 'Pusilánime', 'Pushover'),
+  sharedStatus('guiado', 'Guiado', 'Guided'),
+  sharedStatus('persona_cercana', 'Persona Cercana', 'Acquaintance'),
+  sharedStatus('causa_del_rey', "Causa del Rey", "King's Cause"),
+  sharedStatus('alumno_excelente', 'Alumno Excelente', 'Bright Pupil'),
+  sharedStatus('cuidadoso', 'Cuidadoso', 'Careful'),
+  sharedStatus('recuerdos_dolorosos', 'Recuerdos Dolorosos', 'Painful Memories'),
+  sharedStatus('peligro_inminente', 'Peligro inminente', 'Imminent Danger'),
+  sharedStatus('remordimiento', 'Remordimiento', 'Remorse'),
+
+  // Despertar: estados de líder visibles para el grupo
+  awakening(leaderParty(
+    'corona_oscura',
+    'Corona Oscura',
+    'Shadow Crown',
+    'Mientras esté anotado, a los Héroes no les afecta la Oscuridad (ni sufren daño ni penalizaciones).',
+    'As long as they have it, Heroes are not affected by Darkness (no damage and no penalties).',
+  )),
+  awakening(leaderParty(
+    'poder_del_odio',
+    'Poder del Odio',
+    'Power of Hate',
+    'Mientras esté anotado, los Héroes pueden usar 1 cubo de Acción adicional durante sus turnos.',
+    'As long as they have it, Heroes can take 1 additional Cube Action on their turns.',
+  )),
+  awakening(leaderParty(
+    'poder_corrupto',
+    'Poder Corrupto',
+    'Corrupt Power',
+    'Mientras esté anotado, los Héroes no pueden tener menos de 2 cubos de Maldición y, 1 vez por turno, pueden volver a lanzar el d20 si no les convence el resultado.',
+    'As long as they have it, Heroes may never have fewer than 2 Curse Cubes and, once per turn, may reroll the d20 if they disliked the result.',
+  )),
+
+  // Despertar: estados individuales
+  awakening(heroPrivate(
+    'aroma_dulce',
+    'Aroma Dulce',
+    'Sweet Scent',
+    'Mientras esté anotado, los Esbirros no pueden atacarte (no te consideran objetivo), y el Jabalí Parpadeante de la isla, si sigue vivo, deja de huir y se mueve hacia ti intentando quedar adyacente.',
+    "As long as you have it, Minions cannot attack you (they don't consider you a target), and the Blinking Boar on the island, if still alive, stops fleeing and moves toward you, trying to stay adjacent.",
+  )),
+  awakening(heroPrivate(
+    'buen_corazon',
+    'Buen Corazón',
+    'Soft Heart',
+    'Mientras esté anotado, siempre que haya otro Héroe adyacente a ti, ese Héroe recibe los beneficios del Aura «Arisco» (solo mientras siga adyacente).',
+    'As long as you have it, while another Hero is adjacent to you, that Hero receives the benefits of the "Dour" Aura (only while still adjacent).',
+  )),
+  awakening(heroPrivate(
+    'buen_juicio',
+    'Buen Juicio',
+    'Better Judgment',
+    'Mientras esté anotado, 1 vez por turno, tras fallar un Ataque con Arma de una Habilidad, puedes Recobrar el cubo que acabas de gastar para usarla.',
+    'As long as you have it, once per turn, after missing a Weapon Attack made from a Skill, you may Recall the cube you just spent to use it.',
+  )),
+  awakening(heroPrivate(
+    'poseido',
+    'Poseído',
+    'Haunted',
+    'Mientras esté anotado, cada vez que obtengas 1 en el d20 durante un Ataque, si hay un aliado al Alcance del Ataque, recibe el golpe en lugar del Monstruo (incluso si tienes Capacidades que conviertan el 1 en impacto o crítico).',
+    "As long as you have it, whenever you roll 1 on the d20 while attacking, if an Ally is in the attack's Range, they are hit instead of a Monster (even if abilities turn 1 into a hit or critical).",
+  )),
+  awakening(heroPrivate(
+    'salvavidas',
+    'Salvavidas',
+    'Lifesaver',
+    'Mientras esté anotado, como acción de cubo puedes consumir 1 CA para obtener 2 cubos de Maldición y retirar 1 cubo de Trauma de un Héroe noqueado adyacente. Si ese Héroe ya Recuperó su aliento, no puedes retirarle Trauma de esta forma.',
+    "As long as you have it, as a Cube Action you may expend 1 AC to take 2 Curse Cubes and remove a Trauma Cube from an adjacent Knocked Out Hero. If that Hero has already Regained their Breath, you can't remove their Trauma this way.",
+  )),
 ];
 
 export default ESTADOS_HEROE_SOURCE;

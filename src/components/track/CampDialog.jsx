@@ -24,6 +24,7 @@ import {
   isLeaderRole,
 } from '@/data/heroes/index';
 import SharedConsequencesPanel from '@/components/track/SharedConsequencesPanel';
+import SharedStatusesPanel from '@/components/track/SharedStatusesPanel';
 import HeroStatusSection from '@/components/track/HeroStatusSection';
 import { readCampFollowers, removeCampFollower } from '@/utils/campFollowers';
 import {
@@ -408,7 +409,7 @@ export default function CampDialog({ open, onClose }) {
     ? (translations.heroes?.[leaderEntry.id] || leaderEntry.id)
     : '';
   const campaign = mainBox || 'core';
-  const showConsequences = getConsecuenciasForCampaign(campaign).length > 0;
+  const showConsequences = getConsecuenciasForCampaign(campaign, selectedExpansions).length > 0;
   const campaignExpansionIds = CAMPAIGN_EXPANSIONS[campaign] || [];
   const showFollowers = campaign === 'apocalypse'
     || FOLLOWERS.some((follower) => campaignExpansionIds.includes(follower.expansionId));
@@ -571,6 +572,8 @@ export default function CampDialog({ open, onClose }) {
                   onUpdate={updateCampRecord}
                   language={language}
                   campaign={campaign}
+                  expansionIds={selectedExpansions}
+                  expansionLabels={translations.expansions || {}}
                   leaderName={leaderName}
                   t={t}
                   testId="camp-consequences"
@@ -597,6 +600,18 @@ export default function CampDialog({ open, onClose }) {
                   {t.campNoHeroes || 'Sin héroes en la partida.'}
                 </p>
               )}
+            </div>
+            <div className="mt-2">
+              <SharedStatusesPanel
+                record={campRecord}
+                onUpdate={updateCampRecord}
+                language={language}
+                campaign={campaign}
+                expansionIds={selectedExpansions}
+                expansionLabels={translations.expansions || {}}
+                t={t}
+                testId="camp-shared-statuses"
+              />
             </div>
           </section>
 

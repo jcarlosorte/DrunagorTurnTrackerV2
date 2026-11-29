@@ -12,6 +12,7 @@ import CannonShotControl from '@/components/track/CannonShotControl';
 import HeroAuraSection from '@/components/track/HeroAuraSection';
 import HeroStatusSection from '@/components/track/HeroStatusSection';
 import SharedConsequencesPanel from '@/components/track/SharedConsequencesPanel';
+import SharedStatusesPanel from '@/components/track/SharedStatusesPanel';
 import heroBackground from '@/assets/interactions/draconian-altar.avif';
 import { getCompanion, getCompanionImage } from '@/data/companions';
 import { ESTADOS_ALTERADOS, INMUNIDADES, getHeroStatusCatalog } from '@/data/estadosAlterados';
@@ -908,9 +909,22 @@ export default function ModalHeroCard({ heroId, role, onClose, onChanged, onOpen
             onUpdate={updateCampRecord}
             language={language}
             campaign={campaign}
+            expansionIds={selectedExpansions}
+            expansionLabels={translations.expansions || {}}
             leaderName={leaderName}
             t={t}
             testId="hero-consequences"
+          />
+
+          <SharedStatusesPanel
+            record={campRecord}
+            onUpdate={updateCampRecord}
+            language={language}
+            campaign={campaign}
+            expansionIds={selectedExpansions}
+            expansionLabels={translations.expansions || {}}
+            t={t}
+            testId="hero-shared-statuses"
           />
 
           {/* Estados del héroe: sin límite, con visibilidad de líder/grupo. */}

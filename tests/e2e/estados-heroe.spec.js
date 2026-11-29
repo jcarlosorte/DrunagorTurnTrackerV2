@@ -18,6 +18,21 @@ const twoHeroes = (roles = { vorn: 'defensor', maya: 'lider' }) => buildSeed({
   }),
 });
 
+const awakeningSeed = () => buildSeed({
+  mainBox: JSON.stringify('awakenings'),
+  expansions: JSON.stringify(['base', 'apocalypse_awakenings']),
+  trackerData: JSON.stringify({
+    heroes: ['vorn', 'maya'],
+    roles: { vorn: 'defensor', maya: 'lider' },
+    enemies: ['skeleton_archer'],
+    behaviors: ['estandar'],
+    placedHeroes: [
+      { id: 'vorn', role: 'defensor', position: 0, image: '' },
+      { id: 'maya', role: 'lider', position: 4, image: '' },
+    ],
+  }),
+});
+
 const openHero = async (page, name) => {
   await page.locator(`[role="button"][aria-label*="${name}"]`).first().click({ force: true });
   return page.locator('[role="dialog"]');
@@ -86,6 +101,49 @@ test.describe('Estados de héroe', () => {
     await page.getByTestId('next-turn').click();
     await expect(page.getByTestId('status-notice-status-invencible')).toBeVisible();
     await expect(page.getByTestId('status-notice-status-orgullo')).toBeVisible();
+  });
+
+  test('Despertar comparte estados desde el Seguimiento y los retira en campaña', async ({ page }) => {
+    await seedStorage(page, awakeningSeed());
+    await openTracker(page);
+
+    await page.getByRole('button', { name: 'Menú de juego' }).click();
+    await page.getByRole('menuitem', { name: 'Historia', exact: true }).click();
+    const camp = page.getByRole('dialog', { name: 'Seguimiento de Historia' });
+    const shared = camp.getByTestId('camp-shared-statuses');
+    await expect(shared).toBeVisible();
+    for (const id of ['grupo_de_busqueda', 'soldado_marino']) {
+      await shared.getByTestId('camp-shared-statuses-add').click();
+      await shared.getByTestId(`camp-shared-statuses-option-${id}`).click();
+    }
+    await expect(shared.getByTestId('camp-shared-statuses-item-grupo_de_busqueda')).toBeVisible();
+    await expect(shared.getByTestId('camp-shared-statuses-item-soldado_marino')).toBeVisible();
+    await camp.getByRole('button', { name: 'Cerrar', exact: true }).last().click();
+
+    const card = page.locator('[role="button"][aria-label*="Vorn"]').first();
+    await expect(card.getByTestId('hero-status-states')).toHaveAttribute(
+      'aria-label',
+      /Grupo de Búsqueda/,
+    );
+
+    const hero = await openHero(page, 'Vorn');
+    const heroShared = hero.getByTestId('hero-shared-statuses');
+    await expect(heroShared.getByTestId('hero-shared-statuses-item-grupo_de_busqueda')).toBeVisible();
+    const statusSection = hero.getByTestId('hero-status-section');
+    await statusSection.getByTestId('hero-status-add').click();
+    await expect(statusSection.getByTestId('hero-status-option-grupo_de_busqueda')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+
+    await page.getByTestId('next-turn').click();
+    await expect(page.getByTestId('status-notice')).toContainText('Grupo de Búsqueda');
+
+    await page.getByRole('button', { name: 'Menú de juego' }).click();
+    await page.getByRole('menuitem', { name: 'Fase de Campamento' }).click();
+    await page.getByRole('button', { name: 'Iniciar Fase de Campamento' }).click();
+
+    await expect.poll(async () => page.evaluate(() => (
+      JSON.parse(localStorage.getItem('trackerData') || '{}').campRecord?.estadosCompartidos?.length ?? -1
+    ))).toBe(0);
   });
 
   test('la fase de campamento retira todos los estados', async ({ page }) => {

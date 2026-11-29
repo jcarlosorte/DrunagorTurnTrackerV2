@@ -13,6 +13,7 @@ import { getHeroExtras } from '@/utils/heroExtras';
 const GROUP_LABEL_KEYS = {
   'leader-private': 'auraGroupLeaderPrivate',
   'leader-party': 'auraGroupLeaderParty',
+  'hero-party': 'auraGroupHeroParty',
   'hero-private': 'auraGroupHeroPrivate',
 };
 
@@ -152,6 +153,7 @@ export default function HeroAuraSection({
           {[
             ['leader-private', 'auraGroupLeaderPrivate'],
             ['leader-party', 'auraGroupLeaderParty'],
+            ['hero-party', 'auraGroupHeroParty'],
             ['hero-private', 'auraGroupHeroPrivate'],
           ].map(([group, labelKey]) => {
             const items = available.filter((aura) => !aura.expansionId && aura.group === group);

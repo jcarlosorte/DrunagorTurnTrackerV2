@@ -6568,6 +6568,24 @@ Unit       297 tests
 E2E        195/195
 ```
 
+### 388.ª tanda — Contenido de Despertar
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Consecuencias** | 14 consecuencias compartidas de Despertar, agrupadas por expansión en el selector | `consecuencias.js`, `SharedConsequencesPanel` |
+| **Auras** | 32 auras: Hechizo Antiguo para cualquier héroe y todo el grupo, 12 de líder y 19 individuales | `auras.js`, `HeroAuraSection` |
+| **Estados** | 33 estados: 25 compartidos del grupo, 3 de líder y 5 individuales | `estados.js`, `HeroStatusSection` |
+| **Compartidos** | Panel celeste en el Seguimiento y en cada Diario; se vacía al iniciar la Fase de Campamento | `SharedStatusesPanel`, `campRecord.js`, `InitTracker` |
+| **Avisos** | Badges y paneles del track incluyen auras de grupo y estados compartidos, filtrados por expansión activa | `InitTracker`, `CharacterCard` |
+| **Pruebas** | Catálogos, agrupación por expansión, persistencia, avisos y limpieza en campamento | `auras.test.js`, `estados.test.js`, `consecuencias.test.js`, `estados-heroe.spec.js`, `consecuencias.spec.js` |
+
+**Medición**
+
+```text
+Unit       301 tests
+E2E        196/196
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).

@@ -45,7 +45,7 @@ export const AURA_LEADER_ROLES = ['lider', 'lanza_dados', 'guardian'];
 
 export const isLeaderRole = (role) => AURA_LEADER_ROLES.includes(role);
 
-export const AURA_GROUP_IDS = ['leader-private', 'leader-party', 'hero-private'];
+export const AURA_GROUP_IDS = ['leader-private', 'leader-party', 'hero-party', 'hero-private'];
 
 const CONSECUENCIAS_BY_ID = new Map(CONSECUENCIAS.map((item) => [item.id, item]));
 
@@ -71,8 +71,10 @@ export const getConsecuenciaLabel = (id, language = 'es', leaderName = '') => {
 };
 
 /** Catálogo de consecuencias disponibles en una campaña. */
-export const getConsecuenciasForCampaign = (campaign = 'core') => (
-  CONSECUENCIAS.filter((item) => item.campaign === (campaign || 'core'))
+export const getConsecuenciasForCampaign = (campaign = 'core', expansionIds = []) => (
+  CONSECUENCIAS.filter((item) => (
+    item.campaign === (campaign || 'core') && inSelectedExpansion(item, expansionIds)
+  ))
 );
 
 const AURAS_BY_ID = new Map(AURAS.map((item) => [item.id, item]));
@@ -113,7 +115,7 @@ export const canHeroChooseAura = (aura, role) => (
   Boolean(aura) && (aura.eligibility !== 'leader' || isLeaderRole(role))
 );
 
-export const ESTADO_GROUP_IDS = ['leader-private', 'leader-party', 'hero-private'];
+export const ESTADO_GROUP_IDS = ['leader-private', 'leader-party', 'hero-private', 'shared'];
 
 const ESTADOS_BY_ID = new Map(ESTADOS_HEROE.map((item) => [item.id, item]));
 

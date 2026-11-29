@@ -12,19 +12,22 @@ import {
 const effects = ESTADOS_HEROE.filter((estado) => estado.effect);
 
 describe('estados de héroe', () => {
-  it('carga los 58 estados base y los 7 de expansión', () => {
-    expect(ESTADOS_HEROE).toHaveLength(65);
-    expect(new Set(ESTADOS_HEROE.map((estado) => estado.id)).size).toBe(65);
-    const base = ESTADOS_HEROE.filter((estado) => !estado.expansionId);
+  it('carga los 58 estados base, 7 de expansión y 33 de Despertar', () => {
+    expect(ESTADOS_HEROE).toHaveLength(98);
+    expect(new Set(ESTADOS_HEROE.map((estado) => estado.id)).size).toBe(98);
+    const base = ESTADOS_HEROE.filter(
+      (estado) => estado.campaign === 'core' && !estado.expansionId,
+    );
     expect(base.filter((estado) => estado.group === 'leader-private')).toHaveLength(9);
     expect(base.filter((estado) => estado.group === 'leader-party')).toHaveLength(14);
     expect(base.filter((estado) => estado.group === 'hero-private')).toHaveLength(35);
-    expect(ESTADOS_HEROE.filter((estado) => estado.expansionId)).toHaveLength(7);
+    expect(ESTADOS_HEROE.filter((estado) => estado.expansionId)).toHaveLength(40);
+    expect(ESTADOS_HEROE.filter((estado) => estado.campaign === 'awakenings')).toHaveLength(33);
   });
 
   it('mantiene textos bilingües y estados sin capacidad', () => {
-    expect(effects).toHaveLength(42);
-    expect(ESTADOS_HEROE.filter((estado) => !estado.effect)).toHaveLength(23);
+    expect(effects).toHaveLength(57);
+    expect(ESTADOS_HEROE.filter((estado) => !estado.effect)).toHaveLength(41);
     expect(getEstadoName('invencible', 'es')).toBe('Invencible');
     expect(getEstadoName('invencible', 'en')).toBe('Invincible');
     expect(getEstadoEffect('invencible', 'es')).toContain('Trauma');
@@ -39,7 +42,8 @@ describe('estados de héroe', () => {
     expect(getEstadosForCampaign('core', ['undead_dragon'])).toHaveLength(61);
     expect(getEstadosForCampaign('core', ['luccanor'])).toHaveLength(61);
     expect(getEstadosForCampaign('core', ['dark_world', 'undead_dragon', 'luccanor'])).toHaveLength(65);
-    expect(getEstadosForCampaign('awakenings', ['dark_world'])).toEqual([]);
+    expect(getEstadosForCampaign('awakenings')).toEqual([]);
+    expect(getEstadosForCampaign('awakenings', ['apocalypse_awakenings'])).toHaveLength(33);
     expect(getEstadosForCampaign('apocalypse')).toEqual([]);
 
     expect(isLeaderRole('lider')).toBe(true);
@@ -47,6 +51,27 @@ describe('estados de héroe', () => {
     expect(canHeroChooseEstado(getEstado('orgullo'), 'defensor')).toBe(false);
     expect(canHeroChooseEstado(getEstado('fuente_bendita'), 'defensor')).toBe(true);
     expect(canHeroChooseEstado(getEstado('invencible'), 'defensor')).toBe(false);
+  });
+
+  it('incluye los 33 estados de Despertar y separa los compartidos', () => {
+    const awakening = ESTADOS_HEROE.filter((estado) => estado.campaign === 'awakenings');
+    expect(awakening).toHaveLength(33);
+    expect(awakening.filter((estado) => estado.group === 'shared')).toHaveLength(25);
+    expect(awakening.filter((estado) => estado.group === 'leader-party')).toHaveLength(3);
+    expect(awakening.filter((estado) => estado.group === 'hero-private')).toHaveLength(5);
+    expect(getEstado('grupo_de_busqueda')).toMatchObject({
+      group: 'shared',
+      expansionId: 'apocalypse_awakenings',
+      visibility: 'party',
+    });
+    expect(getEstadoEffect('grupo_de_busqueda', 'en')).toContain('Eradren');
+    expect(getEstado('reliquia_familiar').effect).toBeNull();
+    expect(getEstado('corona_oscura')).toMatchObject({
+      group: 'leader-party',
+      eligibility: 'leader',
+      expansionId: 'apocalypse_awakenings',
+    });
+    expect(getEstado('aroma_dulce').group).toBe('hero-private');
   });
 
   it('asocia los estados nuevos a su expansión', () => {

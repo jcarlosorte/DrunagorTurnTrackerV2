@@ -5246,7 +5246,7 @@ const InitTracker = () => {
   const badgeNamesByHero = (() => {
     const record = normalizeCampRecord(trackerData.campRecord);
     const allowedConsequences = new Set(
-      getConsecuenciasForCampaign(activeCampaign).map((item) => item.id),
+      getConsecuenciasForCampaign(activeCampaign, selectedExpansions).map((item) => item.id),
     );
     const leaderEntry = (trackerData.placedHeroes || []).find((hero) => isLeaderRole(hero.role));
     const leaderExtras = leaderEntry ? getHeroExtras(leaderEntry.id) : null;
@@ -5254,17 +5254,21 @@ const InitTracker = () => {
       .filter((id) => allowedConsequences.has(id))
       .map((id) => getConsecuenciaLabel(id, language, leaderEntry ? getHeroName(leaderEntry.id) : ''));
 
-    const leaderPartyAura = (() => {
-      const aura = getAura((leaderExtras?.auras || [])[0]);
+    const partyAuras = (trackerData.placedHeroes || []).flatMap((hero) => {
+      const aura = getAura((getHeroExtras(hero.id).auras || [])[0]);
       const active = aura
         && aura.campaign === activeCampaign
-        && (!aura.expansionId || selectedExpansions.includes(aura.expansionId));
-      return active && aura.visibility === 'party' ? aura : null;
-    })();
+        && (!aura.expansionId || selectedExpansions.includes(aura.expansionId))
+        && aura.visibility === 'party';
+      return active ? [{ heroId: hero.id, aura }] : [];
+    });
 
     const allowedStatuses = new Set(
       getEstadosForCampaign(activeCampaign, selectedExpansions).map((item) => item.id),
     );
+    const sharedStatusNames = record.estadosCompartidos
+      .filter((id) => allowedStatuses.has(id))
+      .map((id) => getEstadoName(id, language));
     const statusName = (entry) => {
       const id = typeof entry === 'string' ? entry : entry?.id;
       const estado = getEstado(id);
@@ -5292,14 +5296,17 @@ const InitTracker = () => {
       ) {
         auraNames.push(getAuraName(aura.id, language));
       }
-      if (hero.id !== leaderEntry?.id && leaderPartyAura) {
-        const name = getAuraName(leaderPartyAura.id, language);
-        if (!auraNames.includes(name)) auraNames.push(name);
-      }
+      partyAuras
+        .filter((entry) => entry.heroId !== hero.id)
+        .forEach(({ aura: partyAura }) => {
+          const name = getAuraName(partyAura.id, language);
+          if (!auraNames.includes(name)) auraNames.push(name);
+        });
 
-      const statusNames = (extras?.estados || [])
-        .map(statusName)
-        .filter(Boolean);
+      const statusNames = [
+        ...sharedStatusNames,
+        ...(extras?.estados || []).map(statusName).filter(Boolean),
+      ];
       if (hero.id !== leaderEntry?.id) {
         leaderPartyStatuses.map(statusName).filter(Boolean).forEach((name) => {
           if (!statusNames.includes(name)) statusNames.push(name);
@@ -5465,6 +5472,10 @@ const InitTracker = () => {
     (trackerData.heroes || []).forEach((heroId) => resetHeroForNewGame(heroId));
     setTrackerData((prev) => ({
       ...prev,
+      campRecord: {
+        ...normalizeCampRecord(prev.campRecord),
+        estadosCompartidos: [],
+      },
       companions: (prev.companions || [])
         .filter((companion) => companion.type !== 'mascota')
         .map((companion) => ({
@@ -5707,6 +5718,18 @@ const InitTracker = () => {
     const currentId = currentTurnEntity.id;
     const heroes = trackerData.placedHeroes || [];
     const campaign = mainBox || 'core';
+    const sharedRecord = normalizeCampRecord(trackerData.campRecord);
+    const sharedStatuses = sharedRecord.estadosCompartidos.flatMap((id) => {
+      const estado = getEstado(id);
+      if (!estado || estado.campaign !== campaign) return [];
+      if (estado.expansionId && !selectedExpansions.includes(estado.expansionId)) return [];
+      return [{
+        id,
+        name: getEstadoName(id, language),
+        effect: getEstadoEffect(id, language),
+        ownerName: '',
+      }];
+    });
     const readStatuses = (heroId, ownerName = '') => {
       const extras = getHeroExtras(heroId);
       return (extras?.estados || []).flatMap((entry) => {
@@ -5728,7 +5751,7 @@ const InitTracker = () => {
       });
     };
 
-    const own = readStatuses(currentId);
+    const own = [...sharedStatuses, ...readStatuses(currentId)];
     const leader = heroes.find((hero) => isLeaderRole(hero.role));
     const leaderName = leader ? (translations.heroes?.[leader.id] || leader.id) : '';
     const party = leader && leader.id !== currentId
@@ -5743,7 +5766,7 @@ const InitTracker = () => {
       return true;
     });
     return statuses.length > 0 ? [{ heroId: currentId, statuses }] : [];
-  }, [currentTurnEntity?.id, currentTurnEntity?.type, trackerData.placedHeroes, mainBox, selectedExpansions, language, heroExtrasVersion, getHeroExtras, translations.heroes]);
+  }, [currentTurnEntity?.id, currentTurnEntity?.type, trackerData.placedHeroes, trackerData.campRecord, mainBox, selectedExpansions, language, heroExtrasVersion, getHeroExtras, translations.heroes]);
 
   return ( 
       <PageTransition>

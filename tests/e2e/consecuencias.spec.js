@@ -91,31 +91,58 @@ test('muestra las consecuencias compartidas en inglés', async ({ page }) => {
   await expect(heroPanel.getByTestId('hero-consequences-item-humillacion')).toContainText('Humbled');
 });
 
-for (const campaign of ['awakenings', 'apocalypse']) {
-  test(`no muestra auras ni consecuencias base en ${campaign}`, async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 1000 });
-    await seedStorage(page, buildSeed({
-      mainBox: JSON.stringify(campaign),
-      expansions: JSON.stringify(['base', 'apocalypse_awakenings', 'apocalypse_adventures']),
-      heroExtras: buildHeroExtras({ trauma: 0, auras: ['corazon_bravo'] }),
-    }));
-    await openTracker(page);
+test('Despertar muestra sus auras y consecuencias, no las del juego base', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await seedStorage(page, buildSeed({
+    mainBox: JSON.stringify('awakenings'),
+    expansions: JSON.stringify(['base', 'apocalypse_awakenings']),
+    heroExtras: buildHeroExtras({ trauma: 0, auras: ['corazon_bravo'] }),
+  }));
+  await openTracker(page);
 
-    await page.getByTestId('next-turn').click();
-    await expect(page.getByTestId('aura-notice')).toHaveCount(0);
+  await page.getByTestId('next-turn').click();
+  await expect(page.getByTestId('aura-notice')).toHaveCount(0);
 
-    await page.locator('[role="button"][aria-label*="Vorn"]').first().click({ force: true });
-    const hero = page.locator('[role="dialog"]');
-    await expect(hero.getByTestId('hero-aura-section')).toHaveCount(0);
-    await expect(hero.getByTestId('hero-consequences')).toHaveCount(0);
-    await page.keyboard.press('Escape');
+  await page.locator('[role="button"][aria-label*="Vorn"]').first().click({ force: true });
+  const hero = page.locator('[role="dialog"]');
+  const aura = hero.getByTestId('hero-aura-section');
+  await expect(aura).toBeVisible();
+  await aura.getByTestId('hero-aura-add').click();
+  await expect(aura.getByTestId('hero-aura-option-hechizo_antiguo')).toBeVisible();
+  await expect(aura.getByTestId('hero-aura-option-corazon_bravo')).toHaveCount(0);
+  await page.keyboard.press('Escape');
 
-    const camp = await openCamp(page);
-    await expect(camp.getByTestId('camp-consequences')).toHaveCount(0);
-    await expect(camp.getByTestId('hero-status-section')).toHaveCount(0);
-    await expect(camp.getByTestId('camp-hero-effects').getByRole('heading', { name: 'Efectos del héroe' })).toBeVisible();
-  });
-}
+  const camp = await openCamp(page);
+  const outcomes = camp.getByTestId('camp-consequences');
+  await expect(outcomes).toBeVisible();
+  await outcomes.getByTestId('camp-consequences-add').click();
+  await expect(outcomes.getByTestId('camp-consequences-option-recuento_de_gatitos')).toBeVisible();
+  await expect(outcomes.getByTestId('camp-consequences-option-humillacion')).toHaveCount(0);
+});
+
+test('Apocalipsis no muestra auras ni consecuencias base', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await seedStorage(page, buildSeed({
+    mainBox: JSON.stringify('apocalypse'),
+    expansions: JSON.stringify(['base', 'apocalypse_awakenings', 'apocalypse_adventures']),
+    heroExtras: buildHeroExtras({ trauma: 0, auras: ['corazon_bravo'] }),
+  }));
+  await openTracker(page);
+
+  await page.getByTestId('next-turn').click();
+  await expect(page.getByTestId('aura-notice')).toHaveCount(0);
+
+  await page.locator('[role="button"][aria-label*="Vorn"]').first().click({ force: true });
+  const hero = page.locator('[role="dialog"]');
+  await expect(hero.getByTestId('hero-aura-section')).toHaveCount(0);
+  await expect(hero.getByTestId('hero-consequences')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+
+  const camp = await openCamp(page);
+  await expect(camp.getByTestId('camp-consequences')).toHaveCount(0);
+  await expect(camp.getByTestId('hero-status-section')).toHaveCount(0);
+  await expect(camp.getByTestId('camp-hero-effects').getByRole('heading', { name: 'Efectos del héroe' })).toBeVisible();
+});
 
 test('permite anotar las 15 consecuencias base y las conserva al recargar', async ({ page }) => {
   await seedStorage(page, buildSeed());

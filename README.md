@@ -40,26 +40,28 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Ficha de héroe en dos zonas**: la vida y lo anterior se mantienen; debajo, el
   **Diario de Campaña** agrupa cubos, habilidades, compañeros, equipo, almacén, auras,
   consecuencias, estados y tiempo total con un fondo diferenciado.
-- **Auras base y de expansión (solo juego base)**: 20 auras base más las aportadas por las
-  expansiones activas (Determinación en Un Mundo Sombrío), con una sola activa por héroe;
-  se pierden al recibir Trauma o al elegir otra. Las de líder pueden ser privadas o visibles
-  para todo el grupo, y el track muestra el aura y su capacidad durante el turno
-  correspondiente. El selector separa las auras base de las de cada expansión.
+- **Auras por campaña y expansión**: 20 auras base, Determinación en Un Mundo Sombrío y 32
+  de Despertar (Hechizo Antiguo puede elegirlo cualquier héroe y afecta a todo el grupo).
+  Solo hay una activa por héroe; se pierde al recibir Trauma o al elegir otra. Las de líder
+  pueden ser privadas o visibles para todo el grupo, y el track muestra el aura y su
+  capacidad durante el turno correspondiente. El selector separa las auras base, las de cada
+  expansión y las de la campaña activa.
 - **Avisos en la carta del track**: la carta del héroe muestra iconos flotantes para
   auras, consecuencias compartidas y estados. Al pasar el cursor o enfocar el aviso se
   despliega la lista de nombres de cada categoría, con un color propio.
-- **Consecuencias compartidas (Outcomes, solo juego base)**: las 15 del juego base se
-  guardan en el **Seguimiento de Historia**, sin límite y una sola vez cada una. El panel es
-  común: se edita desde el Seguimiento o desde el Diario de Campaña de cualquier héroe.
-  **Héroe corrupto** se marca como especial y se completa con el héroe que ocupa el rol de
-  Líder («Héroe Corrupto - Vorn»). No aparecen en otras campañas; cada expansión tendrá las suyas.
-- **Estados base y de expansión (Status, solo juego base)**: 58 estados base más 7 de
-  expansión (Llamas azules, Protección de la Ciudadela, Llave, Maldición, Ruido, Pasaje
-  secreto y Fragmento de llave), sin límite y sin duplicados; se retiran al iniciar la
-  siguiente **Fase de Campamento**. El selector agrupa los estados base y los de cada
-  expansión activa. El líder elige los suyos y los de
-  grupo; el resto solo los individuales. Los de grupo del líder se ven en la ficha de todos.
-  Algunos no tienen capacidad y se muestran solo con su nombre.
+- **Consecuencias compartidas (Outcomes) por campaña**: las 15 del juego base y las 14 de
+  Despertar se guardan en el **Seguimiento de Historia**, sin límite y una sola vez cada una.
+  El panel es común: se edita desde el Seguimiento o desde el Diario de Campaña de cualquier
+  héroe. **Héroe corrupto** se marca como especial y se completa con el héroe que ocupa el
+  rol de Líder («Héroe Corrupto - Vorn»). El selector agrupa base y expansiones activas.
+- **Estados (Status) por campaña y expansión**: 58 base, 7 de las expansiones del juego base
+  (Llamas azules, Protección de la Ciudadela, Llave, Maldición, Ruido, Pasaje secreto y
+  Fragmento de llave) y 33 de Despertar, incluidos 25 estados compartidos del grupo. Sin
+  límite y sin duplicados; todos se retiran al iniciar la siguiente **Fase de Campamento**.
+  El selector agrupa los estados base, cada expansión y los compartidos. El líder elige los
+  suyos y los de grupo; el resto solo los individuales. Los de grupo del líder y los
+  compartidos se ven en la ficha de todos. Algunos no tienen capacidad y se muestran solo
+  con su nombre.
 - **Contenido compartido de Apocalipsis**: reutiliza la carta base de Oscuridad de Caza,
   el panel de Nodos de Oscuridad de Despertar y la incursión atroz, sin abrir el resto
   del contenido de otras campañas.
@@ -205,8 +207,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      297 tests
-e2e       195 tests
+unit      301 tests
+e2e       196 tests
 build     OK
 ```
 

@@ -13,9 +13,9 @@ import {
 const ids = AURAS.map((aura) => aura.id);
 
 describe('auras base y de expansión', () => {
-  it('contiene las 20 auras base y el aura de Un Mundo Sombrío', () => {
-    expect(AURAS).toHaveLength(21);
-    expect(new Set(ids).size).toBe(21);
+  it('contiene las 20 auras base, Un Mundo Sombrío y las 32 de Despertar', () => {
+    expect(AURAS).toHaveLength(53);
+    expect(new Set(ids).size).toBe(53);
     expect(ids).toEqual(expect.arrayContaining([
       'bendicion_de_gratitud',
       'desprecio',
@@ -41,8 +41,10 @@ describe('auras base y de expansión', () => {
     ]));
   });
 
-  it('reparte los grupos base 6 / 7 / 7 y añade Determinación a Mundo Sombrío', () => {
-    const baseAuras = AURAS.filter((aura) => !aura.expansionId);
+  it('separa los grupos base, la expansión de Mundo Sombrío y Despertar', () => {
+    const baseAuras = AURAS.filter(
+      (aura) => aura.campaign === 'core' && !aura.expansionId,
+    );
     const counts = baseAuras.reduce((acc, aura) => {
       acc[aura.group] = (acc[aura.group] || 0) + 1;
       return acc;
@@ -58,7 +60,15 @@ describe('auras base y de expansión', () => {
       expansionId: 'dark_world',
       campaign: 'core',
     });
-    expect(AURAS.every((aura) => aura.campaign === 'core')).toBe(true);
+    expect(AURAS.filter((aura) => aura.campaign === 'awakenings')).toHaveLength(32);
+    expect(AURAS.find((aura) => aura.id === 'hechizo_antiguo')).toMatchObject({
+      group: 'hero-party',
+      eligibility: 'any',
+      visibility: 'party',
+      scope: 'party',
+      campaign: 'awakenings',
+      expansionId: 'apocalypse_awakenings',
+    });
   });
 
   it('tiene textos y capacidades en español e inglés', () => {
@@ -76,12 +86,29 @@ describe('auras base y de expansión', () => {
     expect(getAuraEffect('sed_de_sangre', 'en')).toContain('additional Cube Action');
   });
 
-  it('expone las auras base y solo las de las expansiones activas', () => {
+  it('incluye las 32 auras de Despertar con sus grupos', () => {
+    const awakening = AURAS.filter((aura) => aura.campaign === 'awakenings');
+    expect(awakening).toHaveLength(32);
+    expect(awakening.filter((aura) => aura.group === 'hero-party')).toHaveLength(1);
+    expect(awakening.filter((aura) => aura.group === 'leader-party')).toHaveLength(12);
+    expect(awakening.filter((aura) => aura.group === 'hero-private')).toHaveLength(19);
+    expect(getAura('hechizo_antiguo')).toMatchObject({
+      eligibility: 'any',
+      visibility: 'party',
+      scope: 'party',
+    });
+    expect(canHeroChooseAura(getAura('hechizo_antiguo'), 'defensor')).toBe(true);
+    expect(canHeroChooseAura(getAura('bastion'), 'defensor')).toBe(false);
+    expect(getAuraEffect('hechizo_antiguo', 'en')).toContain('SHIELD 1');
+  });
+
+  it('expone las auras de la campaña y solo las de las expansiones activas', () => {
     expect(getAurasForCampaign('core')).toHaveLength(20);
     expect(getAurasForCampaign()).toHaveLength(20);
     expect(getAurasForCampaign('core', ['dark_world'])).toHaveLength(21);
     expect(getAurasForCampaign('core', ['undead_dragon'])).toHaveLength(20);
-    expect(getAurasForCampaign('awakenings', ['dark_world'])).toHaveLength(0);
+    expect(getAurasForCampaign('awakenings')).toHaveLength(0);
+    expect(getAurasForCampaign('awakenings', ['apocalypse_awakenings'])).toHaveLength(32);
     expect(getAurasForCampaign('apocalypse')).toHaveLength(0);
   });
 

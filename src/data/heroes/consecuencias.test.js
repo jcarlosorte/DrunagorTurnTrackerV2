@@ -25,10 +25,28 @@ const EXPECTED = [
   ['duo_dinamico', 'Dúo Dinámico', 'Dynamic Duo'],
 ];
 
+const AWAKENING_EXPECTED = [
+  ['recuento_de_gatitos', 'Recuento de Gatitos', 'Counting Kittens'],
+  ['al_completo', 'Al completo', 'Full House'],
+  ['recompensa_prometida', 'Recompensa prometida', 'Promised Reward'],
+  ['libro_antiguo', 'Libro antiguo', 'Ancient Book'],
+  ['diario_de_minerva', 'Diario de Minerva', "Minerva's Diary"],
+  ['despedida', 'Despedida', 'Farewell'],
+  ['destino_del_defensor', "Destino del Defensor", "Defender's Fate"],
+  ['reunidos', 'Reunidos', 'Reunited'],
+  ['reto_o_trato', 'Reto o trato', 'Threats or Treats'],
+  ['companero_de_juergas', 'Compañero de juergas', 'Drinking Pal'],
+  ['espectador', 'Espectador', 'Watcher'],
+  ['altruista', 'Altruista', 'Selfless'],
+  ['egoista', 'Egoísta', 'Selfish'],
+  ['desenredado', 'Desenredado', 'Untangled'],
+];
+
 describe('consecuencias compartidas', () => {
   it('contiene las 15 consecuencias base con nombres bilingües', () => {
-    expect(CONSECUENCIAS).toHaveLength(EXPECTED.length);
-    expect(new Set(CONSECUENCIAS.map((item) => item.id)).size).toBe(EXPECTED.length);
+    const base = CONSECUENCIAS.filter((item) => item.campaign === 'core');
+    expect(base).toHaveLength(EXPECTED.length);
+    expect(new Set(CONSECUENCIAS.map((item) => item.id)).size).toBe(29);
 
     EXPECTED.forEach(([id, es, en]) => {
       expect(getConsecuencia(id)).toBeTruthy();
@@ -49,10 +67,20 @@ describe('consecuencias compartidas', () => {
     expect(getConsecuenciaLabel('humillacion', 'es', 'Vorn')).toBe('Humillación');
   });
 
-  it('solo expone las consecuencias del juego base en la campaña base', () => {
+  it('incluye las 14 consecuencias de Despertar', () => {
+    expect(CONSECUENCIAS.filter((item) => item.campaign === 'awakenings')).toHaveLength(14);
+    AWAKENING_EXPECTED.forEach(([id, es, en]) => {
+      expect(getConsecuenciaName(id, 'es')).toBe(es);
+      expect(getConsecuenciaName(id, 'en')).toBe(en);
+      expect(getConsecuencia(id).expansionId).toBe('apocalypse_awakenings');
+    });
+  });
+
+  it('expone solo las consecuencias de la campaña y expansiones activas', () => {
     expect(getConsecuenciasForCampaign('core')).toHaveLength(15);
     expect(getConsecuenciasForCampaign()).toHaveLength(15);
     expect(getConsecuenciasForCampaign('awakenings')).toHaveLength(0);
+    expect(getConsecuenciasForCampaign('awakenings', ['apocalypse_awakenings'])).toHaveLength(14);
     expect(getConsecuenciasForCampaign('apocalypse')).toHaveLength(0);
   });
 });

@@ -8,6 +8,7 @@ import {
   normalizeCampRecord,
   withConsecuencia,
   withDarenTrait,
+  withEstadoCompartido,
   withLegacyLevel,
   withUnfoldingLine,
   withoutUnfoldingLine,
@@ -21,6 +22,7 @@ describe('registro de historia del campamento', () => {
     DAREN_TRAITS.forEach(({ id }) => expect(record.darenTraits[id]).toBe(false));
     CAMP_ACTS.forEach(({ id }) => expect(record.unfoldings[id]).toEqual([]));
     expect(record.consecuencias).toEqual([]);
+    expect(record.estadosCompartidos).toEqual([]);
   });
 
   it('normaliza niveles, rasgos y líneas importadas', () => {
@@ -117,6 +119,24 @@ describe('registro de historia del campamento', () => {
     });
     expect(imported.consecuencias).toEqual(['humillacion', 'duo_dinamico']);
     expect(withConsecuencia(record, 'no_existe').consecuencias).toEqual([]);
+  });
+
+  it('comparte los estados del Seguimiento sin duplicados y solo los compartidos', () => {
+    let record = withEstadoCompartido(createCampRecord(), 'grupo_de_busqueda');
+    record = withEstadoCompartido(record, 'reliquia_familiar');
+    record = withEstadoCompartido(record, 'grupo_de_busqueda');
+
+    expect(record.estadosCompartidos).toEqual(['grupo_de_busqueda', 'reliquia_familiar']);
+    expect(withEstadoCompartido(record, 'grupo_de_busqueda', false).estadosCompartidos)
+      .toEqual(['reliquia_familiar']);
+    expect(withEstadoCompartido(record, 'invencible').estadosCompartidos).toEqual([
+      'grupo_de_busqueda',
+      'reliquia_familiar',
+    ]);
+
+    expect(normalizeCampRecord({
+      estadosCompartidos: ['grupo_de_busqueda', 'no_existe', 'grupo_de_busqueda'],
+    }).estadosCompartidos).toEqual(['grupo_de_busqueda']);
   });
 
   it('ignora actos y rasgos desconocidos', () => {
