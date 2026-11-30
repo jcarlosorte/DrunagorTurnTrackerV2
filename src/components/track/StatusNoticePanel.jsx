@@ -8,6 +8,7 @@ import { GiHealthDecrease } from 'react-icons/gi';
 export default function StatusNoticePanel({ heroName, statuses, labels = {} }) {
   if (!statuses?.length) return null;
   const withEffect = statuses.filter((status) => status.effect);
+  const total = statuses.reduce((sum, status) => sum + (Number(status.count) || 1), 0);
 
   return (
     <section
@@ -22,7 +23,7 @@ export default function StatusNoticePanel({ heroName, statuses, labels = {} }) {
         </span>
         <span className="text-[0.72rem] font-semibold text-sky-50">{heroName}</span>
         <span className="rounded-full border border-sky-500/60 bg-sky-900/60 px-1.5 text-[0.6rem] font-bold text-sky-100">
-          {statuses.length}
+          {total}
         </span>
         <div className="flex min-w-0 flex-1 flex-wrap gap-1">
           {statuses.map((status) => (
@@ -36,6 +37,11 @@ export default function StatusNoticePanel({ heroName, statuses, labels = {} }) {
                 <span className="mr-1 text-sky-300/90">{status.ownerName}:</span>
               )}
               {status.name}
+              {Number(status.count) > 1 && (
+                <span className="ml-1 font-bold tabular-nums text-sky-200">
+                  ×{status.count}
+                </span>
+              )}
             </span>
           ))}
         </div>

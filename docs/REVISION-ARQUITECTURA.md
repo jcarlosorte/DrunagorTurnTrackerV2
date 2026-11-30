@@ -6586,6 +6586,22 @@ Unit       301 tests
 E2E        196/196
 ```
 
+### 389.ª tanda — Estados repetibles y auras de Apocalipsis
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Estados repetibles** | El mismo estado puede anotarse varias veces; se agrupa en una entrada con contador `×N`, también en los compartidos | `HeroStatusSection`, `SharedStatusesPanel`, `heroExtras.js`, `heroSanitize.js`, `campRecord.js` |
+| **Persistencia** | El contador sobrevive al guardado/importación y a la normalización | `heroSanitize.js`, `setHeroEstados` |
+| **Auras de Apocalipsis** | 13 auras: Justiciar, Agente de la Paz y Steadfast de líder; 10 individuales (Discreto, Serio, Servicial, Herida Grave, Lágrimas Secas, Peso de Culpa, Fuerza Bruta, Como el Agua, Poder Abrumador, Último en Pie) | `auras.js` |
+| **Pruebas** | Repetición con contador en ficha y localStorage, auras de Apocalipsis por rol y catálogo | `estados-heroe.spec.js`, `auras.spec.js`, `auras.test.js` |
+
+**Medición**
+
+```text
+Unit       302 tests
+E2E        198/198
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).

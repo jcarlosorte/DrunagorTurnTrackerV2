@@ -120,7 +120,7 @@ test('Despertar muestra sus auras y consecuencias, no las del juego base', async
   await expect(outcomes.getByTestId('camp-consequences-option-humillacion')).toHaveCount(0);
 });
 
-test('Apocalipsis no muestra auras ni consecuencias base', async ({ page }) => {
+test('Apocalipsis no muestra auras ni consecuencias base, pero sí sus propias auras', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await seedStorage(page, buildSeed({
     mainBox: JSON.stringify('apocalypse'),
@@ -134,7 +134,10 @@ test('Apocalipsis no muestra auras ni consecuencias base', async ({ page }) => {
 
   await page.locator('[role="button"][aria-label*="Vorn"]').first().click({ force: true });
   const hero = page.locator('[role="dialog"]');
-  await expect(hero.getByTestId('hero-aura-section')).toHaveCount(0);
+  await expect(hero.getByTestId('hero-aura-section')).toBeVisible();
+  await hero.getByTestId('hero-aura-add').click();
+  await expect(hero.getByTestId('hero-aura-option-discreto')).toBeVisible();
+  await expect(hero.getByTestId('hero-aura-option-corazon_bravo')).toHaveCount(0);
   await expect(hero.getByTestId('hero-consequences')).toHaveCount(0);
   await page.keyboard.press('Escape');
 

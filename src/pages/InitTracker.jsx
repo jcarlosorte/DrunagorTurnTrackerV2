@@ -5266,17 +5266,24 @@ const InitTracker = () => {
     const allowedStatuses = new Set(
       getEstadosForCampaign(activeCampaign, selectedExpansions).map((item) => item.id),
     );
-    const sharedStatusNames = record.estadosCompartidos
-      .filter((id) => allowedStatuses.has(id))
-      .map((id) => getEstadoName(id, language));
+    const sharedStatusNames = (() => {
+      const counts = new Map();
+      record.estadosCompartidos
+        .filter((id) => allowedStatuses.has(id))
+        .forEach((id) => counts.set(id, (counts.get(id) || 0) + 1));
+      return [...counts.entries()].map(([id, count]) => (
+        `${getEstadoName(id, language)}${count > 1 ? ` ×${count}` : ''}`
+      ));
+    })();
     const statusName = (entry) => {
       const id = typeof entry === 'string' ? entry : entry?.id;
       const estado = getEstado(id);
       if (estado && !allowedStatuses.has(estado.id)) return null;
-      if (typeof entry === 'object' && entry) {
-        return entry.name?.[language] || entry.name?.es || entry.nombre || getEstadoName(id, language);
-      }
-      return getEstadoName(id, language);
+      const count = Math.max(1, Number(entry?.count) || 1);
+      const base = typeof entry === 'object' && entry
+        ? entry.name?.[language] || entry.name?.es || entry.nombre || getEstadoName(id, language)
+        : getEstadoName(id, language);
+      return `${base}${count > 1 ? ` ×${count}` : ''}`;
     };
 
     const leaderPartyStatuses = (leaderExtras?.estados || []).filter((entry) => {
@@ -5719,35 +5726,47 @@ const InitTracker = () => {
     const heroes = trackerData.placedHeroes || [];
     const campaign = mainBox || 'core';
     const sharedRecord = normalizeCampRecord(trackerData.campRecord);
-    const sharedStatuses = sharedRecord.estadosCompartidos.flatMap((id) => {
+    const sharedCounts = new Map();
+    sharedRecord.estadosCompartidos.forEach((id) => {
       const estado = getEstado(id);
-      if (!estado || estado.campaign !== campaign) return [];
-      if (estado.expansionId && !selectedExpansions.includes(estado.expansionId)) return [];
-      return [{
-        id,
-        name: getEstadoName(id, language),
-        effect: getEstadoEffect(id, language),
-        ownerName: '',
-      }];
+      if (!estado || estado.campaign !== campaign) return;
+      if (estado.expansionId && !selectedExpansions.includes(estado.expansionId)) return;
+      sharedCounts.set(id, (sharedCounts.get(id) || 0) + 1);
     });
+    const sharedStatuses = [...sharedCounts.entries()].map(([id, count]) => ({
+      id,
+      name: getEstadoName(id, language),
+      effect: getEstadoEffect(id, language),
+      ownerName: '',
+      count,
+    }));
     const readStatuses = (heroId, ownerName = '') => {
       const extras = getHeroExtras(heroId);
-      return (extras?.estados || []).flatMap((entry) => {
+      const counts = new Map();
+      (extras?.estados || []).forEach((entry) => {
         const id = typeof entry === 'string' ? entry : entry?.id;
-        if (!id) return [];
+        if (!id) return;
         const estado = getEstado(id);
-        if (estado && estado.campaign !== campaign) return [];
-        if (estado?.expansionId && !selectedExpansions.includes(estado.expansionId)) return [];
-        if (!estado && entry?.manual !== true) return [];
+        if (estado && estado.campaign !== campaign) return;
+        if (estado?.expansionId && !selectedExpansions.includes(estado.expansionId)) return;
+        if (!estado && entry?.manual !== true) return;
+        counts.set(id, (counts.get(id) || 0) + Math.max(1, Number(entry?.count) || 1));
+      });
+      return [...counts.entries()].map(([id, count]) => {
+        const estado = getEstado(id);
+        const entry = (extras?.estados || []).find((item) => (
+          (typeof item === 'string' ? item : item?.id) === id
+        ));
         const name = estado
           ? getEstadoName(id, language)
           : (entry?.name?.[language] || entry?.name?.es || entry?.nombre || id);
-        return [{
+        return {
           id,
           name,
           effect: estado ? getEstadoEffect(id, language) : '',
           ownerName,
-        }];
+          count,
+        };
       });
     };
 

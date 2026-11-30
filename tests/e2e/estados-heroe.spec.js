@@ -61,6 +61,25 @@ test.describe('Estados de héroe', () => {
     await expect(hero.getByTestId('hero-status-current-anda_con_cuidado')).not.toContainText('Mientras');
   });
 
+  test('permite repetir el mismo estado y conserva el contador', async ({ page }) => {
+    await seedStorage(page, twoHeroes({ vorn: 'defensor', maya: 'lider' }));
+    await openTracker(page);
+    const hero = await openHero(page, 'Vorn');
+    const section = hero.getByTestId('hero-status-section');
+
+    await section.getByTestId('hero-status-add').click();
+    await section.getByTestId('hero-status-option-fuente_bendita').click();
+    await section.getByTestId('hero-status-add').click();
+    await section.getByTestId('hero-status-option-fuente_bendita').click();
+
+    const card = hero.getByTestId('hero-status-current-fuente_bendita');
+    await expect(card).toContainText('×2');
+    await expect.poll(async () => page.evaluate(() => {
+      const extras = JSON.parse(localStorage.getItem('heroExtras') || '{}');
+      return extras.vorn?.estados;
+    })).toEqual([{ id: 'fuente_bendita', count: 2 }]);
+  });
+
   test('el líder ve todos los grupos y comparte los de grupo con el resto', async ({ page }) => {
     const seed = twoHeroes({ vorn: 'lider', maya: 'defensor' });
     const extras = JSON.parse(seed.heroExtras);

@@ -27,29 +27,36 @@ const statusConfig = (id) => ESTADOS_ALTERADOS.find((item) => item.id === id);
  */
 function sanitizeEstados(raw) {
   if (!Array.isArray(raw)) return [];
-  const result = [];
-  const seen = new Set();
+  const byId = new Map();
 
   raw.forEach((entry) => {
     const id = typeof entry === 'string' ? entry : entry?.id;
-    if (typeof id !== 'string' || seen.has(id)) return;
+    if (typeof id !== 'string' || !id) return;
+    const count = Math.max(1, Math.min(99, Number(entry?.count) || 1));
 
     if (ESTADO_IDS.has(id)) {
-      seen.add(id);
-      result.push(id);
+      const current = byId.get(id);
+      byId.set(id, {
+        id,
+        count: Math.min(99, (current?.count || 0) + count),
+      });
       return;
     }
 
-    if (entry?.manual === true && id.startsWith('manual_')) {
+    if (entry?.manual === true && id.startsWith('manual_') && !byId.has(id)) {
       const es = typeof entry.name?.es === 'string' ? entry.name.es.slice(0, 60) : '';
       const en = typeof entry.name?.en === 'string' ? entry.name.en.slice(0, 60) : es;
       if (!es && !en) return;
-      seen.add(id);
-      result.push({ id, manual: true, name: { es: es || en, en: en || es } });
+      byId.set(id, {
+        id,
+        manual: true,
+        count,
+        name: { es: es || en, en: en || es },
+      });
     }
   });
 
-  return result;
+  return [...byId.values()];
 }
 
 /**

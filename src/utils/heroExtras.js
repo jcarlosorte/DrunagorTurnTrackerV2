@@ -325,17 +325,30 @@ export function setHeroAura(heroId, auraId) {
   return patchHeroExtras(heroId, { auras: valid ? [auraId] : [] });
 }
 
-/** Sustituye la lista de estados del héroe (sin límite, sin duplicados). */
+/**
+ * Sustituye la lista de estados del héroe.
+ * Sin límite y permitiendo repetir el mismo estado: las repeticiones se
+ * agrupan en una sola entrada con `count`.
+ */
 export function setHeroEstados(heroId, estados) {
   const list = Array.isArray(estados) ? estados : [];
-  const seen = new Set();
-  const next = list.filter((entry) => {
+  const byId = new Map();
+  list.forEach((entry) => {
     const id = typeof entry === 'string' ? entry : entry?.id;
-    if (typeof id !== 'string' || seen.has(id)) return false;
-    seen.add(id);
-    return true;
+    if (typeof id !== 'string' || !id) return;
+    const count = Math.max(1, Number(entry?.count) || 1);
+    const current = byId.get(id);
+    if (current) {
+      current.count += count;
+    } else {
+      byId.set(id, {
+        ...(typeof entry === 'object' && entry ? entry : {}),
+        id,
+        count,
+      });
+    }
   });
-  return patchHeroExtras(heroId, { estados: next });
+  return patchHeroExtras(heroId, { estados: [...byId.values()] });
 }
 
 /** Identificador estable de una entrada de héroe, sea catálogo o manual. */

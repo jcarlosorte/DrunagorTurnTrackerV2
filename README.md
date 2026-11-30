@@ -40,8 +40,9 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Ficha de héroe en dos zonas**: la vida y lo anterior se mantienen; debajo, el
   **Diario de Campaña** agrupa cubos, habilidades, compañeros, equipo, almacén, auras,
   consecuencias, estados y tiempo total con un fondo diferenciado.
-- **Auras por campaña y expansión**: 20 auras base, Determinación en Un Mundo Sombrío y 32
-  de Despertar (Hechizo Antiguo puede elegirlo cualquier héroe y afecta a todo el grupo).
+- **Auras por campaña y expansión**: 20 auras base, Determinación en Un Mundo Sombrío, 32
+  de Despertar (Hechizo Antiguo puede elegirlo cualquier héroe y afecta a todo el grupo) y 13
+  de Apocalipsis (3 de líder y 10 individuales).
   Solo hay una activa por héroe; se pierde al recibir Trauma o al elegir otra. Las de líder
   pueden ser privadas o visibles para todo el grupo, y el track muestra el aura y su
   capacidad durante el turno correspondiente. El selector separa las auras base, las de cada
@@ -57,7 +58,8 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Estados (Status) por campaña y expansión**: 58 base, 7 de las expansiones del juego base
   (Llamas azules, Protección de la Ciudadela, Llave, Maldición, Ruido, Pasaje secreto y
   Fragmento de llave) y 33 de Despertar, incluidos 25 estados compartidos del grupo. Sin
-  límite y sin duplicados; todos se retiran al iniciar la siguiente **Fase de Campamento**.
+  límite, pudiendo repetir el mismo estado con contador; todos se retiran al iniciar la
+  siguiente **Fase de Campamento**.
   El selector agrupa los estados base, cada expansión y los compartidos. El líder elige los
   suyos y los de grupo; el resto solo los individuales. Los de grupo del líder y los
   compartidos se ven en la ficha de todos. Algunos no tienen capacidad y se muestran solo
@@ -207,8 +209,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      301 tests
-e2e       196 tests
+unit      302 tests
+e2e       198 tests
 build     OK
 ```
 

@@ -121,22 +121,27 @@ describe('registro de historia del campamento', () => {
     expect(withConsecuencia(record, 'no_existe').consecuencias).toEqual([]);
   });
 
-  it('comparte los estados del Seguimiento sin duplicados y solo los compartidos', () => {
+  it('comparte y repite los estados del Seguimiento, y solo los compartidos', () => {
     let record = withEstadoCompartido(createCampRecord(), 'grupo_de_busqueda');
     record = withEstadoCompartido(record, 'reliquia_familiar');
     record = withEstadoCompartido(record, 'grupo_de_busqueda');
 
-    expect(record.estadosCompartidos).toEqual(['grupo_de_busqueda', 'reliquia_familiar']);
+    expect(record.estadosCompartidos).toEqual([
+      'grupo_de_busqueda',
+      'reliquia_familiar',
+      'grupo_de_busqueda',
+    ]);
     expect(withEstadoCompartido(record, 'grupo_de_busqueda', false).estadosCompartidos)
-      .toEqual(['reliquia_familiar']);
+      .toEqual(['grupo_de_busqueda', 'reliquia_familiar']);
     expect(withEstadoCompartido(record, 'invencible').estadosCompartidos).toEqual([
       'grupo_de_busqueda',
       'reliquia_familiar',
+      'grupo_de_busqueda',
     ]);
 
     expect(normalizeCampRecord({
       estadosCompartidos: ['grupo_de_busqueda', 'no_existe', 'grupo_de_busqueda'],
-    }).estadosCompartidos).toEqual(['grupo_de_busqueda']);
+    }).estadosCompartidos).toEqual(['grupo_de_busqueda', 'grupo_de_busqueda']);
   });
 
   it('ignora actos y rasgos desconocidos', () => {

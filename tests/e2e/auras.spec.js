@@ -57,6 +57,38 @@ test.describe('Auras de héroe', () => {
     })).toEqual([]);
   });
 
+  test('muestra las auras de Apocalipsis según el rol y la expansión activa', async ({ page }) => {
+    const seed = buildSeed({
+      mainBox: JSON.stringify('apocalypse'),
+      expansions: JSON.stringify(['base', 'apocalypse_adventures']),
+      trackerData: JSON.stringify({
+        heroes: ['vorn', 'maya'],
+        roles: { vorn: 'defensor', maya: 'lider' },
+        enemies: ['skeleton_archer'],
+        behaviors: ['estandar'],
+        placedHeroes: [
+          { id: 'vorn', role: 'defensor', position: 0, image: '' },
+          { id: 'maya', role: 'lider', position: 4, image: '' },
+        ],
+      }),
+    });
+    await seedStorage(page, seed);
+    await openTracker(page);
+
+    await page.locator('[role="button"][aria-label*="Vorn"]').first().click({ force: true });
+    const hero = page.locator('[role="dialog"]');
+    await hero.getByTestId('hero-aura-add').click();
+    await expect(hero.getByTestId('hero-aura-option-discreto')).toBeVisible();
+    await expect(hero.getByTestId('hero-aura-option-justiciar')).toHaveCount(0);
+    await hero.getByRole('button', { name: 'Cerrar' }).last().click();
+
+    await page.locator('[role="button"][aria-label*="Maya"]').first().click({ force: true });
+    const leader = page.locator('[role="dialog"]');
+    await leader.getByTestId('hero-aura-add').click();
+    await expect(leader.getByTestId('hero-aura-option-justiciar')).toBeVisible();
+    await expect(leader.getByTestId('hero-aura-option-discreto')).toBeVisible();
+  });
+
   test('muestra el aura de grupo del líder en el turno de todos', async ({ page }) => {
     await seedStorage(page, {
       ...twoHeroSeed,

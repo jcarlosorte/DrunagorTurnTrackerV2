@@ -34,8 +34,8 @@ describe('sanitizeHeroEntry', () => {
     });
 
     expect(result.estados).toEqual([
-      'invencible',
-      { id: 'manual_1', manual: true, name: { es: 'Herido', en: 'Wounded' } },
+      { id: 'invencible', count: 2 },
+      { id: 'manual_1', manual: true, count: 1, name: { es: 'Herido', en: 'Wounded' } },
     ]);
   });
 

@@ -24,14 +24,21 @@ export default function SharedStatusesPanel({
     .filter((estado) => estado.group === 'shared');
   const catalogueIds = new Set(catalogue.map((estado) => estado.id));
   const normalized = normalizeCampRecord(record);
-  const selected = normalized.estadosCompartidos.filter((id) => catalogueIds.has(id));
-  const selectedSet = new Set(selected);
+  const selectedAll = normalized.estadosCompartidos.filter((id) => catalogueIds.has(id));
+  const selectedCounts = new Map();
+  selectedAll.forEach((id) => selectedCounts.set(id, (selectedCounts.get(id) || 0) + 1));
+  const selected = [...selectedCounts.keys()];
   const byId = new Map(catalogue.map((estado) => [estado.id, estado]));
-  const available = catalogue.filter((estado) => !selectedSet.has(estado.id));
+  const available = catalogue;
 
-  const toggle = (id) => {
+  const add = (id) => {
     if (!catalogueIds.has(id)) return;
-    onUpdate?.(withEstadoCompartido(normalized, id, !selectedSet.has(id)));
+    onUpdate?.(withEstadoCompartido(normalized, id, true));
+  };
+
+  const removeOne = (id) => {
+    if (!catalogueIds.has(id)) return;
+    onUpdate?.(withEstadoCompartido(normalized, id, false));
   };
 
   if (catalogue.length === 0) return null;
@@ -61,7 +68,7 @@ export default function SharedStatusesPanel({
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           <span className="rounded-full border border-slate-600 bg-slate-800 px-2 py-0.5 text-xs font-semibold tabular-nums">
-            {selected.length}
+            {selectedAll.length}
           </span>
           <button
             type="button"
@@ -100,7 +107,7 @@ export default function SharedStatusesPanel({
                   type="button"
                   data-testid={`${testId}-option-${estado.id}`}
                   onClick={() => {
-                    toggle(estado.id);
+                    add(estado.id);
                     setPickerOpen(false);
                   }}
                   className="flex w-full items-center gap-1 rounded px-1.5 py-1 text-left text-[0.7rem] text-slate-200 hover:bg-slate-800"
@@ -108,6 +115,11 @@ export default function SharedStatusesPanel({
                   <span className="min-w-0 flex-1 truncate font-semibold">
                     {getEstadoName(estado.id, language)}
                   </span>
+                  {selectedCounts.get(estado.id) > 0 && (
+                    <span className="rounded bg-sky-900/80 px-1 text-[0.55rem] font-bold tabular-nums text-sky-200">
+                      ×{selectedCounts.get(estado.id)}
+                    </span>
+                  )}
                 </button>
               ))}
             </div>
@@ -130,10 +142,15 @@ export default function SharedStatusesPanel({
                 title={getEstadoEffect(id, language) || undefined}
               >
                 <span className="max-w-52 truncate">{getEstadoName(id, language)}</span>
+                {selectedCounts.get(id) > 1 && (
+                  <span className="font-bold tabular-nums text-sky-200">
+                    ×{selectedCounts.get(id)}
+                  </span>
+                )}
                 <button
                   type="button"
-                  onClick={() => toggle(id)}
-                  aria-label={`${getEstadoName(id, language)}: ${t.remove || 'Quitar'}`}
+                  onClick={() => removeOne(id)}
+                  aria-label={`${getEstadoName(id, language)}: ${t.remove || 'Quitar uno'}`}
                   className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-slate-700 text-[0.6rem] leading-none text-white hover:bg-red-700"
                 >
                   ✕

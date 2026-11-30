@@ -58,7 +58,9 @@ function normalizeConsecuencias(value) {
 
 function normalizeEstadosCompartidos(value) {
   if (!Array.isArray(value)) return [];
-  return [...new Set(value.map((id) => String(id ?? '')).filter((id) => SHARED_ESTADO_IDS.has(id)))];
+  return value
+    .map((id) => String(id ?? ''))
+    .filter((id) => SHARED_ESTADO_IDS.has(id));
 }
 
 export function createCampRecord() {
@@ -157,12 +159,13 @@ export function withEstadoCompartido(record, estadoId, enabled = true) {
   const next = normalizeCampRecord(record);
   if (!SHARED_ESTADO_IDS.has(estadoId)) return next;
   if (enabled === false) {
-    next.estadosCompartidos = next.estadosCompartidos.filter((id) => id !== estadoId);
+    const index = next.estadosCompartidos.lastIndexOf(estadoId);
+    if (index >= 0) {
+      next.estadosCompartidos = next.estadosCompartidos.filter((_, itemIndex) => itemIndex !== index);
+    }
     return next;
   }
-  if (!next.estadosCompartidos.includes(estadoId)) {
-    next.estadosCompartidos = [...next.estadosCompartidos, estadoId];
-  }
+  next.estadosCompartidos = [...next.estadosCompartidos, estadoId];
   return next;
 }
 

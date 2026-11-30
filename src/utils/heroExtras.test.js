@@ -205,7 +205,7 @@ describe('auras', () => {
 });
 
 describe('estados de héroe', () => {
-  it('guarda todos los estados, sin duplicados y conserva los manuales', () => {
+  it('guarda todos los estados, agrupa repeticiones y conserva los manuales', () => {
     patchHeroExtras('vorn', { estados: [] });
     const manual = { id: 'manual_1', manual: true, name: { es: 'Herido', en: 'Wounded' } };
 
@@ -218,6 +218,7 @@ describe('estados de héroe', () => {
     ]);
 
     expect(saved.estados.map(getHeroExtraId)).toEqual(['invencible', 'orgullo', 'manual_1']);
+    expect(saved.estados.map((item) => item.count)).toEqual([2, 2, 1]);
     expect(saved.estados[2].manual).toBe(true);
     expect(saved.estados[2].name.es).toBe('Herido');
   });

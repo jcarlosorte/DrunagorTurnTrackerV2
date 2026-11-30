@@ -43,6 +43,7 @@ function StatusCard({
   const estado = getEstado(id);
   const name = entryName(entry, language);
   const effect = entryEffect(entry, language);
+  const count = Math.max(1, Number(entry.count) || 1);
   const groupLabel = estado ? t[GROUP_LABEL_KEYS[estado.group]] || '' : '';
 
   return (
@@ -54,6 +55,11 @@ function StatusCard({
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-1">
             <span className="font-semibold text-sky-100">{name}</span>
+            {count > 1 && (
+              <span className="rounded bg-sky-700/70 px-1 text-[0.55rem] font-bold tabular-nums text-sky-50">
+                ×{count}
+              </span>
+            )}
             {groupLabel && (
               <span className="rounded bg-sky-900/60 px-1 text-[0.55rem] uppercase tracking-wide text-sky-200">
                 {groupLabel}
@@ -89,7 +95,7 @@ function StatusCard({
 /**
  * Estados del héroe.
  *
- * - Sin límite y sin duplicados.
+ * - Sin límite y permitiendo repetir el mismo estado.
  * - El líder puede elegir cualquiera; el resto solo los individuales.
  * - Los estados de grupo del líder se muestran en la ficha de todos.
  * - Los estados sin capacidad se muestran solo con su nombre.
@@ -117,11 +123,13 @@ export default function HeroStatusSection({
     const estado = getEstado(getHeroExtraId(entry));
     return !estado?.expansionId || expansionIds.includes(estado.expansionId);
   });
-  const ownIds = new Set(ownEntries.map((entry) => getHeroExtraId(entry)));
+  const counts = new Map();
+  ownEntries.forEach((entry) => {
+    const id = getHeroExtraId(entry);
+    counts.set(id, (counts.get(id) || 0) + (Number(entry.count) || 1));
+  });
   const leader = isLeaderRole(role);
-  const available = campaignStatuses.filter((estado) => (
-    canHeroChooseEstado(estado, role) && !ownIds.has(estado.id)
-  ));
+  const available = campaignStatuses.filter((estado) => canHeroChooseEstado(estado, role));
   const expansionGroups = [...new Set(available
     .filter((estado) => estado.expansionId)
     .map((estado) => estado.expansionId))];
@@ -148,12 +156,30 @@ export default function HeroStatusSection({
   if (campaignStatuses.length === 0) return null;
 
   const add = (id) => {
-    onChange([...allEntries, id]);
+    const existing = allEntries.find((item) => getHeroExtraId(item) === id);
+    if (existing) {
+      onChange(allEntries.map((item) => (
+        getHeroExtraId(item) === id
+          ? { ...item, id, count: (Number(item.count) || 1) + 1 }
+          : item
+      )));
+    } else {
+      onChange([...allEntries, { id, count: 1 }]);
+    }
     setPickerOpen(false);
   };
 
   const remove = (entry) => {
     const id = getHeroExtraId(entry);
+    const count = Number(entry.count) || 1;
+    if (count > 1) {
+      onChange(allEntries.map((item) => (
+        getHeroExtraId(item) === id
+          ? { ...item, id, count: count - 1 }
+          : item
+      )));
+      return;
+    }
     onChange(allEntries.filter((item) => getHeroExtraId(item) !== id));
   };
 
@@ -232,6 +258,11 @@ export default function HeroStatusSection({
                   >
                     <span className="flex flex-wrap items-center gap-1">
                       <span className="font-semibold">{getEstadoName(estado.id, language)}</span>
+                      {counts.get(estado.id) > 0 && (
+                        <span className="rounded bg-sky-900/80 px-1 text-[0.55rem] font-bold tabular-nums text-sky-200">
+                          ×{counts.get(estado.id)}
+                        </span>
+                      )}
                       <span className="rounded bg-slate-800 px-1 text-[0.55rem] text-sky-300">
                         {t[labelKey] || ''}
                       </span>
@@ -262,6 +293,11 @@ export default function HeroStatusSection({
                     className="block w-full rounded px-1.5 py-1 text-left text-[0.7rem] text-slate-200 hover:bg-slate-800"
                   >
                     <span className="font-semibold">{getEstadoName(estado.id, language)}</span>
+                    {counts.get(estado.id) > 0 && (
+                      <span className="ml-1 rounded bg-sky-900/80 px-1 text-[0.55rem] font-bold tabular-nums text-sky-200">
+                        ×{counts.get(estado.id)}
+                      </span>
+                    )}
                     {getEstadoEffect(estado.id, language) && (
                       <span className="block truncate text-[0.65rem] text-slate-400">
                         {getEstadoEffect(estado.id, language)}

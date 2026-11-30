@@ -14,6 +14,12 @@ const awakeningAura = (aura) => ({
   expansionId: 'apocalypse_awakenings',
 });
 
+const apocalypseAura = (aura) => ({
+  ...aura,
+  campaign: 'apocalypse',
+  expansionId: 'apocalypse_adventures',
+});
+
 export const AURAS = [
   {
     id: 'bendicion_de_gratitud',
@@ -726,6 +732,175 @@ export const AURAS = [
     effect: {
       es: 'Mientras esté anotada, cada vez que pierdas 1 o más de Salud, ganas CONCENTRACIÓN 1 (sufrir daño te hace perder vida).',
       en: 'As long as you have it, whenever you lose 1 or more Health, you gain FOCUS 1 (suffering damage causes loss of life).',
+    },
+  }),
+  apocalypseAura({
+    id: 'justiciar',
+    name: { es: 'Justiciar', en: 'Justiciar' },
+    group: 'leader-party',
+    eligibility: 'leader',
+    visibility: 'party',
+    scope: 'party',
+    capability: { es: 'Recobrar: PURIFICACIÓN 1 o CONCENTRACIÓN 1', en: 'Recall: CLEANSE 1 or FOCUS 1' },
+    effect: {
+      es: 'Mientras esté anotada, cada vez que un héroe realice una acción de Recobrar, tras resolverla, ese héroe gana PURIFICACIÓN 1 o CONCENTRACIÓN 1.',
+      en: 'As long as they have it, whenever a Hero takes a Recall Action, after resolving it, that Hero receives CLEANSE 1 or FOCUS 1.',
+    },
+  }),
+  apocalypseAura({
+    id: 'agente_de_la_paz',
+    name: { es: 'Agente de la Paz', en: 'Peace Broker' },
+    group: 'leader-party',
+    eligibility: 'leader',
+    visibility: 'party',
+    scope: 'party',
+    capability: { es: 'Recobrar: ESCUDO 4', en: 'Recall: SHIELD 4' },
+    effect: {
+      es: 'Mientras esté anotada, cada vez que un héroe realice una acción de Recobrar, tras resolverla, ese héroe gana ESCUDO 4.',
+      en: 'As long as they have it, whenever a Hero takes a Recall Action, after resolving it, that Hero gains SHIELD 4.',
+    },
+  }),
+  apocalypseAura({
+    id: 'steadfast',
+    name: { es: 'Steadfast', en: 'Steadfast' },
+    group: 'leader-party',
+    eligibility: 'leader',
+    visibility: 'party',
+    scope: 'party',
+    capability: { es: 'Recobrar: CONCENTRACIÓN 2', en: 'Recall: FOCUS 2' },
+    effect: {
+      es: 'Mientras esté anotada, cada vez que un héroe realice una acción de Recobrar, tras resolverla, ese héroe gana CONCENTRACIÓN 2.',
+      en: 'As long as they have it, whenever a Hero takes a Recall Action, that Hero gains FOCUS 2.',
+    },
+  }),
+  apocalypseAura({
+    id: 'discreto',
+    name: { es: 'Discreto', en: 'Inobtrusive' },
+    group: 'hero-private',
+    eligibility: 'any',
+    visibility: 'owner',
+    scope: 'self',
+    capability: { es: 'Los monstruos no te atacan si no les has atacado', en: 'Monsters cannot attack you unless provoked' },
+    effect: {
+      es: 'Mientras esté anotada, un Monstruo no te puede atacar, excepto si tú u otro PNJ de tu grupo (incluidas tus Mascotas) ya le han atacado o le han causado algún efecto de algún tipo.',
+      en: 'As long as you have it, a Monster cannot attack you unless you or an NPC from your party (your Pets included) have already attacked them or affected them with an effect of any sort.',
+    },
+  }),
+  apocalypseAura({
+    id: 'serio',
+    name: { es: 'Serio', en: 'Stern' },
+    group: 'hero-private',
+    eligibility: 'any',
+    visibility: 'owner',
+    scope: 'self',
+    capability: { es: 'Atacado: ESCUDO 1 antes del daño', en: 'Attacked: SHIELD 1 before damage' },
+    effect: {
+      es: 'Mientras esté anotada, cada vez que te Ataque un Monstruo: antes de sufrir daño, gana ESCUDO 1.',
+      en: 'As long as you have it, whenever a Monster attacks you: before taking any damage, you gain SHIELD 1.',
+    },
+  }),
+  apocalypseAura({
+    id: 'servicial',
+    name: { es: 'Servicial', en: 'Helpful' },
+    group: 'hero-private',
+    eligibility: 'any',
+    visibility: 'owner',
+    scope: 'self',
+    capability: { es: 'Matar: INSPIRAR', en: 'Kill: INSPIRE' },
+    effect: {
+      es: 'Mientras esté anotada, cada vez que derrotes a un Monstruo (tienes que ser el que aseste el último golpe): PERSONAL, INSPIRAR.',
+      en: 'As long as you have it, whenever you defeat a Monster (you must be the one delivering the final blow): SELF, INSPIRE.',
+    },
+  }),
+  apocalypseAura({
+    id: 'herida_grave',
+    name: { es: 'Herida Grave', en: 'Grievous Wound' },
+    group: 'hero-private',
+    eligibility: 'any',
+    visibility: 'owner',
+    scope: 'self',
+    capability: { es: 'Recobrar: HEMORRAGIA 4 (ignora inmunidad)', en: 'Recall: BLEED 4 (ignores immunity)' },
+    effect: {
+      es: 'Mientras esté anotada, cada vez que realices una acción de Recobrar: sufre HEMORRAGIA 4. Esta HEMORRAGIA ignora cualquier tipo de inmunidad. Si ya tienes esta Aura, obtén 1 cubo de Trauma en su lugar (esto retira ambas Auras).',
+      en: 'As long as you have it, whenever you take a Recall Action: You suffer BLEED 4. This BLEED overcomes any kind of immunity your Hero might have. If you already have this Aura, take a Trauma Cube instead (this will remove both of these Auras).',
+    },
+  }),
+  apocalypseAura({
+    id: 'lagrimas_secas',
+    name: { es: 'Lágrimas Secas', en: 'Dried Tears' },
+    group: 'hero-private',
+    eligibility: 'any',
+    visibility: 'owner',
+    scope: 'self',
+    capability: { es: 'Recobrar: PURIFICACIÓN 1', en: 'Recall: CLEANSE 1' },
+    effect: {
+      es: 'Mientras esté anotada, cada vez que realices una acción de Recobrar: ganas PURIFICACIÓN 1.',
+      en: 'As long as you have it, whenever you take a Recall Action: You receive CLEANSE 1.',
+    },
+  }),
+  apocalypseAura({
+    id: 'peso_de_culpa',
+    name: { es: 'Peso de Culpa', en: 'Burden of Guilt' },
+    group: 'hero-private',
+    eligibility: 'any',
+    visibility: 'owner',
+    scope: 'self',
+    capability: { es: 'Recobrar: INTIMIDAR 4 (ignora inmunidad)', en: 'Recall: INTIMIDATE 4 (ignores immunity)' },
+    effect: {
+      es: 'Mientras esté anotada, cada vez que realices una acción de Recobrar: sufre INTIMIDAR 4. Este INTIMIDAR ignora cualquier tipo de inmunidad.',
+      en: 'As long as you have it, whenever you take a Recall Action: You suffer INTIMIDATE 4. This INTIMIDATE overcomes any kind of immunity.',
+    },
+  }),
+  apocalypseAura({
+    id: 'fuerza_bruta',
+    name: { es: 'Fuerza Bruta', en: 'Brute Force' },
+    group: 'hero-private',
+    eligibility: 'any',
+    visibility: 'owner',
+    scope: 'self',
+    capability: { es: 'Acción menor: 1 CA para POTENCIAR', en: 'Minor Action: 1 AC to EMPOWER' },
+    effect: {
+      es: 'Mientras esté anotada, como una Acción Menor, puedes gastar 1 CA para: PERSONAL, POTENCIAR.',
+      en: 'As long as you have it, as a Minor Action, you may Expend 1 AC to: SELF, EMPOWER.',
+    },
+  }),
+  apocalypseAura({
+    id: 'como_el_agua',
+    name: { es: 'Como el Agua', en: 'Like Water' },
+    group: 'hero-private',
+    eligibility: 'any',
+    visibility: 'owner',
+    scope: 'self',
+    capability: { es: 'Acción menor: 1 CA para ESCUDO 4', en: 'Minor Action: 1 AC for SHIELD 4' },
+    effect: {
+      es: 'Mientras esté anotada, como una Acción Menor, puedes gastar 1 CA para: PERSONAL, ESCUDO 4.',
+      en: 'As long as you have it, as a Minor Action, you may Expend 1 AC to: SELF, SHIELD 4.',
+    },
+  }),
+  apocalypseAura({
+    id: 'poder_abrumador',
+    name: { es: 'Poder Abrumador', en: 'Overwhelming Power' },
+    group: 'hero-private',
+    eligibility: 'any',
+    visibility: 'owner',
+    scope: 'self',
+    capability: { es: 'Acción menor: 1 CA para 4 DAÑO a Alcance 1', en: 'Minor Action: 1 AC for 4 DMG at Range 1' },
+    effect: {
+      es: 'Mientras esté anotada, como una Acción Menor, puedes gastar 1 CA para: Alcance 1, 4 (Ataque con Hechizo) DAÑO.',
+      en: 'As long as you have it, as a Minor Action you may Expend 1 AC to: Range 1, 4 (Spell Attack) DMG.',
+    },
+  }),
+  apocalypseAura({
+    id: 'ultimo_en_pie',
+    name: { es: 'Último en Pie', en: 'Last Stand' },
+    group: 'hero-private',
+    eligibility: 'any',
+    visibility: 'owner',
+    scope: 'self',
+    capability: { es: 'A 0 de Vida: reto de Fuerza 11', en: 'At 0 Health: Strength Challenge 11' },
+    effect: {
+      es: 'Mientras esté anotada, cada vez que tu Salud se fuese a reducir a 0, realiza un reto de Habilidad de Fuerza (amarillo), dificultad 11. Cada cubo de Cuerpo a Cuerpo que tengas te otorga +2 adicional a tu tirada. Además, cada Estado «Esfuerzo» que tengas anotado en tu Diario de Campaña te penaliza con -5 a tu tirada. Si tienes éxito, reduce tu Salud a 1 y anota un Estado «Esfuerzo» en tu Diario de Campaña en su lugar. Si fracasas, quedas Derribado de la forma habitual (lo que hará que este Aura se borre de tu diario de Campaña).',
+      en: 'As long as you have it (Auras are removed when you receive a Trauma Cube or another Aura), whenever you would drop to 0 Health, make a Strength (yellow) Skill Challenge of Difficulty 11. Each Melee cube you have grants a +2 bonus to your roll. Also, each “Effort” Status you have noted on your Campaign Log carries a -5 penalty to your roll. If you succeed, you drop to 1 Health and write down one “Effort” Status on your Campaign Log instead. If you fail, you are Knocked Out as usual (which will cause this Aura to be removed from your Campaign Log).',
     },
   }),
 ];

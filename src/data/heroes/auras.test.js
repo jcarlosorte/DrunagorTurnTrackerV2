@@ -13,9 +13,9 @@ import {
 const ids = AURAS.map((aura) => aura.id);
 
 describe('auras base y de expansión', () => {
-  it('contiene las 20 auras base, Un Mundo Sombrío y las 32 de Despertar', () => {
-    expect(AURAS).toHaveLength(53);
-    expect(new Set(ids).size).toBe(53);
+  it('contiene las 20 auras base, Mundo Sombrío, las 32 de Despertar y las 13 de Apocalipsis', () => {
+    expect(AURAS).toHaveLength(66);
+    expect(new Set(ids).size).toBe(66);
     expect(ids).toEqual(expect.arrayContaining([
       'bendicion_de_gratitud',
       'desprecio',
@@ -61,6 +61,9 @@ describe('auras base y de expansión', () => {
       campaign: 'core',
     });
     expect(AURAS.filter((aura) => aura.campaign === 'awakenings')).toHaveLength(32);
+    expect(AURAS.filter((aura) => aura.campaign === 'apocalypse')).toHaveLength(13);
+    expect(AURAS.filter((aura) => aura.campaign === 'apocalypse' && aura.group === 'leader-party')).toHaveLength(3);
+    expect(AURAS.filter((aura) => aura.campaign === 'apocalypse' && aura.group === 'hero-private')).toHaveLength(10);
     expect(AURAS.find((aura) => aura.id === 'hechizo_antiguo')).toMatchObject({
       group: 'hero-party',
       eligibility: 'any',
@@ -102,6 +105,23 @@ describe('auras base y de expansión', () => {
     expect(getAuraEffect('hechizo_antiguo', 'en')).toContain('SHIELD 1');
   });
 
+  it('incluye las 13 auras de Apocalipsis con sus grupos', () => {
+    const apocalypse = AURAS.filter((aura) => aura.campaign === 'apocalypse');
+    expect(apocalypse).toHaveLength(13);
+    expect(apocalypse.filter((aura) => aura.group === 'leader-party')).toHaveLength(3);
+    expect(apocalypse.filter((aura) => aura.group === 'hero-private')).toHaveLength(10);
+    expect(getAura('justiciar')).toMatchObject({
+      eligibility: 'leader',
+      visibility: 'party',
+      scope: 'party',
+      expansionId: 'apocalypse_adventures',
+    });
+    expect(canHeroChooseAura(getAura('justiciar'), 'defensor')).toBe(false);
+    expect(canHeroChooseAura(getAura('justiciar'), 'lider')).toBe(true);
+    expect(canHeroChooseAura(getAura('discreto'), 'defensor')).toBe(true);
+    expect(getAuraEffect('justiciar', 'en')).toContain('CLEANSE 1');
+  });
+
   it('expone las auras de la campaña y solo las de las expansiones activas', () => {
     expect(getAurasForCampaign('core')).toHaveLength(20);
     expect(getAurasForCampaign()).toHaveLength(20);
@@ -110,6 +130,7 @@ describe('auras base y de expansión', () => {
     expect(getAurasForCampaign('awakenings')).toHaveLength(0);
     expect(getAurasForCampaign('awakenings', ['apocalypse_awakenings'])).toHaveLength(32);
     expect(getAurasForCampaign('apocalypse')).toHaveLength(0);
+    expect(getAurasForCampaign('apocalypse', ['apocalypse_adventures'])).toHaveLength(13);
   });
 
   it('solo permite elegir las auras de líder a los roles de líder', () => {
