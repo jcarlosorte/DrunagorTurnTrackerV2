@@ -992,11 +992,22 @@ export default function ModalHeroCard({ heroId, role, onClose, onChanged, onOpen
     <ConfirmDialog
       open={confirmReset}
       title={t.resetHero || 'Reiniciar héroe'}
-      description={t.resetHeroConfirm || 'Se quitarán los estados, los estados alterados y el trauma/maldición, y se recobrarán los cubos de acción.'}
+      description={t.resetHeroConfirm || 'Se quitarán las auras, los estados, las consecuencias compartidas, los estados alterados y el trauma/maldición, y se recobrarán los cubos de acción.'}
       confirmLabel={t.resetHero || 'Reiniciar'}
       cancelLabel={translations.trackerSelect?.cancel || 'Cancelar'}
       onCancel={() => setConfirmReset(false)}
       onConfirm={() => {
+        setTrackerData((prev) => {
+          const record = normalizeCampRecord(prev.campRecord);
+          return {
+            ...prev,
+            campRecord: {
+              ...record,
+              consecuencias: [],
+              estadosCompartidos: [],
+            },
+          };
+        });
         apply(resetHero(heroId));
         setConfirmReset(false);
       }}

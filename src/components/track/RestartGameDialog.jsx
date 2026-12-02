@@ -15,6 +15,7 @@ export default function RestartGameDialog({ open, onClose, onConfirm }) {
   const [heroes, setHeroes] = useState(false);
   const [enemies, setEnemies] = useState(true);
   const [events, setEvents] = useState(false);
+  const [effects, setEffects] = useState(true);
 
   useEffect(() => {
     if (open) {
@@ -22,6 +23,7 @@ export default function RestartGameDialog({ open, onClose, onConfirm }) {
       setHeroes(false);
       setEnemies(true);
       setEvents(false);
+      setEffects(true);
     }
   }, [open]);
 
@@ -33,7 +35,7 @@ export default function RestartGameDialog({ open, onClose, onConfirm }) {
       confirmLabel={t.restartAction || 'Reiniciar partida'}
       cancelLabel={translations.trackerSelect?.cancel || 'Cancelar'}
       onCancel={onClose}
-      onConfirm={() => onConfirm({ runas, heroes, enemies, events })}
+      onConfirm={() => onConfirm({ runas, heroes, enemies, events, effects })}
     >
       <div className="space-y-2">
         <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-slate-700 bg-slate-800/60 p-2 text-sm">
@@ -92,6 +94,21 @@ export default function RestartGameDialog({ open, onClose, onConfirm }) {
             <span className="block font-semibold text-slate-100">{t.restartEventsGroup || 'Eventos, mazos especiales y aldeanos'}</span>
             <span className="block text-xs text-slate-400">
               {t.restartEventsGroupHint || 'Sorpresas, mazos de escenario, cañones, Visión Clara y aldeanos en apuros.'}
+            </span>
+          </span>
+        </label>
+
+        <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-teal-800/70 bg-teal-950/30 p-2 text-sm">
+          <input
+            type="checkbox"
+            checked={effects}
+            onChange={(event) => setEffects(event.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-teal-400"
+          />
+          <span>
+            <span className="block font-semibold text-teal-100">{t.restartEffectsGroup || 'Auras, consecuencias y estados'}</span>
+            <span className="block text-xs text-teal-200/70">
+              {t.restartEffectsGroupHint || 'Elimina todos los efectos de héroe y los compartidos del grupo.'}
             </span>
           </span>
         </label>

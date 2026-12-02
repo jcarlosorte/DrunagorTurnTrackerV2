@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { AiOutlineMenu } from 'react-icons/ai';
 import { useNavigate } from 'react-router-dom';
 import { useSavesUi } from '@/context/SavesUiContext';
-import { GiArchiveRegister, GiSwordClash, GiCrownedSkull, GiDaemonSkull, GiBullyMinion, GiRuneStone, GiMinions, GiBrickWall, GiCardPlay, GiVillage, GiUprising, GiStoneTower, GiSwapBag, GiTrashCan, GiLeechingWorm, GiReaperScythe, GiGearHammer, GiMusicalNotes, GiPawPrint, GiCampfire, GiWoodenSign, GiBookCover } from 'react-icons/gi';
+import { GiArchiveRegister, GiSwordClash, GiCrownedSkull, GiDaemonSkull, GiBullyMinion, GiRuneStone, GiMinions, GiBrickWall, GiCardPlay, GiVillage, GiUprising, GiStoneTower, GiSwapBag, GiTrashCan, GiLeechingWorm, GiReaperScythe, GiGearHammer, GiMusicalNotes, GiPawPrint, GiCampfire, GiWoodenSign, GiBookCover, GiAura } from 'react-icons/gi';
 import { MdAddCircleOutline, MdMenu } from 'react-icons/md';
 import { RUNAS, RUNAS_F, ASALTO } from '@/data/runas';
 import { RUNAS_DESPERTAR } from '@/data/runasDespertar';
@@ -46,6 +46,7 @@ import ConfirmDialog from '@/components/ConfirmDialog';
 import CompanionPicker from '@/components/track/CompanionPicker';
 import RiskZone from '@/components/track/RiskZone';
 import CompendiumPanel from '@/components/CompendiumPanel';
+import EffectsPanel from '@/components/EffectsPanel';
 
 
 const RuneStackIcon = ({ size = 20 }) => (
@@ -181,6 +182,7 @@ const TopMenu = ({
   const savesT = translations?.saves || {};
   const t = translations?.trackerInit || {};
   const compendiumLabel = translations?.compendium?.title || 'Compendio';
+  const effectsLabel = t.effectsMenu || 'Efectos';
   const { resetPlacedEnemies, activaHuesped, desactivaHuesped, huespedActivo, activaAcecho, desactivaAcecho, acechoActivo, activaInvadidos, desactivaInvadidos, invadidosActivo, oscuridadActivo, activaOscuridad, desactivaOscuridad, asaltoActivo, activaAsalto, desactivaAsalto } = useInitEnemies();
   const [enemySelect, setEnemySelect] = useState('');
   const [randomExpansionIds, setRandomExpansionIds] = useState([]);
@@ -210,6 +212,7 @@ const TopMenu = ({
   const menuRefScenario = useRef(null);
   const menuRefNodes = useRef(null);
   const compendiumButtonRef = useRef(null);
+  const effectsButtonRef = useRef(null);
   const { selectedExpansions, mainBox, previewOtherBoxes, togglePreview, canPreviewOtherBoxes } = useExpansions();
 
   const sceneGroups = useMemo(() => {
@@ -588,6 +591,7 @@ const TopMenu = ({
               ...(['awakenings', 'core'].includes(mainBox) ? [
                 { id: 'scenes', icon: GiStoneTower, label: t.scenesMenu || 'Escenas', tone: 'amber' },
               ] : []),
+              { id: 'effects', icon: GiAura, label: effectsLabel, tone: 'teal' },
               { id: 'compendium', icon: GiBookCover, label: compendiumLabel, tone: 'violet' },
             ].map(({ id, icon: Icon, label, tone }) => {
               const isActive = activeMenu === id;
@@ -599,11 +603,13 @@ const TopMenu = ({
                     ? 'border-cyan-400/80 bg-cyan-700 text-white shadow-inner shadow-cyan-950/40'
                     : tone === 'violet'
                       ? 'border-violet-400/80 bg-violet-700 text-white shadow-inner shadow-violet-950/40'
-                      : 'border-amber-400/80 bg-amber-700 text-white shadow-inner shadow-amber-950/40';
+                      : tone === 'teal'
+                        ? 'border-teal-400/80 bg-teal-700 text-white shadow-inner shadow-teal-950/40'
+                        : 'border-amber-400/80 bg-amber-700 text-white shadow-inner shadow-amber-950/40';
               return (
                 <button
                   key={id}
-                  ref={id === 'compendium' ? compendiumButtonRef : undefined}
+                  ref={id === 'compendium' ? compendiumButtonRef : (id === 'effects' ? effectsButtonRef : undefined)}
                   type="button"
                   onClick={() => toggleMenu(id)}
                   aria-expanded={isActive}
@@ -2328,6 +2334,12 @@ const TopMenu = ({
       </AnimatePresence>
 
       <AnimatePresence>
+        {activeMenu === 'effects' && (
+          <EffectsPanel onClose={() => {
+            setActiveMenu(null);
+            window.requestAnimationFrame(() => effectsButtonRef.current?.focus());
+          }} />
+        )}
         {activeMenu === 'compendium' && (
           <CompendiumPanel onClose={() => {
             setActiveMenu(null);

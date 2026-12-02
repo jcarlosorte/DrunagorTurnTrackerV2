@@ -26,7 +26,8 @@ describe('resetHero', () => {
     const before = getHeroExtras('sun');
     patchHeroExtras('sun', {
       vida: 4,
-      estados: [{ id: 'AURA_X', count: 1 }],
+      auras: ['corazon_bravo'],
+      estados: [{ id: 'fuente_bendita', count: 2 }],
       estadosAlterados: [
         { id: 'CONCENTRACION', count: 3 },
         { id: 'KI', count: 2 },
@@ -39,11 +40,24 @@ describe('resetHero', () => {
     const after = resetHero('sun');
 
     expect(after.vida).toBe(10);
+    expect(after.auras).toEqual([]);
     expect(after.estados).toEqual([]);
     expect(after.estadosAlterados).toEqual([]);
     expect(after.trauma).toBe(0);
     expect(after.maldicion).toBe(0);
     expect(after.cubos).toEqual(after.cubosMax);
+  });
+
+  it('puede conservar auras y estados al reiniciar sin efectos', () => {
+    patchHeroExtras('sun', {
+      auras: ['corazon_bravo'],
+      estados: [{ id: 'fuente_bendita', count: 2 }],
+    });
+
+    const after = resetHero('sun', { resetEffects: false });
+
+    expect(after.auras).toEqual(['corazon_bravo']);
+    expect(after.estados).toEqual([{ id: 'fuente_bendita', count: 2 }]);
   });
 });
 

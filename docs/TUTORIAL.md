@@ -620,7 +620,19 @@ Las escenas con letra (`01b`, `02b`, `02c`…) suelen ser continuaciones. Su com
 
 ---
 
-### 9.8 Menú de juego
+### 9.8 Menú de Efectos
+
+El botón **Efectos**, situado justo antes de **Compendio**, reúne todo lo que está activo en la partida:
+
+- **Auras** (ámbar): el aura de cada héroe, con su capacidad y efecto.
+- **Consecuencias** (rosa): las compartidas del grupo, incluida la marca **Especial** de *Héroe corrupto*.
+- **Estados** (azul): los compartidos y los de cada héroe, con sus contadores `×N`.
+
+Desde cada columna puedes añadir un efecto, desplegar sus detalles o retirarlo. Los selectores respetan la campaña, las expansiones activas y el rol del héroe. Al final, la **zona de riesgo** permite **Reiniciar efectos**, que borra todas las auras, consecuencias y estados de la partida.
+
+> **Consejo:** usa este menú para revisar el estado completo del grupo antes de una fase de campamento o de cambiar de capítulo.
+
+### 9.9 Menú de juego
 
 El botón **Menú de juego** reúne:
 
@@ -635,6 +647,8 @@ El botón **Menú de juego** reúne:
 | **Fase de Campamento** | Limpia el track, cura al grupo y guarda |
 | **Aventura Secuencial** | Prepara el siguiente capítulo conservando recursos |
 | **Reiniciar partida** | Reinicio por grupos |
+
+El menú **Efectos** no está dentro de este desplegable: es el botón teal de la barra superior, situado justo antes de **Compendio**.
 
 ---
 
@@ -848,6 +862,7 @@ El reinicio está agrupado para evitar opciones excesivas:
 | **Héroes, compañeros, mascotas y seguidores** | Vida, estados, recursos y cubos |
 | **Enemigos** | Enemigos, cartas de ataque y monstruo de escenario. Activado por defecto |
 | **Eventos, mazos especiales y aldeanos** | Sorpresas, mazos, cañones, Visión Clara y aldeanos |
+| **Auras, consecuencias y estados** | Efectos de todos los héroes y los compartidos del grupo. Activado por defecto |
 
 Siempre se reinician:
 
@@ -857,6 +872,8 @@ Siempre se reinician:
 - Puntos de generación.
 - Cañones mágicos.
 - Asedio y Jabalí Parpadeante.
+
+**Reiniciar héroe** desde su ficha también elimina sus auras, estados, estados alterados, trauma y maldición, y borra las consecuencias y los estados compartidos del grupo. Si quieres conservar los efectos al reiniciar la partida, desmarca **Auras, consecuencias y estados**.
 
 ---
 

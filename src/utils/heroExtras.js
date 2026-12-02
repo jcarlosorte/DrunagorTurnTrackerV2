@@ -492,25 +492,30 @@ export function recobrarCubos(heroId) {
 /**
  * Reinicio de ficha: vida al máximo, sin estados ni estados alterados y cubos
  * recobrados. No toca habilidades, capacidades, almacén ni equipo.
+ * `resetEffects` permite conservar auras y estados al reiniciar la partida.
  */
-export function resetHero(heroId) {
+export function resetHero(heroId, { resetEffects = true } = {}) {
   const current = getHeroExtras(heroId);
   const cubos = Object.fromEntries(
     CUBE_KEYS.map((key) => [key, current.cubosMax?.[key] ?? 0]),
   );
-  return patchHeroExtras(heroId, {
+  const patch = {
     vida: current.vidaMax,
-    estados: [],
     estadosAlterados: [],
     cubos,
     trauma: 0,
     maldicion: 0,
-  });
+  };
+  if (resetEffects) {
+    patch.auras = [];
+    patch.estados = [];
+  }
+  return patchHeroExtras(heroId, patch);
 }
 
 /** Reinicio de partida: mismo comportamiento que `resetHero`. */
-export function resetHeroForNewGame(heroId) {
-  return resetHero(heroId);
+export function resetHeroForNewGame(heroId, options) {
+  return resetHero(heroId, options);
 }
 
 /**

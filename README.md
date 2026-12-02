@@ -80,7 +80,9 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Dice Tower Exclusive**: expansión con el rol **Lanza Dados**, alternativa a Líder en
   el mismo hueco del track (no pueden convivir).
 - **Reinicio de partida por capas**: turno, historial y enemigos, con opción de
-  reiniciar runas y de restablecer héroes (vida, estados y cubos).
+  reiniciar runas, héroes (vida, cubos y estados) y **auras, consecuencias y estados**.
+  La limpieza de efectos viene marcada por defecto y también se aplica al reiniciar un
+  héroe desde su ficha, incluidos los efectos compartidos del grupo.
 - **Guardados**: autoguardado, hasta 10 partidas con nombre, exportación e
   importación JSON (partida completa, solo configuración o solo track).
 - **Bilingüe** español/inglés, con detección y selector de idioma.
@@ -89,6 +91,8 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Vista previa para enlaces** con tarjeta social 1200×630, metadatos Open Graph y
   Twitter/X, y URL absoluta de producción.
 - **Tutorial integrado** con el manual completo, capturas y diagramas en ambos idiomas.
+- **Menú Efectos**: reúne auras, consecuencias y estados activos con detalles, altas y
+  bajas, catálogos por campaña/expansión y reinicio propio en la zona de riesgo.
 - **Compendio de palabras clave** con 187 términos bilingües, búsqueda, filtros, iconos y descripciones.
 
 ## Stack
@@ -209,8 +213,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      302 tests
-e2e       198 tests
+unit      303 tests
+e2e       203 tests
 build     OK
 ```
 

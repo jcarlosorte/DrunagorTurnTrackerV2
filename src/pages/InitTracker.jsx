@@ -5626,7 +5626,7 @@ const InitTracker = () => {
     }
   };
 
-  const handleRestartGame = ({ runas = false, heroes = false, enemies = true, events = false } = {}) => {
+  const handleRestartGame = ({ runas = false, heroes = false, enemies = true, events = false, effects = true } = {}) => {
     setTrackerData((prev) => ({
       ...prev,
       followers: (prev.followers || []).filter((follower) => !isCohortFollower(follower.id)),
@@ -5655,7 +5655,9 @@ const InitTracker = () => {
     }
 
     if (heroes) {
-      (trackerData.heroes || []).forEach((heroId) => resetHeroForNewGame(heroId));
+      (trackerData.heroes || []).forEach((heroId) => (
+        resetHeroForNewGame(heroId, { resetEffects: effects })
+      ));
       setTrackerData((prev) => ({
         ...prev,
         companions: (prev.companions || []).map((companion) => ({
@@ -5670,6 +5672,21 @@ const InitTracker = () => {
           estados: [],
           estadosAlterados: [],
         })),
+      }));
+      refreshHeroExtras();
+    }
+
+    if (effects) {
+      (trackerData.heroes || []).forEach((heroId) => (
+        updateHeroExtras(heroId, { auras: [], estados: [] })
+      ));
+      setTrackerData((prev) => ({
+        ...prev,
+        campRecord: {
+          ...normalizeCampRecord(prev.campRecord),
+          consecuencias: [],
+          estadosCompartidos: [],
+        },
       }));
       refreshHeroExtras();
     }

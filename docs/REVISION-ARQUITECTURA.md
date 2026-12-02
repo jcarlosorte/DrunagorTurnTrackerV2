@@ -6602,6 +6602,22 @@ Unit       302 tests
 E2E        198/198
 ```
 
+### 390.ª tanda — Reinicio de efectos y menú Efectos
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Reinicio de partida** | Nueva opción **Auras, consecuencias y estados**, marcada por defecto; limpia efectos de héroe y compartidos del grupo | `RestartGameDialog`, `InitTracker` |
+| **Reinicio de héroe** | Limpia auras, estados, estados alterados, trauma y maldición, y también consecuencias/estados compartidos del grupo | `ModalHeroCard`, `heroExtras.js` |
+| **Menú Efectos** | Nuevo menú antes de Compendio: tres columnas con activos, detalles, altas/bajas, catálogos y reinicio propio | `EffectsPanel.jsx`, `TopMenu.jsx`, `es.json`, `en.json` |
+| **Pruebas** | Reinicio con y sin efectos, reinicio de héroe, alta/baja/reinicio del menú y estados compartidos | `efectos-menu.spec.js`, `heroExtras.test.js` |
+
+**Medición**
+
+```text
+Unit       303 tests
+E2E        203/203
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).

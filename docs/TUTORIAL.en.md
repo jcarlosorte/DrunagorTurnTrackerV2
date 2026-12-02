@@ -616,7 +616,19 @@ Scenes with letters (`01b`, `02b`, `02c`...) are usually continuations. Their be
 
 ---
 
-### 9.8 Game menu
+### 9.8 Effects menu
+
+The **Effects** button, right before **Compendium**, gathers everything currently active in the game:
+
+- **Auras** (amber): each hero's aura, its capability and full effect.
+- **Outcomes** (rose): the party's shared outcomes, including the **Special** badge on *Corrupted Hero*.
+- **Statuses** (sky): shared and per-hero statuses, with their `×N` counters.
+
+From each column you can add an effect, expand its details or remove it. The selectors respect the campaign, active expansions and hero role. At the bottom, the **risk zone** offers **Reset effects**, which clears every aura, outcome and status in the game.
+
+> **Tip:** use this menu to review the whole party's effects before a Camp Phase or a chapter change.
+
+### 9.9 Game menu
 
 The **Game menu** brings together:
 
@@ -631,6 +643,8 @@ The **Game menu** brings together:
 | **Camp Phase** | Clear the board, heal the group and save |
 | **Sequential Adventure** | Prepare the next chapter while keeping resources |
 | **Restart game** | Grouped restart options |
+
+The **Effects** menu is not inside this dropdown: it is the teal button in the top bar, right before **Compendium**.
 
 ---
 
@@ -844,6 +858,7 @@ Restart options are grouped to avoid too many choices:
 | **Heroes, companions, pets and followers** | Health, conditions, resources and cubes |
 | **Enemies** | Enemies, attack cards and scenario monster. Enabled by default |
 | **Events, special decks and villagers** | Surprises, decks, cannons, Clear Vision and villagers |
+| **Auras, outcomes and statuses** | Every hero's effects and the party's shared ones. Enabled by default |
 
 Always reset:
 
@@ -853,6 +868,8 @@ Always reset:
 - Generation points.
 - Magic cannons.
 - Siege and Flickering Boar.
+
+**Reset hero** from the expanded sheet also clears the hero's auras, statuses, altered states, trauma and curses, and removes the party's shared outcomes and statuses. To keep effects while restarting the game, uncheck **Auras, outcomes and statuses**.
 
 ---
 
