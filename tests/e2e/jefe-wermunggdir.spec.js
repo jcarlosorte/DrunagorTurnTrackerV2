@@ -12,7 +12,7 @@ test('Aral’hezec gana vida con los cubos de trauma y maldición', async ({ pag
   const dialog = page.getByRole('dialog', { name: 'Seleccionar enemigo manualmente' });
   await expect(dialog).toBeVisible();
   await dialog.getByRole('searchbox').fill('Aral');
-  await dialog.getByRole('button', { name: 'Añadir · Jefe' }).first().click();
+  await dialog.getByRole('button', { name: 'Añadir' }).first().click();
 
   for (const [label, value] of [['Cubos de trauma', '2'], ['Cubos de maldición', '3']]) {
     const prompt = page.getByRole('dialog').filter({ hasText: label });
@@ -39,7 +39,7 @@ test('Wermunggdir gana vida con los cubos de trauma y maldición', async ({ page
   const dialog = page.getByRole('dialog', { name: 'Seleccionar enemigo manualmente' });
   await expect(dialog).toBeVisible();
   await dialog.getByRole('searchbox').fill('Wermunggdir');
-  await dialog.getByRole('button', { name: 'Añadir · Jefe' }).first().click();
+  await dialog.getByRole('button', { name: 'Añadir' }).first().click();
 
   for (const [label, value] of [['Cubos de trauma', '2'], ['Cubos de maldición', '3']]) {
     const prompt = page.getByRole('dialog').filter({ hasText: label });

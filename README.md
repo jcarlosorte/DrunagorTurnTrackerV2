@@ -20,7 +20,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Enemigos**: alta aleatoria por color respetando las expansiones y versiones
   incluidas (los monstruos de escenario quedan fuera del listado y del sorteo),
   comandantes aleatorios con vida calculada por PC, alta manual con buscador y
-  filtros de color y categoría, bolsa de colores, jefes con inmunidades y ficha
+  filtro de campaña (sin color/categoría), bolsa de colores, jefes con inmunidades y ficha
   ampliada con **Estadísticas** y **Estados** en el panel lateral.
 - **Runas**: cartas de runa (oscuridad, asalto, rey redivivo, huésped, invadidos),
   estado de la bolsa, manifestar, fichas, Oscuridad Inquieta (+1 a +6 por color) y zona
@@ -219,7 +219,7 @@ Suite esperada antes de cada entrega:
 ```text
 lint      0 errores / 0 avisos
 unit      305 tests
-e2e       210 tests
+e2e       211 tests
 build     OK
 ```
 

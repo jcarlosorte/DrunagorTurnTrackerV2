@@ -47,48 +47,39 @@ test.describe('Selector manual de enemigos', () => {
     expect(centered).toBeLessThan(2);
   });
 
-  test('el botón genérico abre el selector sin preselección', async ({ page }) => {
+  test('el botón genérico abre el selector con solo búsqueda y campaña', async ({ page }) => {
     await page.getByRole('button', { name: 'Enemigos', exact: true }).first().click();
     await page.getByRole('button', { name: 'Añadir enemigo manual' }).click();
 
     const dialog = page.getByRole('dialog', { name: 'Seleccionar enemigo manualmente' });
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole('group', { name: 'Color' }).getByRole('button', { name: 'Todos', exact: true }))
-      .toHaveAttribute('aria-pressed', 'true');
-    await expect(dialog.getByRole('group', { name: 'Categoría' }).getByRole('button', { name: 'Todas', exact: true }))
+    await expect(dialog.getByRole('group', { name: 'Color' })).toHaveCount(0);
+    await expect(dialog.getByRole('group', { name: 'Categoría' })).toHaveCount(0);
+    await expect(dialog.getByRole('group', { name: 'Campaña' }).getByRole('button', { name: 'Todas', exact: true }))
       .toHaveAttribute('aria-pressed', 'true');
   });
 
-  test('abre filtrado por el color elegido y permite ampliar a todos', async ({ page }) => {
+  test('abre el selector sin filtrar por el botón de acceso', async ({ page }) => {
     const dialog = await openManualSelector(page, 'Jefe');
-    const colors = dialog.getByRole('group', { name: 'Color' });
 
-    await expect(colors.getByRole('button', { name: 'Jefe' })).toHaveAttribute('aria-pressed', 'true');
     await expect(dialog.getByText('El Rey Redivivo: Primer Encuentro')).toBeVisible();
-    await expect(dialog.getByText('Arquero Esqueleto')).toHaveCount(0);
-
-    await colors.getByRole('button', { name: 'Todos', exact: true }).click();
-    await expect(colors.getByRole('button', { name: 'Todos', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(dialog.getByText('Arquero Esqueleto', { exact: true })).toBeVisible();
+    await expect(dialog.getByRole('group', { name: 'Color' })).toHaveCount(0);
+    await expect(dialog.getByRole('group', { name: 'Categoría' })).toHaveCount(0);
   });
 
-  test('combina color, categoría y búsqueda con contador', async ({ page }) => {
+  test('combina búsqueda y campaña con contador', async ({ page }) => {
     const dialog = await openManualSelector(page, 'Blanco');
-    const colors = dialog.getByRole('group', { name: 'Color' });
-    const categories = dialog.getByRole('group', { name: 'Categoría' });
+    const campaigns = dialog.getByRole('group', { name: 'Campaña' });
     const counter = dialog.locator('[role="status"]');
 
-    await expect(colors.getByRole('button', { name: 'Blanco' })).toHaveAttribute('aria-pressed', 'true');
     await expect(counter).toHaveText(/^\d+ de \d+$/);
-
-    await colors.getByRole('button', { name: 'Todos', exact: true }).click();
-    await categories.getByRole('button', { name: 'Campeón' }).click();
-    await expect(categories.getByRole('button', { name: 'Campeón' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(dialog.getByText('Vampiro Oscuro').first()).toBeVisible();
-
-    await dialog.getByRole('searchbox').fill('dark');
+    await dialog.getByRole('searchbox').fill('vampiro');
     await expect(dialog.getByText('Vampiro Oscuro').first()).toBeVisible();
     await expect(dialog.getByText('Arquero Esqueleto')).toHaveCount(0);
+
+    await campaigns.getByRole('button', { name: /Juego Base|Core/ }).click();
+    await expect(dialog.getByText('Vampiro Oscuro').first()).toBeVisible();
     await expect(counter).toHaveText(/^[1-9]\d* de \d+$/);
 
     await dialog.getByRole('searchbox').fill('zzz');
@@ -96,10 +87,23 @@ test.describe('Selector manual de enemigos', () => {
     await expect(counter).toHaveText(/^0 de \d+$/);
   });
 
+  test('muestra la categoría solo en esbirros, comandantes y escenario', async ({ page }) => {
+    const dialog = await openManualSelector(page, 'Blanco');
+
+    await dialog.getByRole('searchbox').fill('encuentro final');
+    const minionCard = dialog.locator('.state-chip').filter({ hasText: 'Arquero Esqueleto Encuentro Final' }).first();
+    await expect(minionCard).toContainText('Esbirro');
+
+    await dialog.getByRole('searchbox').fill('vampiro');
+    const championCard = dialog.locator('.state-chip').filter({ hasText: 'Vampiro Oscuro' }).first();
+    await expect(championCard).toBeVisible();
+    await expect(championCard).not.toContainText('Campeón');
+  });
+
   test('añade el enemigo filtrado y cierra el modal', async ({ page }) => {
     const dialog = await openManualSelector(page, 'Blanco');
     await dialog.getByRole('searchbox').fill('skeleton');
-    await expect(dialog.getByText('Arquero Esqueleto')).toBeVisible();
+    await expect(dialog.getByText('Arquero Esqueleto', { exact: true }).first()).toBeVisible();
 
     const behaviorSelect = dialog.getByRole('combobox', { name: 'Comportamiento' }).first();
     await behaviorSelect.selectOption('estandar');
@@ -117,7 +121,7 @@ test.describe('Selector manual de enemigos', () => {
   test('añade un comportamiento aleatorio', async ({ page }) => {
     const dialog = await openManualSelector(page, 'Blanco');
     await dialog.getByRole('searchbox').fill('skeleton');
-    await expect(dialog.getByText('Arquero Esqueleto')).toBeVisible();
+    await expect(dialog.getByText('Arquero Esqueleto', { exact: true }).first()).toBeVisible();
 
     const card = dialog.locator('.state-chip').filter({ hasText: 'Arquero Esqueleto' }).first();
     await card.getByRole('button', { name: 'Aleatorio' }).first().click();

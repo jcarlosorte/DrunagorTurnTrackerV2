@@ -106,7 +106,7 @@ import { normalizeCampRecord } from '@/utils/campRecord';
 import { applyCompanionTurnEffects } from '@/utils/companionAbilities';
 import { findEnemyVariant } from '@/utils/enemyVariant';
 import { resolveEntityLabel } from '@/utils/entityLabel';
-import { collectManualFacets, filterManualEnemies } from '@/utils/manualEnemyFilter';
+import { filterManualEnemies } from '@/utils/manualEnemyFilter';
 import { getScenarioLinkedEnemyIds, getNavalExcludedEnemyIds, getRuneNavalExcludedEnemyIds, isEnemyAllowedInRandom } from '@/utils/scenarioEnemyRandom';
 import { useHeroExtras } from '@/context/HeroExtrasContext';
 import useStatusEffects from '@/hooks/useStatusEffects';
@@ -267,8 +267,6 @@ const InitTracker = () => {
   const [categorySelector, setCategorySelector] = useState({ open: false, color: null, filters: null });
   const [manualSelector, setManualSelector] = useState({ open: false, color: null });
   const [manualQuery, setManualQuery] = useState('');
-  const [manualColor, setManualColor] = useState('all');
-  const [manualCategory, setManualCategory] = useState('all');
   const [manualCampaign, setManualCampaign] = useState('all');
   const [showAllScenario, setShowAllScenario] = useState(false);
 
@@ -293,6 +291,7 @@ const InitTracker = () => {
   const [duoDarenChoice, setDuoDarenChoice] = useState(null);
   const [isCampOpen, setIsCampOpen] = useState(false);
   const specialCategories = ['comandante', 'jefe', 'overlord', 'hero', 'esbirro', 'escenario'];
+  const categoryBadgeCategories = ['esbirro', 'comandante', 'escenario'];
   const isFlickeringBoar = (enemy) => (
     enemy?.specialBehavior === 'flickering_boar' || enemy?.id === 'flickering_boar'
   );
@@ -407,14 +406,9 @@ const InitTracker = () => {
     setCategorySelector({ open: true, color, filters })
   );
   const openManualSelector = (color) => {
-    const availableColors = collectManualFacets(
-      ENEMIES.filter((enemy) => selectedExpansions.includes(enemy.expansionId)),
-    ).colors;
     setManualQuery('');
-    setManualCategory('all');
     setManualCampaign('all');
     setShowAllScenario(false);
-    setManualColor(color && availableColors.includes(color) ? color : 'all');
     setManualSelector({ open: true, color });
   };
   const openManualBoss = (id) => handleManualEnemyAdd(id, "jefe", "jefe");
@@ -607,21 +601,11 @@ const InitTracker = () => {
       ? manualPool
       : manualPool.filter((enemy) => getExpansionCampaigns(enemy.expansionId).includes(manualCampaign)))
     : [];
-  const manualColorScope = manualSelector.open && manualColor !== 'all'
-    ? manualCampaignScope.filter((enemy) => enemy.color === manualColor)
-    : manualCampaignScope;
-  const manualFacets = manualSelector.open
-    ? {
-      colors: collectManualFacets(manualCampaignScope).colors,
-      categories: collectManualFacets(manualColorScope).categories,
-    }
-    : { colors: [], categories: [] };
   const manualSorted = manualSelector.open
-    ? [...manualColorScope].sort((a, b) => enemyCampaignRank(a) - enemyCampaignRank(b))
+    ? [...manualCampaignScope].sort((a, b) => enemyCampaignRank(a) - enemyCampaignRank(b))
     : [];
   const filteredManualEnemies = manualSelector.open
     ? filterManualEnemies(manualSorted, {
-      category: manualCategory,
       query: manualQuery,
       getLabel: (enemy) => getEnemyName(enemy.id, enemy.color, enemy.nombre),
     })
@@ -633,15 +617,6 @@ const InitTracker = () => {
     return acc;
   }, {});
   const manualTotalGroups = new Set(manualPool.map((enemy) => enemy.id)).size;
-
-  const handleManualColorChange = (nextColor) => {
-    setManualColor(nextColor);
-    if (nextColor === 'all' || manualCategory === 'all') return;
-    const stillAvailable = manualPool.some(
-      (enemy) => enemy.color === nextColor && enemy.categoria === manualCategory,
-    );
-    if (!stillAvailable) setManualCategory('all');
-  };
 
   const clearCardHighlight = (uuid) => {
     setPlacedEnemies(prev =>
@@ -6227,57 +6202,18 @@ const InitTracker = () => {
 
                     <div className="flex items-start gap-2">
                       <span className="w-14 shrink-0 pt-1 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-400">
-                        {ti.manualColor || 'Color'}
-                      </span>
-                      <div
-                        role="group"
-                        aria-label={ti.manualColor || 'Filtrar por color'}
-                        className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-0.5"
-                      >
-                        <button
-                          type="button"
-                          aria-pressed={manualColor === 'all'}
-                          onClick={() => handleManualColorChange('all')}
-                          className={`min-h-8 shrink-0 rounded-full border px-2.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
-                            manualColor === 'all'
-                              ? 'border-sky-300 bg-sky-700 text-white'
-                              : 'border-slate-600 bg-slate-800 text-slate-300 hover:border-slate-400'
-                          }`}
-                        >
-                          {ti.manualAllColors || 'Todos'}
-                        </button>
-                        {manualFacets.colors.map((color) => (
-                          <button
-                            key={color}
-                            type="button"
-                            aria-pressed={manualColor === color}
-                            onClick={() => handleManualColorChange(manualColor === color ? 'all' : color)}
-                            className={`min-h-8 shrink-0 rounded-full border px-2.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
-                              manualColor === color
-                                ? 'border-sky-300 bg-sky-700 text-white'
-                                : 'border-slate-600 bg-slate-800 text-slate-300 hover:border-slate-400'
-                            }`}
-                          >
-                            {ti.manualColors?.[color] || tc?.[color] || color}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-2">
-                      <span className="w-14 shrink-0 pt-1 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-400">
                         {ti.manualCampaign || 'Campaña'}
                       </span>
                       <div
                         role="group"
                         aria-label={ti.manualCampaign || 'Filtrar por campaña'}
-                        className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-0.5"
+                        className="flex min-w-0 flex-1 flex-wrap gap-1"
                       >
                         <button
                           type="button"
                           aria-pressed={manualCampaign === 'all'}
                           onClick={() => setManualCampaign('all')}
-                          className={`min-h-8 shrink-0 rounded-full border px-2.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
+                          className={`min-h-7 rounded-full border px-2 py-0.5 text-[0.65rem] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
                             manualCampaign === 'all'
                               ? 'border-cyan-300 bg-cyan-700 text-white'
                               : 'border-slate-600 bg-slate-800 text-slate-300 hover:border-slate-400'
@@ -6291,7 +6227,7 @@ const InitTracker = () => {
                             type="button"
                             aria-pressed={manualCampaign === campaignId}
                             onClick={() => setManualCampaign(manualCampaign === campaignId ? 'all' : campaignId)}
-                            className={`min-h-8 shrink-0 rounded-full border px-2.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
+                            className={`min-h-7 rounded-full border px-2 py-0.5 text-[0.65rem] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
                               manualCampaign === campaignId
                                 ? 'border-cyan-300 bg-cyan-700 text-white'
                                 : 'border-slate-600 bg-slate-800 text-slate-300 hover:border-slate-400'
@@ -6303,7 +6239,7 @@ const InitTracker = () => {
                       </div>
                     </div>
 
-                    {(manualSelector.color === 'escenario' || manualColor === 'escenario') && (
+                    {manualSelector.color === 'escenario' && (
                       <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-cyan-800/60 bg-cyan-950/30 px-2 py-1">
                         <span className="text-[0.65rem] font-semibold text-cyan-100">
                           {ti.manualScenarioBox || 'Escenario de la campaña'}: {translations.config?.[`box_${mainBox}`] || mainBox}
@@ -6325,44 +6261,6 @@ const InitTracker = () => {
                       </div>
                     )}
 
-                    <div className="flex items-start gap-2">
-                      <span className="w-14 shrink-0 pt-1 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-400">
-                        {ti.manualCategory || 'Categoría'}
-                      </span>
-                      <div
-                        role="group"
-                        aria-label={ti.manualCategory || 'Filtrar por categoría'}
-                        className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-0.5"
-                      >
-                        <button
-                          type="button"
-                          aria-pressed={manualCategory === 'all'}
-                          onClick={() => setManualCategory('all')}
-                          className={`min-h-8 shrink-0 rounded-full border px-2.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
-                            manualCategory === 'all'
-                              ? 'border-emerald-300 bg-emerald-700 text-white'
-                              : 'border-slate-600 bg-slate-800 text-slate-300 hover:border-slate-400'
-                          }`}
-                        >
-                          {ti.manualAllCategories || 'Todas'}
-                        </button>
-                        {manualFacets.categories.map((category) => (
-                          <button
-                            key={category}
-                            type="button"
-                            aria-pressed={manualCategory === category}
-                            onClick={() => setManualCategory(manualCategory === category ? 'all' : category)}
-                            className={`min-h-8 shrink-0 rounded-full border px-2.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
-                              manualCategory === category
-                                ? 'border-emerald-300 bg-emerald-700 text-white'
-                                : 'border-slate-600 bg-slate-800 text-slate-300 hover:border-slate-400'
-                            }`}
-                          >
-                            {tc?.[category] || category}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
                   </div>
 
                   <div className="grid flex-1 grid-cols-1 gap-2 overflow-y-auto p-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -6395,9 +6293,11 @@ const InitTracker = () => {
                               <span className="truncate text-sm font-bold text-white" title={getEnemyName(enemyId, sampleEnemy.color)}>
                                 {getEnemyName(enemyId, sampleEnemy.color)}
                               </span>
-                              <span className="mt-0.5 w-fit rounded-full border border-sky-700/70 bg-sky-950/70 px-1.5 py-0.5 text-[0.55rem] font-bold uppercase tracking-wide text-sky-200">
-                                {tc[sampleEnemy.categoria] || sampleEnemy.categoria}
-                              </span>
+                              {categoryBadgeCategories.includes(sampleEnemy.categoria) && (
+                                <span className="mt-0.5 w-fit rounded-full border border-sky-700/70 bg-sky-950/70 px-1.5 py-0.5 text-[0.55rem] font-bold uppercase tracking-wide text-sky-200">
+                                  {tc[sampleEnemy.categoria] || sampleEnemy.categoria}
+                                </span>
+                              )}
                             </span>
                           </div>
                     
@@ -6421,7 +6321,10 @@ const InitTracker = () => {
                                         className="text-xs bg-blue-600 hover:bg-blue-500 text-white px-2 py-1 rounded"
                                         onClick={() => handleManualEnemyAdd(variant.id, variant.comportamiento, variant.categoria)}
                                       >
-                                        {ti.addEnemy} · {tc?.[variant.categoria] || variant.categoria}
+                                        {ti.addEnemy}
+                                        {categoryBadgeCategories.includes(variant.categoria)
+                                          ? ` · ${tc?.[variant.categoria] || variant.categoria}`
+                                          : ''}
                                       </button>
                                     ))}
                                 </div>
@@ -6439,7 +6342,7 @@ const InitTracker = () => {
                     .filter(v => v.cara === 'A' || !v.cara)}
                   excludedRandomIds={scenarioLinkedEnemyIds}
                                   labels={tb}
-                                  categoryLabel={tc?.[categoria] || categoria}
+                                  categoryLabel={categoryBadgeCategories.includes(categoria) ? (tc?.[categoria] || categoria) : ''}
                                   addLabel={ti.addEnemy || 'Añadir'}
                                   randomLabel={ti.randomBehavior || 'Aleatorio'}
                                   behaviorLabel={ti.behavior || 'Comportamiento'}

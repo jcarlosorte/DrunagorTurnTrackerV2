@@ -6730,6 +6730,22 @@ Unit       305 tests
 E2E        210 tests
 ```
 
+### 398.ª tanda — Selector manual más limpio
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Filtros** | Eliminados color y categoría del panel manual; queda buscador + campaña | `InitTracker.jsx` |
+| **Campaña** | Chips compactos con `flex-wrap`, todas las opciones visibles sin scroll horizontal | `InitTracker.jsx` |
+| **Etiquetas** | Categoría bajo el nombre solo para esbirro, comandante y escenario; también en los botones de comportamiento | `InitTracker.jsx` |
+| **Pruebas** | Cobertura del panel sin facetas, sin filtro por botón de acceso y etiquetas selectivas | `enemigos-manual.spec.js` |
+
+**Medición**
+
+```text
+Unit       305 tests
+E2E        211 tests
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).

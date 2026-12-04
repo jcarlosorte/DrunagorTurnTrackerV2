@@ -12,6 +12,7 @@ test('el PC permite elegir una baraja manual de comandante', async ({ page }) =>
 
   const dialog = page.getByRole('dialog', { name: MODAL });
   await expect(dialog).toBeVisible();
+  await dialog.getByRole('searchbox').fill('Arconte');
   await dialog.getByRole('button', { name: /Añadir · Comandante/ }).first().click();
 
   const pc = page.getByRole('dialog', { name: 'PC' });
