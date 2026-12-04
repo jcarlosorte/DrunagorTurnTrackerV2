@@ -38,6 +38,42 @@ test('los enemigos aleatorios respetan expansiones y versiones incluidas', async
   });
 });
 
+test('el listado aleatorio excluye las apariciones de escenario', async ({ page }) => {
+  await seedStorage(page, buildSeed({
+    expansions: JSON.stringify(['base', 'apocalypse_awakenings']),
+    trackerData: JSON.stringify({
+      heroes: ['vorn'],
+      roles: { vorn: 'defensor' },
+      enemies: ['skeleton_archer'],
+      behaviors: ['estandar', 'alternativo', 'complejo'],
+      placedHeroes: [{ id: 'vorn', role: 'defensor', position: 0, image: '' }],
+    }),
+  }));
+
+  await openTracker(page);
+  await page.getByRole('button', { name: 'Enemigos' }).click();
+  const random = page.getByTestId('random-enemies');
+  await random.getByText('Ver enemigos incluidos').click();
+
+  const ids = await random.getByTestId('random-pool-list').getAttribute('data-enemy-ids');
+  expect(ids.split(' ')).toContain('dark_vampire');
+  for (const scenarioId of [
+    'dark_vampire_scenario',
+    'dark_vampire_scenario_com',
+    'shadow_cultist_scenario',
+    'shadow_cultist_com',
+    'executioner_scenario1',
+    'executioner_scenario2',
+    'fallen_woodcutter',
+    'nightmare',
+    'boatswain',
+    'tide_hunter',
+    'infamous_striker',
+  ]) {
+    expect(ids.split(' ')).not.toContain(scenarioId);
+  }
+});
+
 test('calcula la vida de los comandantes aleatorios', async ({ page }) => {
   await page.addInitScript(() => {
     Math.random = () => 0;

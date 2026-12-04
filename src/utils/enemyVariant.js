@@ -10,6 +10,32 @@
 
 const normalizarComportamiento = (value) => value || 'estandar';
 
+/**
+ * Marcas de una aparición de escenario.
+ *
+ * - `scenario: 'escenario'`: variante que solo usa la preparación/incursión de
+ *   un escenario. Es la marca principal y la que consume el selector de
+ *   monstruos de escenario.
+ * - `scenario: 'comandante'`: variante de comandante que pertenece a un
+ *   escenario; sigue siendo una aparición de escenario y no debe sortearse.
+ * - `color: 'escenario'`: color visual de la carta (marco/anillo), no un color
+ *   jugable. Se usa también en variantes antiguas que no llevan `scenario`.
+ * - `tipo: 'especial'`: cartas especiales que no forman parte del catálogo
+ *   aleatorio normal.
+ *
+ * Combinaciones habituales:
+ * - `scenario + color:'escenario' + categoria:'escenario'`: monstruo de
+ *   escenario puro.
+ * - `scenario + color:'esbirro' + categoria:'esbirro'`: esbirro de escenario.
+ * - `scenario + color:'comandante' + categoria:'comandante'`: comandante de
+ *   escenario.
+ * - `color:'escenario' + categoria:'comandante'` sin `scenario`: variante
+ *   antigua de comandante de escenario; se excluye por color.
+ *
+ * Para nuevas entradas, lo recomendable es marcar siempre `scenario` y usar
+ * `color:'escenario'` solo como presentación. `categoria:'escenario'` no basta
+ * por sí sola: hay esbirros y comandantes de escenario con otras categorías.
+ */
 export function esEnemigoDeEscenario(entry) {
   if (!entry) return false;
   return Boolean(entry.scenario) || entry.color === 'escenario' || entry.tipo === 'especial';

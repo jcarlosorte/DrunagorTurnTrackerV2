@@ -395,6 +395,7 @@ Dos zonas principales:
 
 - Elige color y comportamiento.
 - La app escoge un enemigo de las expansiones y versiones marcadas en **Expansiones incluidas** y **Versiones incluidas**; el resto no entra en el sorteo.
+- Los **monstruos de escenario** (apariciones especiales, esbirros y comandantes de escenario) no aparecen en **Ver enemigos incluidos** ni entran en el sorteo aleatorio.
 - Los enemigos aleatorios se usan como bolsa de candidatos.
 
 #### Enemigos manuales

@@ -6697,6 +6697,22 @@ Unit       303 tests
 E2E        208 tests
 ```
 
+### 396.ª tanda — Escenario fuera del listado aleatorio
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Filtro** | El pool visible usa `esEnemigoDeEscenario()` antes del `Map` por id; así también desaparecen esbirros/comandantes de escenario y las variantes antiguas con `color:'escenario'` | `TopMenu.jsx` |
+| **Duplicados** | Al filtrar antes de deduplicar, las variantes normales con id compartido (`dark_vampire`, `executioner`) recuperan su sitio en el listado | `TopMenu.jsx` |
+| **Metadatos** | Documentadas las marcas `scenario`, `color:'escenario'`, `tipo:'especial'` y sus combinaciones con categoría | `enemyVariant.js` |
+| **Cobertura** | E2E comprueba que el listado incluye al Vampiro Oscuro normal y excluye las apariciones de escenario | `aleatorios-filtros.spec.js` |
+
+**Medición**
+
+```text
+Unit       303 tests
+E2E        209 tests
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).

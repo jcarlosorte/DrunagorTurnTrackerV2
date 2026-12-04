@@ -15,6 +15,7 @@ import { getScenarioMonstersForCampaign } from '@/utils/scenarioCampaign';
 import { GENERATION_COLORS, GENERATION_IMAGES } from '@/components/track/GenerationPointsBar';
 import { MAGIC_CANNON_COLORS, MAGIC_CANNON_IMAGES } from '@/components/track/MagicCannonsBar';
 import { } from '@/data/estadosAlterados';
+import { esEnemigoDeEscenario } from '@/utils/enemyVariant';
 import { useInitEnemies } from "@/context/InitEnemiesContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTracker } from '@/context/TrackerContext';
@@ -264,6 +265,7 @@ const TopMenu = ({
       && enemy.tipo === 'enemigo'
       && randomBehaviors.includes(enemy.comportamiento || 'estandar')
       && !['comandante', 'jefe', 'overlord', 'hero', 'escenario'].includes(enemy.categoria)
+      && !esEnemigoDeEscenario(enemy)
     ))
     .map((enemy) => [enemy.id, enemy])).values());
   const showCoreContent = mainBox === 'core' || previewOtherBoxes;
@@ -894,6 +896,11 @@ const TopMenu = ({
                       {randomPool.length === 0 && (
                         <p className="text-amber-300">{t.randomNoEnemies || 'No hay enemigos en las expansiones seleccionadas.'}</p>
                       )}
+                      <span
+                        className="hidden"
+                        data-testid="random-pool-list"
+                        data-enemy-ids={randomPool.map((enemy) => enemy.id).join(' ')}
+                      />
                     </div>
                   </details>
                 </div>

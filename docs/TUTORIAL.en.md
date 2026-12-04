@@ -391,6 +391,7 @@ Two main areas:
 
 - Choose color and behavior.
 - The app picks an enemy from the expansions and versions checked under **Included expansions** and **Included behaviors**; everything else is excluded from the draw.
+- **Scenario monsters** (special appearances, minions and scenario commanders) do not appear under **View included enemies** and never enter the random draw.
 - Random enemies form a candidate pool.
 
 #### Manual enemies

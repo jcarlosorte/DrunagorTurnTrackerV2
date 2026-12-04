@@ -18,9 +18,10 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   héroe, consultable en el historial.
 - **Historial** de hasta 300 eventos con filtros por tipo y búsqueda.
 - **Enemigos**: alta aleatoria por color respetando las expansiones y versiones
-  incluidas, comandantes aleatorios con vida calculada por PC, alta manual con
-  buscador y filtros de color y categoría, bolsa de colores, jefes con inmunidades
-  y ficha ampliada con **Estadísticas** y **Estados** en el panel lateral.
+  incluidas (los monstruos de escenario quedan fuera del listado y del sorteo),
+  comandantes aleatorios con vida calculada por PC, alta manual con buscador y
+  filtros de color y categoría, bolsa de colores, jefes con inmunidades y ficha
+  ampliada con **Estadísticas** y **Estados** en el panel lateral.
 - **Runas**: cartas de runa (oscuridad, asalto, rey redivivo, huésped, invadidos),
   estado de la bolsa, manifestar, fichas, Oscuridad Inquieta (+1 a +6 por color) y zona
   de riesgo con confirmaciones.
@@ -218,7 +219,7 @@ Suite esperada antes de cada entrega:
 ```text
 lint      0 errores / 0 avisos
 unit      303 tests
-e2e       208 tests
+e2e       209 tests
 build     OK
 ```
 
