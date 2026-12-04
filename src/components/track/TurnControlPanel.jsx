@@ -33,7 +33,7 @@ export default function TurnControlPanel({
         }}
         aria-hidden="true"
       />
-      <div className="relative flex flex-wrap items-center gap-2 px-2.5 py-2">
+      <div className="relative flex flex-wrap items-center gap-2 px-2.5 py-2 lg:flex-nowrap">
         <div className="flex items-center gap-1.5 rounded-xl border border-emerald-600/50 bg-emerald-950/50 px-2 py-1.5 shadow-inner">
           <span className="text-[0.55rem] font-bold uppercase tracking-[0.18em] text-emerald-300">
             {labels.round || 'Ronda'}

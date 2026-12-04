@@ -146,7 +146,12 @@ export default function TurnTrackBoard({
   const toolbar = (
     <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap lg:overflow-x-auto" data-testid="track-toolbar">
       {/* Izquierda: panel de turno */}
-      <div className="min-w-0 flex-1" data-testid="turn-panel-slot">{turnPanel}</div>
+      <div
+        className="w-full min-w-0 lg:w-1/2 lg:max-w-[44rem] lg:shrink-0"
+        data-testid="turn-panel-slot"
+      >
+        {turnPanel}
+      </div>
 
       {/* Derecha: vista del tablero y paneles adicionales */}
       <div className="ml-auto flex w-full flex-wrap items-center justify-end gap-1.5 lg:w-auto lg:shrink-0">

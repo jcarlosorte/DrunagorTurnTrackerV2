@@ -245,6 +245,18 @@ test.describe('Tablero de iniciativa', () => {
     const carousel = page.locator('section[aria-label="Turnos"]');
     await expect(carousel.locator('[data-role="current"] img').first()).toBeVisible();
     await expect(carousel.locator('[data-role="current"]')).toContainText('Vorn');
+
+    const slot = toolbar.getByTestId('turn-panel-slot');
+    const controlsToggle = toolbar.getByTestId('controls-toggle');
+    const [slotBefore, toolbarBefore] = await Promise.all([
+      slot.boundingBox(),
+      toolbar.boundingBox(),
+    ]);
+    expect(slotBefore.width).toBeLessThanOrEqual(toolbarBefore.width / 2 + 1);
+    await controlsToggle.click();
+    await page.waitForTimeout(150);
+    const slotAfter = await slot.boundingBox();
+    expect(Math.abs(slotAfter.width - slotBefore.width)).toBeLessThanOrEqual(1);
   });
 
   test('la densidad compacta reduce la altura y se recuerda', async ({ page }) => {
