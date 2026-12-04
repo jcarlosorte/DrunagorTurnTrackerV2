@@ -162,6 +162,7 @@ function ManualEnemyBehaviorPicker({
   variants,
   labels,
   categoryLabel,
+  categoryTone = '',
   addLabel,
   randomLabel,
   behaviorLabel,
@@ -197,7 +198,12 @@ function ManualEnemyBehaviorPicker({
 
   return (
     <div className="flex items-center gap-1">
-      <span className="min-w-0 shrink-0 text-xs font-semibold text-yellow-300">{categoryLabel}</span>
+      <span
+        data-testid="manual-enemy-category"
+        className={`min-w-0 shrink-0 text-xs font-semibold ${categoryTone || 'text-yellow-300'}`}
+      >
+        {categoryLabel}
+      </span>
       <select
         value={behavior}
         onChange={(event) => setBehavior(event.target.value)}
@@ -298,6 +304,15 @@ const InitTracker = () => {
     comandante: 'border-amber-600/70 bg-amber-950/70 text-amber-200',
     esbirro: 'border-sky-700/70 bg-sky-950/70 text-sky-200',
     escenario: 'border-red-700/70 bg-red-950/70 text-red-200',
+  };
+  const categoryTextTones = {
+    bisoño: 'text-cyan-300',
+    soldado: 'text-yellow-300',
+    veterano: 'text-orange-300',
+    campeon: 'text-red-400',
+    comandante: 'text-amber-300',
+    esbirro: 'text-sky-300',
+    escenario: 'text-red-400',
   };
   const isFlickeringBoar = (enemy) => (
     enemy?.specialBehavior === 'flickering_boar' || enemy?.id === 'flickering_boar'
@@ -6456,7 +6471,8 @@ const InitTracker = () => {
                     .filter(v => v.cara === 'A' || !v.cara)}
                   excludedRandomIds={scenarioLinkedEnemyIds}
                                   labels={tb}
-                                  categoryLabel={categoryBadgeCategories.includes(categoria) ? (tc?.[categoria] || categoria) : ''}
+                                  categoryLabel={tc?.[categoria] || categoria}
+                                  categoryTone={categoryTextTones[categoria] || 'text-yellow-300'}
                                   addLabel={ti.addEnemy || 'Añadir'}
                                   randomLabel={ti.randomBehavior || 'Aleatorio'}
                                   behaviorLabel={ti.behavior || 'Comportamiento'}

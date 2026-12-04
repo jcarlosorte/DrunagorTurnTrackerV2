@@ -86,7 +86,7 @@ test.describe('Selector manual de enemigos', () => {
     await expect(counter).toHaveText(/^0 de \d+$/);
   });
 
-  test('muestra la categoría solo en esbirros, comandantes y escenario', async ({ page }) => {
+  test('muestra la categoría de comportamiento en cada fila', async ({ page }) => {
     await page.getByRole('button', { name: 'Enemigos', exact: true }).first().click();
     await page.getByRole('button', { name: 'Añadir enemigo manual' }).click();
     const dialog = page.getByRole('dialog', { name: MODAL });
@@ -99,7 +99,11 @@ test.describe('Selector manual de enemigos', () => {
     await dialog.getByRole('searchbox').fill('vampiro');
     const championCard = dialog.locator('.state-chip').filter({ hasText: 'Vampiro Oscuro' }).first();
     await expect(championCard).toBeVisible();
-    await expect(championCard).not.toContainText('Campeón');
+    const championCategory = championCard
+      .getByTestId('manual-enemy-category')
+      .filter({ hasText: 'Campeón' });
+    await expect(championCategory).toHaveText('Campeón');
+    await expect(championCategory).toHaveClass(/text-red-400/);
   });
 
   test('añade el enemigo filtrado y cierra el modal', async ({ page }) => {
