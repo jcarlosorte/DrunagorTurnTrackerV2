@@ -716,7 +716,7 @@ Click an enemy card to open its sheet. There you can:
 - Flip double-faced cards.
 - Remove the enemy from the board.
 
-The expanded sheet places **Stats** (health, attack, movement, immunities and abilities) to the right of the portrait and **Statuses** below it. The `−` and `+` controls sit on either side of each status, and the chips flow into as many columns as needed; both panels share the portrait's height.
+The expanded sheet places **Stats** (health, attack, movement, immunities and abilities) to the right of the portrait and **Statuses** below it. The status panels never scroll: everything is shown and the portrait grows until it matches their height. Immunities use dark chips with their icon and description, abilities are compacted into one column, and the health controls are smaller. The **Enemy ring** menu is collapsible: its header shows the current ring and expands to reveal colours, remove and swap actions.
 
 ### Categories
 

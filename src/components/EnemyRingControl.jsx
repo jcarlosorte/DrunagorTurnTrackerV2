@@ -16,6 +16,7 @@ export default function EnemyRingControl({ enemy, labels = {} }) {
     setEnemyColorMap,
   } = useInitEnemies();
   const { translations } = useLanguage();
+  const [open, setOpen] = useState(false);
   const [swapOpen, setSwapOpen] = useState(false);
   const [error, setError] = useState('');
   const [currentColor, setCurrentColor] = useState(enemy?.ringColor);
@@ -95,8 +96,14 @@ export default function EnemyRingControl({ enemy, labels = {} }) {
   };
 
   return (
-    <section className="mt-3 w-full rounded-xl border border-sky-800/70 bg-sky-950/40 p-2" aria-label={labels.ringManagement || 'Anillo del enemigo'}>
-      <div className="flex flex-wrap items-center gap-2">
+    <section className="mt-2 w-full rounded-xl border border-sky-800/70 bg-sky-950/80 p-2" aria-label={labels.ringManagement || 'Anillo del enemigo'}>
+      <button
+        type="button"
+        data-testid="enemy-ring-toggle"
+        aria-expanded={open}
+        onClick={() => setOpen((prev) => !prev)}
+        className="flex w-full flex-wrap items-center gap-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+      >
         <span className="text-xs font-bold uppercase tracking-wide text-sky-200">
           {labels.ringManagement || 'Anillo'}
         </span>
@@ -107,9 +114,12 @@ export default function EnemyRingControl({ enemy, labels = {} }) {
           <span className={`h-4 w-4 rounded-full border-2 border-white/70 ${colors.find((color) => color.id === currentColor)?.className || ''}`} />
           {colors.find((color) => color.id === currentColor)?.name || currentColor}
         </span>
-      </div>
+        <span className="text-xs text-sky-200" aria-hidden="true">{open ? '▴' : '▾'}</span>
+      </button>
 
-      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+      {open && (
+      <div className="mt-2 space-y-2">
+      <div className="flex flex-wrap items-center gap-1.5">
         {available.map((color) => (
           <button
             key={color.id}
@@ -144,7 +154,7 @@ export default function EnemyRingControl({ enemy, labels = {} }) {
       </div>
 
       {swapOpen && (
-        <div className="mt-2 max-h-40 space-y-1 overflow-y-auto">
+        <div className="mt-2 space-y-1">
           <p className="text-[0.65rem] text-slate-300">{labels.ringSwapWith || 'Elige otro enemigo del mismo tamaño:'}</p>
           {otherEnemies.map((entry) => (
             <button
@@ -168,7 +178,9 @@ export default function EnemyRingControl({ enemy, labels = {} }) {
         </div>
       )}
 
-      {error && <p className="mt-1 text-[0.65rem] text-red-300">{error}</p>}
+      {error && <p className="text-[0.65rem] text-red-300">{error}</p>}
+      </div>
+      )}
     </section>
   );
 }

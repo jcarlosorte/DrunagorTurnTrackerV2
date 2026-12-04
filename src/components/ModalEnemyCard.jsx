@@ -5,7 +5,7 @@ import useFocusTrap from '@/hooks/useFocusTrap';
 import useGlossary from '@/hooks/useGlossary';
 import { useRules } from '@/context/RulesContext';
 import { getEstadoLogo2 } from '@/data/estados2';
-import { ESTADOS_ALTERADOS, getEnemyStatusCatalog } from '@/data/estadosAlterados';
+import { ESTADOS_ALTERADOS, INMUNIDADES, getEnemyStatusCatalog } from '@/data/estadosAlterados';
 import { appConfirm } from '@/utils/appDialogs';
 import { adjustCapabilitiesByRunes } from '@/components/adjustCapabilitiesByRunes';
 import { resolveCapabilityLabel } from '@/utils/enemyCapability';
@@ -335,24 +335,24 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
     }
     
     return (
-      <div className="flex items-start gap-2 mt-1">
-        <GiRunningNinja className="text-green-700 mt-1 text-2xl cursor-help" title={ti.capacidades || ''} />
-        <div className="flex flex-col gap-1">
+      <div className="mt-0.5 flex items-start gap-1.5">
+        <GiRunningNinja className="mt-0.5 shrink-0 cursor-help text-lg text-green-700" title={ti.capacidades || ''} />
+        <div className="flex min-w-0 flex-col gap-0.5">
           {acciones.map((accion, index) => (
-            <div key={`accion-${index}`} className="flex items-start gap-2">
-              <span className="text-xl text-gray-600">{numeroIconos[index] || `${index + 1}.`}</span>
-              <div className="flex flex-wrap gap-2">
+            <div key={`accion-${index}`} className="flex items-start gap-1">
+              <span className="text-sm leading-none text-gray-600">{numeroIconos[index] || `${index + 1}.`}</span>
+              <div className="flex flex-wrap gap-x-1 gap-y-0.5">
                 {accion.map((clave, idx) => {
                   const { claveGeneral, texto, detalle } = traducirClaveConNumero(clave, tt, tte);
                   const classColor = getAbilityColor(claveGeneral);
   
                   return (
-                    <span key={clave + idx} className={`inline-flex items-center gap-1 mr-2 ${classColor}`}>
+                    <span key={clave + idx} className={`inline-flex items-center gap-0.5 text-[0.65rem] leading-tight ${classColor}`}>
                       {texto}
                       {detalle && (
                         <FiInfo
                           title={detalle}
-                          className="text-gray-500 hover:text-gray-800 cursor-help"
+                          className="cursor-help text-[0.65rem] text-gray-500 hover:text-gray-800"
                         />
                       )}
                     </span>
@@ -366,6 +366,8 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
     );
   };
   
+  const getInmunidadIcono = (clave) => INMUNIDADES.find((item) => item.id === clave)?.imagen;
+
   const getEnemyName = () => {
     const variantLabel = enemy?.name && translations.enemies?.nombres?.[enemy.name];
     if (variantLabel) return variantLabel;
@@ -488,11 +490,11 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
             <EnemyPortraitBackdrop
               color={color}
               categoria={categoria}
-              className={`relative shrink-0 rounded-lg border-2 ${
-                categoria === 'jefe' ? 'h-full min-h-[18rem] w-full' : 'w-full self-start'
-              } ${borderColorMap[color] || 'border-slate-600'}`}
+              className={`relative h-full min-h-[18rem] w-full shrink-0 rounded-lg border-2 ${
+                borderColorMap[color] || 'border-slate-600'
+              }`}
             >
-              <div className={categoria === 'jefe' ? 'h-full min-h-[18rem]' : 'aspect-[567/827]'}>
+              <div className="h-full min-h-[18rem]">
                 <ResponsiveImage
                   src={imagen}
                   alt={name}
@@ -529,24 +531,27 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
             </EnemyPortraitBackdrop>
 
             {categoria === 'jefe' ? (
-              <div className="flex min-h-0 flex-1 flex-col gap-2 p-0 text-gray-800 font-semibold text-sm">
+              <div className="flex flex-1 flex-col gap-2 p-0 text-gray-800 font-semibold text-sm">
                 <p className="mb-0.5 text-xs font-bold uppercase tracking-wide text-slate-700">
                   {ti.enemyStats || 'Estadísticas'}
                 </p>
-                <div className="flex items-start gap-2 rounded-xl border border-slate-700 bg-gray-200 p-2">
+                <div className="flex items-start gap-2 rounded-xl border border-slate-300 bg-gray-100 p-2">
                   <GiShieldReflect className="text-purple-700 mt-1 text-2xl cursor-help" title={ti.inmunidad || ''} />
                   <div className="min-w-0 flex-1">
                     <p className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-700">
                       {ti.inmunidades || 'Inmunidades'}
                     </p>
-                    <div className="grid grid-cols-1 gap-1.5 text-[0.68rem] leading-tight sm:grid-cols-2">
+                    <div className="flex flex-col gap-1 text-[0.68rem] leading-tight">
                       {Array.isArray(todasInmunidades) && todasInmunidades.length > 0
                         ? todasInmunidades.map((clave) => (
-                            <span key={clave} className="inline-flex min-w-0 items-center gap-1 rounded bg-slate-800/60 px-1 py-0.5">
+                            <span key={clave} data-testid={`enemy-immunity-${clave}`} className="flex w-full min-w-0 flex-wrap items-center gap-1 rounded-md border border-slate-700 bg-slate-800 px-1.5 py-0.5 text-slate-100">
+                              {getInmunidadIcono(clave) && (
+                                <img src={getInmunidadIcono(clave)} alt="" className="h-3.5 w-3.5 shrink-0 rounded-full border border-white/60" loading="lazy" decoding="async" />
+                              )}
                               <span className="break-words">{tt[clave] || clave}</span>
                               <FiInfo
                                 title={tte[clave] || ''}
-                                className="shrink-0 text-gray-500 hover:text-gray-800 cursor-help"
+                                className="shrink-0 text-slate-300 hover:text-white cursor-help"
                               />
                             </span>
                           ))
@@ -631,13 +636,13 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
               </div>
             ) : (
               <div
-                className="flex min-h-0 max-h-[14.6rem] flex-col gap-1.5 overflow-hidden sm:max-h-[16.05rem]"
+                className="flex h-full flex-col gap-1.5"
                 data-testid="enemy-side-panels"
               >
                 <section
                   data-testid="enemy-stats-panel"
                   aria-label={ti.enemyStats || 'Estadísticas'}
-                  className="flex min-h-0 max-h-[58%] flex-col gap-1 overflow-y-auto rounded-lg border border-slate-600/60 bg-gray-200 p-1.5 text-gray-800"
+                  className="flex flex-col gap-1 rounded-lg border border-slate-600/60 bg-gray-200 p-1.5 text-gray-800"
                 >
                   <p className="text-[0.62rem] font-bold uppercase tracking-wide text-slate-700">
                     {ti.enemyStats || 'Estadísticas'}
@@ -680,14 +685,17 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
 
                   <div className="flex items-start gap-1">
                     <GiShieldReflect className="mt-0.5 text-purple-700 text-lg cursor-help" title={ti.inmunidad || ''} />
-                    <div className="grid max-h-12 min-w-0 flex-1 grid-cols-2 gap-0.5 overflow-y-auto pr-0.5 text-[0.58rem] leading-tight sm:grid-cols-3">
+                    <div className="grid min-w-0 flex-1 grid-cols-1 gap-1 text-[0.62rem] leading-tight sm:grid-cols-2">
                       {Array.isArray(todasInmunidades) && todasInmunidades.length > 0
                         ? todasInmunidades.map((clave) => (
-                            <span key={clave} className="inline-flex min-w-0 items-center gap-0.5 rounded bg-slate-800/60 px-1 py-0.5">
-                              <span className="truncate">{tt[clave] || clave}</span>
+                            <span key={clave} data-testid={`enemy-immunity-${clave}`} className="flex w-full min-w-0 flex-wrap items-center gap-1 rounded-md border border-slate-700 bg-slate-800 px-1 py-0.5 text-slate-100">
+                              {getInmunidadIcono(clave) && (
+                                <img src={getInmunidadIcono(clave)} alt="" className="h-3.5 w-3.5 shrink-0 rounded-full border border-white/60" loading="lazy" decoding="async" />
+                              )}
+                              <span className="break-words">{tt[clave] || clave}</span>
                               <FiInfo
                                 title={tte[clave] || ''}
-                                className="shrink-0 text-gray-500 hover:text-gray-800 cursor-help"
+                                className="shrink-0 text-slate-300 hover:text-white cursor-help"
                               />
                             </span>
                           ))
@@ -703,14 +711,14 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                 <section
                   data-testid="enemy-states-panel"
                   aria-label={ti.estados || 'Estados alterados'}
-                  className="flex min-h-0 flex-1 flex-col rounded-xl border border-slate-700 bg-slate-900/60 p-1.5"
+                  className="flex flex-1 flex-col rounded-xl border border-slate-700 bg-slate-900/60 p-1.5"
                 >
                   <p className="mb-1 text-[0.62rem] font-bold uppercase tracking-wide text-slate-300">
                     {ti.estados || 'Estados alterados'}
                   </p>
                   <div
                     data-testid="enemy-state-grid"
-                    className="grid min-h-0 flex-1 grid-cols-[repeat(auto-fit,minmax(3.5rem,1fr))] content-start gap-1 overflow-y-auto"
+                    className="grid grid-cols-[repeat(auto-fit,minmax(3.5rem,1fr))] content-start gap-1"
                   >
                     {getEnemyStatusCatalog(rulesVersion)
                       .filter((config) => config.mostrar === 'si' || config.id === 'TIEMPO')
@@ -767,14 +775,14 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                 <span className="tabular-nums text-base text-white">{vidaLocal} / {vidaMax}</span>
               </div>
 
-              <div className="h-4 w-full overflow-hidden rounded-full bg-red-950">
+              <div className="h-3.5 w-full overflow-hidden rounded-full bg-red-950">
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-red-600 to-red-400 transition-[width] duration-300"
                   style={{ width: `${Math.max(0, Math.min(100, (vidaLocal / Math.max(vidaMaxLocal, 1)) * 100))}%` }}
                 />
               </div>
 
-              <div className="mt-2 grid grid-cols-4 gap-1.5">
+              <div className="mt-1.5 grid grid-cols-4 gap-1">
                 {[
                   { delta: -5, label: '−5', tone: 'border-red-800 bg-red-900/70 text-red-100 hover:bg-red-800' },
                   { delta: -1, label: '−1', tone: 'border-red-800 bg-red-900/70 text-red-100 hover:bg-red-800' },
@@ -786,7 +794,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                     type="button"
                     onClick={() => handleVidaChange(delta)}
                     aria-label={`${ti.vida || 'Vida'} ${label}`}
-                    className={`min-h-11 rounded-lg border text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${tone}`}
+                    className={`min-h-8 rounded-md border px-1 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${tone}`}
                   >
                     {label}
                   </button>

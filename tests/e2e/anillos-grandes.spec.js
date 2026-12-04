@@ -29,6 +29,12 @@ test('un enemigo grande conserva su tamaño y muestra la gestión de anillos gra
   const ringPanel = page.getByRole('region', { name: 'Anillo del enemigo' });
   await expect(ringPanel).toBeVisible();
   await expect(ringPanel).toContainText('Grande');
+  const toggle = ringPanel.getByTestId('enemy-ring-toggle');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(ringPanel.getByRole('button', { name: /^Cambiar a/ })).toHaveCount(0);
+
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await expect(ringPanel.getByRole('button', { name: /^Cambiar a/ })).toHaveCount(3);
   await expect(ringPanel.getByRole('button', { name: /Cambiar a Naranja/ })).toHaveCount(0);
   await expect(ringPanel.getByRole('button', { name: 'Intercambiar anillo' })).toBeDisabled();

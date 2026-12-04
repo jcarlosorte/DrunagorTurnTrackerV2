@@ -18,7 +18,7 @@ export function buildSeed(overrides = {}) {
   };
 }
 
-export function buildEnemyState({ estadosAlterados = [], vida = 12 } = {}) {
+export function buildEnemyState({ estadosAlterados = [], vida = 12, inmunidad = [] } = {}) {
   return JSON.stringify({
     placedEnemies: [{
       enemy: {
@@ -37,7 +37,7 @@ export function buildEnemyState({ estadosAlterados = [], vida = 12 } = {}) {
         tipo_ataque: 'cuerpo',
         capacidades: [],
         capacidadesOriginales: [],
-        inmunidad: [],
+        inmunidad,
         estadosAlterados,
         imagen: '',
       },

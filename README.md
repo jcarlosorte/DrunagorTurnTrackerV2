@@ -21,8 +21,8 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   incluidas (los monstruos de escenario quedan fuera del listado y del sorteo),
   comandantes aleatorios con vida calculada por PC, alta manual con buscador,
   filtro de campaña y acceso filtrado por color (sin selectores de color/categoría),
-  bolsa de colores, jefes con inmunidades y ficha
-  ampliada con **Estadísticas** y **Estados** en el panel lateral.
+  bolsa de colores, jefes con inmunidades y ficha ampliada con **Estadísticas** y
+  **Estados** sin scroll, imagen adaptable, inmunidades con icono y anillo desplegable.
 - **Runas**: cartas de runa (oscuridad, asalto, rey redivivo, huésped, invadidos),
   estado de la bolsa, manifestar, fichas, Oscuridad Inquieta (+1 a +6 por color) y zona
   de riesgo con confirmaciones.

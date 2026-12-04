@@ -11,7 +11,10 @@ test.describe('Estados alterados del enemigo', () => {
   test.beforeEach(async ({ page }) => {
     await seedStorage(page, {
       ...buildSeed(),
-      initEnemiesState: buildEnemyState({ estadosAlterados: [{ id: 'QUEMADURA_I', count: 2 }] }),
+      initEnemiesState: buildEnemyState({
+        estadosAlterados: [{ id: 'QUEMADURA_I', count: 2 }],
+        inmunidad: ['HEMORRAGIA_I'],
+      }),
     });
   });
 
@@ -57,9 +60,12 @@ test.describe('Estados alterados del enemigo', () => {
       const dialog = document.querySelector('[role="dialog"]');
       const grid = dialog.querySelector('[data-testid="enemy-main-grid"]');
       const portrait = grid.firstElementChild.getBoundingClientRect();
-      const stats = dialog.querySelector('[data-testid="enemy-stats-panel"]').getBoundingClientRect();
-      const states = dialog.querySelector('[data-testid="enemy-states-panel"]').getBoundingClientRect();
+      const statsEl = dialog.querySelector('[data-testid="enemy-stats-panel"]');
+      const statesEl = dialog.querySelector('[data-testid="enemy-states-panel"]');
+      const stats = statsEl.getBoundingClientRect();
+      const states = statesEl.getBoundingClientRect();
       const chips = Array.from(dialog.querySelectorAll('[data-testid^="enemy-state-"]')).map((el) => el.getBoundingClientRect());
+      const immunity = dialog.querySelector('[data-testid="enemy-immunity-HEMORRAGIA_I"]');
       return {
         statsRightOfImage: stats.left >= portrait.right - 1,
         statsAlignedWithStates: Math.abs(stats.left - states.left) < 2 && Math.abs(stats.width - states.width) < 2,
@@ -68,6 +74,10 @@ test.describe('Estados alterados del enemigo', () => {
         rows: new Set(chips.map((r) => Math.round(r.top))).size,
         columns: new Set(chips.map((r) => Math.round(r.left))).size,
         overflow: grid.scrollWidth - grid.clientWidth,
+        statsScroll: statsEl.scrollHeight - statsEl.clientHeight,
+        statesScroll: statesEl.scrollHeight - statesEl.clientHeight,
+        immunityIcon: Boolean(immunity?.querySelector('img')),
+        immunityBackground: immunity ? getComputedStyle(immunity).backgroundColor : 'transparent',
       };
     });
     expect(layout.statsRightOfImage).toBe(true);
@@ -77,6 +87,11 @@ test.describe('Estados alterados del enemigo', () => {
     expect(layout.rows).toBeGreaterThan(1);
     expect(layout.columns).toBeGreaterThan(1);
     expect(layout.overflow).toBeLessThanOrEqual(0);
+    expect(layout.statsScroll).toBeLessThanOrEqual(1);
+    expect(layout.statesScroll).toBeLessThanOrEqual(1);
+    expect(layout.immunityIcon).toBe(true);
+    expect(layout.immunityBackground).not.toBe('rgba(0, 0, 0, 0)');
+    expect(layout.immunityBackground).not.toBe('transparent');
 
     // En pantalla estrecha sigue apilado sin desbordar horizontalmente.
     await page.setViewportSize({ width: 360, height: 800 });

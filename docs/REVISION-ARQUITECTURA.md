@@ -6776,6 +6776,23 @@ Unit       305 tests
 E2E        212 tests
 ```
 
+### 401.ª tanda — Ficha de enemigo sin scroll y anillo plegable
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Sin scroll** | Estadísticas y Estados muestran todo su contenido; el retrato crece hasta igualar el alto de ambos paneles | `ModalEnemyCard.jsx` |
+| **Inmunidades** | Chips oscuros con icono, texto legible y descripción; se mantienen legibles en escritorio y móvil | `ModalEnemyCard.jsx` |
+| **Capacidades** | Tipografía y espaciado reducidos, en una sola columna | `ModalEnemyCard.jsx` |
+| **Vida y anillo** | Botones de vida más compactos; el anillo se pliega desde su cabecera y muestra nombre, tamaño y color actuales | `ModalEnemyCard.jsx`, `EnemyRingControl.jsx` |
+| **Pruebas** | Comprobación de paneles sin scroll, inmunidad con icono/fondo y anillo plegable | `estados.spec.js`, `anillos-grandes.spec.js` |
+
+**Medición**
+
+```text
+Unit       305 tests
+E2E        212 tests
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).
