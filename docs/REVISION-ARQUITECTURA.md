@@ -6713,6 +6713,23 @@ Unit       303 tests
 E2E        209 tests
 ```
 
+### 397.ª tanda — Nombres de escenario por id
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Datos** | Las dos caras de `executioner_scenario1` llevan `scenario:'escenario'`, por lo que vuelven al selector | `enemies.js` |
+| **Traducciones** | Corregida la clave anidada `executioner_scenario2` y separado `executioner` como “Verdugo” | `es.json` |
+| **Resolución** | `getScenarioMonsterName()` busca siempre por id: anidado → nivel raíz → nombre base → id | `scenarioCampaign.js`, `TopMenu.jsx` |
+| **Dos caras** | `getScenarioMonstersForCampaign()` deduplica por id conservando la cara A | `scenarioCampaign.js` |
+| **Cobertura** | Unitarias de resolución/deduplicado y E2E del menú con nombres correctos | `scenarioCampaign.test.js`, `escenario-nombres.spec.js` |
+
+**Medición**
+
+```text
+Unit       305 tests
+E2E        210 tests
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).

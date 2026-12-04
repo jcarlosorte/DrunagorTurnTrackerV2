@@ -11,7 +11,7 @@ import { RUNAS_DESPERTAR } from '@/data/runasDespertar';
 import { INCURSION } from '@/data/incursion';
 import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
 import { DEFENSA } from '@/data/defensa';
-import { getScenarioMonstersForCampaign } from '@/utils/scenarioCampaign';
+import { getScenarioMonsterName, getScenarioMonstersForCampaign } from '@/utils/scenarioCampaign';
 import { GENERATION_COLORS, GENERATION_IMAGES } from '@/components/track/GenerationPointsBar';
 import { MAGIC_CANNON_COLORS, MAGIC_CANNON_IMAGES } from '@/components/track/MagicCannonsBar';
 import { } from '@/data/estadosAlterados';
@@ -1716,10 +1716,11 @@ const TopMenu = ({
                 <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 lg:grid-cols-6">
                   {monstruosUnicos.map(monstruo => {
                     const selected = scenarioMonster?.id === monstruo.id;
-                    const nombre = translations.enemies.escenario?.[monstruo.id] || monstruo.id;
+                    const nombre = getScenarioMonsterName(monstruo, translations);
                     return (
                       <button
                         key={monstruo.id}
+                        data-testid={`scenario-monster-${monstruo.id}`}
                         type="button"
                         aria-pressed={selected}
                         aria-label={nombre}
@@ -1752,7 +1753,7 @@ const TopMenu = ({
 
                 {scenarioMonster ? (
                   <p className="mt-2 text-xs text-slate-300">
-                    ✅ {t.monstruoSeleccionado}: <strong>{translations.enemies.escenario?.[scenarioMonster.id] || scenarioMonster.id}</strong>
+                    ✅ {t.monstruoSeleccionado}: <strong>{getScenarioMonsterName(scenarioMonster, translations)}</strong>
                   </p>
                 ) : (
                   <p className="mt-2 text-xs text-slate-400">{t.noMonster || 'Sin monstruo seleccionado'}</p>
