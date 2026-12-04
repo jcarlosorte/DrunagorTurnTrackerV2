@@ -25,10 +25,10 @@ describe('escenario por campaña', () => {
     expect(ids).not.toContain('dark_vampire');
   });
 
-  it('no incluye las variantes de comandante Executioner', () => {
+  it('mantiene executioner_scenario2 y excluye executioner_scenario1', () => {
     const ids = getScenarioMonstersForCampaign('core').map((enemy) => enemy.id);
     expect(ids).not.toContain('executioner_scenario1');
-    expect(ids).not.toContain('executioner_scenario2');
+    expect(ids).toContain('executioner_scenario2');
   });
 
   it('resuelve el nombre por id y usa la traducción raíz como respaldo', () => {

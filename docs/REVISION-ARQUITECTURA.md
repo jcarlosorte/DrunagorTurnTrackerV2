@@ -6746,13 +6746,13 @@ Unit       305 tests
 E2E        211 tests
 ```
 
-### 399.ª tanda — Variantes Executioner sin marca de escenario
+### 399.ª tanda — Variantes Executioner y nombres por id
 
 | Cambio | Detalle | Archivos |
 |---|---|---|
-| **Datos** | `executioner_scenario1` y `executioner_scenario2` dejan de llevar `scenario:'escenario'`; son variantes de comandante, no monstruos exclusivos del selector de escenario | `enemies.js` |
+| **Datos** | Se restaura `scenario:'escenario'` únicamente en `executioner_scenario2`, como estaba antes de `a182d5a3`; `executioner_scenario1` no lo llevaba | `enemies.js` |
 | **Nombres** | `getEnemyName()` para color escenario resuelve id anidado → id raíz → nombre base → id | `InitTracker.jsx` |
-| **Pruebas** | Unitarias de exclusión del selector de escenario y E2E del selector manual con “Aparición Errante” / “Verdugo Funesto” | `scenarioCampaign.test.js`, `escenario-nombres.spec.js` |
+| **Pruebas** | Unitarias: `scenario2` presente y `scenario1` ausente del selector de escenario; E2E del selector manual con “Aparición Errante” / “Verdugo Funesto” | `scenarioCampaign.test.js`, `escenario-nombres.spec.js` |
 
 **Medición**
 
