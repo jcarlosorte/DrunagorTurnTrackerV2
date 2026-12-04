@@ -87,7 +87,7 @@ const ENEMY_TONES = {
   overlord: '#8b5cf6',
   jefe: '#a21caf',
   morado: '#9333ea',
-  escenario: '#9333ea',
+  escenario: '#7f1d1d',
   esbirro: '#22d3ee',
   hero: '#fb923c',
 };
