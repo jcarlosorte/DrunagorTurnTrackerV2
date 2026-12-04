@@ -6650,6 +6650,23 @@ Unit       303 tests
 E2E        205/205
 ```
 
+### 393.ª tanda — Vida de los comandantes aleatorios
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Callback del PC** | El comandante aleatorio recibía el objeto `{pcValue, deck}` como número y calculaba `NaN`; ahora normaliza número/objeto | `InitTracker.jsx` |
+| **Vida** | `vida` y `vidaMax` usan el PC confirmado y el número de héroes; si falta el PC se usa 0 en vez de `NaN` | `InitTracker.jsx` |
+| **Sin PC** | Los comandantes de la lista sin PC se colocan directamente, igual que en el alta manual | `InitTracker.jsx` |
+| **Baraja** | Se conserva la baraja elegida en el modal al colocar las cartas de ataque | `InitTracker.jsx` |
+| **Pruebas** | Regresión determinista con `dark_vampire_com`, PC 2 y un héroe: vida 21 | `aleatorios-filtros.spec.js` |
+
+**Medición**
+
+```text
+Unit       303 tests
+E2E        206/206
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).

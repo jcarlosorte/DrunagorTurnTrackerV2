@@ -37,3 +37,38 @@ test('los enemigos aleatorios respetan expansiones y versiones incluidas', async
     comportamiento: 'estandar',
   });
 });
+
+test('calcula la vida de los comandantes aleatorios', async ({ page }) => {
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+  });
+
+  await seedStorage(page, buildSeed({
+    trackerData: JSON.stringify({
+      heroes: ['vorn'],
+      roles: { vorn: 'defensor' },
+      enemies: ['dark_vampire_com'],
+      behaviors: ['estandar'],
+      placedHeroes: [{ id: 'vorn', role: 'defensor', position: 0, image: '' }],
+    }),
+  }));
+
+  await openTracker(page);
+  await page.getByRole('button', { name: 'Enemigos' }).click();
+  const random = page.getByTestId('random-enemies');
+  await random.getByRole('button', { name: /Comandante/ }).click();
+
+  const pc = page.getByRole('dialog', { name: 'PC' });
+  await expect(pc).toBeVisible();
+  await pc.locator('input[type="number"]').fill('2');
+  await pc.getByRole('button', { name: 'Confirmar' }).click();
+  await expect(pc).not.toBeVisible();
+
+  await expect.poll(async () => {
+    const state = await readStorage(page, 'initEnemiesState', {});
+    const commander = (state.placedEnemies || [])
+      .map((entry) => entry.enemy)
+      .find((enemy) => enemy.categoria === 'comandante');
+    return commander ? { vida: commander.vida, vidaMax: commander.vidaMax } : null;
+  }).toEqual({ vida: 21, vidaMax: 21 });
+});

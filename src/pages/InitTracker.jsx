@@ -1607,8 +1607,13 @@ const InitTracker = () => {
     const isBig = selected.size === 'grande';
     const colorId = assignColorToEnemy(uuid, isBig);
     const initialStates = getEnemyStatusCatalog().map(estado => ({ id: estado.id, count: 0 }));
-    openCommanderPCModal((pcValue) => {
-      const totalVida = selected.vida * (pcValue + numHeroes);
+    const placeRandomCommander = (result) => {
+      const pcValue = typeof result === 'number' ? result : result?.pcValue;
+      const deck = typeof result === 'object' ? result?.deck : null;
+      const baseVida = commanderNoPc.includes(selected.id)
+        ? selected.vida
+        : selected.vida * ((Number.isFinite(pcValue) ? pcValue : 0) + numHeroes);
+      const totalVida = baseVida;
       const runeIndex = runesColorMap[selected.rune];
       const runePosition = selected.runePosition;
       const adjustedCaps = adjustCapabilitiesByRunes(selected.capacidades, selected.rune, getRuneCount);
@@ -1640,8 +1645,14 @@ const InitTracker = () => {
       showToast(enemy);
       placeEnemyWithDarkness({ enemy });
       // 👉 Añadir cartas de ataque del comandante:
-      placeCommanderCards(selected, uuid);
-    });
+      placeCommanderCards(selected, uuid, false, deck);
+    };
+
+    if (commanderNoPc.includes(selected.id)) {
+      placeRandomCommander(null);
+      return;
+    }
+    openCommanderPCModal(placeRandomCommander);
   };
 
   const placeCommanderCards = (enemy, commanderUUID, isTurnActivation = false, deckOverride = null) => {
