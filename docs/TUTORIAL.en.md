@@ -295,6 +295,7 @@ If something is missing, the app moves you to the right step and shows a message
 - The **boss banner** appears above the board when a boss is active.
 - **Mechanic notices** stack directly above the board.
 - Each hero card shows **floating badges** for auras, shared outcomes and statuses. Hovering or focusing a badge opens the list of names for each category; only categories with content appear.
+- Hovering any stacked card scales it and brings it to the front of its column so it can be seen in full. Moving away or onto another card restores its original position.
 
 ### 7.4 Side panel
 

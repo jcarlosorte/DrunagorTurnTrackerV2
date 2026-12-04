@@ -299,6 +299,7 @@ De izquierda a derecha:
 - El **banner del jefe** aparece encima del track cuando hay un jefe activo.
 - Los **avisos de mecánicas** se apilan justo encima del track.
 - La carta de cada héroe muestra **avisos flotantes** para auras, consecuencias compartidas y estados. Al pasar el cursor o enfocar el aviso se despliega la lista de nombres de cada categoría; solo aparecen las que tienen contenido.
+- Al pasar el ratón sobre cualquier carta apilada, esta se agranda y pasa al frente de su columna para verse completa. Al salir o entrar en otra carta, recupera su posición original.
 
 ### 7.4 Panel lateral
 

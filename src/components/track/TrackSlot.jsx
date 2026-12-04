@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 import { GiWingedSword, GiAbstract065 } from 'react-icons/gi';
 import siegeDeckBack from '@/assets/runes/card-indigo.webp';
@@ -119,6 +119,7 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
     : (Number.isFinite(bottomOffset) ? bottomOffset : slotHeight - slotCenter);
   const slotRef = useRef(null);
   const centerRef = useRef(null);
+  const [hoveredCardKey, setHoveredCardKey] = useState(null);
 
   useLayoutEffect(() => {
     if (compact || !slotRef.current || !centerRef.current || !onStackExtents) return;
@@ -159,6 +160,20 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
       const isCompanion = type === 'hero' && item.kind === 'companion';
       const isFollower = type === 'hero' && item.kind === 'follower';
       const isSiege = item.kind === 'siege';
+      const cardKey = isSiege
+        ? `siege-${siegeEvent.current ?? 'none'}-${siegeEvent.deck.length}`
+        : type === 'enemy'
+          ? `enemy-${item.enemy.uuid}`
+          : type === 'rune'
+            ? `rune-${item.uuid}`
+            : isFollower
+              ? `follower-${item.uid}`
+              : isCompanion
+                ? `companion-${item.uid}`
+                : `hero-${item.id}`;
+      const isHovered = hoveredCardKey === cardKey;
+      const handlePointerEnter = () => setHoveredCardKey(cardKey);
+      const handlePointerLeave = () => setHoveredCardKey((current) => (current === cardKey ? null : current));
       const isCurrentTurn = currentTurnEntity && (
         (type === 'enemy' && item.enemy.uuid === currentTurnEntity.uuid) ||
         (type === 'rune' && item.uuid === currentTurnEntity.uuid) ||
@@ -190,13 +205,17 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
           <div
             key={enemy.uuid}
             data-stack-card="true"
+            data-stack-key={cardKey}
+            data-stack-hovered={isHovered ? 'true' : undefined}
+            onPointerEnter={handlePointerEnter}
+            onPointerLeave={handlePointerLeave}
             className="absolute left-1/2 w-[132px] max-w-full"
             style={{
               ...(isTop
                 ? { bottom: `calc(${slotBottom}px + ${BASE_GAP + i * 44}px)` }
                 : { top: `calc(${slotCenter}px + ${BASE_GAP + i * 44}px)` }),
               transform: 'translateX(-50%)',
-              zIndex: isCurrentTurn ? 40 : zIndex,
+              zIndex: isHovered ? 80 : isCurrentTurn ? 40 : zIndex,
             }}
           >
             <button
@@ -243,6 +262,10 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
         <div
           key={isSiege ? `siege-${siegeEvent.current ?? 'none'}-${siegeEvent.deck.length}` : type === 'enemy' ? item.enemy.uuid : type === 'rune' ? item.uuid : isFollower ? item.uid : isCompanion ? item.uid : `${type}-${item.id}`}
           data-stack-card="true"
+          data-stack-key={cardKey}
+          data-stack-hovered={isHovered ? 'true' : undefined}
+          onPointerEnter={handlePointerEnter}
+          onPointerLeave={handlePointerLeave}
           className="absolute left-1/2 w-[132px] max-w-full transition-transform duration-300"
           style={{
             ...(isTop
@@ -250,7 +273,7 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
               : { top: `calc(${slotCenter}px + ${distance}px)` }),
             transform: `translateX(-50%) scale(${densityFactor})`,
             transformOrigin: 'center center',
-            zIndex: isCurrentTurn ? 40 : zIndex,
+            zIndex: isHovered ? 80 : isCurrentTurn ? 40 : zIndex,
           }}
         >
           <div className="relative items-center" data-current-turn={isCurrentTurn || undefined}>

@@ -6682,6 +6682,21 @@ Unit       303 tests
 Audit      0 vulnerabilities
 ```
 
+### 395.ª tanda — Cartas apiladas al frente
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Hover** | La carta bajo el ratón recibe `z-index: 80`, por encima de las demás de su columna y de la etiqueta del slot; conserva el aumento de escala existente | `TrackSlot.jsx` |
+| **Restauración** | Al salir de la carta o entrar en otra se limpia el estado y cada carta vuelve a su orden normal | `TrackSlot.jsx` |
+| **Cobertura** | Dos pruebas E2E: carta tapada pasa al frente y vuelve; el frente se mueve entre cartas | `hover-cartas.spec.js` |
+
+**Medición**
+
+```text
+Unit       303 tests
+E2E        208 tests
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).

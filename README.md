@@ -51,7 +51,9 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   expansión y las de la campaña activa.
 - **Avisos en la carta del track**: la carta del héroe muestra iconos flotantes para
   auras, consecuencias compartidas y estados. Al pasar el cursor o enfocar el aviso se
-  despliega la lista de nombres de cada categoría, con un color propio.
+  despliega la lista de nombres de cada categoría, con un color propio. Al pasar el ratón
+  sobre una carta apilada, esta se agranda y pasa al frente de su columna para verse
+  completa; al salir recupera su posición.
 - **Consecuencias compartidas (Outcomes) por campaña**: las 15 del juego base y las 14 de
   Despertar se guardan en el **Seguimiento de Historia**, sin límite y una sola vez cada una.
   El panel es común: se edita desde el Seguimiento o desde el Diario de Campaña de cualquier
@@ -216,7 +218,7 @@ Suite esperada antes de cada entrega:
 ```text
 lint      0 errores / 0 avisos
 unit      303 tests
-e2e       206 tests
+e2e       208 tests
 build     OK
 ```
 
