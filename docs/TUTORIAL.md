@@ -277,9 +277,6 @@ De izquierda a derecha:
 ### 7.2 Barra del tablero
 
 - **Tablero / Lista**: cambia la vista.
-- **Ronda / Turno / cronómetro**: información del turno actual.
-- **Deshacer turno**: vuelve al turno anterior.
-- **Siguiente Turno**: avanza la iniciativa.
 - **Densidad**: cartas más compactas.
 - **Vista simplificada**: enemigos como fichas compactas.
 - **Solape**: reduce la separación entre cartas.
@@ -290,7 +287,13 @@ De izquierda a derecha:
 - **Bolsa de runas**: acceso rápido al estado de la bolsa.
 - **Historial / Turnos / Dados**: herramientas de consulta.
 
-### 7.3 Zona central
+### 7.3 Panel de turno
+
+- Panel compacto centrado sobre el track, independiente de la barra superior.
+- Muestra la **ronda**, una **miniatura** y el **nombre** de la entidad activa (héroe, enemigo, compañero, seguidor, runa o evento), el **cronómetro** y los botones **Deshacer turno** y **Siguiente Turno**.
+- No muestra el número interno del turno: el nombre y el tipo identifican la activación.
+
+### 7.4 Zona central
 
 - La **barra central** marca la línea de iniciativa.
 - Las cartas de héroe y enemigo se apilan arriba o abajo según su posición.
@@ -301,17 +304,17 @@ De izquierda a derecha:
 - La carta de cada héroe muestra **avisos flotantes** para auras, consecuencias compartidas y estados. Al pasar el cursor o enfocar el aviso se despliega la lista de nombres de cada categoría; solo aparecen las que tienen contenido.
 - Al pasar el ratón sobre cualquier carta apilada, esta se agranda y pasa al frente de su columna para verse completa. Al salir o entrar en otra carta, recupera su posición original.
 
-### 7.4 Panel lateral
+### 7.5 Panel lateral
 
 - **Bolsa de runas**: extraídas, total y colores disponibles.
 - Contadores y controles de áreas.
 - Accesos a historial y demás paneles.
 
-### 7.5 Zona inferior
+### 7.6 Zona inferior
 
-- **Turno actual** y **Siguiente**.
-- Carrusel de turnos.
-- Botones de control del cronómetro y la ronda.
+- Carrusel con **Anterior**, **Turno actual** y **Siguiente**.
+- Cada tarjeta muestra la **miniatura**, el tipo de entidad y su nombre.
+- El carrusel puede ocultarse desde **Controles del track**.
 
 > **Captura sugerida:** tablero con un héroe, dos enemigos, una runa y el banner del jefe; numerar menús, barra, pilas, bolsa y carrusel.
 
@@ -336,7 +339,7 @@ Al entrar en el tablero:
 
 - La ronda comienza en la primera posición válida.
 - El cronómetro empieza a contar cuando hay un turno activo.
-- El carrusel inferior muestra el turno actual y el siguiente.
+- El panel superior muestra quién tiene el turno; el carrusel inferior añade anterior y siguiente con sus miniaturas.
 
 ### 8.2 Resolver el turno
 

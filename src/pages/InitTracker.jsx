@@ -118,6 +118,7 @@ import { classifyScenarioToast } from '@/utils/toastKind';
 import TrackSlot from '@/components/track/TrackSlot';
 import RuneCard from '@/components/track/RuneCard';
 import TurnCarousel from '@/components/track/TurnCarousel';
+import TurnControlPanel from '@/components/track/TurnControlPanel';
 import BossBanner from '@/components/track/BossBanner';
 import CampDialog from '@/components/track/CampDialog';
 import RestartGameDialog from '@/components/track/RestartGameDialog';
@@ -5415,21 +5416,72 @@ const InitTracker = () => {
     return resolveEntityLabel({ id: entity.id, name: entity.name, capacidades: entity.capacidades, cara: entity.cara, translations });
   })();
 
+  const resolveTurnVisual = (entity) => {
+    if (!entity) return {};
+    if (entity.type === 'hero') {
+      const hero = (trackerData.placedHeroes || []).find((item) => item.id === entity.id);
+      return {
+        heroId: entity.heroId || entity.id,
+        image: entity.image || hero?.image,
+        color: entity.color || getHeroClass(entity.id)?.color,
+      };
+    }
+    if (entity.type === 'enemy') {
+      const entry = placedEnemies.find((item) => (
+        item.enemy.uuid === entity.id || item.enemy.id === entity.id
+      ));
+      return {
+        image: entry?.enemy?.image || entity.image,
+        color: entry?.enemy?.color || entity.color,
+      };
+    }
+    if (entity.type === 'companion') {
+      const companion = (trackerData.companions || []).find((item) => (
+        item.uid === entity.id || item.id === entity.id
+      ));
+      return { image: companion?.image || entity.image, color: entity.color };
+    }
+    if (entity.type === 'follower') {
+      const follower = (trackerData.followers || []).find((item) => (
+        item.uid === entity.id || item.id === entity.id
+      ));
+      return { image: follower?.image || entity.image, color: entity.color };
+    }
+    return { image: entity.image, color: entity.color };
+  };
+
+  const withTurnVisual = (entity) => (
+    entity ? { ...entity, ...resolveTurnVisual(entity) } : null
+  );
+
   // Carrusel: anterior (rastro), actual y siguiente (orden de iniciativa).
   const carouselPrev = (() => {
     const trail = turnTrailRef.current;
-    return trail.length >= 2 ? trail[trail.length - 2] : null;
+    return withTurnVisual(trail.length >= 2 ? trail[trail.length - 2] : null);
   })();
   const carouselCurrent = currentTurnEntity
-    ? { name: currentEntityName, type: currentTurnEntity.type, turnNumber: turnIndex + 1 }
+    ? withTurnVisual({
+      id: currentTurnEntity.id || currentTurnEntity.uuid,
+      name: currentEntityName,
+      type: currentTurnEntity.type,
+    })
     : null;
   const carouselNext = (() => {
     if (turnIndex < 0) return null;
     const next = getNextActiveEntity((turnIndex + 1) % effectiveTurnOrder.length);
     if (!next) return null;
     const name = resolveEntityLabel({ id: next.id, name: next.name, capacidades: next.capacidades, cara: next.cara, translations });
-    return { name, type: next.type };
+    return withTurnVisual({ name, type: next.type, id: next.id, image: next.image, color: next.color });
   })();
+
+  const turnTypeLabels = {
+    hero: ti.typeHero || 'Héroe',
+    companion: ti.typeCompanion || 'Compañero',
+    follower: ti.typeFollower || 'Seguidor',
+    enemy: ti.typeEnemy || 'Enemigo',
+    rune: ti.typeRune || 'Runa',
+    event: ti.typeEvent || 'Evento',
+  };
 
   const RUNE_HEX = { gris: '#94a3b8', rojo: '#ef4444', verde: '#22c55e', naranja: '#f97316', azul: '#3b82f6' };
   const slotSummaries = Array.from({ length: 11 }, (_, index) => {
@@ -5942,6 +5994,24 @@ const InitTracker = () => {
                     },
                   )}
                 />
+                <TurnControlPanel
+                  round={roundNumber || 0}
+                  current={carouselCurrent}
+                  timer={formatClock(turnSeconds)}
+                  timerAlert={turnSeconds >= 300}
+                  canUndo={undoCount > 0}
+                  onUndo={undoTurn}
+                  onNext={() => setTimeout(() => handleNextTurn(), 300)}
+                  labels={{
+                    panel: ti.turnPanel || 'Control del turno',
+                    round: ti.roundShort || 'Ronda',
+                    current: ti.currentTurn || 'Turno actual',
+                    timer: ti.turnTimer || 'Tiempo del turno',
+                    undo: ti.undoTurn || 'Deshacer',
+                    next: ti.nextTurn || 'Siguiente turno',
+                    types: turnTypeLabels,
+                  }}
+                />
                 <TurnTrackBoard
                   renderSlot={renderSlot}
                   summaries={slotSummaries}
@@ -5952,9 +6022,6 @@ const InitTracker = () => {
                   panelsBelow={panelsBelow}
                   onTogglePanelsBelow={() => setPanelsBelow((prev) => !prev)}
                   onTogglePresentation={() => setPresentation((prev) => !prev)}
-                  onNextTurn={() => setTimeout(() => handleNextTurn(), 300)}
-                  onUndoTurn={undoTurn}
-                  canUndo={undoCount > 0}
                   density={density}
                   onToggleDensity={toggleDensity}
                   overlap={overlap}
@@ -5988,6 +6055,7 @@ const InitTracker = () => {
                         current: ti.currentTurn || 'Turno actual',
                         next: ti.nextTurnShort || 'Siguiente',
                         none: ti.noTurn || '—',
+                        types: turnTypeLabels,
                       }}
                     />
                   )}
@@ -5997,37 +6065,6 @@ const InitTracker = () => {
                   onToggleHistory={() => setHistoryOpen((prev) => !prev)}
                   diceOpen={diceOpen}
                   onToggleDice={() => setDiceOpen((prev) => !prev)}
-                  status={(
-                    <div className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-2 py-1 text-xs">
-                      <span className="font-semibold text-emerald-200">
-                        {ti.roundShort || 'Ronda'} <b className="text-white">{roundNumber || 0}</b>
-                      </span>
-                      <span className="h-3.5 w-px bg-slate-700" aria-hidden="true" />
-                      <span className="text-slate-300">
-                        {ti.turno || 'Turno'} <b className="text-white">{turnIndex >= 0 ? turnIndex + 1 : '—'}</b>
-                      </span>
-                      <span className="h-3.5 w-px bg-slate-700" aria-hidden="true" />
-                      <span
-                        data-testid="turn-timer"
-                        title={ti.turnTimer || 'Tiempo del turno'}
-                        className={`rounded-md px-1 font-mono text-[0.7rem] font-bold tabular-nums ${
-                          turnSeconds >= 300
-                            ? 'bg-red-600/20 text-red-300 ring-1 ring-red-500/70'
-                            : 'text-sky-200'
-                        }`}
-                      >
-                        ⏱ {formatClock(turnSeconds)}
-                      </span>
-                      {currentEntityName && (
-                        <span
-                          className="hidden max-w-[8rem] truncate text-sky-200 2xl:inline"
-                          title={currentEntityName}
-                        >
-                          · {currentEntityName}
-                        </span>
-                      )}
-                    </div>
-                  )}
                   labels={{
                     section: ti.track || 'Orden de iniciativa',
                     track: ti.track || 'Orden de iniciativa',

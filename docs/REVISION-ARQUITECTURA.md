@@ -6803,3 +6803,20 @@ E2E        212 tests
 - **F2**: cerrado (AVIF + `srcset` en miniaturas; los originales WebP/PNG se conservan como respaldo).
 - **F4**: cerrado hasta el límite de GitHub Pages; clickjacking residual y cabeceras imposibles documentados en `docs/SEGURIDAD.md`.
 - **P2**: API de sincronización (pospuesta por decisión de producto).
+
+### 402.ª tanda — Panel de turno compacto y carrusel con miniaturas
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Panel de turno** | Ronda, miniatura, tipo y nombre de la entidad, cronómetro y acciones Deshacer/Siguiente en un panel centrado sobre el track | `TurnControlPanel.jsx`, `InitTracker.jsx` |
+| **Sin número interno** | Se elimina el número de turno del panel superior y del carrusel; el turno se identifica por tipo y nombre | `TurnControlPanel.jsx`, `TurnCarousel.jsx` |
+| **Miniaturas** | Anterior, actual y siguiente muestran retrato de héroe o imagen de enemigo/compañero/seguidor, con icono de respaldo | `TurnEntityThumb.jsx`, `TurnCarousel.jsx` |
+| **Barra superior** | Se retiran de la barra fija la ronda, el turno, el cronómetro y las acciones; quedan vista y controles del track | `TurnTrackBoard.jsx` |
+| **Pruebas** | Panel con nombre/miniatura/acciones, ausencia del número interno y barra de dos bloques | `tablero.spec.js` |
+
+**Medición**
+
+```text
+Unit       305 tests
+E2E        213 tests
+```

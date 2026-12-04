@@ -273,9 +273,6 @@ If something is missing, the app moves you to the right step and shows a message
 ### 7.2 Board toolbar
 
 - **Board / List**: switch views.
-- **Round / Turn / timer**: current turn information.
-- **Undo turn**: return to the previous turn.
-- **Next Turn**: advance initiative.
 - **Density**: compact cards.
 - **Simplified view**: enemies as compact tokens.
 - **Overlap**: reduce spacing between cards.
@@ -286,7 +283,13 @@ If something is missing, the app moves you to the right step and shows a message
 - **Rune Bag**: quick access to bag status.
 - **History / Turns / Dice**: lookup tools.
 
-### 7.3 Main area
+### 7.3 Turn panel
+
+- Compact panel centered above the track, independent of the top toolbar.
+- Shows the **round**, a **thumbnail** and **name** of the active entity (hero, enemy, companion, follower, rune or event), the **timer** and the **Undo turn** / **Next Turn** buttons.
+- It does not show the internal turn number; the type and name identify the activation.
+
+### 7.4 Main area
 
 - The **central bar** is the initiative line.
 - Hero and enemy cards stack above or below according to their position.
@@ -297,17 +300,17 @@ If something is missing, the app moves you to the right step and shows a message
 - Each hero card shows **floating badges** for auras, shared outcomes and statuses. Hovering or focusing a badge opens the list of names for each category; only categories with content appear.
 - Hovering any stacked card scales it and brings it to the front of its column so it can be seen in full. Moving away or onto another card restores its original position.
 
-### 7.4 Side panel
+### 7.5 Side panel
 
 - **Rune Bag**: drawn, total and available colors.
 - Area counters and controls.
 - Access to history and other panels.
 
-### 7.5 Bottom area
+### 7.6 Bottom area
 
-- **Current turn** and **Next**.
-- Turn carousel.
-- Timer and round controls.
+- Carousel with **Previous**, **Current turn** and **Next**.
+- Each card shows the entity **thumbnail**, type and name.
+- The carousel can be hidden from **Track controls**.
 
 > **Suggested screenshot:** board with one hero, two enemies, one rune and the boss banner; number menus, toolbar, stacks, bag and carousel.
 
@@ -332,7 +335,7 @@ When you enter the board:
 
 - The round starts at the first valid position.
 - The timer starts when there is an active turn.
-- The bottom carousel shows the current and next turn.
+- The top panel shows whose turn it is; the bottom carousel adds previous and next with thumbnails.
 
 ### 8.2 Resolve the turn
 

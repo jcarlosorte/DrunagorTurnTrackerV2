@@ -21,9 +21,6 @@ export default function TurnTrackBoard({
   panelsBelow = false,
   onTogglePanelsBelow,
   onTogglePresentation,
-  onNextTurn,
-  onUndoTurn,
-  status = null,
   bagOpen = false,
   onToggleBag,
   historyOpen = false,
@@ -38,7 +35,6 @@ export default function TurnTrackBoard({
   onToggleCarousel,
   carousel = null,
   bossBanner = null,
-  canUndo = false,
   labels = {},
 }) {
   const viewportRef = useRef(null);
@@ -172,34 +168,10 @@ export default function TurnTrackBoard({
             {labels.list || 'Lista'}
           </button>
         </div>
-
-        {status}
-      </div>
-
-      {/* Centro: acciones de turno */}
-      <div className="order-3 flex w-full items-center justify-center gap-2 sm:order-none sm:mx-auto sm:w-auto">
-        <button
-          type="button"
-          data-testid="undo-turn"
-          onClick={onUndoTurn}
-          disabled={!canUndo}
-          className="flex min-h-10 items-center gap-2 rounded-xl border border-emerald-800 bg-emerald-950/60 px-3 text-sm font-semibold text-emerald-100 transition hover:border-emerald-600 hover:bg-emerald-900/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:opacity-40"
-        >
-          <span aria-hidden="true" className="text-base">↶</span>
-          <span className="hidden sm:inline">{labels.undoTurn || 'Deshacer'}</span>
-        </button>
-        <button
-          type="button"
-          data-testid="next-turn"
-          onClick={onNextTurn}
-          className="min-h-10 rounded-xl bg-gradient-to-b from-emerald-500 to-emerald-700 px-4 text-sm font-bold text-white shadow-lg shadow-emerald-950/40 transition hover:from-emerald-400 hover:to-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200"
-        >
-          {labels.nextTurn || 'Siguiente turno'}
-        </button>
       </div>
 
       {/* Derecha: vista del tablero y paneles adicionales */}
-      <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+      <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-1.5">
         {controlsOpen && (
         <div className="flex items-center gap-0.5 rounded-xl border border-slate-700 bg-slate-950/70 p-0.5" role="group" aria-label={labels.boardGroup || 'Vista del tablero'}>
           <button

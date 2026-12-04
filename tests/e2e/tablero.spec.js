@@ -199,8 +199,28 @@ test.describe('Tablero de iniciativa', () => {
     });
 
     // `items-center` alinea los centros: los tops pueden diferir unos píxeles.
-    expect(tops.length).toBeGreaterThanOrEqual(3);
+    expect(tops.length).toBeGreaterThanOrEqual(2);
     expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(24);
+  });
+
+  test('el panel de turno muestra el nombre y concentra las acciones', async ({ page }) => {
+    await openTracker(page);
+    const panel = page.getByTestId('turn-control-panel');
+    await expect(panel).toBeVisible();
+    await expect(panel.getByTestId('next-turn')).toBeVisible();
+    await expect(panel.getByTestId('undo-turn')).toBeVisible();
+
+    await panel.getByTestId('next-turn').click();
+    await page.waitForTimeout(400);
+
+    await expect(panel).toContainText('Ronda');
+    await expect(panel).toContainText('Vorn');
+    await expect(panel).toContainText('Turno actual');
+    await expect(panel).not.toContainText(/Turno\s+1\b/);
+
+    const carousel = page.locator('section[aria-label="Turnos"]');
+    await expect(carousel.locator('[data-role="current"] img').first()).toBeVisible();
+    await expect(carousel.locator('[data-role="current"]')).toContainText('Vorn');
   });
 
   test('la densidad compacta reduce la altura y se recuerda', async ({ page }) => {

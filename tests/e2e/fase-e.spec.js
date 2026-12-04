@@ -242,7 +242,7 @@ test.describe('Fase E · campamento y reinicio', () => {
     expect(session.turnIndex).toBe(0);
     expect(session.roundNumber).toBe(1);
     await expect(page.getByTestId('undo-turn')).toBeDisabled();
-    await expect(page.getByText('Ronda 1', { exact: false }).first()).toBeVisible();
+    await expect(page.getByTestId('turn-panel-round')).toHaveText('1');
 
     await expect.poll(async () => (await readStorage(page, 'heroExtras', {})).vorn?.vida).toBe(12);
     const extras = await readStorage(page, 'heroExtras', {});
