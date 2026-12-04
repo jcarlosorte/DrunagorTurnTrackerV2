@@ -314,13 +314,18 @@ const TopMenu = ({
   const handleEnemySelect = (e) => {
     const value = e.target.value;
     if (!value) return;
-  
+
+    const filters = {
+      expansionIds: randomExpansionIds,
+      behaviors: randomBehaviors,
+    };
+
     if (value === 'comandante') {
-      onSelectCommander(); 
+      onSelectCommander(filters);
     } else {
-      onAddEnemy(value);
+      onAddEnemy(value, filters);
     }
-  
+
     setEnemySelect(''); // resetear
   };
 

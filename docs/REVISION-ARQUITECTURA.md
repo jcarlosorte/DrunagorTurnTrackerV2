@@ -6618,6 +6618,22 @@ Unit       303 tests
 E2E        203/203
 ```
 
+### 391.ª tanda — Filtros de los enemigos aleatorios
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Expansiones** | El sorteo usa solo las expansiones marcadas en **Expansiones incluidas**, no todo el catálogo activo | `TopMenu.jsx`, `InitTracker.jsx` |
+| **Versiones** | El sorteo respeta **Versiones incluidas** (Estándar, Alternativo, Complejo) | `TopMenu.jsx`, `InitTracker.jsx` |
+| **Comandantes** | El comandante aleatorio también se limita a las expansiones incluidas | `InitTracker.jsx` |
+| **Pruebas** | Regresión determinista con base desmarcada, solo Estándar y Awakening activo | `aleatorios-filtros.spec.js`, `tablero.spec.js` |
+
+**Medición**
+
+```text
+Unit       303 tests
+E2E        204/204
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).

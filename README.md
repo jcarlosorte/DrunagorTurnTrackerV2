@@ -17,8 +17,9 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Cronómetro** por turno (`mm:ss`, en rojo a partir de 5:00) y tiempo total por
   héroe, consultable en el historial.
 - **Historial** de hasta 300 eventos con filtros por tipo y búsqueda.
-- **Enemigos**: alta aleatoria por color, alta manual con buscador y filtros de
-  color y categoría, bolsa de colores y jefes con inmunidades.
+- **Enemigos**: alta aleatoria por color respetando las expansiones y versiones
+  incluidas, alta manual con buscador y filtros de color y categoría, bolsa de
+  colores y jefes con inmunidades.
 - **Runas**: cartas de runa (oscuridad, asalto, rey redivivo, huésped, invadidos),
   estado de la bolsa, manifestar, fichas, Oscuridad Inquieta (+1 a +6 por color) y zona
   de riesgo con confirmaciones.
@@ -214,7 +215,7 @@ Suite esperada antes de cada entrega:
 ```text
 lint      0 errores / 0 avisos
 unit      303 tests
-e2e       203 tests
+e2e       204 tests
 build     OK
 ```
 

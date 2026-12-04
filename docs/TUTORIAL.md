@@ -393,7 +393,7 @@ Dos zonas principales:
 #### Enemigos aleatorios
 
 - Elige color y comportamiento.
-- La app escoge un enemigo compatible con las expansiones activas.
+- La app escoge un enemigo de las expansiones y versiones marcadas en **Expansiones incluidas** y **Versiones incluidas**; el resto no entra en el sorteo.
 - Los enemigos aleatorios se usan como bolsa de candidatos.
 
 #### Enemigos manuales

@@ -264,7 +264,7 @@ const InitTracker = () => {
   const enemies = trackerData.enemies;
   const selectedHeroes = trackerData.heroes;
   const numHeroes = selectedHeroes.length;
-  const [categorySelector, setCategorySelector] = useState({ open: false, color: null });
+  const [categorySelector, setCategorySelector] = useState({ open: false, color: null, filters: null });
   const [manualSelector, setManualSelector] = useState({ open: false, color: null });
   const [manualQuery, setManualQuery] = useState('');
   const [manualColor, setManualColor] = useState('all');
@@ -403,7 +403,9 @@ const InitTracker = () => {
     }
     return translations.heroes?.profession?.[heroe.profession] || heroe.profession || '';
   };
-  const openCategorySelector = (color) => setCategorySelector({ open: true, color });
+  const openCategorySelector = (color, filters = null) => (
+    setCategorySelector({ open: true, color, filters })
+  );
   const openManualSelector = (color) => {
     const availableColors = collectManualFacets(
       ENEMIES.filter((enemy) => selectedExpansions.includes(enemy.expansionId)),
@@ -1177,9 +1179,18 @@ const InitTracker = () => {
 
   
   const handleCategorySelect = (categoryKey) => {
-    const color = categorySelector.color;
-    setCategorySelector({ open: false, color: null });
-    const filtered = ENEMIES.filter(e => e.color === color && e.categoria === categoryKey && enemies.includes(e.id) && e.cara !=="B" && e.id !== scenarioMonster?.id && isEnemyAllowedInRandom(e, scenarioLinkedEnemyIds));
+    const { color, filters } = categorySelector;
+    setCategorySelector({ open: false, color: null, filters: null });
+    const filtered = ENEMIES.filter(e => (
+      e.color === color
+      && e.categoria === categoryKey
+      && enemies.includes(e.id)
+      && e.cara !== 'B'
+      && e.id !== scenarioMonster?.id
+      && isEnemyAllowedInRandom(e, scenarioLinkedEnemyIds)
+      && (!filters || filters.expansionIds?.includes(e.expansionId))
+      && (!filters || filters.behaviors?.includes(e.comportamiento || 'estandar'))
+    ));
     if (filtered.length === 0) return;
     const selected = filtered[Math.floor(Math.random() * filtered.length)];
     const runeIndex = runesColorMap[selected.rune];
@@ -1580,10 +1591,13 @@ const InitTracker = () => {
     if (ver === 'show') showToast(selected);
   };
   
-  const handleRandomCommander = () => {
+  const handleRandomCommander = (filters = {}) => {
+    const enabledExpansions = Array.isArray(filters.expansionIds) ? filters.expansionIds : null;
     const candidates = getCommanderCandidates({
       selectedEnemyIds: trackerData.enemies || [],
-    });
+    }).filter((commander) => (
+      !enabledExpansions || enabledExpansions.includes(commander.expansionId)
+    ));
     if (candidates.length === 0) {
       showScenarioToast(`⚠ ${ti.noCommanders || 'No hay comandantes seleccionados en esta campaña.'}`);
       return;

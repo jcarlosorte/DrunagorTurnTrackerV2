@@ -389,7 +389,7 @@ Two main areas:
 #### Random enemies
 
 - Choose color and behavior.
-- The app picks a compatible enemy from active expansions.
+- The app picks an enemy from the expansions and versions checked under **Included expansions** and **Included behaviors**; everything else is excluded from the draw.
 - Random enemies form a candidate pool.
 
 #### Manual enemies
