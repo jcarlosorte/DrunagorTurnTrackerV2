@@ -6667,6 +6667,21 @@ Unit       303 tests
 E2E        206/206
 ```
 
+### 394.ª tanda — DOMPurify actualizado por seguridad
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Dependencia** | `mermaid` usa `dompurify`; se actualiza de 3.4.18 a 3.5.1 para cubrir la vulnerabilidad alta de plantillas anidadas | `package-lock.json` |
+| **Auditoría** | `npm audit --omit=dev --audit-level=high` vuelve a 0 vulnerabilidades; el workflow de Pages ya no falla en el paso de auditoría | `package-lock.json` |
+| **Verificación** | Build, tutorial web y 303 pruebas unitarias correctos | `tutorial-web.spec.js` |
+
+**Medición**
+
+```text
+Unit       303 tests
+Audit      0 vulnerabilities
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).
