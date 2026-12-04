@@ -478,20 +478,22 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
             </div>
           </header>
 
-          {/* Imagen y stats */}
-          <div className={categoria === 'jefe'
-            ? 'mt-2 grid grid-cols-[1.1fr_0.9fr] items-stretch gap-2'
-            : 'mt-2'}>
-            <div className={`flex w-full gap-1 ${categoria === 'jefe' ? 'contents' : 'items-center'}`}>
-              <EnemyPortraitBackdrop
-                color={color}
-                categoria={categoria}
-                className={`relative shrink-0 rounded-lg border-2 ${
-                  categoria === 'jefe' ? 'h-full min-h-[18rem] w-full' : 'w-40 sm:w-48'
-                } ${borderColorMap[color] || 'border-slate-600'}`}
-              >
-                <div className={categoria === 'jefe' ? 'h-full min-h-[18rem]' : 'aspect-[567/827]'}>
-                <ResponsiveImage 
+          {/* Imagen y panel lateral */}
+          <div
+            data-testid="enemy-main-grid"
+            className={categoria === 'jefe'
+              ? 'mt-2 grid w-full grid-cols-[1.1fr_0.9fr] items-stretch gap-2'
+              : 'mt-2 grid w-full grid-cols-[10rem_minmax(0,1fr)] items-stretch gap-2 sm:grid-cols-[11rem_minmax(0,1fr)]'}
+          >
+            <EnemyPortraitBackdrop
+              color={color}
+              categoria={categoria}
+              className={`relative shrink-0 rounded-lg border-2 ${
+                categoria === 'jefe' ? 'h-full min-h-[18rem] w-full' : 'w-full self-start'
+              } ${borderColorMap[color] || 'border-slate-600'}`}
+            >
+              <div className={categoria === 'jefe' ? 'h-full min-h-[18rem]' : 'aspect-[567/827]'}>
+                <ResponsiveImage
                   src={imagen}
                   alt={name}
                   sizes="220px"
@@ -511,7 +513,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                     const logo = rulesVersion === '2.0' ? getEstadoLogo2(estado.id) : null;
                     return (
                       <div key={estado.id} className="relative">
-                        <img 
+                        <img
                           src={logo || estadoConfig.imagen}
                           alt={estadoConfig.texto}
                           className="w-6 h-6 border border-white rounded-full shadow-md" loading="lazy" decoding="async" />
@@ -524,89 +526,43 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                     );
                   })}
               </div>
-
             </EnemyPortraitBackdrop>
-              
-            <div className={categoria === 'jefe'
-              ? 'flex min-w-0 flex-1 flex-col gap-2 p-0 text-gray-800 font-semibold text-sm'
-              : 'flex-1 grid grid-cols-1 gap-1 text-gray-800 font-semibold text-sm bg-gray-200 rounded-lg'}>
-              {/* Vida + Movimiento + Ataque en la misma línea */}
-              {categoria !== "jefe" && (
-                <div className="flex items-center text-center gap-4">
-                  <div className="flex items-center gap-2" >
-                    <GiHealthPotion className="text-red-600 text-2xl cursor-help" title={ti.health || ''}/>
-                    {vidaMaxLocal}
-                  </div>
-                  
-                    <span className="flex items-center gap-1">
-                      <GiSteeltoeBoots className="text-blue-600 text-2xl cursor-help"
-                        title={typeof movimiento === "string" && movimiento.includes("X") ? `${ti.runeBasedValue}: ${valorMovimiento}` : ti.movement}
-                         />
-                      {valorMovimiento}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <span
-                        className={`w-7 h-7 flex items-center justify-center rounded-full border-2 border-white ${
-                          tipoAtaqueCircleClass[tipo_ataque] || "bg-gray-500"
-                        }`}
-                        title={typeof ataque === "string" && ataque.includes("X") ? `${ti.runeBasedValue}: ${valorAtaque}` : ti.tipo_ataque?.label}
-                      >
-                        {tipoAtaqueIconMap[tipo_ataque] || <GiSwordClash className="text-white text-lg" />}
-                      </span>
-                      {valorAtaque}
-                      {Number(enemy.ataqueOscuridad) > 0 && Number.isFinite(Number(valorAtaque)) && (
-                        <span
-                          className="font-bold text-violet-600"
-                          title={ti.eternalDarknessAttack || 'Ataque modificado por Ocuridad Eterna'}
-                        >
-                          /{Number(valorAtaque) + Number(enemy.ataqueOscuridad)}
-                        </span>
-                      )}
-                      {effectiveStats.ataqueModificado !== valorAtaque && effectiveStats.categoria !== "esbirro" && (
-                        <span>
-                          /
-                          <span className="text-blue-500 font-bold cursor-help" title={traducirCapacidad(effectiveStats.idCartaEspecial, rune, getRuneCount)}>
-                            {effectiveStats.ataqueModificado}
-                          </span>
-                        </span>
-                      )}
-                    </span>
-                </div>
-              )}
-              <div className={categoria === 'jefe'
-                ? 'flex items-start gap-2 rounded-xl border border-slate-700 bg-gray-200 p-2'
-                : 'flex items-start gap-2'}>
-                <GiShieldReflect className="text-purple-700 mt-1 text-2xl cursor-help" title={ti.inmunidad || ''} />
-                <div className="min-w-0 flex-1">
-                  {categoria === 'jefe' && (
+
+            {categoria === 'jefe' ? (
+              <div className="flex min-h-0 flex-1 flex-col gap-2 p-0 text-gray-800 font-semibold text-sm">
+                <p className="mb-0.5 text-xs font-bold uppercase tracking-wide text-slate-700">
+                  {ti.enemyStats || 'Estadísticas'}
+                </p>
+                <div className="flex items-start gap-2 rounded-xl border border-slate-700 bg-gray-200 p-2">
+                  <GiShieldReflect className="text-purple-700 mt-1 text-2xl cursor-help" title={ti.inmunidad || ''} />
+                  <div className="min-w-0 flex-1">
                     <p className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-700">
                       {ti.inmunidades || 'Inmunidades'}
                     </p>
-                  )}
-                  <div className={categoria === 'jefe'
-                    ? 'grid grid-cols-1 gap-1.5 text-[0.68rem] leading-tight sm:grid-cols-2'
-                    : 'grid max-h-20 grid-cols-2 gap-1 overflow-y-auto pr-1 text-[0.62rem] leading-tight sm:grid-cols-3'}>
-                    {Array.isArray(todasInmunidades) && todasInmunidades.length > 0
-                      ? todasInmunidades.map((clave) => (
-                          <span key={clave} className="inline-flex min-w-0 items-center gap-1 rounded bg-slate-800/60 px-1 py-0.5">
-                            <span className={categoria === 'jefe' ? 'break-words' : 'truncate'}>{tt[clave] || clave}</span>
-                            <FiInfo
-                              title={tte[clave] || ''}
-                              className="shrink-0 text-gray-500 hover:text-gray-800 cursor-help"
-                            />
-                          </span>
-                        ))
-                      : tt.none}
+                    <div className="grid grid-cols-1 gap-1.5 text-[0.68rem] leading-tight sm:grid-cols-2">
+                      {Array.isArray(todasInmunidades) && todasInmunidades.length > 0
+                        ? todasInmunidades.map((clave) => (
+                            <span key={clave} className="inline-flex min-w-0 items-center gap-1 rounded bg-slate-800/60 px-1 py-0.5">
+                              <span className="break-words">{tt[clave] || clave}</span>
+                              <FiInfo
+                                title={tte[clave] || ''}
+                                className="shrink-0 text-gray-500 hover:text-gray-800 cursor-help"
+                              />
+                            </span>
+                          ))
+                        : tt.none}
+                    </div>
                   </div>
                 </div>
-              </div>
-              {/* Capacidades */}
-              {mostrarAccionesCapacidad(capacidadesAjustadas, tt, tte, ti)}
 
-              {categoria === 'jefe' && (
-                <div className="min-w-0 rounded-xl border border-slate-700 bg-slate-900/60 p-2">
+                {mostrarAccionesCapacidad(capacidadesAjustadas, tt, tte, ti)}
+
+                <div data-testid="enemy-states-panel" className="min-w-0 rounded-xl border border-slate-700 bg-slate-900/60 p-2">
                   <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-slate-300">{ti.estados || 'Estados alterados'}</p>
-                  <div className="flex flex-wrap items-stretch justify-center gap-1">
+                  <div
+                    data-testid="enemy-state-grid"
+                    className="grid grid-cols-[repeat(auto-fit,minmax(3.5rem,1fr))] content-start gap-1"
+                  >
                     {getEnemyStatusCatalog(rulesVersion)
                       .filter((config) => config.mostrar === 'si' || config.id === 'TIEMPO')
                       .filter((config) => !todasInmunidades?.includes(config.id) && !(todasInmunidades?.includes('GRANDE') && ['DERRIBO_I', 'ATURDIMIENTO_I'].includes(config.id)))
@@ -616,28 +572,35 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                         const maxCount = estado.max || estadoConfig.max || 1;
                         const nombre = tea[estadoConfig.texto] || estadoConfig.texto;
                         return (
-                          <div key={estado.id} className="state-chip flex min-w-[2.1rem] max-w-[3.5rem] flex-1 basis-0 flex-col items-center rounded-lg border py-0.5">
-                            <button
-                              type="button"
-                              onClick={() => handleEstadoChangeLocal(estado.id, +1)}
-                              disabled={maxCount === 1 && (estado.count || 0) >= maxCount}
-                              aria-label={`${nombre}: +1`}
-                              className="state-btn-add flex h-5 w-8 items-center justify-center rounded text-xs font-bold leading-none text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-40"
-                            >
-                              +
-                            </button>
-                            <div className="relative flex flex-col items-center py-0.5" title={`${nombre} ×${estado.count || 0}${tte[estadoConfig.id] ? `\n${tte[estadoConfig.id]}` : ''}`}>
-                              <img src={estadoConfig.imagen} alt={nombre} className="h-6 w-6 flex-shrink" loading="lazy" decoding="async" />
-                              <span className="text-[0.6rem] font-bold leading-none text-white">{estado.count || 0}</span>
-                            </div>
+                          <div
+                            key={estado.id}
+                            data-testid={`enemy-state-${estado.id}`}
+                            className="state-chip flex min-h-7 min-w-0 items-center justify-between gap-0.5 rounded-lg border px-0.5"
+                          >
                             <button
                               type="button"
                               onClick={() => handleEstadoChangeLocal(estado.id, -1)}
                               disabled={(estado.count || 0) <= 0}
                               aria-label={`${nombre}: −1`}
-                              className="state-btn-remove flex h-5 w-8 items-center justify-center rounded text-xs font-bold leading-none text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-40"
+                              className="state-btn-remove flex h-6 w-4 shrink-0 items-center justify-center rounded text-xs font-bold leading-none text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-40"
                             >
                               −
+                            </button>
+                            <div
+                              className="relative flex min-w-0 flex-col items-center py-0.5"
+                              title={`${nombre} ×${estado.count || 0}${tte[estadoConfig.id] ? `\n${tte[estadoConfig.id]}` : ''}`}
+                            >
+                              <img src={estadoConfig.imagen} alt={nombre} className="h-5 w-5 flex-shrink" loading="lazy" decoding="async" />
+                              <span className="text-[0.55rem] font-bold leading-none text-white">{estado.count || 0}</span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => handleEstadoChangeLocal(estado.id, +1)}
+                              disabled={maxCount === 1 && (estado.count || 0) >= maxCount}
+                              aria-label={`${nombre}: +1`}
+                              className="state-btn-add flex h-6 w-4 shrink-0 items-center justify-center rounded text-xs font-bold leading-none text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-40"
+                            >
+                              +
                             </button>
                           </div>
                         );
@@ -665,88 +628,138 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                     />
                   )}
                 </div>
-              )}
-              
-            </div>
-          </div>
+              </div>
+            ) : (
+              <div
+                className="flex min-h-0 max-h-[14.6rem] flex-col gap-1.5 overflow-hidden sm:max-h-[16.05rem]"
+                data-testid="enemy-side-panels"
+              >
+                <section
+                  data-testid="enemy-stats-panel"
+                  aria-label={ti.enemyStats || 'Estadísticas'}
+                  className="flex min-h-0 max-h-[58%] flex-col gap-1 overflow-y-auto rounded-lg border border-slate-600/60 bg-gray-200 p-1.5 text-gray-800"
+                >
+                  <p className="text-[0.62rem] font-bold uppercase tracking-wide text-slate-700">
+                    {ti.enemyStats || 'Estadísticas'}
+                  </p>
 
-          <div className={categoria === 'jefe'
-            ? 'hidden'
-            : 'mt-2 flex flex-col gap-2 sm:flex-row sm:items-start'}>
-            {/* Submenú Estados Alterados: paleta fija, siempre visible */}
-            <div className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-900/60 p-2">
-            <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-slate-300">{ti.estados || 'Estados alterados'}</p>
-            <div className="flex flex-wrap items-stretch justify-center gap-1">
-            {getEnemyStatusCatalog(rulesVersion)
-              .filter((config) => config.mostrar === 'si' || (categoria === 'jefe' && config.id === 'TIEMPO'))
-              .filter((config) => !todasInmunidades?.includes(config.id) && !(todasInmunidades?.includes('GRANDE') && ['DERRIBO_I', 'ATURDIMIENTO_I'].includes(config.id)))
-              .map((estadoConfig) => {
-                const activo = estadosLocal.find((item) => item.id === estadoConfig.id);
-                const estado = activo || { id: estadoConfig.id, count: 0 };
-                const maxCount = estado.max || estadoConfig.max || 1;
-                const nombre = tea[estadoConfig.texto] || estadoConfig.texto;
-            
-                return (
-                  <div
-                    key={estado.id}
-                    className="state-chip flex min-w-[2.1rem] max-w-[3.5rem] flex-1 basis-0 flex-col items-center rounded-lg border py-0.5"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => handleEstadoChangeLocal(estado.id, +1)}
-                      disabled={maxCount === 1 && (estado.count || 0) >= maxCount}
-                      aria-label={`${nombre}: +1`}
-                      className="state-btn-add flex h-5 w-8 items-center justify-center rounded text-xs font-bold leading-none text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-40"
-                    >
-                      +
-                    </button>
-
-                    <div className="relative flex flex-col items-center py-0.5" title={`${nombre} ×${estado.count || 0}${tte[estadoConfig.id] ? `\n${tte[estadoConfig.id]}` : ''}`}>
-                      <img src={estadoConfig.imagen} alt={nombre} className="h-6 w-6 flex-shrink" loading="lazy" decoding="async" />
-                      <span className="text-[0.6rem] font-bold leading-none text-white">{estado.count || 0}</span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => handleEstadoChangeLocal(estado.id, -1)}
-                      disabled={(estado.count || 0) <= 0}
-                      aria-label={`${nombre}: −1`}
-                      className="state-btn-remove flex h-5 w-8 items-center justify-center rounded text-xs font-bold leading-none text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-40"
-                    >
-                      −
-                    </button>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold">
+                    <span className="flex items-center gap-1" title={ti.health || ''}>
+                      <GiHealthPotion className="text-red-600 text-xl cursor-help" />
+                      {vidaMaxLocal}
+                    </span>
+                    <span className="flex items-center gap-1" title={typeof movimiento === 'string' && movimiento.includes('X') ? `${ti.runeBasedValue}: ${valorMovimiento}` : ti.movement}>
+                      <GiSteeltoeBoots className="text-blue-600 text-xl cursor-help" />
+                      {valorMovimiento}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <span
+                        className={`flex h-5 w-5 items-center justify-center rounded-full border border-white ${
+                          tipoAtaqueCircleClass[tipo_ataque] || 'bg-gray-500'
+                        }`}
+                        title={typeof ataque === 'string' && ataque.includes('X') ? `${ti.runeBasedValue}: ${valorAtaque}` : ti.tipo_ataque?.label}
+                      >
+                        {tipoAtaqueIconMap[tipo_ataque] || <GiSwordClash className="text-white text-sm" />}
+                      </span>
+                      {valorAtaque}
+                      {Number(enemy.ataqueOscuridad) > 0 && Number.isFinite(Number(valorAtaque)) && (
+                        <span className="font-bold text-violet-600" title={ti.eternalDarknessAttack || 'Ataque modificado por Ocuridad Eterna'}>
+                          /{Number(valorAtaque) + Number(enemy.ataqueOscuridad)}
+                        </span>
+                      )}
+                      {effectiveStats.ataqueModificado !== valorAtaque && effectiveStats.categoria !== 'esbirro' && (
+                        <span>
+                          /
+                          <span className="text-blue-500 font-bold cursor-help" title={traducirCapacidad(effectiveStats.idCartaEspecial, rune, getRuneCount)}>
+                            {effectiveStats.ataqueModificado}
+                          </span>
+                        </span>
+                      )}
+                    </span>
                   </div>
-                );
-              })
-            }
-            </div>
+
+                  <div className="flex items-start gap-1">
+                    <GiShieldReflect className="mt-0.5 text-purple-700 text-lg cursor-help" title={ti.inmunidad || ''} />
+                    <div className="grid max-h-12 min-w-0 flex-1 grid-cols-2 gap-0.5 overflow-y-auto pr-0.5 text-[0.58rem] leading-tight sm:grid-cols-3">
+                      {Array.isArray(todasInmunidades) && todasInmunidades.length > 0
+                        ? todasInmunidades.map((clave) => (
+                            <span key={clave} className="inline-flex min-w-0 items-center gap-0.5 rounded bg-slate-800/60 px-1 py-0.5">
+                              <span className="truncate">{tt[clave] || clave}</span>
+                              <FiInfo
+                                title={tte[clave] || ''}
+                                className="shrink-0 text-gray-500 hover:text-gray-800 cursor-help"
+                              />
+                            </span>
+                          ))
+                        : <span>{tt.none}</span>}
+                    </div>
+                  </div>
+
+                  <div className="min-h-0">
+                    {mostrarAccionesCapacidad(capacidadesAjustadas, tt, tte, ti)}
+                  </div>
+                </section>
+
+                <section
+                  data-testid="enemy-states-panel"
+                  aria-label={ti.estados || 'Estados alterados'}
+                  className="flex min-h-0 flex-1 flex-col rounded-xl border border-slate-700 bg-slate-900/60 p-1.5"
+                >
+                  <p className="mb-1 text-[0.62rem] font-bold uppercase tracking-wide text-slate-300">
+                    {ti.estados || 'Estados alterados'}
+                  </p>
+                  <div
+                    data-testid="enemy-state-grid"
+                    className="grid min-h-0 flex-1 grid-cols-[repeat(auto-fit,minmax(3.5rem,1fr))] content-start gap-1 overflow-y-auto"
+                  >
+                    {getEnemyStatusCatalog(rulesVersion)
+                      .filter((config) => config.mostrar === 'si' || config.id === 'TIEMPO')
+                      .filter((config) => !todasInmunidades?.includes(config.id) && !(todasInmunidades?.includes('GRANDE') && ['DERRIBO_I', 'ATURDIMIENTO_I'].includes(config.id)))
+                      .map((estadoConfig) => {
+                        const activo = estadosLocal.find((item) => item.id === estadoConfig.id);
+                        const estado = activo || { id: estadoConfig.id, count: 0 };
+                        const maxCount = estado.max || estadoConfig.max || 1;
+                        const nombre = tea[estadoConfig.texto] || estadoConfig.texto;
+                        return (
+                          <div
+                            key={estado.id}
+                            data-testid={`enemy-state-${estado.id}`}
+                            className="state-chip flex min-h-7 min-w-0 items-center justify-between gap-0.5 rounded-lg border px-0.5"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => handleEstadoChangeLocal(estado.id, -1)}
+                              disabled={(estado.count || 0) <= 0}
+                              aria-label={`${nombre}: −1`}
+                              className="state-btn-remove flex h-6 w-4 shrink-0 items-center justify-center rounded text-xs font-bold leading-none text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-40"
+                            >
+                              −
+                            </button>
+                            <div
+                              className="relative flex min-w-0 flex-col items-center py-0.5"
+                              title={`${nombre} ×${estado.count || 0}${tte[estadoConfig.id] ? `\n${tte[estadoConfig.id]}` : ''}`}
+                            >
+                              <img src={estadoConfig.imagen} alt={nombre} className="h-5 w-5 flex-shrink" loading="lazy" decoding="async" />
+                              <span className="text-[0.55rem] font-bold leading-none text-white">{estado.count || 0}</span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => handleEstadoChangeLocal(estado.id, +1)}
+                              disabled={maxCount === 1 && (estado.count || 0) >= maxCount}
+                              aria-label={`${nombre}: +1`}
+                              className="state-btn-add flex h-6 w-4 shrink-0 items-center justify-center rounded text-xs font-bold leading-none text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-40"
+                            >
+                              +
+                            </button>
+                          </div>
+                        );
+                      })}
+                  </div>
+                </section>
+              </div>
+            )}
           </div>
 
-          {isSoulHarvester && (
-            <BossRunesColumn
-              selected={activeBossRune}
-              labels={ti}
-              texts={enemy.bossRuneTexts || {}}
-              className="sm:ml-2"
-              onSelect={(runeId) => {
-                setPlacedEnemies((prev) => prev.map((entry) => (
-                  entry.enemy.uuid === enemy.uuid
-                    ? { ...entry, enemy: applyBossRuneEffect(entry.enemy, runeId) }
-                    : entry
-                )));
-                setEstadosLocal((prev) => {
-                  if (runeId !== 'azul') return prev;
-                  const index = prev.findIndex((estado) => estado.id === 'ATURDIMIENTO_I');
-                  if (index === -1) return [...prev, { id: 'ATURDIMIENTO_I', count: 1 }];
-                  return prev.map((estado, i) => (i === index ? { ...estado, count: 1 } : estado));
-                });
-              }}
-            />
-          )}
-          </div>
-          </div>
-
-          
             {/* Bloque de vida dominante */}
             <section className="mt-3 w-full rounded-xl border border-red-900/60 bg-red-950/40 p-2" aria-label={ti.vida || 'Vida'}>
               <div className="mb-1.5 flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-red-200">

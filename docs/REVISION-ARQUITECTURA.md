@@ -6634,6 +6634,22 @@ Unit       303 tests
 E2E        204/204
 ```
 
+### 392.ª tanda — Ficha de enemigo con estadísticas laterales
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Panel con nombre** | El bloque derecho se titula **Estadísticas** / **Stats** | `ModalEnemyCard.jsx`, `es.json`, `en.json` |
+| **Estados laterales** | La paleta de estados se mueve bajo Estadísticas, con `−` a la izquierda y `+` a la derecha | `ModalEnemyCard.jsx` |
+| **Columnas adaptativas** | Las fichas se reparten en columnas según el ancho y el panel no supera el alto del retrato | `ModalEnemyCard.jsx`, `estados.spec.js` |
+| **Jefes** | La rama de jefe conserva su retrato a sangre y añade el mismo título al panel | `ModalEnemyCard.jsx` |
+
+**Medición**
+
+```text
+Unit       303 tests
+E2E        205/205
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).

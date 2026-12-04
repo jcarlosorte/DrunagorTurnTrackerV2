@@ -713,6 +713,8 @@ Click an enemy card to open its sheet. There you can:
 - Flip double-faced cards.
 - Remove the enemy from the board.
 
+The expanded sheet places **Stats** (health, attack, movement, immunities and abilities) to the right of the portrait and **Statuses** below it. The `−` and `+` controls sit on either side of each status, and the chips flow into as many columns as needed; both panels share the portrait's height.
+
 ### Categories
 
 | Category | App behavior |

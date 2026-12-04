@@ -670,6 +670,7 @@
     "sharedStatusesEmpty": "Sin estados compartidos.",
     "details": "Detalles",
     "campAura": "Aura",
+    "enemyStats": "Estadísticas",
     "estados": "Estados",
     "statusHint": "Sin límite. Se retiran al iniciar la siguiente Fase de Campamento.",
     "statusGroupLeaderPrivate": "Solo líder",

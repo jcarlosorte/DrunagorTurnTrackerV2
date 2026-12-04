@@ -19,7 +19,8 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Historial** de hasta 300 eventos con filtros por tipo y búsqueda.
 - **Enemigos**: alta aleatoria por color respetando las expansiones y versiones
   incluidas, alta manual con buscador y filtros de color y categoría, bolsa de
-  colores y jefes con inmunidades.
+  colores, jefes con inmunidades y ficha ampliada con **Estadísticas** y **Estados**
+  en el panel lateral.
 - **Runas**: cartas de runa (oscuridad, asalto, rey redivivo, huésped, invadidos),
   estado de la bolsa, manifestar, fichas, Oscuridad Inquieta (+1 a +6 por color) y zona
   de riesgo con confirmaciones.
@@ -215,7 +216,7 @@ Suite esperada antes de cada entrega:
 ```text
 lint      0 errores / 0 avisos
 unit      303 tests
-e2e       204 tests
+e2e       205 tests
 build     OK
 ```
 

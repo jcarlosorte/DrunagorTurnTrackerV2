@@ -669,6 +669,7 @@
     "sharedStatusesEmpty": "No shared statuses.",
     "details": "Details",
     "campAura": "Aura",
+    "enemyStats": "Stats",
     "estados": "Statuses",
     "statusHint": "No limit. They are removed at the start of the next Camp Phase.",
     "statusGroupLeaderPrivate": "Leader only",

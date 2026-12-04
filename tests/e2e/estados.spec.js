@@ -44,7 +44,7 @@ test.describe('Estados alterados del enemigo', () => {
     expect(await plusButtons.count()).toBeGreaterThanOrEqual(10);
   });
 
-  test('la paleta ocupa una fila y se reparte al ancho disponible', async ({ page }) => {
+  test('los estados se apilan en el panel lateral y comparten alto con la imagen', async ({ page }) => {
     await openTracker(page);
     await page.evaluate(() => {
       const button = Array.from(document.querySelectorAll('.track-slot button'))
@@ -53,35 +53,62 @@ test.describe('Estados alterados del enemigo', () => {
     });
     await expect(page.locator('[role="dialog"]')).toBeVisible();
 
-    const wide = await page.evaluate(() => {
+    const layout = await page.evaluate(() => {
       const dialog = document.querySelector('[role="dialog"]');
-      const row = Array.from(dialog.querySelectorAll('div'))
-        .find((el) => el.className.includes('justify-center') && el.querySelectorAll('button[aria-label$="+1"]').length > 0);
-      const chips = Array.from(row.children).map((el) => el.getBoundingClientRect());
+      const grid = dialog.querySelector('[data-testid="enemy-main-grid"]');
+      const portrait = grid.firstElementChild.getBoundingClientRect();
+      const stats = dialog.querySelector('[data-testid="enemy-stats-panel"]').getBoundingClientRect();
+      const states = dialog.querySelector('[data-testid="enemy-states-panel"]').getBoundingClientRect();
+      const chips = Array.from(dialog.querySelectorAll('[data-testid^="enemy-state-"]')).map((el) => el.getBoundingClientRect());
       return {
+        statsRightOfImage: stats.left >= portrait.right - 1,
+        statsAlignedWithStates: Math.abs(stats.left - states.left) < 2 && Math.abs(stats.width - states.width) < 2,
+        statsAboveStates: stats.bottom <= states.top + 1,
+        sameBottomAsImage: Math.abs(portrait.bottom - states.bottom) < 3,
         rows: new Set(chips.map((r) => Math.round(r.top))).size,
-        widthSpread: Math.max(...chips.map((r) => r.width)) - Math.min(...chips.map((r) => r.width)),
-        filled: Math.abs(row.getBoundingClientRect().width - chips.reduce((acc, r) => acc + r.width, 0)) < 80,
+        columns: new Set(chips.map((r) => Math.round(r.left))).size,
+        overflow: grid.scrollWidth - grid.clientWidth,
       };
     });
-    expect(wide.rows).toBe(1);
-    expect(wide.widthSpread).toBeLessThan(2);
-    expect(wide.filled).toBe(true);
+    expect(layout.statsRightOfImage).toBe(true);
+    expect(layout.statsAlignedWithStates).toBe(true);
+    expect(layout.statsAboveStates).toBe(true);
+    expect(layout.sameBottomAsImage).toBe(true);
+    expect(layout.rows).toBeGreaterThan(1);
+    expect(layout.columns).toBeGreaterThan(1);
+    expect(layout.overflow).toBeLessThanOrEqual(0);
 
-    // En pantalla estrecha pasa a varias filas sin desbordar.
+    // En pantalla estrecha sigue apilado sin desbordar horizontalmente.
     await page.setViewportSize({ width: 360, height: 800 });
     await page.waitForTimeout(400);
     const narrow = await page.evaluate(() => {
       const dialog = document.querySelector('[role="dialog"]');
-      const row = Array.from(dialog.querySelectorAll('div'))
-        .find((el) => el.className.includes('justify-center') && el.querySelectorAll('button[aria-label$="+1"]').length > 0);
-      const chips = Array.from(row.children).map((el) => el.getBoundingClientRect());
+      const grid = dialog.querySelector('[data-testid="enemy-main-grid"]');
+      const states = dialog.querySelector('[data-testid="enemy-states-panel"]');
       return {
-        rows: new Set(chips.map((r) => Math.round(r.top))).size,
-        overflow: row.scrollWidth - row.clientWidth,
+        overflow: grid.scrollWidth - grid.clientWidth,
+        statesOverflow: states.scrollWidth - states.clientWidth,
       };
     });
-    expect(narrow.rows).toBeGreaterThan(1);
     expect(narrow.overflow).toBeLessThanOrEqual(0);
+    expect(narrow.statesOverflow).toBeLessThanOrEqual(0);
   });
+});
+
+test('el panel de estadísticas se traduce al inglés', async ({ page }) => {
+    await page.addInitScript((data) => {
+      Object.entries(data).forEach(([key, value]) => localStorage.setItem(key, value));
+    }, {
+      ...buildSeed({ lang: JSON.stringify('en') }),
+      initEnemiesState: buildEnemyState(),
+    });
+    await openTracker(page);
+    await page.evaluate(() => {
+      const button = Array.from(document.querySelectorAll('.track-slot button'))
+        .find((element) => element.className.includes('enemy-text-wrapper'));
+      button?.click();
+    });
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByTestId('enemy-stats-panel')).toContainText('Stats');
+    await expect(dialog.getByTestId('enemy-states-panel')).toContainText('Statuses');
 });

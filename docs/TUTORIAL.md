@@ -717,6 +717,8 @@ Haz clic en una carta de enemigo para abrir su ficha. Desde ella puedes:
 - Voltear cartas de doble cara.
 - Eliminar el enemigo del track.
 
+La ficha ampliada coloca a la derecha de la imagen el panel **Estadísticas** (vida, ataque, movimiento, inmunidades y capacidades) y, debajo, **Estados**. Los botones `−` y `+` están a los lados de cada estado y las fichas se reparten en las columnas que necesiten; ambos paneles ocupan el mismo alto que el retrato. En inglés se muestran como **Stats** y **Statuses**.
+
 ### Diferencia entre categorías
 
 | Categoría | Comportamiento en la app |
