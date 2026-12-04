@@ -31,6 +31,12 @@ describe('enemigos de Apocalipsis', () => {
     expect(ids).toEqual(new Set([
       'dream_titan', 'hellish_flayer', 'faceless_conjurer', 'shadow_witch', 'skeleton_knight',
       'war_horsemen', 'death_horsemen', 'plague_horsemen', 'famine_horsemen',
+      'hellscar_dunedancer', 'umbral_condottieri', 'mindless_reaver',
+      'garothian_marksman', 'garothian_revenant', 'plague_carrier',
+      'ravenous_stalker', 'unstable_devourer', 'ravenous_abomination',
+      'sower_cultist', 'scavenger_com', 'commander_golem', 'lovers',
+      'hero_lorennor', 'hero_uldannor', 'black_prince', 'fallen_maiden',
+      'undead_king_com', 'radoslaw_radek', 'underworld_flayer', 'grand_betrayer',
     ]));
   });
 

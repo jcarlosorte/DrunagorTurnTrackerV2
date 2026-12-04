@@ -6820,3 +6820,19 @@ E2E        212 tests
 Unit       305 tests
 E2E        213 tests
 ```
+
+### 403.ª tanda — Enemigos de Apocalipsis
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **21 enemigos** | Nuevas variantes de Apocalipsis: 10 de escenario y 11 comandantes | `enemies.js`, `expansions.js` |
+| **Retratos** | Ocho PNG convertidos a WebP 880×1200; el resto reutiliza arte existente | `src/assets/enemies/*.webp` |
+| **Traducciones** | Nombres raíz y de escenario en ES/EN; capacidades DEVORAR y CEGUERA añadidas | `i18n/es.json`, `i18n/en.json` |
+| **Pruebas** | Datos, variantes de escenario y alta manual de comandante | `enemiesNew.test.js`, `enemigos-nuevos.spec.js` |
+
+**Medición**
+
+```text
+Unit       308 tests
+E2E        215 tests
+```

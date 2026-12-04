@@ -76,6 +76,8 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Contenido compartido de Apocalipsis**: reutiliza la carta base de Oscuridad de Caza,
   el panel de Nodos de Oscuridad de Despertar y la incursión atroz, sin abrir el resto
   del contenido de otras campañas.
+- **Enemigos de Apocalipsis**: 21 nuevas variantes (10 de escenario y 11 comandantes),
+  con retratos propios para las ocho incorporaciones y nombres/capacidades en ES/EN.
 - **Compañeros y mascotas**: 23 criaturas que se añaden desde el menú **Compañeros** de
   la barra superior, sin límite por héroe, con tarjeta propia tras su héroe en el track
   (vida y estados), turno en orden de aparición y ficha ampliada con capacidades. El
@@ -222,8 +224,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      305 tests
-e2e       213 tests
+unit      308 tests
+e2e       215 tests
 build     OK
 ```
 
