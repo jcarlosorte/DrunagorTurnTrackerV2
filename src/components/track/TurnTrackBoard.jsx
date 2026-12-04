@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GiCardPick } from 'react-icons/gi';
-import { MdTune } from 'react-icons/md';
+import { MdGridView, MdTune, MdViewList } from 'react-icons/md';
 import HeroPortrait from '@/components/HeroPortrait';
 import { readJsonStorage, writeJsonStorage } from '@/utils/storage';
 import trackBackground from '@/assets/backgrounds/track.avif';
@@ -35,6 +35,7 @@ export default function TurnTrackBoard({
   onToggleCarousel,
   carousel = null,
   bossBanner = null,
+  turnPanel = null,
   labels = {},
 }) {
   const viewportRef = useRef(null);
@@ -144,34 +145,44 @@ export default function TurnTrackBoard({
 
   const toolbar = (
     <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap lg:overflow-x-auto" data-testid="track-toolbar">
-      {/* Izquierda: vista del tablero y estado de la ronda */}
-      <div className="flex items-center gap-2">
-        <div role="group" aria-label={labels.viewMode || 'Vista del tablero'} className="flex rounded-xl border border-slate-700 bg-slate-900 p-1">
-          <button
-            type="button"
-            aria-pressed={view === 'board'}
-            onClick={() => setView('board')}
-            className={`min-h-9 rounded-lg px-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
-              view === 'board' ? 'bg-sky-700 text-white' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            {labels.board || 'Tablero'}
-          </button>
-          <button
-            type="button"
-            aria-pressed={view === 'list'}
-            onClick={() => setView('list')}
-            className={`min-h-9 rounded-lg px-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
-              view === 'list' ? 'bg-sky-700 text-white' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            {labels.list || 'Lista'}
-          </button>
-        </div>
-      </div>
+      {/* Izquierda: panel de turno */}
+      <div className="min-w-0 flex-1" data-testid="turn-panel-slot">{turnPanel}</div>
 
       {/* Derecha: vista del tablero y paneles adicionales */}
-      <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+      <div className="ml-auto flex w-full flex-wrap items-center justify-end gap-1.5 lg:w-auto lg:shrink-0">
+        <div className="flex items-center gap-0.5 rounded-xl border border-slate-700 bg-slate-950/70 p-0.5" role="group" aria-label={labels.viewMode || 'Vista del tablero'}>
+          <button
+            type="button"
+            data-testid="view-board-toggle"
+            onClick={() => setView('board')}
+            aria-pressed={view === 'board'}
+            title={labels.board || 'Tablero'}
+            aria-label={labels.board || 'Tablero'}
+            className={`flex h-9 w-8 items-center justify-center rounded-lg border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
+              view === 'board'
+                ? 'border-sky-400/80 bg-sky-700 text-white'
+                : 'border-transparent text-slate-300 hover:bg-slate-800 hover:text-white'
+            }`}
+          >
+            <MdGridView className="text-base" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            data-testid="view-list-toggle"
+            onClick={() => setView('list')}
+            aria-pressed={view === 'list'}
+            title={labels.list || 'Lista'}
+            aria-label={labels.list || 'Lista'}
+            className={`flex h-9 w-8 items-center justify-center rounded-lg border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
+              view === 'list'
+                ? 'border-sky-400/80 bg-sky-700 text-white'
+                : 'border-transparent text-slate-300 hover:bg-slate-800 hover:text-white'
+            }`}
+          >
+            <MdViewList className="text-base" aria-hidden="true" />
+          </button>
+        </div>
+
         {controlsOpen && (
         <div className="flex items-center gap-0.5 rounded-xl border border-slate-700 bg-slate-950/70 p-0.5" role="group" aria-label={labels.boardGroup || 'Vista del tablero'}>
           <button

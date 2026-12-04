@@ -276,7 +276,8 @@ De izquierda a derecha:
 
 ### 7.2 Barra del tablero
 
-- **Tablero / Lista**: cambia la vista.
+- **Panel de turno**: a la izquierda, con ronda, miniatura, tipo, nombre, cronómetro y acciones.
+- **Tablero / Lista**: iconos dentro de los controles de la derecha.
 - **Densidad**: cartas más compactas.
 - **Vista simplificada**: enemigos como fichas compactas.
 - **Solape**: reduce la separación entre cartas.
@@ -289,7 +290,7 @@ De izquierda a derecha:
 
 ### 7.3 Panel de turno
 
-- Panel compacto centrado sobre el track, independiente de la barra superior.
+- Panel compacto integrado en la barra superior, a la izquierda, ocupando el lugar del antiguo selector Tablero/Lista.
 - Muestra la **ronda**, una **miniatura** y el **nombre** de la entidad activa (héroe, enemigo, compañero, seguidor, runa o evento), el **cronómetro** y los botones **Deshacer turno** y **Siguiente Turno**.
 - No muestra el número interno del turno: el nombre y el tipo identifican la activación.
 

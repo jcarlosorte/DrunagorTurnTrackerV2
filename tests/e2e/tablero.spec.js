@@ -206,7 +206,16 @@ test.describe('Tablero de iniciativa', () => {
   test('el panel de turno muestra el nombre y concentra las acciones', async ({ page }) => {
     await openTracker(page);
     const panel = page.getByTestId('turn-control-panel');
+    const toolbar = page.getByTestId('track-toolbar');
     await expect(panel).toBeVisible();
+    await expect(toolbar.getByTestId('turn-control-panel')).toBeVisible();
+    await expect(toolbar.getByTestId('view-board-toggle')).toBeVisible();
+    await expect(toolbar.getByTestId('view-list-toggle')).toBeVisible();
+    const [panelBox, viewBox] = await Promise.all([
+      panel.boundingBox(),
+      toolbar.getByTestId('view-list-toggle').boundingBox(),
+    ]);
+    expect(panelBox.x).toBeLessThan(viewBox.x);
     await expect(panel.getByTestId('next-turn')).toBeVisible();
     await expect(panel.getByTestId('undo-turn')).toBeVisible();
 

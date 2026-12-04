@@ -272,7 +272,8 @@ If something is missing, the app moves you to the right step and shows a message
 
 ### 7.2 Board toolbar
 
-- **Board / List**: switch views.
+- **Turn panel**: on the left, with round, thumbnail, type, name, timer and actions.
+- **Board / List**: icons inside the right-hand controls.
 - **Density**: compact cards.
 - **Simplified view**: enemies as compact tokens.
 - **Overlap**: reduce spacing between cards.
@@ -285,7 +286,7 @@ If something is missing, the app moves you to the right step and shows a message
 
 ### 7.3 Turn panel
 
-- Compact panel centered above the track, independent of the top toolbar.
+- Compact panel integrated into the top toolbar on the left, replacing the old Board/List selector.
 - Shows the **round**, a **thumbnail** and **name** of the active entity (hero, enemy, companion, follower, rune or event), the **timer** and the **Undo turn** / **Next Turn** buttons.
 - It does not show the internal turn number; the type and name identify the activation.
 

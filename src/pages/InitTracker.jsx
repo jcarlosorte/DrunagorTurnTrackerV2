@@ -5994,25 +5994,28 @@ const InitTracker = () => {
                     },
                   )}
                 />
-                <TurnControlPanel
-                  round={roundNumber || 0}
-                  current={carouselCurrent}
-                  timer={formatClock(turnSeconds)}
-                  timerAlert={turnSeconds >= 300}
-                  canUndo={undoCount > 0}
-                  onUndo={undoTurn}
-                  onNext={() => setTimeout(() => handleNextTurn(), 300)}
-                  labels={{
-                    panel: ti.turnPanel || 'Control del turno',
-                    round: ti.roundShort || 'Ronda',
-                    current: ti.currentTurn || 'Turno actual',
-                    timer: ti.turnTimer || 'Tiempo del turno',
-                    undo: ti.undoTurn || 'Deshacer',
-                    next: ti.nextTurn || 'Siguiente turno',
-                    types: turnTypeLabels,
-                  }}
-                />
                 <TurnTrackBoard
+                  turnPanel={(
+                    <TurnControlPanel
+                      embedded
+                      round={roundNumber || 0}
+                      current={carouselCurrent}
+                      timer={formatClock(turnSeconds)}
+                      timerAlert={turnSeconds >= 300}
+                      canUndo={undoCount > 0}
+                      onUndo={undoTurn}
+                      onNext={() => setTimeout(() => handleNextTurn(), 300)}
+                      labels={{
+                        panel: ti.turnPanel || 'Control del turno',
+                        round: ti.roundShort || 'Ronda',
+                        current: ti.currentTurn || 'Turno actual',
+                        timer: ti.turnTimer || 'Tiempo del turno',
+                        undo: ti.undoTurn || 'Deshacer',
+                        next: ti.nextTurn || 'Siguiente turno',
+                        types: turnTypeLabels,
+                      }}
+                    />
+                  )}
                   renderSlot={renderSlot}
                   summaries={slotSummaries}
                   currentSlotIndex={currentSlotIndex}

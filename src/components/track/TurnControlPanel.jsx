@@ -9,6 +9,7 @@ export default function TurnControlPanel({
   onUndo,
   onNext,
   labels = {},
+  embedded = false,
 }) {
   const typeLabel = turnTypeLabel(current, labels);
   const currentLabel = labels.current || 'Turno actual';
@@ -18,7 +19,11 @@ export default function TurnControlPanel({
       data-testid="turn-control-panel"
       aria-label={labels.panel || 'Control del turno'}
       aria-live="polite"
-      className="relative mx-auto mb-2 w-full max-w-4xl overflow-hidden rounded-2xl border border-emerald-800/60 bg-gradient-to-r from-slate-950 via-slate-900 to-emerald-950/70 shadow-[0_16px_45px_-24px_rgba(16,185,129,0.75)]"
+      className={`relative w-full min-w-0 overflow-hidden border border-emerald-800/60 bg-gradient-to-r from-slate-950 via-slate-900 to-emerald-950/70 ${
+        embedded
+          ? 'rounded-xl shadow-[0_10px_30px_-22px_rgba(16,185,129,0.8)]'
+          : 'mx-auto mb-2 max-w-4xl rounded-2xl shadow-[0_16px_45px_-24px_rgba(16,185,129,0.75)]'
+      }`}
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-70"
