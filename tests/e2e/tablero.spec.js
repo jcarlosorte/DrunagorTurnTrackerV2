@@ -73,7 +73,7 @@ test.describe('Tablero de iniciativa', () => {
 
   test('la vista de lista usa una altura compacta', async ({ page }) => {
     await openTracker(page);
-    await page.getByRole('button', { name: 'Lista' }).first().click();
+    await page.getByTestId('view-toggle').click();
     const firstRow = page.locator('[data-slot-index="1"]');
     await firstRow.locator('button[aria-expanded]').click();
     await page.waitForTimeout(300);
@@ -209,13 +209,28 @@ test.describe('Tablero de iniciativa', () => {
     const toolbar = page.getByTestId('track-toolbar');
     await expect(panel).toBeVisible();
     await expect(toolbar.getByTestId('turn-control-panel')).toBeVisible();
-    await expect(toolbar.getByTestId('view-board-toggle')).toBeVisible();
-    await expect(toolbar.getByTestId('view-list-toggle')).toBeVisible();
+    const viewToggle = toolbar.getByTestId('view-toggle');
+    await expect(viewToggle).toBeVisible();
+    await expect(viewToggle).toHaveAttribute('data-view', 'board');
     const [panelBox, viewBox] = await Promise.all([
       panel.boundingBox(),
-      toolbar.getByTestId('view-list-toggle').boundingBox(),
+      viewToggle.boundingBox(),
     ]);
     expect(panelBox.x).toBeLessThan(viewBox.x);
+    const toggleOrder = await page.evaluate(() => {
+      const controls = document.querySelector('[data-testid="controls-toggle"]');
+      const view = document.querySelector('[data-testid="view-toggle"]');
+      const bag = document.querySelector('[data-testid="bag-toggle"]');
+      return Boolean(
+        controls.compareDocumentPosition(view) & Node.DOCUMENT_POSITION_FOLLOWING
+        && view.compareDocumentPosition(bag) & Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+    });
+    expect(toggleOrder).toBe(true);
+    await viewToggle.click();
+    await expect(viewToggle).toHaveAttribute('data-view', 'list');
+    await viewToggle.click();
+    await expect(viewToggle).toHaveAttribute('data-view', 'board');
     await expect(panel.getByTestId('next-turn')).toBeVisible();
     await expect(panel.getByTestId('undo-turn')).toBeVisible();
 

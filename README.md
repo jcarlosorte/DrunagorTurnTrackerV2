@@ -14,8 +14,9 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   modo presentación y densidad de cartas configurable.
 - **Turnos** de héroes, enemigos y runas: panel compacto integrado en la barra
   superior con ronda, miniatura, tipo y nombre de la entidad, cronómetro y acciones
-  Siguiente/Deshacer. El selector Tablero/Lista pasa a iconos dentro de los controles;
-  el carrusel inferior muestra anterior, actual y siguiente con miniatura.
+  Siguiente/Deshacer. El selector Tablero/Lista es un único icono dentro de los
+  controles, junto a mostrar/ocultar y la bolsa; el carrusel inferior muestra
+  anterior, actual y siguiente con miniatura.
 - **Cronómetro** por turno (`mm:ss`, en rojo a partir de 5:00) y tiempo total por
   héroe, consultable en el historial.
 - **Historial** de hasta 300 eventos con filtros por tipo y búsqueda.

@@ -6073,6 +6073,8 @@ const InitTracker = () => {
                     track: ti.track || 'Orden de iniciativa',
                     board: ti.viewBoard || 'Tablero',
                     list: ti.viewList || 'Lista',
+                    switchToList: ti.switchToList || 'Cambiar a Lista',
+                    switchToBoard: ti.switchToBoard || 'Cambiar a Tablero',
                     zoomIn: ti.zoomIn || 'Aumentar zoom',
                     zoomOut: ti.zoomOut || 'Reducir zoom',
                     fit: ti.fitWidth || 'Ajustar',

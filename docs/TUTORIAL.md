@@ -277,7 +277,7 @@ De izquierda a derecha:
 ### 7.2 Barra del tablero
 
 - **Panel de turno**: a la izquierda, con ronda, miniatura, tipo, nombre, cronómetro y acciones.
-- **Tablero / Lista**: iconos dentro de los controles de la derecha.
+- **Tablero / Lista**: un único icono dentro de los controles de la derecha, entre mostrar/ocultar controles y la bolsa; cambia de forma según la vista activa.
 - **Densidad**: cartas más compactas.
 - **Vista simplificada**: enemigos como fichas compactas.
 - **Solape**: reduce la separación entre cartas.

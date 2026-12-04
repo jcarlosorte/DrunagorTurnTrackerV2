@@ -1281,6 +1281,8 @@
     "resetRunesConfirm": "Placed rune cards, every tile in the bag and the active scenario states will be removed.",
     "viewBoard": "Board",
     "viewList": "List",
+    "switchToList": "Switch to List",
+    "switchToBoard": "Switch to Board",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "fitWidth": "Fit",

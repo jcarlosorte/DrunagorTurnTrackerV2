@@ -20,7 +20,7 @@ test.describe('Color de clase del héroe', () => {
     await seedStorage(page, buildSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Lista' }).click();
+    await page.getByTestId('view-toggle').click();
     const row = page.locator('[data-slot-index="0"]');
     await expect(row).toContainText('Vorn');
     await expect(row.locator('[data-hero-portrait]')).toHaveCount(1);

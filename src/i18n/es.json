@@ -1283,6 +1283,8 @@
     "resetRunesConfirm": "Se eliminarán las cartas de runa colocadas, todas las fichas de la bolsa y los estados activos de la escena.",
     "viewBoard": "Tablero",
     "viewList": "Lista",
+    "switchToList": "Cambiar a Lista",
+    "switchToBoard": "Cambiar a Tablero",
     "zoomIn": "Aumentar zoom",
     "zoomOut": "Reducir zoom",
     "fitWidth": "Ajustar",

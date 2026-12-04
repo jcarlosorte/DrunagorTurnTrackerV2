@@ -273,7 +273,7 @@ If something is missing, the app moves you to the right step and shows a message
 ### 7.2 Board toolbar
 
 - **Turn panel**: on the left, with round, thumbnail, type, name, timer and actions.
-- **Board / List**: icons inside the right-hand controls.
+- **Board / List**: a single icon inside the right-hand controls, between show/hide controls and the bag; its shape reflects the active view.
 - **Density**: compact cards.
 - **Simplified view**: enemies as compact tokens.
 - **Overlap**: reduce spacing between cards.

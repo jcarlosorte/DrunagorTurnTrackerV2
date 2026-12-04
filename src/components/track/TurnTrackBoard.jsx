@@ -150,38 +150,6 @@ export default function TurnTrackBoard({
 
       {/* Derecha: vista del tablero y paneles adicionales */}
       <div className="ml-auto flex w-full flex-wrap items-center justify-end gap-1.5 lg:w-auto lg:shrink-0">
-        <div className="flex items-center gap-0.5 rounded-xl border border-slate-700 bg-slate-950/70 p-0.5" role="group" aria-label={labels.viewMode || 'Vista del tablero'}>
-          <button
-            type="button"
-            data-testid="view-board-toggle"
-            onClick={() => setView('board')}
-            aria-pressed={view === 'board'}
-            title={labels.board || 'Tablero'}
-            aria-label={labels.board || 'Tablero'}
-            className={`flex h-9 w-8 items-center justify-center rounded-lg border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
-              view === 'board'
-                ? 'border-sky-400/80 bg-sky-700 text-white'
-                : 'border-transparent text-slate-300 hover:bg-slate-800 hover:text-white'
-            }`}
-          >
-            <MdGridView className="text-base" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            data-testid="view-list-toggle"
-            onClick={() => setView('list')}
-            aria-pressed={view === 'list'}
-            title={labels.list || 'Lista'}
-            aria-label={labels.list || 'Lista'}
-            className={`flex h-9 w-8 items-center justify-center rounded-lg border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
-              view === 'list'
-                ? 'border-sky-400/80 bg-sky-700 text-white'
-                : 'border-transparent text-slate-300 hover:bg-slate-800 hover:text-white'
-            }`}
-          >
-            <MdViewList className="text-base" aria-hidden="true" />
-          </button>
-        </div>
 
         {controlsOpen && (
         <div className="flex items-center gap-0.5 rounded-xl border border-slate-700 bg-slate-950/70 p-0.5" role="group" aria-label={labels.boardGroup || 'Vista del tablero'}>
@@ -317,6 +285,24 @@ export default function TurnTrackBoard({
 
           <button
             type="button"
+            data-testid="view-toggle"
+            data-view={view}
+            onClick={() => setView((prev) => (prev === 'board' ? 'list' : 'board'))}
+            aria-pressed={view === 'list'}
+            title={view === 'board' ? (labels.switchToList || 'Cambiar a Lista') : (labels.switchToBoard || 'Cambiar a Tablero')}
+            aria-label={view === 'board' ? (labels.switchToList || 'Cambiar a Lista') : (labels.switchToBoard || 'Cambiar a Tablero')}
+            className="flex h-9 w-8 items-center justify-center rounded-lg border border-transparent text-slate-200 transition hover:bg-slate-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+          >
+            {view === 'board' ? (
+              <MdGridView className="text-base" aria-hidden="true" />
+            ) : (
+              <MdViewList className="text-base" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            data-testid="bag-toggle"
             onClick={onToggleBag}
             aria-pressed={bagOpen}
             title={labels.bag || 'Bolsa de runas'}

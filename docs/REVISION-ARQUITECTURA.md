@@ -6811,7 +6811,7 @@ E2E        212 tests
 | **Panel de turno** | Ronda, miniatura, tipo y nombre de la entidad, cronómetro y acciones Deshacer/Siguiente integrados a la izquierda de la barra superior | `TurnControlPanel.jsx`, `TurnTrackBoard.jsx`, `InitTracker.jsx` |
 | **Sin número interno** | Se elimina el número de turno del panel superior y del carrusel; el turno se identifica por tipo y nombre | `TurnControlPanel.jsx`, `TurnCarousel.jsx` |
 | **Miniaturas** | Anterior, actual y siguiente muestran retrato de héroe o imagen de enemigo/compañero/seguidor, con icono de respaldo | `TurnEntityThumb.jsx`, `TurnCarousel.jsx` |
-| **Barra superior** | El panel ocupa la izquierda; Tablero/Lista pasa a dos iconos seleccionables dentro de los controles de la derecha | `TurnTrackBoard.jsx` |
+| **Barra superior** | El panel ocupa la izquierda; Tablero/Lista pasa a un único icono dentro de los controles, entre mostrar/ocultar y la bolsa, cambiando de forma según la vista | `TurnTrackBoard.jsx` |
 | **Pruebas** | Panel con nombre/miniatura/acciones, ausencia del número interno y barra de dos bloques | `tablero.spec.js` |
 
 **Medición**
