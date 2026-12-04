@@ -6761,6 +6761,21 @@ Unit       305 tests
 E2E        211 tests
 ```
 
+### 400.ª tanda — Filtro por tipo de escenario
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Filtro** | El selector manual abierto desde Escenario añade chips de tipo: comandante, escenario, esbirro, etc., además de campaña | `InitTracker.jsx`, `es.json`, `en.json` |
+| **Color** | Las etiquetas de categoría usan el color del tipo: comandante ocre, esbirro azul, escenario rojo | `InitTracker.jsx` |
+| **Pruebas** | E2E del filtro por tipo, estado vacío entre tipos y color de la etiqueta | `enemigos-manual.spec.js` |
+
+**Medición**
+
+```text
+Unit       305 tests
+E2E        212 tests
+```
+
 ### Pendiente / pospuesto
 
 - **Enemigos (paso 3)**: cerrado (chips de color/categoría y contador en el selector manual).

@@ -402,10 +402,11 @@ Dos zonas principales:
 
 Permite buscar y filtrar por:
 
-- Color: blanco, gris, negro, comandante, jefe, señor supremo, héroe caído.
-- Categoría: bisoño, soldado, veterano, campeón, escenario, etc.
-- Expansión.
+- Campaña.
+- Tipo de monstruo de escenario (comandante, escenario, esbirro, etc.), solo al abrir el selector desde **Escenario**.
 - Nombre.
+
+El botón de acceso conserva su color como filtro implícito: **Jefe** muestra jefes, **Señor Supremo** sus cartas, etc. Las etiquetas de categoría bajo el nombre solo aparecen para esbirro, comandante y escenario, y usan el color de ese tipo.
 
 Al añadir un enemigo:
 

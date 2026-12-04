@@ -135,6 +135,24 @@ test.describe('Selector manual de enemigos', () => {
     })).toBe(true);
   });
 
+  test('filtra los monstruos de escenario por tipo y colorea la categoría', async ({ page }) => {
+    const dialog = await openManualSelector(page, 'Escenario');
+    const types = dialog.getByRole('group', { name: 'Tipo' });
+
+    await expect(types.getByRole('button', { name: 'Todos', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await types.getByRole('button', { name: 'Comandante', exact: true }).click();
+    await expect(types.getByRole('button', { name: 'Comandante', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(dialog.locator('[data-category="comandante"]').first()).toHaveClass(/text-amber-200/);
+    await expect(dialog.getByText('Manifestación de la Ira', { exact: true })).toHaveCount(0);
+
+    await types.getByRole('button', { name: 'Escenario', exact: true }).click();
+    await expect(dialog.getByText('Manifestación de la Ira', { exact: true })).toBeVisible();
+    await expect(dialog.locator('[data-category="escenario"]').first()).toHaveClass(/text-red-200/);
+
+    await types.getByRole('button', { name: 'Todos', exact: true }).click();
+    await expect(types.getByRole('button', { name: 'Todos', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  });
+
   test('filtra por campaña y vuelve a todas', async ({ page }) => {
     const dialog = await openManualSelector(page, 'Blanco');
     const campaigns = dialog.getByRole('group', { name: 'Campaña' });

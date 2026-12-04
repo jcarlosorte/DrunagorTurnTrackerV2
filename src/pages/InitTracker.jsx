@@ -268,6 +268,7 @@ const InitTracker = () => {
   const [manualSelector, setManualSelector] = useState({ open: false, color: null });
   const [manualQuery, setManualQuery] = useState('');
   const [manualCampaign, setManualCampaign] = useState('all');
+  const [manualScenarioType, setManualScenarioType] = useState('all');
   const [showAllScenario, setShowAllScenario] = useState(false);
 
   const [pendingSiegeCard, setPendingSiegeCard] = useState(null);
@@ -292,6 +293,11 @@ const InitTracker = () => {
   const [isCampOpen, setIsCampOpen] = useState(false);
   const specialCategories = ['comandante', 'jefe', 'overlord', 'hero', 'esbirro', 'escenario'];
   const categoryBadgeCategories = ['esbirro', 'comandante', 'escenario'];
+  const categoryBadgeTones = {
+    comandante: 'border-amber-600/70 bg-amber-950/70 text-amber-200',
+    esbirro: 'border-sky-700/70 bg-sky-950/70 text-sky-200',
+    escenario: 'border-red-700/70 bg-red-950/70 text-red-200',
+  };
   const isFlickeringBoar = (enemy) => (
     enemy?.specialBehavior === 'flickering_boar' || enemy?.id === 'flickering_boar'
   );
@@ -411,6 +417,7 @@ const InitTracker = () => {
   const openManualSelector = (color) => {
     setManualQuery('');
     setManualCampaign('all');
+    setManualScenarioType('all');
     setShowAllScenario(false);
     setManualSelector({ open: true, color });
   };
@@ -604,8 +611,24 @@ const InitTracker = () => {
       ? manualPool
       : manualPool.filter((enemy) => getExpansionCampaigns(enemy.expansionId).includes(manualCampaign)))
     : [];
+  const manualScenarioTypeOptions = manualSelector.open && manualSelector.color === 'escenario'
+    ? [...new Set(
+      manualPool
+        .filter((enemy) => enemy.color === 'escenario')
+        .map((enemy) => enemy.categoria)
+        .filter(Boolean),
+    )].sort((a, b) => {
+      const order = ['comandante', 'escenario', 'esbirro'];
+      const ia = order.indexOf(a);
+      const ib = order.indexOf(b);
+      return (ia === -1 ? order.length : ia) - (ib === -1 ? order.length : ib);
+    })
+    : [];
+  const manualTypeScope = manualSelector.color === 'escenario' && manualScenarioType !== 'all'
+    ? manualCampaignScope.filter((enemy) => enemy.categoria === manualScenarioType)
+    : manualCampaignScope;
   const manualSorted = manualSelector.open
-    ? [...manualCampaignScope].sort((a, b) => enemyCampaignRank(a) - enemyCampaignRank(b))
+    ? [...manualTypeScope].sort((a, b) => enemyCampaignRank(a) - enemyCampaignRank(b))
     : [];
   const filteredManualEnemies = manualSelector.open
     ? filterManualEnemies(manualSorted, {
@@ -6243,6 +6266,48 @@ const InitTracker = () => {
                       </div>
                     </div>
 
+                    {manualSelector.color === 'escenario' && manualScenarioTypeOptions.length > 0 && (
+                      <div className="flex items-start gap-2">
+                        <span className="w-14 shrink-0 pt-1 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-400">
+                          {ti.manualType || 'Tipo'}
+                        </span>
+                        <div
+                          role="group"
+                          aria-label={ti.manualType || 'Filtrar por tipo'}
+                          className="flex min-w-0 flex-1 flex-wrap gap-1"
+                          data-testid="manual-scenario-type-filter"
+                        >
+                          <button
+                            type="button"
+                            aria-pressed={manualScenarioType === 'all'}
+                            onClick={() => setManualScenarioType('all')}
+                            className={`min-h-7 rounded-full border px-2 py-0.5 text-[0.65rem] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
+                              manualScenarioType === 'all'
+                                ? 'border-cyan-300 bg-cyan-700 text-white'
+                                : 'border-slate-600 bg-slate-800 text-slate-300 hover:border-slate-400'
+                            }`}
+                          >
+                            {ti.manualAllTypes || 'Todos'}
+                          </button>
+                          {manualScenarioTypeOptions.map((type) => (
+                            <button
+                              key={type}
+                              type="button"
+                              aria-pressed={manualScenarioType === type}
+                              onClick={() => setManualScenarioType(manualScenarioType === type ? 'all' : type)}
+                              className={`min-h-7 rounded-full border px-2 py-0.5 text-[0.65rem] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${
+                                manualScenarioType === type
+                                  ? 'border-cyan-300 bg-cyan-700 text-white'
+                                  : 'border-slate-600 bg-slate-800 text-slate-300 hover:border-slate-400'
+                              }`}
+                            >
+                              {tc[type] || type}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                     {manualSelector.color === 'escenario' && (
                       <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-cyan-800/60 bg-cyan-950/30 px-2 py-1">
                         <span className="text-[0.65rem] font-semibold text-cyan-100">
@@ -6298,7 +6363,10 @@ const InitTracker = () => {
                                 {getEnemyName(enemyId, sampleEnemy.color)}
                               </span>
                               {categoryBadgeCategories.includes(sampleEnemy.categoria) && (
-                                <span className="mt-0.5 w-fit rounded-full border border-sky-700/70 bg-sky-950/70 px-1.5 py-0.5 text-[0.55rem] font-bold uppercase tracking-wide text-sky-200">
+                                <span
+                                  data-category={sampleEnemy.categoria}
+                                  className={`mt-0.5 w-fit rounded-full border px-1.5 py-0.5 text-[0.55rem] font-bold uppercase tracking-wide ${categoryBadgeTones[sampleEnemy.categoria] || 'border-sky-700/70 bg-sky-950/70 text-sky-200'}`}
+                                >
                                   {tc[sampleEnemy.categoria] || sampleEnemy.categoria}
                                 </span>
                               )}

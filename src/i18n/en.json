@@ -1068,6 +1068,8 @@
     "manualAllColors": "All",
     "manualCampaign": "Campaign",
     "manualAllCampaigns": "All",
+    "manualType": "Type",
+    "manualAllTypes": "All",
     "manualSeeAll": "See all",
     "manualOnlyBox": "Campaign only",
     "manualScenarioBox": "Campaign scenario",

@@ -398,10 +398,11 @@ Two main areas:
 
 Search and filter by:
 
-- Color: white, gray, black, commander, boss, overlord, fallen hero.
-- Category: rookie, soldier, veteran, champion, scenario, etc.
-- Expansion.
+- Campaign.
+- Scenario monster type (commander, scenario, minion, etc.), only when opening the selector from **Scenario**.
 - Name.
+
+The access button keeps its color as an implicit filter: **Boss** shows bosses, **Overlord** its cards, and so on. Category badges under the name appear only for minion, commander and scenario, using that type’s color.
 
 When an enemy is added:
 
