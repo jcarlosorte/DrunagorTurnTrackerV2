@@ -389,7 +389,10 @@ const InitTracker = () => {
     const variantLabel = variantName && translations.enemies?.nombres?.[variantName];
     if (variantLabel) return variantLabel;
     if (color === 'escenario') {
-      return translations.enemies?.escenario?.[id] || variantName || id;
+      return translations.enemies?.escenario?.[id]
+        || translations.enemies?.[id]
+        || variantName
+        || id;
     }
     return translations.enemies?.[id] || variantName || id;
   };
@@ -606,6 +609,7 @@ const InitTracker = () => {
     : [];
   const filteredManualEnemies = manualSelector.open
     ? filterManualEnemies(manualSorted, {
+      color: manualSelector.color || 'all',
       query: manualQuery,
       getLabel: (enemy) => getEnemyName(enemy.id, enemy.color, enemy.nombre),
     })

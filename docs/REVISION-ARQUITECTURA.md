@@ -6734,10 +6734,25 @@ E2E        210 tests
 
 | Cambio | Detalle | Archivos |
 |---|---|---|
-| **Filtros** | Eliminados color y categoría del panel manual; queda buscador + campaña | `InitTracker.jsx` |
+| **Filtros** | Eliminados los selectores de color y categoría del panel manual; queda buscador + campaña, manteniendo el color del botón de acceso | `InitTracker.jsx` |
 | **Campaña** | Chips compactos con `flex-wrap`, todas las opciones visibles sin scroll horizontal | `InitTracker.jsx` |
 | **Etiquetas** | Categoría bajo el nombre solo para esbirro, comandante y escenario; también en los botones de comportamiento | `InitTracker.jsx` |
-| **Pruebas** | Cobertura del panel sin facetas, sin filtro por botón de acceso y etiquetas selectivas | `enemigos-manual.spec.js` |
+| **Pruebas** | Cobertura del panel sin facetas, con filtro implícito por botón de acceso y etiquetas selectivas | `enemigos-manual.spec.js` |
+
+**Medición**
+
+```text
+Unit       305 tests
+E2E        211 tests
+```
+
+### 399.ª tanda — Variantes Executioner sin marca de escenario
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Datos** | `executioner_scenario1` y `executioner_scenario2` dejan de llevar `scenario:'escenario'`; son variantes de comandante, no monstruos exclusivos del selector de escenario | `enemies.js` |
+| **Nombres** | `getEnemyName()` para color escenario resuelve id anidado → id raíz → nombre base → id | `InitTracker.jsx` |
+| **Pruebas** | Unitarias de exclusión del selector de escenario y E2E del selector manual con “Aparición Errante” / “Verdugo Funesto” | `scenarioCampaign.test.js`, `escenario-nombres.spec.js` |
 
 **Medición**
 

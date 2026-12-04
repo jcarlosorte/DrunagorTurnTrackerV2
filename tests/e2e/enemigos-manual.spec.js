@@ -59,11 +59,11 @@ test.describe('Selector manual de enemigos', () => {
       .toHaveAttribute('aria-pressed', 'true');
   });
 
-  test('abre el selector sin filtrar por el botón de acceso', async ({ page }) => {
+  test('abre el selector filtrado por el botón de acceso, sin facetas', async ({ page }) => {
     const dialog = await openManualSelector(page, 'Jefe');
 
     await expect(dialog.getByText('El Rey Redivivo: Primer Encuentro')).toBeVisible();
-    await expect(dialog.getByText('Arquero Esqueleto', { exact: true })).toBeVisible();
+    await expect(dialog.getByText('Arquero Esqueleto', { exact: true })).toHaveCount(0);
     await expect(dialog.getByRole('group', { name: 'Color' })).toHaveCount(0);
     await expect(dialog.getByRole('group', { name: 'Categoría' })).toHaveCount(0);
   });
@@ -74,12 +74,11 @@ test.describe('Selector manual de enemigos', () => {
     const counter = dialog.locator('[role="status"]');
 
     await expect(counter).toHaveText(/^\d+ de \d+$/);
-    await dialog.getByRole('searchbox').fill('vampiro');
-    await expect(dialog.getByText('Vampiro Oscuro').first()).toBeVisible();
-    await expect(dialog.getByText('Arquero Esqueleto')).toHaveCount(0);
+    await dialog.getByRole('searchbox').fill('esqueleto');
+    await expect(dialog.getByText('Arquero Esqueleto', { exact: true }).first()).toBeVisible();
 
     await campaigns.getByRole('button', { name: /Juego Base|Core/ }).click();
-    await expect(dialog.getByText('Vampiro Oscuro').first()).toBeVisible();
+    await expect(dialog.getByText('Arquero Esqueleto', { exact: true }).first()).toBeVisible();
     await expect(counter).toHaveText(/^[1-9]\d* de \d+$/);
 
     await dialog.getByRole('searchbox').fill('zzz');
@@ -88,7 +87,10 @@ test.describe('Selector manual de enemigos', () => {
   });
 
   test('muestra la categoría solo en esbirros, comandantes y escenario', async ({ page }) => {
-    const dialog = await openManualSelector(page, 'Blanco');
+    await page.getByRole('button', { name: 'Enemigos', exact: true }).first().click();
+    await page.getByRole('button', { name: 'Añadir enemigo manual' }).click();
+    const dialog = page.getByRole('dialog', { name: MODAL });
+    await expect(dialog).toBeVisible();
 
     await dialog.getByRole('searchbox').fill('encuentro final');
     const minionCard = dialog.locator('.state-chip').filter({ hasText: 'Arquero Esqueleto Encuentro Final' }).first();
