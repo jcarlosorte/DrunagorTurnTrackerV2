@@ -25,6 +25,28 @@ test('Apocalipsis está activo y usa el nombre alternativo al invocar', async ({
   await expect(page.locator('[data-enemy-card]').filter({ hasText: 'Titán Onírico' })).toHaveCount(0);
 });
 
+test('el panel lateral muestra los Nodos de Oscuridad en Apocalipsis', async ({ page }) => {
+  await seedStorage(page, buildSeed({
+    mainBox: JSON.stringify('apocalypse'),
+    expansions: JSON.stringify(['base', 'apocalypse_adventures']),
+    gameState: JSON.stringify({
+      nodosOscuridad: [{
+        id: 'nodo-apocalipsis',
+        tiles: [{ uuid: 'runa-nodo', runa: 'naranja' }],
+        estado: 'reserva',
+        numPila: 1,
+      }],
+      contadorNodosOscuridad: 2,
+    }),
+  }), { keepGameState: true });
+  await openTracker(page);
+
+  const panel = page.getByTestId('track-nodes-panel');
+  await expect(panel).toBeVisible();
+  await expect(panel).toContainText('Nodos de Oscuridad');
+  await expect(panel).toContainText('Nodo 1');
+});
+
 test('Apocalipsis reutiliza Oscuridad de Caza, Nodos de Oscuridad e Incursión Atroz', async ({ page }) => {
   await seedStorage(page, buildSeed({
     mainBox: JSON.stringify('apocalypse'),

@@ -6853,3 +6853,17 @@ Unit       309 tests
 E2E        216 tests
 ```
 
+
+### 405.ª tanda — Nodos de Oscuridad visibles en Apocalipsis
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Panel lateral** | `PilaStatusPanel` incluye los Nodos de Oscuridad cuando la campaña activa es Apocalipsis, aunque no sea Despertar | `PilaStatusPanel.jsx` |
+| **Prueba** | Comprueba que el panel aparece con un nodo persistido en Apocalipsis | `apocalipsis.spec.js` |
+
+**Medición**
+
+```text
+Unit       309 tests
+E2E        217 tests
+```

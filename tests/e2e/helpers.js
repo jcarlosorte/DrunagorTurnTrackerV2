@@ -79,17 +79,18 @@ export function buildHeroExtras(overrides = {}) {
 }
 
 /** Siembra localStorage antes de que arranque la app. */
-export async function seedStorage(page, entries) {
-  await page.addInitScript((data) => {
+export async function seedStorage(page, entries, { keepGameState = false } = {}) {
+  await page.addInitScript(({ data, keepState }) => {
     try {
       if (localStorage.getItem('__e2e_seeded')) return;
       Object.entries(data).forEach(([key, value]) => localStorage.setItem(key, value));
-      ['initRunesState', 'trackerSession', 'gameState', 'gameLog'].forEach((key) => localStorage.removeItem(key));
+      ['initRunesState', 'trackerSession', 'gameLog'].forEach((key) => localStorage.removeItem(key));
+      if (!keepState) localStorage.removeItem('gameState');
       localStorage.setItem('__e2e_seeded', '1');
     } catch {
       // contexto sin almacenamiento
     }
-  }, entries);
+  }, { data: entries, keepState: keepGameState });
 }
 
 /** Abre el tablero y espera a que se pinte. */

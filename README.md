@@ -226,7 +226,7 @@ Suite esperada antes de cada entrega:
 ```text
 lint      0 errores / 0 avisos
 unit      309 tests
-e2e       216 tests
+e2e       217 tests
 build     OK
 ```
 

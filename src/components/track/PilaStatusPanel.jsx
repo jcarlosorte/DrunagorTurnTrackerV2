@@ -38,16 +38,19 @@ export default function PilaStatusPanel() {
   const t = translations.trackerInit || {};
   const showCoreContent = mainBox === 'core' || previewOtherBoxes;
   const showAwakeningsContent = mainBox === 'awakenings' || previewOtherBoxes;
+  const showApocalypseNodes = mainBox === 'apocalypse';
 
   const entries = [
     ...(showCoreContent ? pilas.map((pila) => ({ ...pila, kind: 'pila' })) : []),
     ...(showCoreContent ? pilasConcentrada.map((pila) => ({ ...pila, kind: 'niebla' })) : []),
-    ...(showAwakeningsContent ? nodosOscuridad.map((pila) => ({ ...pila, kind: 'oscuridad' })) : []),
+    ...(showAwakeningsContent || showApocalypseNodes
+      ? nodosOscuridad.map((pila) => ({ ...pila, kind: 'oscuridad' }))
+      : []),
   ];
   if (!entries.length) return null;
 
   return (
-    <section className="track-surface-raised min-h-0 overflow-auto p-2">
+    <section data-testid="track-nodes-panel" className="track-surface-raised min-h-0 overflow-auto p-2">
       <div className="mb-2 flex items-center gap-1.5">
         <img src={pilaRunasIcon} alt="" className="h-5 w-5 rounded-full" />
         <h3 className="text-[0.7rem] font-bold uppercase tracking-wide text-yellow-300">
