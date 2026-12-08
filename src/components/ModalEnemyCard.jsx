@@ -19,12 +19,13 @@ import { applyBossRuneEffect } from '@/utils/bossRunes';
 import { resolveSoulHarvesterTimeZero, formatEstadoAlterado } from '@/utils/soulHarvester';
 import { appendGameLog } from '@/utils/gameLog';
 import BossRunesColumn from '@/components/track/BossRunesColumn';
+import CommanderDeckPanel from '@/components/track/CommanderDeckPanel';
 import boarBackground from '@/assets/interactions/runic.avif';
 import { GiHealthPotion, GiRunningNinja, GiSwordClash, GiShieldReflect, GiSteeltoeBoots, GiBloodySword, GiArcheryTarget, GiMoebiusTrefoil } from "react-icons/gi";
 import { MdLooksOne,  MdLooksTwo,  MdLooks3,  MdLooks4,  MdLooks5,  MdLooks6,} from 'react-icons/md';
 
 
-export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, overhealedEnemies, setOverhealedEnemies, onEstadoChange, getEffectiveStats, onFlip }) => {
+export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, overhealedEnemies, setOverhealedEnemies, onEstadoChange, getEffectiveStats, onFlip, commanderDrawCount = 1, onDrawCommanderCard, onShuffleCommanderDeck, boarDeck, onDrawBoarCard }) => {
   const [vidaLocal, setVidaLocal] = useState(enemy?.vida || 0);
   const [vidaMaxLocal, setVidaMaxLocal] = useState(enemy?.vidaMax || 0);
   const [estadosLocal, setEstadosLocal] = useState(enemy?.estadosAlterados || []);
@@ -77,9 +78,14 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
   }
 
   const { id, name, rune, imagen, vidaMax, movimiento, ataque, color, comportamiento, categoria, inmunidad, tipo_ataque, capacidadesOriginales } = enemy;
+  const hasCommanderDeck = categoria === 'comandante'
+    && Array.isArray(enemy.commanderDeckOrigin)
+    && enemy.commanderDeckOrigin.length > 0;
   const isSoulHarvester = enemy.id === 'soul_harvester_boss';
   const activeBossRune = enemy.bossRune || 'gris';
   const isBoar = enemy.specialBehavior === 'flickering_boar' || id === 'flickering_boar';
+  const hasBoarDeck = isBoar && Boolean(boarDeck?.active);
+  const hasDeckPanel = hasCommanderDeck || hasBoarDeck;
   const boarCardSide = isBoar && enemy.cara === 'B';
 
   const flipBoar = () => {
@@ -768,8 +774,34 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
             )}
           </div>
 
-            {/* Bloque de vida dominante */}
-            <section className="mt-3 w-full rounded-xl border border-red-900/60 bg-red-950/40 p-2" aria-label={ti.vida || 'Vida'}>
+            {/* Vida y, si procede, mazo de ataque del comandante */}
+            <div className={hasDeckPanel
+              ? 'mt-3 grid w-full grid-cols-[10rem_minmax(0,1fr)] items-stretch gap-2 sm:grid-cols-[11rem_minmax(0,1fr)]'
+              : 'mt-3 w-full'}>
+              {hasCommanderDeck && (
+                <CommanderDeckPanel
+                  remaining={enemy.commanderDeck?.length || 0}
+                  discardCount={enemy.commanderDiscard?.length || 0}
+                  drawCount={commanderDrawCount}
+                  labels={ti}
+                  onDraw={() => onDrawCommanderCard?.(uuid)}
+                  onShuffle={() => onShuffleCommanderDeck?.(uuid)}
+                />
+              )}
+              {hasBoarDeck && (
+                <CommanderDeckPanel
+                  remaining={boarDeck.deck?.length || 0}
+                  discardCount={boarDeck.discarded?.length || 0}
+                  drawCount={1}
+                  labels={{
+                    ...ti,
+                    commanderDeckTitle: ti.boarDeckTitle || 'Mazo del Jabalí',
+                    commanderDeckDraw: ti.boarDeckDraw || 'Robar 1',
+                  }}
+                  onDraw={() => onDrawBoarCard?.()}
+                />
+              )}
+            <section className="flex h-full w-full flex-col justify-center rounded-xl border border-red-900/60 bg-red-950/40 p-2" aria-label={ti.vida || 'Vida'}>
               <div className="mb-1.5 flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-red-200">
                 <span>{ti.vida || 'Vida'}</span>
                 <span className="tabular-nums text-base text-white">{vidaLocal} / {vidaMax}</span>
@@ -801,6 +833,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                 ))}
               </div>
             </section>
+            </div>
 
             <EnemyRingControl enemy={enemy} labels={ti} />
 

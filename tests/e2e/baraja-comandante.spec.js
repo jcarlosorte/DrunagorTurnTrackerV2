@@ -30,4 +30,8 @@ test('el PC permite elegir una baraja manual de comandante', async ({ page }) =>
   const card = page.getByTestId('commander-attack-card').first();
   const box = await card.boundingBox();
   expect(box.height).toBeGreaterThan(box.width * 1.2);
+
+  await page.getByRole('button', { name: 'Cerrar', exact: true }).last().click();
+  await page.locator('[data-enemy-card]').first().click();
+  await expect(page.getByTestId('commander-deck-panel').getByTestId('commander-deck-remaining')).toHaveText('9');
 });

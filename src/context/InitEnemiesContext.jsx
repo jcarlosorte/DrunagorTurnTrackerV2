@@ -4,6 +4,7 @@ import { isEnemyLarge } from '@/data/enemies';
 import { useLanguage } from '@/context/LanguageContext';
 import { useGame } from '@/context/GameContext';
 import { createContext, useContext, useEffect, useState } from 'react';
+import { discardCommanderCard } from '@/utils/commanderDeck';
 import { isPlainObject, readJsonStorage, writeJsonStorage } from '@/utils/storage';
 import { compactPlacedEnemies } from '@/utils/enemySanitize';
 import { resolveEntityLabel } from '@/utils/entityLabel';
@@ -143,7 +144,7 @@ export const InitEnemiesProvider = ({ children }) => {
     const isOverlord = categoria === 'overlord';
     const isFallenHero = categoria === 'hero';
     const isBoss = categoria === 'jefe';
-    const updated = placedEnemies.filter((entry) => {
+    const updated = discardCommanderCard(placedEnemies, uuid).filter((entry) => {
       const enemy = entry.enemy;
       if (enemy.uuid === uuid) return false;
       if (isCommander && enemy.tipo === 'especial' && enemy.sourceEnemyUUID === uuid) return false;

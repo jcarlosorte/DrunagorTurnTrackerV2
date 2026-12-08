@@ -26,6 +26,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   filtro de campaña y acceso filtrado por color (sin selectores de color/categoría),
   bolsa de colores, jefes con inmunidades y ficha ampliada con **Estadísticas** y
   **Estados** sin scroll, imagen adaptable, inmunidades con icono y anillo desplegable.
+- **Mazos de ataque**: panel bajo la imagen del comandante o del Jabalí, a la izquierda de la vida, con cartas restantes y robar 1; los comandantes añaden barajar y robar según héroes. El estado se guarda con la partida y se puede deshacer; respeta la baraja manual o aleatoria elegida al invocar.
 - **Runas**: cartas de runa (oscuridad, asalto, rey redivivo, huésped, invadidos),
   estado de la bolsa, manifestar, fichas, Oscuridad Inquieta (+1 a +6 por color) y zona
   de riesgo con confirmaciones.
@@ -224,8 +225,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      308 tests
-e2e       215 tests
+unit      309 tests
+e2e       216 tests
 build     OK
 ```
 

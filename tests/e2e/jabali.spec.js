@@ -38,7 +38,7 @@ async function seedBoar(page) {
   await page.waitForSelector('.track-slot');
 }
 
-test('la baraja del Jabalí se inicializa al colocarlo y no muestra panel', async ({ page }) => {
+test('la baraja del Jabalí se inicializa al colocarlo y permite robar', async ({ page }) => {
   await seedBoar(page);
 
   await expect.poll(async () => page.evaluate(() => {
@@ -48,7 +48,12 @@ test('la baraja del Jabalí se inicializa al colocarlo y no muestra panel', asyn
       size: game.flickeringBoarDeck?.deck?.length,
     };
   })).toEqual({ active: true, size: 8 });
-  await expect(page.getByTestId('flickering-boar-deck')).toHaveCount(0);
+
+  await page.locator('[data-enemy-card="e2e-flickering-boar"]').click();
+  const panel = page.getByTestId('commander-deck-panel');
+  await expect(panel.getByTestId('commander-deck-remaining')).toHaveText('8');
+  await panel.getByTestId('commander-deck-draw').click();
+  await expect(panel.getByTestId('commander-deck-remaining')).toHaveText('7');
 });
 
 test('el Jabalí muestra su capacidad y se voltea cerrando la vista ampliada', async ({ page }) => {

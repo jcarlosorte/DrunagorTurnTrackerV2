@@ -6836,3 +6836,20 @@ E2E        213 tests
 Unit       308 tests
 E2E        215 tests
 ```
+### 404.ª tanda — Mazo de ataque del comandante
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Panel de mazo** | Bajo el retrato y a la izquierda de la vida: cartas restantes, descartes, robar 1 y barajar/robar según héroes. También se muestra para el Jabalí, con su mazo propio | `CommanderDeckPanel.jsx`, `ModalEnemyCard.jsx` |
+| **Estado persistente** | `commanderDeck`, `commanderDeckOrigin` y `commanderDiscard` viajan con la partida y se restauran al recargar | `InitTracker.jsx`, `enemySanitize.js` |
+| **Baraja de origen** | Usa la baraja manual/aleatoria del PC; al barajar conserva el mazo elegido al invocar | `commanderDeck.js`, `InitTracker.jsx` |
+| **Deshacer** | Robar, barajar y descartar guardan el estado del mazo en el historial de turno | `InitTracker.jsx`, `InitEnemiesContext.jsx` |
+| **Pruebas** | Unidad de robar/barajar/descartar y E2E de persistencia, deshacer, recarga, baraja personalizada y mazo del Jabalí | `commanderDeck.test.js`, `comandante-mazo.spec.js`, `baraja-comandante.spec.js`, `jabali.spec.js` |
+
+**Medición**
+
+```text
+Unit       309 tests
+E2E        216 tests
+```
+

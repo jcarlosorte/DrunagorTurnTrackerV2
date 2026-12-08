@@ -1,7 +1,16 @@
 import { CARTAS_COMANDANTE } from '@/data/cartasEspeciales';
+import { getEnemyStatusCatalog } from '@/data/estadosAlterados';
+import { createId } from '@/utils/id';
 
 export const COMMANDER_COLORS = ['naranja', 'verde', 'azul', 'rojo', 'gris'];
 export const COMMANDER_POSITIONS = ['arriba', 'abajo'];
+export const COMMANDER_RUNE_POSITION = {
+  naranja: 1,
+  verde: 3,
+  azul: 5,
+  rojo: 7,
+  gris: 9,
+};
 
 export const getCommanderDeckForExpansion = (expansionId) => CARTAS_COMANDANTE.filter((card) => (
   expansionId === 'apocalypse_awakenings'
@@ -33,4 +42,123 @@ export function buildCommanderDeckFromSelection(selection = {}) {
   return COMMANDER_COLORS.flatMap((color) => COMMANDER_POSITIONS.map((position) => (
     CARTAS_COMANDANTE.find((card) => card.id === selection[`${color}_${position}`])
   ))).filter(Boolean);
+}
+
+export function shuffleCards(cards, random = Math.random) {
+  const shuffled = [...cards];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(random() * (index + 1));
+    [shuffled[index], shuffled[swap]] = [shuffled[swap], shuffled[index]];
+  }
+  return shuffled;
+}
+
+export function buildCommanderAttackEntry(card, commander, uuid = createId()) {
+  if (!card) return null;
+  return {
+    enemy: {
+      uuid,
+      id: card.id,
+      nombre: card.nombre,
+      expansionId: card.expansionId,
+      capacidades: card.capacidades,
+      lista_capacidad: card.lista_capacidad,
+      maxHeal: card.maxHeal,
+      shieldOverMax: card.shieldOverMax,
+      rune: card.rune,
+      runePosition: card.runePosition,
+      categoria: commander?.categoria,
+      position: COMMANDER_RUNE_POSITION[card.rune] ?? COMMANDER_RUNE_POSITION.gris,
+      tipo: 'especial',
+      sourceEnemyUUID: commander?.uuid,
+      nombreEnemy: commander?.displayName || commander?.name || commander?.nombre,
+      highlight: true,
+      estadosAlterados: getEnemyStatusCatalog().map((estado) => ({ id: estado.id, count: 0 })),
+    },
+  };
+}
+
+const getCommanderEntry = (placedEnemies, commanderUUID) => placedEnemies.find(
+  (entry) => entry.enemy.uuid === commanderUUID,
+);
+
+const getDeckCards = (ids = []) => ids
+  .map((id) => CARTAS_COMANDANTE.find((card) => card.id === id))
+  .filter(Boolean);
+
+/** Roba una carta del mazo restante y la coloca como ataque del comandante. */
+export function drawCommanderCard(placedEnemies, commanderUUID, random = Math.random) {
+  const commander = getCommanderEntry(placedEnemies, commanderUUID)?.enemy;
+  const deck = commander?.commanderDeck;
+  if (!commander || !Array.isArray(deck) || deck.length === 0) return placedEnemies;
+  const index = Math.floor(random() * deck.length);
+  const card = CARTAS_COMANDANTE.find((item) => item.id === deck[index]);
+  const nextEntry = buildCommanderAttackEntry(card, commander);
+  if (!nextEntry) return placedEnemies;
+  const nextDeck = deck.filter((_, deckIndex) => deckIndex !== index);
+  return placedEnemies
+    .map((entry) => (
+      entry.enemy.uuid === commanderUUID
+        ? { ...entry, enemy: { ...entry.enemy, commanderDeck: nextDeck } }
+        : entry
+    ))
+    .concat(nextEntry);
+}
+
+/**
+ * Devuelve al mazo las cartas de ataque del comandante que están en el track,
+ * las mezcla con el mazo original y roba de nuevo según el número de héroes.
+ */
+export function reshuffleCommanderDeck(
+  placedEnemies,
+  commanderUUID,
+  drawCount,
+  random = Math.random,
+) {
+  const commander = getCommanderEntry(placedEnemies, commanderUUID)?.enemy;
+  if (!commander) return placedEnemies;
+  const origin = Array.isArray(commander.commanderDeckOrigin)
+    ? commander.commanderDeckOrigin
+    : commander.commanderDeck;
+  const cards = getDeckCards(origin);
+  if (cards.length === 0) return placedEnemies;
+
+  const shuffled = shuffleCards(cards, random);
+  const count = Math.max(0, Math.min(Number(drawCount) || 0, shuffled.length));
+  const drawn = shuffled.slice(0, count);
+  const remaining = shuffled.slice(count).map((card) => card.id);
+  const withoutAttacks = placedEnemies.filter((entry) => !(
+    entry.enemy.sourceEnemyUUID === commanderUUID && entry.enemy.uuid !== commanderUUID
+  ));
+  const withDeck = withoutAttacks.map((entry) => (
+    entry.enemy.uuid === commanderUUID
+      ? {
+        ...entry,
+        enemy: {
+          ...entry.enemy,
+          commanderDeck: remaining,
+          commanderDiscard: [],
+        },
+      }
+      : entry
+  ));
+  return withDeck.concat(drawn.map((card) => buildCommanderAttackEntry(card, commander)));
+}
+
+/** Marca como descartada una carta de ataque que se retira del track. */
+export function discardCommanderCard(placedEnemies, attackUUID) {
+  const attack = placedEnemies.find((entry) => entry.enemy.uuid === attackUUID)?.enemy;
+  const commanderUUID = attack?.sourceEnemyUUID;
+  if (!commanderUUID || attack?.uuid === commanderUUID) return placedEnemies;
+  return placedEnemies.map((entry) => {
+    if (entry.enemy.uuid !== commanderUUID) return entry;
+    const discard = entry.enemy.commanderDiscard || [];
+    return {
+      ...entry,
+      enemy: {
+        ...entry.enemy,
+        commanderDiscard: discard.includes(attack.id) ? discard : [...discard, attack.id],
+      },
+    };
+  });
 }

@@ -40,6 +40,9 @@ const CAMPOS = [
   'size',
   'scenario',
   'pc',
+  'commanderDeck',
+  'commanderDeckOrigin',
+  'commanderDiscard',
 ];
 
 /** Copia solo los campos conocidos de un enemigo colocado. */

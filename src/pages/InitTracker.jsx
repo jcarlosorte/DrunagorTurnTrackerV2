@@ -35,6 +35,7 @@ import EnemyPortraitBackdrop from '@/components/track/EnemyPortraitBackdrop';
 import ResponsiveImage from '@/components/track/ResponsiveImage';
 import PageTransition from "@/components/PageTransition";
 import ModalCommanderPC from '@/components/ModalCommanderPC';
+import { buildCommanderAttackEntry, drawCommanderCard, reshuffleCommanderDeck, shuffleCards } from '@/utils/commanderDeck';
 import { ModalEnemyCard } from '@/components/ModalEnemyCard';
 import { adjustCapabilitiesByRunes } from '@/components/adjustCapabilitiesByRunes';
 
@@ -1676,46 +1677,47 @@ const InitTracker = () => {
   const placeCommanderCards = (enemy, commanderUUID, isTurnActivation = false, deckOverride = null) => {
     const enemyId = enemy.id;
     const enemyColor = enemy.color;
-    const enemyCat = enemy.categoria;
     const defaultDeck = CARTAS_COMANDANTE.filter((card) => (
       enemy.expansionId === 'apocalypse_awakenings'
         ? card.expansionId === 'apocalypse_awakenings'
         : card.expansionId === 'base'
     ));
-    const deck = Array.isArray(deckOverride) && deckOverride.length
+    const originDeck = Array.isArray(deckOverride) && deckOverride.length
       ? deckOverride
-      : (defaultDeck.length ? defaultDeck : CARTAS_COMANDANTE);
-    const shuffled = [...(deck.length ? deck : CARTAS_COMANDANTE)].sort(() => 0.5 - Math.random());
-    const initialStates = getEnemyStatusCatalog().map(estado => ({ id: estado.id, count: 0 }));
+      : (Array.isArray(enemy.commanderDeckOrigin)
+        ? enemy.commanderDeckOrigin
+          .map((id) => CARTAS_COMANDANTE.find((card) => card.id === id))
+          .filter(Boolean)
+        : (defaultDeck.length ? defaultDeck : CARTAS_COMANDANTE));
+    const deck = originDeck.length ? originDeck : CARTAS_COMANDANTE;
+    const originIds = deck.map((card) => card.id);
+    const shuffled = shuffleCards(deck);
     const selected = shuffled.slice(0, numHeroes);
+    const remaining = shuffled.slice(numHeroes).map((card) => card.id);
     const nombreCommander = getEnemyName(enemyId, enemyColor);
-    const nuevas = selected.map(carta => ({
-      enemy: {
-        uuid: createId(),
-        id: carta.id,
-        nombre: carta.nombre,
-        expansionId: carta.expansionId,
-        capacidades: carta.capacidades,
-        lista_capacidad: carta.lista_capacidad,
-        maxHeal: carta.maxHeal,
-        shieldOverMax: carta.shieldOverMax,
-        rune: carta.rune,
-        runePosition: carta.runePosition,
-        categoria: enemyCat,
-        position: runesColorMap[carta.rune] ?? runesColorMap.gris,
-        tipo: 'especial',
-        sourceEnemyUUID: commanderUUID,
-        nombreEnemy: nombreCommander,
-        highlight: true,
-        estadosAlterados: initialStates
-      },
-    }));
+    const commanderData = { ...enemy, uuid: commanderUUID, displayName: nombreCommander };
+    const nuevas = selected.map((carta) => buildCommanderAttackEntry(carta, commanderData));
     const msgWar = ti.voragineWarning.replace('{name}', nombreCommander);
     if (isTurnActivation) {
       setWarningMessage(msgWar);
       setTimeout(() => setWarningMessage(null), 3000);
     }
-    setPlacedEnemies(prev => [...prev, ...nuevas]);
+    setPlacedEnemies((prev) => {
+      const withDeck = prev.map((entry) => (
+        entry.enemy.uuid === commanderUUID
+          ? {
+            ...entry,
+            enemy: {
+              ...entry.enemy,
+              commanderDeck: remaining,
+              commanderDeckOrigin: originIds,
+              commanderDiscard: [],
+            },
+          }
+          : entry
+      ));
+      return [...withDeck, ...nuevas];
+    });
     nuevas.forEach(carta => {
       setTimeout(() => clearCardHighlight(carta.enemy.uuid), 1500);
     });
@@ -5065,7 +5067,38 @@ const InitTracker = () => {
     roundRef.current = snapshot.roundNumber;
     previousTurnIndexRef.current = snapshot.previousTurnIndex;
     setCurrentTurnEntity(snapshot.currentTurnEntity);
+    if (Array.isArray(snapshot.enemies)) setPlacedEnemies(snapshot.enemies);
     showScenarioToast(ti.undoDone || 'Turno anterior restaurado');
+  };
+
+  const handleDrawCommanderCard = (commanderUUID) => {
+    const next = drawCommanderCard(placedEnemies, commanderUUID);
+    if (next === placedEnemies) return;
+    const commander = next.find((entry) => entry.enemy.uuid === commanderUUID)?.enemy;
+    if (!commander) return;
+    pushHistory({ currentTurnEntity, enemies: placedEnemies });
+    setPlacedEnemies(next);
+    const count = commander.commanderDeck?.length ?? 0;
+    const name = getEnemyName(commander.id, commander.color);
+    const message = (ti.commanderDeckDrawLog || 'roba una carta de comandante. Quedan {count}.')
+      .replace('{count}', String(count));
+    appendGameLog('summon', `${name} ${message}`, { round: roundRef.current, turn: turnIndex });
+  };
+
+  const handleShuffleCommanderDeck = (commanderUUID) => {
+    const drawCount = Math.min(4, Math.max(1, numHeroes));
+    const next = reshuffleCommanderDeck(placedEnemies, commanderUUID, drawCount);
+    if (next === placedEnemies) return;
+    const commander = next.find((entry) => entry.enemy.uuid === commanderUUID)?.enemy;
+    if (!commander) return;
+    pushHistory({ currentTurnEntity, enemies: placedEnemies });
+    setPlacedEnemies(next);
+    const count = commander.commanderDeck?.length ?? 0;
+    const name = getEnemyName(commander.id, commander.color);
+    const message = (ti.commanderDeckShuffleLog || 'baraja su mazo y roba {draw} cartas. Quedan {count}.')
+      .replace('{draw}', String(drawCount))
+      .replace('{count}', String(count));
+    appendGameLog('summon', `${name} ${message}`, { round: roundRef.current, turn: turnIndex });
   };
   const resetTurnAndHistory = () => {
     resetCursor();
@@ -6602,6 +6635,11 @@ const InitTracker = () => {
             onEstadoChange={updateEnemyEstados}
             onFlip={flipBoarFace}
             getEffectiveStats={getEnemyEffectiveStats}
+            commanderDrawCount={Math.min(4, Math.max(1, numHeroes))}
+            onDrawCommanderCard={handleDrawCommanderCard}
+            onShuffleCommanderDeck={handleShuffleCommanderDeck}
+            boarDeck={flickeringBoarDeck}
+            onDrawBoarCard={drawFlickeringBoarCardNow}
           />
           )}
         {selectedHeroId && (
