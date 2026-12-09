@@ -145,7 +145,7 @@ const CommanderCard = ({ carta }) => {
           </div>
 
           {/* Contenido de la carta (siempre por encima) */}
-          <div className="absolute inset-0 flex flex-col items-center justify-between z-10 p-2">
+          <div className="absolute inset-0 z-10">
     
             <div className="absolute top-1 left-1 grid grid-rows-4 grid-flow-col gap-1">
             {estadosLocal
@@ -174,17 +174,19 @@ const CommanderCard = ({ carta }) => {
             </div>
           
             <div
-              className={`text-sm text-center drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)] ${titleTextClass}`}
+              data-testid="attack-card-title"
+              className={`absolute left-1/2 top-[5.5%] w-[82%] -translate-x-1/2 break-words text-center text-[0.64rem] leading-[1.05] drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)] ${titleTextClass}`}
               style={{ fontFamily: 'Impact, Charcoal, sans-serif' }}
             >
               {nombre}
             </div>
             <div
-              className="text-[0.50rem] italic text-slate-100 text-center drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]"
+              data-testid="attack-card-footer"
+              className="absolute bottom-[10%] left-1/2 w-[74%] -translate-x-1/2 text-center text-[0.43rem] italic leading-tight text-slate-100 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]"
               style={{ fontFamily: 'Impact, Charcoal, sans-serif' }}
             >
-              <div>-{enemyClass}-</div>
-              <div>{nombreEnemy}</div>
+              <div className="whitespace-nowrap">-{enemyClass}-</div>
+              <div className="truncate">{nombreEnemy}</div>
             </div>
           </div>
         </div>

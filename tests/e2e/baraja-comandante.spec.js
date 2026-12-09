@@ -32,6 +32,12 @@ test('el PC permite elegir una baraja manual de comandante', async ({ page }) =>
   await expect(card).not.toHaveClass(/animate-pulse/);
   const box = await card.boundingBox();
   expect(box.height).toBeGreaterThan(box.width * 1.2);
+  const titleBox = await card.getByTestId('attack-card-title').boundingBox();
+  const footerBox = await card.getByTestId('attack-card-footer').boundingBox();
+  expect(titleBox.x).toBeGreaterThanOrEqual(box.x + box.width * 0.06);
+  expect(titleBox.x + titleBox.width).toBeLessThanOrEqual(box.x + box.width * 0.94);
+  expect(footerBox.y).toBeGreaterThan(box.y + box.height * 0.7);
+  expect(footerBox.y + footerBox.height).toBeLessThan(box.y + box.height * 0.93);
 
   await page.getByRole('button', { name: 'Cerrar', exact: true }).last().click();
   await page.locator('[data-enemy-card]').first().click();
@@ -119,4 +125,7 @@ test('el señor supremo guarda su mazo de ataque', async ({ page }) => {
     const overlord = state.placedEnemies.find(({ enemy }) => enemy.id === 'wermunggdir_Señor');
     return overlord?.enemy.commanderDeckOrigin?.length || 0;
   }).toBeGreaterThan(0);
+
+  const footerClass = page.getByTestId('attack-card-footer').first().locator('div').first();
+  expect(await footerClass.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
 });

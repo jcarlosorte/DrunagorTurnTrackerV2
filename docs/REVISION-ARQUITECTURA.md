@@ -7028,3 +7028,19 @@ E2E        223 tests
 Unit       317 tests
 E2E        224 tests
 ```
+
+### 416.ª tanda — Encuadre de textos en cartas de ataque
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Título** | Se limita al 82% del ancho interior y reduce el tamaño para no salir del área coloreada | `CommanderCard.jsx` |
+| **Banda inferior** | La clase y el monstruo se sitúan dentro de la banderola colgante | `CommanderCard.jsx` |
+| **Textos largos** | La clase usa una línea sin recorte y el nombre se trunca solo si no cabe | `CommanderCard.jsx` |
+| **Pruebas** | Comprueba límites del título, posición del pie y ausencia de desbordamiento en el señor supremo | `baraja-comandante.spec.js` |
+
+**Medición**
+
+```text
+Unit       317 tests
+E2E        224 tests
+```
