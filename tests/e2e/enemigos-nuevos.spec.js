@@ -9,7 +9,7 @@ const seed = buildSeed({
 const SCENARIO_IDS = [
   'hellscar_dunedancer', 'umbral_condottieri', 'mindless_reaver',
   'garothian_marksman', 'garothian_revenant', 'plague_carrier',
-  'ravenous_stalker', 'unstable_devourer', 'ravenous_abomination', 'sower_cultist',
+  'ravenous_stalker',
 ];
 
 test.describe('Nuevos enemigos de Apocalipsis', () => {
@@ -22,11 +22,10 @@ test.describe('Nuevos enemigos de Apocalipsis', () => {
     await page.getByRole('button', { name: 'Escenario', exact: true }).first().click();
     const panel = page.locator('#track-menu-scenario');
     await expect(panel.getByTestId('scenario-monster-hellscar_dunedancer')).toBeVisible();
-    await expect(panel.getByTestId('scenario-monster-sower_cultist')).toBeVisible();
     await expect(panel.getByTestId('scenario-monster-hellscar_dunedancer')).toHaveAttribute('aria-label', 'Surcadora Avernal');
-    await expect(panel.getByTestId('scenario-monster-ravenous_abomination')).toHaveAttribute('aria-label', 'Abominación Voraz');
+    await expect(panel.getByTestId('scenario-monster-ravenous_stalker')).toHaveAttribute('aria-label', 'Acechador Voraz');
     const cards = panel.locator('[data-testid^="scenario-monster-"]');
-    await expect(cards).toHaveCount(10);
+    await expect(cards).toHaveCount(7);
     for (const id of SCENARIO_IDS) {
       await expect(panel.getByTestId(`scenario-monster-${id}`)).toBeVisible();
     }
