@@ -574,6 +574,7 @@ Aquí se activan las mecánicas que no pertenecen a una escena concreta:
 - **Sorpresa Enterrada**.
 - **Monstruo Huésped**.
 - **Ocuridad Eterna**.
+- **Nube Letal** (Apocalipsis).
 - **Mazos especiales** de Despertar:
   - PS del Navío Corrupto.
   - PS del Buque Cisne.
@@ -826,6 +827,15 @@ Cuando está activa:
 - El ataque se muestra como valor original/modificado, por ejemplo `5/7`.
 
 Solo aparece en el juego base.
+
+### Nube Letal
+
+Mecánica especial de Apocalipsis. Mientras está activa:
+
+- Todos los personajes pierden la inmunidad a **VENENO**, sin importar su origen.
+- La inmunidad desaparece también de la ficha del enemigo y de sus estados disponibles.
+- Se muestra un aviso persistente sobre el track.
+- El estado se guarda con la partida y se desactiva al reiniciar.
 
 ---
 

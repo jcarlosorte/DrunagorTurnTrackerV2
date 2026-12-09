@@ -198,7 +198,7 @@ const TopMenu = ({
   const [showEmbrujoOptions, setShowEmbrujoOptions] = useState(false);
   const [showScenarioFaceOptions, setShowScenarioFaceOptions] = useState({ incursion: false, defensa: false });
   const [pendingRuneAction, setPendingRuneAction] = useState(null);
-  const { removeRune, availableTiles, usedTiles, showTileToast, drawTileByColor, addRunesCascade, resetTiles, resetNodeMechanics, deleteAvailableTileByColor, scenarioMonster, setScenarioMonster, manifestTile, pilas, pilasConcentrada, spawnPoints, generationPoints, addGenerationPoint, removeGenerationPoint, magicCannons, addMagicCannon, toggleMagicCannon, removeMagicCannon, controlPoints, runeKeys, rescue, erradenEvent, addErradenEvent, resetErradenEvent, sorpresaEvent, addSorpresaEvent, resetSorpresaEvent, corruptShipEvent, addCorruptShipEvent, resetCorruptShipEvent, swanShipEvent, addSwanShipEvent, resetSwanShipEvent, siegeEvent, addSiegeEvent, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, resetPaleDeathEvent, eternalDarknessActive, setEternalDarknessActive } = useGame();
+  const { removeRune, availableTiles, usedTiles, showTileToast, drawTileByColor, addRunesCascade, resetTiles, resetNodeMechanics, deleteAvailableTileByColor, scenarioMonster, setScenarioMonster, manifestTile, pilas, pilasConcentrada, spawnPoints, generationPoints, addGenerationPoint, removeGenerationPoint, magicCannons, addMagicCannon, toggleMagicCannon, removeMagicCannon, controlPoints, runeKeys, rescue, erradenEvent, addErradenEvent, resetErradenEvent, sorpresaEvent, addSorpresaEvent, resetSorpresaEvent, corruptShipEvent, addCorruptShipEvent, resetCorruptShipEvent, swanShipEvent, addSwanShipEvent, resetSwanShipEvent, siegeEvent, addSiegeEvent, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, resetPaleDeathEvent, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive } = useGame();
   const { trackerData, setTrackerData } = useTracker();
   const { placedRunes, setPlacedRunes, resetPlacedRunes } = useInitRunes();
   const [gameMenuOpen, setGameMenuOpen] = useState(false);
@@ -2078,6 +2078,32 @@ const TopMenu = ({
                   {huespedActivo
                     ? (t.desactivaHuesped || 'Desactivar Monstruo Huésped')
                     : (t.activaHuesped || 'Activar Monstruo Huésped')}
+                </button>
+              </div>
+            )}
+
+            {mainBox === 'apocalypse' && selectedExpansions.includes('apocalypse_adventures') && (
+              <div
+                data-testid="death-cloud-event"
+                className="rounded-xl border border-cyan-700/60 bg-cyan-950/30 p-2"
+              >
+                <p className="text-xs font-bold text-cyan-100">
+                  {t.deathCloudTitle || 'Nube Letal'}
+                </p>
+                <p className="mt-1 text-[0.6rem] text-cyan-200/80">
+                  {t.deathCloudDescription || 'Todos los personajes pierden la inmunidad a VENENO independientemente de dónde la obtengan.'}
+                </p>
+                <button
+                  type="button"
+                  aria-pressed={deathCloudActive}
+                  onClick={() => setDeathCloudActive((prev) => !prev)}
+                  className={`mt-2 min-h-9 rounded-lg px-3 text-xs font-bold text-white ${
+                    deathCloudActive ? 'bg-cyan-600 hover:bg-cyan-500' : 'bg-slate-700 hover:bg-slate-600'
+                  }`}
+                >
+                  {deathCloudActive
+                    ? (t.deathCloudDisable || 'Desactivar Nube Letal')
+                    : (t.deathCloudEnable || 'Activar Nube Letal')}
                 </button>
               </div>
             )}

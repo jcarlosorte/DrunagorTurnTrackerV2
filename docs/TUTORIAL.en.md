@@ -570,6 +570,7 @@ This menu activates mechanics that do not belong to a specific scene:
 - **Buried Surprise**.
 - **Host Monster**.
 - **Eternal Darkness**.
+- **Death Cloud** (Apocalypse).
 - **Awakenings special decks**:
   - Corrupt Ship PS.
   - Swan Ship PS.
@@ -822,6 +823,15 @@ When active:
 - Attack is shown as original/modified, for example `5/7`.
 
 It only appears in the base game.
+
+### Death Cloud
+
+Apocalypse special mechanic. While active:
+
+- All Characters lose their Immunity to **POISON**, regardless of its source.
+- The immunity disappears from the enemy sheet and from its available conditions as well.
+- A persistent notice is shown above the board.
+- The state is saved with the game and is cleared on restart.
 
 ---
 

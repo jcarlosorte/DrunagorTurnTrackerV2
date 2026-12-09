@@ -42,7 +42,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
   const tea = translations.estadosAlterados || {};
   const tca = translations.cartas_ataque || {};
   const ttr = translations.defensaCard.cartas_trad || {};
-  const { getRuneCount } = useGame();
+  const { getRuneCount, deathCloudActive } = useGame();
   const { setPlacedEnemies } = useInitEnemies();
   const closeRef = useRef(null);
   const dialogRef = useRef(null);
@@ -140,7 +140,8 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
   const numeroIconos = [    <MdLooksOne key="1" />,    <MdLooksTwo key="2" />,    <MdLooks3 key="3" />,    <MdLooks4 key="4" />,    <MdLooks5 key="5" />,    <MdLooks6 key="6" />,  ];
   const capacidadesAjustadas = adjustCapabilitiesByRunes(capacidadesOriginales, rune, getRuneCount);
   const effectiveStats = getEffectiveStats(uuid);
-  const todasInmunidades = Array.from(new Set([...(inmunidad || []), ...(effectiveStats.inmunidades || [])]));
+  const todasInmunidades = Array.from(new Set([...(inmunidad || []), ...(effectiveStats.inmunidades || [])]))
+    .filter((clave) => !(deathCloudActive && clave === 'VENENO_I'));
 
   // Función para mostrar aviso
   const mostrarAviso = (mensaje) => {

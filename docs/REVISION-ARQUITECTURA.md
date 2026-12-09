@@ -7125,3 +7125,21 @@ E2E        224 tests
 Unit       317 tests
 E2E        225 tests
 ```
+
+## Iteración 420 — Nube Letal
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Estado persistente** | `deathCloudActive` se guarda en `gameState` y se resetea al reiniciar | `GameContext.jsx` |
+| **Menú Eventos** | Solo en Apocalipsis con `apocalypse_adventures`; activar/desactivar con `aria-pressed` | `TopMenu.jsx` |
+| **Aviso** | Banner persistente sobre el track con título, resumen y detalles | `InitTracker.jsx` |
+| **Inmunidad** | La ficha elimina `VENENO_I` al calcular inmunidades efectivas | `ModalEnemyCard.jsx` |
+| **Traducciones** | ES/EN de títulos, descripción, resumen, detalles y botones | `es.json`, `en.json` |
+| **Prueba** | Activa, comprueba aviso, elimina la inmunidad y persiste tras recargar | `nube-letal.spec.js` |
+
+**Medición**
+
+```text
+Unit       317 tests
+E2E        226 tests
+```

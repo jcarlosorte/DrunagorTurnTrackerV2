@@ -84,6 +84,7 @@ export const GameProvider = ({ children }) => {
   paleDeathEventRef.current = paleDeathEvent;
   const [visionClaraActive, setVisionClaraActive] = useState(Boolean(persisted.visionClaraActive));
   const [eternalDarknessActive, setEternalDarknessActive] = useState(Boolean(persisted.eternalDarknessActive));
+  const [deathCloudActive, setDeathCloudActive] = useState(Boolean(persisted.deathCloudActive));
   const [terribleCannons, setTerribleCannons] = useState(() => (
     persisted.terribleCannons || [
       { id: 'terrible_1', time: 0 },
@@ -133,6 +134,7 @@ export const GameProvider = ({ children }) => {
       paleDeathEvent,
       visionClaraActive,
       eternalDarknessActive,
+      deathCloudActive,
       terribleCannons,
     });
   }, [
@@ -142,7 +144,7 @@ export const GameProvider = ({ children }) => {
     aldeanos, aldeanosRescatados,
     aldeanoDeck, errantesDeck, codigosPilas, campamento, erradenEvent,
     sorpresaEvent,
-    corruptShipEvent, swanShipEvent, flickeringBoarDeck, siegeEvent, paleDeathEvent, visionClaraActive, eternalDarknessActive, terribleCannons,
+    corruptShipEvent, swanShipEvent, flickeringBoarDeck, siegeEvent, paleDeathEvent, visionClaraActive, eternalDarknessActive, deathCloudActive, terribleCannons,
   ]);
 
   const handleCodigoChange = (pilaId, nuevoCodigo) => {
@@ -309,6 +311,7 @@ export const GameProvider = ({ children }) => {
     setPaleDeathEvent({ active: false, deck: [], current: null });
     setVisionClaraActive(false);
     setEternalDarknessActive(false);
+    setDeathCloudActive(false);
     setTerribleCannons([{ id: 'terrible_1', time: 0 }, { id: 'terrible_2', time: 0 }]);
     setCodigosPilas({});
     setTileToasts([]);
@@ -1575,6 +1578,7 @@ export const GameProvider = ({ children }) => {
         paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent,
         visionClaraActive, activateVisionClara, deactivateVisionClara,
         eternalDarknessActive, setEternalDarknessActive,
+        deathCloudActive, setDeathCloudActive,
         terribleCannons, addTerribleCannonTime, tickTerribleCannons,
         terribleCannonNotice, clearTerribleCannonNotice,
         resetTiles,
