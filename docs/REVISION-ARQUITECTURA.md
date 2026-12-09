@@ -6993,3 +6993,21 @@ E2E        221 tests
 Unit       315 tests
 E2E        221 tests
 ```
+
+### 414.ª tanda — Panel de mazo para señores supremos, héroes caídos y jefes
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Panel reutilizado** | `CommanderDeckPanel` se muestra cuando existe `commanderDeckOrigin`, no solo en comandantes | `ModalEnemyCard.jsx` |
+| **Señores supremos** | Al colocarlos se persiste su mazo, descartes y baraja original | `InitTracker.jsx` |
+| **Jefes** | Se baraja su baraja de ataque, se roba una carta por héroe y se guarda el estado | `InitTracker.jsx` |
+| **Layout de jefe** | Imagen y mazo en la columna izquierda; estadísticas y estados a la derecha; vida debajo | `ModalEnemyCard.jsx` |
+| **Ancho** | La columna de imagen se limita al 50% del modal | `ModalEnemyCard.jsx` |
+| **Pruebas** | Mazo persistido en jefe y señor supremo | `baraja-comandante.spec.js` |
+
+**Medición**
+
+```text
+Unit       315 tests
+E2E        223 tests
+```

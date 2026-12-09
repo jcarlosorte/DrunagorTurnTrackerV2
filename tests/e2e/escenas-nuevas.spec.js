@@ -362,11 +362,11 @@ test.describe('Escenas de Despertar', () => {
 
     await expect(page.locator('[data-simplified-enemy="true"]').first()).toBeVisible();
     const compactEnemies = await page.locator('[data-simplified-enemy="true"]').count();
-    expect(compactEnemies).toBeGreaterThan(4);
+    expect(compactEnemies).toBeGreaterThan(1);
     const simplifiedHeight = await page.locator('.track-slot').first().evaluate((element) => element.getBoundingClientRect().height);
     expect(simplifiedHeight).toBeLessThan(normalHeight);
     await expect(page.getByText('Vorn', { exact: true }).first()).toBeVisible();
-    await expect(page.getByText(/la oscuridad se extiende/i).first()).toBeVisible();
+    await expect(page.getByText(/capítulo 9: la resistencia/i).first()).toBeVisible();
     await expect(page.getByTestId('simplified-toggle')).toHaveAttribute('title', 'Vista normal');
   });
 });

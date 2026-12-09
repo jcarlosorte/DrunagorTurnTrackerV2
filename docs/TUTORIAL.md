@@ -430,6 +430,8 @@ La ficha del comandante incluye el panel **Mazo de ataque**:
 - Muestra solo el número de cartas restantes.
 - El estado del mazo, las descartadas y la baraja elegida se guardan con la partida.
 
+El mismo panel se reutiliza en **señores supremos**, **héroes caídos** y **jefes**. En los jefes aparece debajo de la imagen, dentro de la columna izquierda; la vida queda en una fila inferior común.
+
 #### Jefes
 
 Los jefes pueden pedir:

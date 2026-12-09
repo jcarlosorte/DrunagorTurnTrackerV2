@@ -1,4 +1,4 @@
-import { CARTAS_COMANDANTE } from '@/data/cartasEspeciales';
+import { CARTAS_COMANDANTE, CARTAS_OVERLORD, CARTAS_JEFE, CARTAS_HEROE_CAIDO } from '@/data/cartasEspeciales';
 import { getEnemyStatusCatalog } from '@/data/estadosAlterados';
 import { createId } from '@/utils/id';
 
@@ -11,6 +11,17 @@ export const COMMANDER_RUNE_POSITION = {
   rojo: 7,
   gris: 9,
 };
+
+const ATTACK_CARD_POOLS = [
+  CARTAS_COMANDANTE,
+  CARTAS_OVERLORD,
+  CARTAS_JEFE,
+  CARTAS_HEROE_CAIDO,
+];
+
+export const getAttackCardById = (id) => (
+  ATTACK_CARD_POOLS.flat().find((card) => card.id === id)
+);
 
 export const getCommanderDeckForExpansion = (expansionId) => CARTAS_COMANDANTE.filter((card) => (
   expansionId === 'apocalypse_awakenings'
@@ -53,27 +64,38 @@ export function shuffleCards(cards, random = Math.random) {
   return shuffled;
 }
 
+/**
+ * Construye la entrada de una carta de ataque del mazo de un comandante,
+ * señor supremo o jefe. El mazo se guarda en el enemigo que lo invoca.
+ */
 export function buildCommanderAttackEntry(card, commander, uuid = createId()) {
   if (!card) return null;
+  const initialStates = getEnemyStatusCatalog().map((estado) => ({
+    id: estado.id,
+    count: estado.id === 'TIEMPO' && card.tiempoInicial ? card.tiempoInicial : 0,
+  }));
   return {
     enemy: {
       uuid,
       id: card.id,
       nombre: card.nombre,
+      cara: card.cara,
       expansionId: card.expansionId,
       capacidades: card.capacidades,
       lista_capacidad: card.lista_capacidad,
       maxHeal: card.maxHeal,
       shieldOverMax: card.shieldOverMax,
+      invoca: card.invoca,
+      tiempoInicial: card.tiempoInicial,
       rune: card.rune,
       runePosition: card.runePosition,
       categoria: commander?.categoria,
       position: COMMANDER_RUNE_POSITION[card.rune] ?? COMMANDER_RUNE_POSITION.gris,
-      tipo: 'especial',
+      tipo: commander?.deckEntryType || 'especial',
       sourceEnemyUUID: commander?.uuid,
       nombreEnemy: commander?.displayName || commander?.name || commander?.nombre,
       highlight: true,
-      estadosAlterados: getEnemyStatusCatalog().map((estado) => ({ id: estado.id, count: 0 })),
+      estadosAlterados: initialStates,
     },
   };
 }
@@ -83,16 +105,16 @@ const getCommanderEntry = (placedEnemies, commanderUUID) => placedEnemies.find(
 );
 
 const getDeckCards = (ids = []) => ids
-  .map((id) => CARTAS_COMANDANTE.find((card) => card.id === id))
+  .map((id) => getAttackCardById(id))
   .filter(Boolean);
 
-/** Roba una carta del mazo restante y la coloca como ataque del comandante. */
+/** Roba una carta del mazo restante y la coloca como ataque del enemigo. */
 export function drawCommanderCard(placedEnemies, commanderUUID, random = Math.random) {
   const commander = getCommanderEntry(placedEnemies, commanderUUID)?.enemy;
   const deck = commander?.commanderDeck;
   if (!commander || !Array.isArray(deck) || deck.length === 0) return placedEnemies;
   const index = Math.floor(random() * deck.length);
-  const card = CARTAS_COMANDANTE.find((item) => item.id === deck[index]);
+  const card = getAttackCardById(deck[index]);
   const nextEntry = buildCommanderAttackEntry(card, commander);
   if (!nextEntry) return placedEnemies;
   const nextDeck = deck.filter((_, deckIndex) => deckIndex !== index);

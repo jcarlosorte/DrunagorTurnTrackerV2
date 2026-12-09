@@ -72,3 +72,51 @@ test('la baraja de comandante roba hasta cinco cartas con cinco héroes', async 
   await page.locator('[data-enemy-card]').first().click();
   await expect(page.getByTestId('commander-deck-panel').getByTestId('commander-deck-shuffle')).toContainText('5');
 });
+
+test('el jefe usa el mismo panel de mazo con su baraja persistida', async ({ page }) => {
+  await seedStorage(page, buildSeed({
+    expansions: JSON.stringify(['base', 'infernal_desert']),
+  }));
+  await openTracker(page);
+
+  await page.getByRole('button', { name: 'Enemigos', exact: true }).first().click();
+  await page.locator('#track-menu-enemies button', { hasText: 'Jefe' }).last().click();
+  const dialog = page.getByRole('dialog', { name: MODAL });
+  await dialog.getByRole('searchbox').fill('Wermunggdir');
+  await dialog.getByRole('button', { name: /Añadir/ }).first().click();
+  for (const [label, value] of [['Cubos de trauma', '2'], ['Cubos de maldición', '3']]) {
+    const prompt = page.getByRole('dialog').filter({ hasText: label });
+    await prompt.locator('input').fill(value);
+    await prompt.getByRole('button', { name: 'Aceptar' }).click();
+  }
+
+  await page.keyboard.press('Escape');
+  await page.locator('button.boss-banner__card').first().click();
+  const panel = page.getByTestId('commander-deck-panel');
+  await expect(panel).toBeVisible();
+  await expect(panel.getByTestId('commander-deck-remaining')).not.toHaveText('0');
+
+  const state = await readStorage(page, 'initEnemiesState');
+  const boss = state.placedEnemies.find(({ enemy }) => enemy.id === 'wermunggdir');
+  expect(boss.enemy.commanderDeckOrigin.length).toBeGreaterThan(0);
+  expect(boss.enemy.commanderDeck.length).toBeGreaterThan(0);
+});
+
+test('el señor supremo guarda su mazo de ataque', async ({ page }) => {
+  await seedStorage(page, buildSeed({
+    expansions: JSON.stringify(['base', 'infernal_desert']),
+  }));
+  await openTracker(page);
+
+  await page.getByRole('button', { name: 'Enemigos', exact: true }).first().click();
+  await page.locator('#track-menu-enemies button', { hasText: 'Señor Supremo' }).last().click();
+  const dialog = page.getByRole('dialog', { name: MODAL });
+  await dialog.getByRole('searchbox').fill('Wermunggdir');
+  await dialog.getByRole('button', { name: /Añadir/ }).first().click();
+
+  await expect.poll(async () => {
+    const state = await readStorage(page, 'initEnemiesState');
+    const overlord = state.placedEnemies.find(({ enemy }) => enemy.id === 'wermunggdir_Señor');
+    return overlord?.enemy.commanderDeckOrigin?.length || 0;
+  }).toBeGreaterThan(0);
+});

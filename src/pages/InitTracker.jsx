@@ -1738,30 +1738,13 @@ const InitTracker = () => {
     const enemyId = enemy.id;
     const enemyColor = enemy.color;
     const enemyCat = enemy.categoria;
-    const shuffled = [...getOverlordDeck(enemy.id)].sort(() => 0.5 - Math.random());
-    const initialStates = getEnemyStatusCatalog().map(estado => ({ id: estado.id, count: 0 }));
+    const shuffled = shuffleCards(getOverlordDeck(enemy.id));
     const selected = shuffled.slice(0, numHeroes);
+    const remaining = shuffled.slice(numHeroes).map(card => card.id);
+    const origin = shuffled.map(card => card.id);
     const nombreOverlord = getEnemyName(enemyId, enemyColor);
-    const nuevas = selected.map(carta => ({
-      enemy: {
-        uuid: createId(),
-        id: carta.id,
-        nombre: carta.nombre,
-        capacidades: carta.capacidades,
-        lista_capacidad: carta.lista_capacidad,
-        maxHeal: carta.maxHeal,
-        shieldOverMax: carta.shieldOverMax,
-        rune: carta.rune,
-        runePosition: carta.runePosition,
-        categoria: enemyCat,
-        position: runesColorMap[carta.rune],
-        tipo: 'especial',
-        sourceEnemyUUID: overlordUUID,
-        nombreEnemy: nombreOverlord,
-        highlight: true,
-        estadosAlterados: initialStates
-      },
-    }));
+    const overlordData = { ...enemy, uuid: overlordUUID, displayName: nombreOverlord };
+    const nuevas = selected.map(card => buildCommanderAttackEntry(card, overlordData));
 
      // 1. Mostrar mensaje visual temporal
       // ✅ Mostrar mensaje SOLO si viene de un turno (reinvocación)
@@ -1771,7 +1754,22 @@ const InitTracker = () => {
       setTimeout(() => setWarningMessage(null), 3000);
     }
     // 2. Añadir nuevas cartas
-    setPlacedEnemies(prev => [...prev, ...nuevas]);
+    setPlacedEnemies(prev => {
+      const withDeck = prev.map(entry => (
+        entry.enemy.uuid === overlordUUID
+          ? {
+            ...entry,
+            enemy: {
+              ...entry.enemy,
+              commanderDeck: remaining,
+              commanderDeckOrigin: origin,
+              commanderDiscard: [],
+            },
+          }
+          : entry
+      ));
+      return [...withDeck, ...nuevas];
+    });
     nuevas.forEach(carta => {
       setTimeout(() => clearCardHighlight(carta.enemy.uuid), 1500);
     });
@@ -1838,35 +1836,13 @@ const InitTracker = () => {
     const initialStates = getEnemyStatusCatalog().map(estado => ({ id: estado.id, count: 0 }));
   
     const nombreBoss = getEnemyName(enemyId, enemyColor);
+    const shuffled = shuffleCards(cartasJefe);
+    const selected = shuffled.slice(0, numHeroes);
+    const remaining = shuffled.slice(numHeroes).map(card => card.id);
+    const origin = shuffled.map(card => card.id);
+    const bossData = { ...enemy, uuid: bossUUID, displayName: nombreBoss };
   
-    const nuevas = cartasJefe.map(carta => ({
-      enemy: {
-        uuid: createId(),
-        id: carta.id,
-        nombre: carta.nombre,
-        cara: carta.cara,
-        capacidades: carta.capacidades,
-        lista_capacidad: carta.lista_capacidad,
-        maxHeal: carta.maxHeal,
-        shieldOverMax: carta.shieldOverMax,
-        invoca: carta.invoca,
-        rune: carta.rune,
-        runePosition: carta.runePosition,
-        categoria: enemyCat,
-        position: runesColorMap[carta.rune],
-        tipo: "especial",
-        sourceEnemyUUID: bossUUID, // 👈 enlace al jefe original
-        nombreEnemy: nombreBoss,
-        highlight: true,
-        estadosAlterados: initialStates.map((estado) => (
-          estado.id === 'TIEMPO' && carta.tiempoInicial
-            ? { ...estado, count: carta.tiempoInicial }
-            : estado
-        )),
-      },
-    }));
-    
-    // ⚠️ Mensaje especial (similar a comandante, puedes personalizar)
+    const nuevas = selected.map(card => buildCommanderAttackEntry(card, bossData));
     const msgBoss = ti.bossWarning
       ? ti.bossWarning.replace("{name}", nombreBoss)
       : `${nombreBoss} ha revelado sus cartas de jefe`;
@@ -1876,7 +1852,22 @@ const InitTracker = () => {
       setTimeout(() => setWarningMessage(null), 3000);
     }
   
-    setPlacedEnemies(prev => [...prev, ...nuevas]);
+    setPlacedEnemies(prev => {
+      const withDeck = prev.map(entry => (
+        entry.enemy.uuid === bossUUID
+          ? {
+            ...entry,
+            enemy: {
+              ...entry.enemy,
+              commanderDeck: remaining,
+              commanderDeckOrigin: origin,
+              commanderDiscard: [],
+            },
+          }
+          : entry
+      ));
+      return [...withDeck, ...nuevas];
+    });
   
     // 🔦 Quitar highlight tras un rato
     nuevas.forEach(carta => {

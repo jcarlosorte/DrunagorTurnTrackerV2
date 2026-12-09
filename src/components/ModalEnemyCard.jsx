@@ -78,8 +78,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
   }
 
   const { id, name, rune, imagen, vidaMax, movimiento, ataque, color, comportamiento, categoria, inmunidad, tipo_ataque, capacidadesOriginales } = enemy;
-  const hasCommanderDeck = categoria === 'comandante'
-    && Array.isArray(enemy.commanderDeckOrigin)
+  const hasCommanderDeck = Array.isArray(enemy.commanderDeckOrigin)
     && enemy.commanderDeckOrigin.length > 0;
   const isSoulHarvester = enemy.id === 'soul_harvester_boss';
   const activeBossRune = enemy.bossRune || 'gris';
@@ -490,13 +489,14 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
           <div
             data-testid="enemy-main-grid"
             className={categoria === 'jefe'
-              ? 'mt-2 grid w-full grid-cols-[1.1fr_0.9fr] items-stretch gap-2'
+              ? 'mt-2 grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-stretch gap-2'
               : 'mt-2 grid w-full grid-cols-[10rem_minmax(0,1fr)] items-stretch gap-2 sm:grid-cols-[11rem_minmax(0,1fr)]'}
           >
+            <div className="flex h-full min-h-0 max-w-[50vw] flex-col gap-2">
             <EnemyPortraitBackdrop
               color={color}
               categoria={categoria}
-              className={`relative h-full min-h-[18rem] w-full shrink-0 rounded-lg border-2 ${
+              className={`relative min-h-[18rem] w-full flex-1 shrink-0 rounded-lg border-2 ${
                 borderColorMap[color] || 'border-slate-600'
               }`}
             >
@@ -536,8 +536,20 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
               </div>
             </EnemyPortraitBackdrop>
 
+            {categoria === 'jefe' && hasCommanderDeck && (
+              <CommanderDeckPanel
+                remaining={enemy.commanderDeck?.length || 0}
+                discardCount={enemy.commanderDiscard?.length || 0}
+                drawCount={commanderDrawCount}
+                labels={ti}
+                onDraw={() => onDrawCommanderCard?.(uuid)}
+                onShuffle={() => onShuffleCommanderDeck?.(uuid)}
+              />
+            )}
+            </div>
+
             {categoria === 'jefe' ? (
-              <div className="flex flex-1 flex-col gap-2 p-0 text-gray-800 font-semibold text-sm">
+              <div className="flex h-full flex-1 flex-col gap-2 p-0 text-gray-800 font-semibold text-sm">
                 <p className="mb-0.5 text-xs font-bold uppercase tracking-wide text-slate-700">
                   {ti.enemyStats || 'Estadísticas'}
                 </p>
@@ -568,7 +580,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
 
                 {mostrarAccionesCapacidad(capacidadesAjustadas, tt, tte, ti)}
 
-                <div data-testid="enemy-states-panel" className="min-w-0 rounded-xl border border-slate-700 bg-slate-900/60 p-2">
+                <div data-testid="enemy-states-panel" className="flex min-w-0 flex-1 flex-col rounded-xl border border-slate-700 bg-slate-900/60 p-2">
                   <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-slate-300">{ti.estados || 'Estados alterados'}</p>
                   <div
                     data-testid="enemy-state-grid"
@@ -775,10 +787,10 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
           </div>
 
             {/* Vida y, si procede, mazo de ataque del comandante */}
-            <div className={hasDeckPanel
+            <div className={hasDeckPanel && categoria !== 'jefe'
               ? 'mt-3 grid w-full grid-cols-[10rem_minmax(0,1fr)] items-stretch gap-2 sm:grid-cols-[11rem_minmax(0,1fr)]'
               : 'mt-3 w-full'}>
-              {hasCommanderDeck && (
+              {hasCommanderDeck && categoria !== 'jefe' && (
                 <CommanderDeckPanel
                   remaining={enemy.commanderDeck?.length || 0}
                   discardCount={enemy.commanderDiscard?.length || 0}

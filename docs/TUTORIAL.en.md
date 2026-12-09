@@ -426,6 +426,8 @@ The commander sheet includes the **Attack deck** panel:
 - It shows only the number of remaining cards.
 - The deck state, discard pile and selected deck are saved with the game.
 
+The same panel is reused by **overlords**, **fallen heroes** and **bosses**. On bosses it appears below the image, inside the left column; health stays in a shared lower row.
+
 #### Bosses
 
 Bosses may ask for:
