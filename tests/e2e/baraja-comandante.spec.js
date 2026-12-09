@@ -35,3 +35,32 @@ test('el PC permite elegir una baraja manual de comandante', async ({ page }) =>
   await page.locator('[data-enemy-card]').first().click();
   await expect(page.getByTestId('commander-deck-panel').getByTestId('commander-deck-remaining')).toHaveText('9');
 });
+
+test('la baraja de comandante roba hasta cinco cartas con cinco héroes', async ({ page }) => {
+  const heroes = ['vorn', 'maya', 'lorelai', 'elros', 'jaheen'];
+  await seedStorage(page, buildSeed({
+    trackerData: JSON.stringify({
+      heroes,
+      roles: { vorn: 'defensor', maya: 'apoyo', lorelai: 'lider', elros: 'agresor', jaheen: 'controlador' },
+      enemies: ['skeleton_archer'],
+      behaviors: ['estandar'],
+      placedHeroes: heroes.map((id, index) => ({ id, role: ['defensor', 'apoyo', 'lider', 'agresor', 'controlador'][index], position: index * 2, image: '' })),
+    }),
+  }));
+  await openTracker(page);
+
+  await page.getByRole('button', { name: 'Enemigos', exact: true }).first().click();
+  await page.locator('#track-menu-enemies button', { hasText: 'Comandante' }).last().click();
+
+  const dialog = page.getByRole('dialog', { name: MODAL });
+  await dialog.getByRole('searchbox').fill('Arconte');
+  await dialog.getByRole('button', { name: /Añadir · Comandante/ }).first().click();
+  const pc = page.getByRole('dialog', { name: 'PC' });
+  await expect(pc).toBeVisible();
+  await pc.getByRole('button', { name: 'Confirmar' }).click();
+  await expect(pc).not.toBeVisible();
+  await page.getByRole('button', { name: 'Cerrar', exact: true }).last().click();
+
+  await page.locator('[data-enemy-card]').first().click();
+  await expect(page.getByTestId('commander-deck-panel').getByTestId('commander-deck-shuffle')).toContainText('5');
+});

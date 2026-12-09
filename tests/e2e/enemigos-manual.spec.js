@@ -97,7 +97,7 @@ test.describe('Selector manual de enemigos', () => {
     await expect(minionCard).toContainText('Esbirro');
 
     await dialog.getByRole('searchbox').fill('vampiro');
-    const championCard = dialog.locator('.state-chip').filter({ hasText: 'Vampiro Oscuro' }).first();
+    const championCard = dialog.locator('.state-chip').filter({ hasText: 'Vampiro Sombrío' }).first();
     await expect(championCard).toBeVisible();
     const championCategory = championCard
       .getByTestId('manual-enemy-category')

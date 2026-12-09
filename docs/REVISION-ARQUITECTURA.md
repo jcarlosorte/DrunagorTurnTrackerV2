@@ -6884,3 +6884,19 @@ E2E        217 tests
 Unit       311 tests
 E2E        219 tests
 ```
+
+### 407.ª tanda — Baraja de comandante con cinco héroes
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Robo** | El límite de cartas robadas al barajar sube de 4 a 5 héroes | `InitTracker.jsx` |
+| **Etiqueta** | El botón “Barajar y robar N” usa el mismo límite | `CommanderDeckPanel.jsx` |
+| **Cartas** | Los efectos que escalan por número de héroes también admiten 5 | `CommanderCardModal.jsx` |
+| **Prueba** | Semilla con cinco héroes y comprobación de “Barajar y robar 5” | `baraja-comandante.spec.js` |
+
+**Medición**
+
+```text
+Unit       311 tests
+E2E        220 tests
+```

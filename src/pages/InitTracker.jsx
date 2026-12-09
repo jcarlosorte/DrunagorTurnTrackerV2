@@ -5133,7 +5133,7 @@ const InitTracker = () => {
   };
 
   const handleShuffleCommanderDeck = (commanderUUID) => {
-    const drawCount = Math.min(4, Math.max(1, numHeroes));
+    const drawCount = Math.min(5, Math.max(1, numHeroes));
     const next = reshuffleCommanderDeck(placedEnemies, commanderUUID, drawCount);
     if (next === placedEnemies) return;
     const commander = next.find((entry) => entry.enemy.uuid === commanderUUID)?.enemy;
@@ -6689,7 +6689,7 @@ const InitTracker = () => {
             onEstadoChange={updateEnemyEstados}
             onFlip={flipBoarFace}
             getEffectiveStats={getEnemyEffectiveStats}
-            commanderDrawCount={Math.min(4, Math.max(1, numHeroes))}
+            commanderDrawCount={Math.min(5, Math.max(1, numHeroes))}
             onDrawCommanderCard={handleDrawCommanderCard}
             onShuffleCommanderDeck={handleShuffleCommanderDeck}
             boarDeck={flickeringBoarDeck}

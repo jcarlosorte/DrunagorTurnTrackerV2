@@ -81,7 +81,7 @@ const CommanderCardModal = ({ carta, onClose, onDelete }) => {
   const commander = placedEnemies.find((entry) => entry.enemy.uuid === carta.sourceEnemyUUID)?.enemy;
   const baseAttack = Number(commander?.ataque) || 0;
   const selectedHeroes = trackerData.heroes;
-  const numHeroes = Math.min(selectedHeroes.length, 4);
+  const numHeroes = Math.min(selectedHeroes.length, 5);
   const numRunasColor = getRuneCount(carta.id === 'cmd_12' ? 'azul' : carta.rune);
   const showAralAllAttacks = commander?.id === 'aralhezec' && isAralAllAttacksCard(carta.id);
   const aralValues = getAralAllAttackValues(numRunasColor);
