@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 import { GiWingedSword, GiAbstract065 } from 'react-icons/gi';
 import siegeDeckBack from '@/assets/runes/card-indigo.webp';
+import { PALE_DEATH_ARTWORK } from '@/data/paleDeath';
 import CommanderCard from '@/components/CommanderCard';
 import EnemyCard from '@/components/track/EnemyCard';
 import CharacterCard from '@/components/track/CharacterCard';
@@ -58,6 +59,8 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
     openFollower,
     siegeEvent,
     openSiegeDeck,
+    paleDeathEvent,
+    openPaleDeathDeck,
     onCannonShotEndRound,
     RuneCard,
     campaign = 'core',
@@ -99,6 +102,9 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
     ...runesBelow.map((r) => r.rune),
     ...(isRuneTextSlot && siegeEvent?.active
       ? [{ kind: 'siege', id: 'siege', name: ti.siegeTitle || 'Asedio de Limiternia' }]
+      : []),
+    ...(isRuneTextSlot && paleDeathEvent?.active
+      ? [{ kind: 'paleDeath', id: 'pale_death', name: ti.paleDeathTitle || 'La Muerte se Acerca' }]
       : []),
   ];
 
@@ -160,9 +166,12 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
       const isCompanion = type === 'hero' && item.kind === 'companion';
       const isFollower = type === 'hero' && item.kind === 'follower';
       const isSiege = item.kind === 'siege';
+      const isPaleDeath = item.kind === 'paleDeath';
       const cardKey = isSiege
         ? `siege-${siegeEvent.current ?? 'none'}-${siegeEvent.deck.length}`
-        : type === 'enemy'
+        : isPaleDeath
+          ? `pale-death-${paleDeathEvent.current ?? 'none'}-${paleDeathEvent.deck.length}`
+          : type === 'enemy'
           ? `enemy-${item.enemy.uuid}`
           : type === 'rune'
             ? `rune-${item.uuid}`
@@ -177,7 +186,8 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
       const isCurrentTurn = currentTurnEntity && (
         (type === 'enemy' && item.enemy.uuid === currentTurnEntity.uuid) ||
         (type === 'rune' && item.uuid === currentTurnEntity.uuid) ||
-        (isSiege && currentTurnEntity.type === 'event') ||
+        (isSiege && currentTurnEntity.type === 'event' && currentTurnEntity.id === 'siege') ||
+        (isPaleDeath && currentTurnEntity.type === 'event' && currentTurnEntity.id === 'pale_death') ||
         (type === 'hero' && isCompanion && currentTurnEntity.type === 'companion' && item.uid === currentTurnEntity.uid) ||
         (type === 'hero' && isFollower && currentTurnEntity.type === 'follower' && item.uid === currentTurnEntity.uid) ||
         (type === 'hero' && !isCompanion && !isFollower && !isSiege && currentTurnEntity.type === 'hero' && item.id === currentTurnEntity.id)
@@ -260,7 +270,11 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
 
       return (
         <div
-          key={isSiege ? `siege-${siegeEvent.current ?? 'none'}-${siegeEvent.deck.length}` : type === 'enemy' ? item.enemy.uuid : type === 'rune' ? item.uuid : isFollower ? item.uid : isCompanion ? item.uid : `${type}-${item.id}`}
+          key={isSiege
+            ? `siege-${siegeEvent.current ?? 'none'}-${siegeEvent.deck.length}`
+            : isPaleDeath
+              ? `pale-death-${paleDeathEvent.current ?? 'none'}-${paleDeathEvent.deck.length}`
+              : type === 'enemy' ? item.enemy.uuid : type === 'rune' ? item.uuid : isFollower ? item.uid : isCompanion ? item.uid : `${type}-${item.id}`}
           data-stack-card="true"
           data-stack-key={cardKey}
           data-stack-hovered={isHovered ? 'true' : undefined}
@@ -282,7 +296,37 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
                 <GiWingedSword className="animate-bounce text-white" size={40} />
               </div>
             )}
-            {isSiege ? (
+            {isPaleDeath ? (
+              <button
+                type="button"
+                data-testid="pale-death-track-card"
+                data-current-turn={isCurrentTurn ? 'true' : undefined}
+                onClick={() => openPaleDeathDeck?.()}
+                disabled={paleDeathEvent.current === null}
+                aria-label={ti.paleDeathTitle || 'La Muerte se Acerca'}
+                className={`relative w-full overflow-hidden rounded-lg border-2 bg-slate-950 text-left shadow-lg disabled:cursor-default ${
+                  isCurrentTurn ? 'border-amber-300 ring-2 ring-amber-300/70' : 'border-emerald-600/80'
+                }`}
+              >
+                <img src={PALE_DEATH_ARTWORK} alt="" className="h-[150px] w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-emerald-950/10 to-slate-950/45" />
+                <div className="absolute inset-x-0 top-0 p-1 text-center">
+                  <p className="w-full break-words px-0.5 text-center text-[0.55rem] font-black uppercase leading-[1.05] text-emerald-100">
+                    {ti.paleDeathTitle || 'La Muerte se Acerca'}
+                  </p>
+                </div>
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-1">
+                  <p className="rounded-full bg-slate-950/75 px-2 py-0.5 text-[0.65rem] font-bold text-emerald-200">
+                    {paleDeathEvent.deck.length}/6
+                  </p>
+                  {paleDeathEvent.current !== null && (
+                    <p className="rounded-full bg-slate-950/75 px-2 py-0.5 text-[0.6rem] font-semibold text-emerald-100">
+                      {ti.paleDeathCard || 'Carta'} {paleDeathEvent.current}
+                    </p>
+                  )}
+                </div>
+              </button>
+            ) : isSiege ? (
               <button
                 type="button"
                 onClick={() => openSiegeDeck?.()}

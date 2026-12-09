@@ -5472,6 +5472,10 @@ const InitTracker = () => {
     openFollower: setSelectedFollowerUid,
     siegeEvent,
     openSiegeDeck: () => setSiegeDeckOpen(true),
+    paleDeathEvent,
+    openPaleDeathDeck: () => {
+      if (paleDeathEvent.current !== null) setPaleDeathCardNumber(paleDeathEvent.current);
+    },
     onCannonShotEndRound: endRoundAfterCannonShot,
     rolesOnTop,
     rolesOnBottom,

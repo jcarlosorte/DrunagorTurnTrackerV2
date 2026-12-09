@@ -29,8 +29,12 @@ test.describe('La Muerte se Acerca', () => {
     await seedStorage(page, apocalypseSeed());
     await openTracker(page);
     await addPaleDeath(page);
+    const trackCard = page.getByTestId('pale-death-track-card');
+    await expect(trackCard).toBeVisible();
+    await expect(trackCard).toContainText('6/6');
 
     await advanceUntilCard(page, 0);
+    await expect(trackCard).toHaveAttribute('data-current-turn', 'true');
     const modal = page.getByTestId('pale-death-card-modal');
     await expect(modal).toContainText('APOC1-F');
     await expect(modal).toContainText('FICHA DE DERRUMBE');
@@ -59,5 +63,6 @@ test.describe('La Muerte se Acerca', () => {
     await page.getByRole('button', { name: 'Eventos' }).click();
     await page.getByRole('button', { name: 'Quitar' }).click();
     await expect(page.getByTestId('pale-death-bar')).toHaveCount(0);
+    await expect(page.getByTestId('pale-death-track-card')).toHaveCount(0);
   });
 });
