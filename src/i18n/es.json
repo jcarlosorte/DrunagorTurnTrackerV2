@@ -1240,6 +1240,8 @@
     "codigoPila": "Loseta",
     "monstruoSeleccionado": "Seleccionado",
     "monstruoEscenario": "Monstruo de Escenario",
+    "baseMonster": "Monstruo base",
+    "baseMonsterNotSummoned": "no se invocará",
     "scenarioReset": "Reiniciar escenario",
     "scenarioResetTitle": "Reiniciar escenario",
     "scenarioResetAction": "Reiniciar",

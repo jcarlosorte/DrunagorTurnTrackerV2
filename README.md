@@ -33,7 +33,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   de riesgo con confirmaciones.
 - **Nodos y áreas**: pilas de runas, nodos de niebla, barricadas, puntos de
   aparición, llaves rúnicas y rescate.
-- **Escenario**: monstruo de escenario y cartas de incursión y defensa.
+- **Escenario**: monstruo de escenario, su monstruo base equivalente y cartas de incursión y defensa. El monstruo base queda excluido del sorteo aleatorio mientras haya un escenario seleccionado.
 - **Héroes**: vista ampliada con vida, estados alterados, cubos de acción y equipo;
   edición de estados, vida y dados, y reinicio de la ficha (vida, estados, recursos y cubos).
 - **Selección de héroes**: agrupada por clase con su icono y color, búsqueda y orden
@@ -226,8 +226,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      311 tests
-e2e       220 tests
+unit      313 tests
+e2e       222 tests
 build     OK
 ```
 

@@ -11,7 +11,7 @@ import { RUNAS_DESPERTAR } from '@/data/runasDespertar';
 import { INCURSION } from '@/data/incursion';
 import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
 import { DEFENSA } from '@/data/defensa';
-import { getScenarioMonsterName, getScenarioMonstersForCampaign } from '@/utils/scenarioCampaign';
+import { getScenarioBaseEnemy, getScenarioBaseEnemyName, getScenarioMonsterName, getScenarioMonstersForCampaign } from '@/utils/scenarioCampaign';
 import { GENERATION_COLORS, GENERATION_IMAGES } from '@/components/track/GenerationPointsBar';
 import { MAGIC_CANNON_COLORS, MAGIC_CANNON_IMAGES } from '@/components/track/MagicCannonsBar';
 import { } from '@/data/estadosAlterados';
@@ -259,6 +259,7 @@ const TopMenu = ({
       return stillActive.length > 0 ? stillActive : active;
     });
   }, [activeEnemyExpansionKey]);
+  const scenarioBaseEnemy = scenarioMonster ? getScenarioBaseEnemy(scenarioMonster.id) : null;
   const randomPool = Array.from(new Map(ENEMIES
     .filter((enemy) => (
       randomExpansionIds.includes(enemy.expansionId)
@@ -266,6 +267,7 @@ const TopMenu = ({
       && randomBehaviors.includes(enemy.comportamiento || 'estandar')
       && !['comandante', 'jefe', 'overlord', 'hero', 'escenario'].includes(enemy.categoria)
       && !esEnemigoDeEscenario(enemy)
+      && enemy.id !== scenarioBaseEnemy?.id
     ))
     .map((enemy) => [enemy.id, enemy])).values());
   const showCoreContent = mainBox === 'core' || previewOtherBoxes;
@@ -1752,9 +1754,20 @@ const TopMenu = ({
                 </div>
 
                 {scenarioMonster ? (
-                  <p className="mt-2 text-xs text-slate-300">
-                    ✅ {t.monstruoSeleccionado}: <strong>{getScenarioMonsterName(scenarioMonster, translations)}</strong>
-                  </p>
+                  <div className="mt-2 space-y-1 text-xs">
+                    <p className="text-slate-300">
+                      ✅ {t.monstruoSeleccionado}: <strong>{getScenarioMonsterName(scenarioMonster, translations)}</strong>
+                    </p>
+                    {scenarioBaseEnemy && (
+                      <p data-testid="scenario-base-monster" className="text-slate-400">
+                        {t.baseMonster || 'Monstruo base'}:{' '}
+                        <strong className="text-slate-200">
+                          {getScenarioBaseEnemyName(scenarioMonster.id, translations)}
+                        </strong>{' '}
+                        <span>({t.baseMonsterNotSummoned || 'no se invocará'})</span>
+                      </p>
+                    )}
+                  </div>
                 ) : (
                   <p className="mt-2 text-xs text-slate-400">{t.noMonster || 'Sin monstruo seleccionado'}</p>
                 )}

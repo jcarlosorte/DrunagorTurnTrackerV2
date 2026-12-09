@@ -1237,6 +1237,8 @@
     "codigoPila": "Tile",
     "monstruoSeleccionado": "Selected",
     "monstruoEscenario": "Scenario Monster",
+    "baseMonster": "Base monster",
+    "baseMonsterNotSummoned": "won't be summoned",
     "scenarioReset": "Reset scenario",
     "scenarioResetTitle": "Reset scenario",
     "scenarioResetAction": "Reset",

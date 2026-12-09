@@ -17,4 +17,22 @@ test.describe('Nombres de las variantes Executioner', () => {
     await expect(dialog.getByText('executioner_scenario1', { exact: true })).toHaveCount(0);
     await expect(dialog.getByText('executioner_scenario2', { exact: true })).toHaveCount(0);
   });
+
+  test('muestra el monstruo base y lo excluye del enemigo aleatorio', async ({ page }) => {
+    await seedStorage(page, buildSeed());
+    await openTracker(page);
+
+    await page.getByRole('button', { name: 'Escenario', exact: true }).click();
+    await page.getByTestId('scenario-monster-executioner_scenario2').click();
+    const base = page.getByTestId('scenario-base-monster');
+    await expect(base).toBeVisible();
+    await expect(base).toContainText('Verdugo');
+    await expect(base).toContainText('no se invocará');
+
+    await page.getByRole('button', { name: 'Enemigos', exact: true }).first().click();
+    const random = page.getByTestId('random-enemies');
+    await random.getByText('Ver enemigos incluidos').click();
+    const ids = await random.getByTestId('random-pool-list').getAttribute('data-enemy-ids');
+    expect(ids.split(' ')).not.toContain('executioner');
+  });
 });

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   canUseBaseScenarioCards,
+  getScenarioBaseEnemy,
+  getScenarioBaseEnemyName,
   getScenarioMonsterName,
   getScenarioMonstersForCampaign,
 } from '@/utils/scenarioCampaign';
@@ -43,5 +45,18 @@ describe('escenario por campaña', () => {
       .toBe('Aparición Errante');
     expect(getScenarioMonsterName({ id: 'executioner_scenario2', nombre: 'Executioner' }, translations))
       .toBe('Verdugo Funesto');
+  });
+
+  it('resuelve el monstruo base asociado a cada escenario', () => {
+    expect(getScenarioBaseEnemy('executioner_scenario2')?.id).toBe('executioner');
+    expect(getScenarioBaseEnemy('nightmare')?.id).toBe('night_stalker');
+    expect(getScenarioBaseEnemy('garothian_marksman')?.id).toBe('skeleton_archer');
+    expect(getScenarioBaseEnemy('scenario_sin_base')).toBeNull();
+  });
+
+  it('traduce el nombre del monstruo base', () => {
+    const translations = { enemies: { night_stalker: 'Acechador Nocturno' } };
+    expect(getScenarioBaseEnemyName('nightmare', translations)).toBe('Acechador Nocturno');
+    expect(getScenarioBaseEnemyName('scenario_sin_base', translations)).toBe('');
   });
 });

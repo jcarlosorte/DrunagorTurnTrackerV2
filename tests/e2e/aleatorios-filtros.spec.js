@@ -96,7 +96,7 @@ test('calcula la vida de los comandantes aleatorios', async ({ page }) => {
 
   const pc = page.getByRole('dialog', { name: 'PC' });
   await expect(pc).toBeVisible();
-  await pc.locator('input[type="number"]').fill('2');
+  await pc.getByLabel('PC', { exact: true }).fill('2');
   await pc.getByRole('button', { name: 'Confirmar' }).click();
   await expect(pc).not.toBeVisible();
 

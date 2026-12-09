@@ -6930,3 +6930,19 @@ E2E        220 tests
 Unit       311 tests
 E2E        220 tests
 ```
+
+### 410.ª tanda — Monstruo base de los escenarios
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Equivalencias** | Mapa de los 18 monstruos de escenario con su monstruo base | `scenarioCampaign.js` |
+| **Ficha** | Bajo el monstruo seleccionado se muestra su base y que no se invocará | `TopMenu.jsx` |
+| **Sorteo** | El monstruo base del escenario seleccionado se excluye del enemigo aleatorio | `TopMenu.jsx` |
+| **Pruebas** | Datos del mapa, texto en el menú y exclusión del listado aleatorio | `scenarioCampaign.test.js`, `escenario-nombres.spec.js` |
+
+**Medición**
+
+```text
+Unit       313 tests
+E2E        222 tests
+```

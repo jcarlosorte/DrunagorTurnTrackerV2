@@ -40,7 +40,7 @@ test.describe('Nuevos enemigos de Apocalipsis', () => {
     await expect(dialog.getByText('Héroe Lorennor', { exact: true })).toBeVisible();
     await dialog.getByRole('button', { name: 'Añadir · Comandante' }).click();
     const pcDialog = page.getByRole('dialog', { name: 'Introduce el valor de PC' });
-    await pcDialog.getByRole('spinbutton').fill('1');
+    await pcDialog.getByLabel('PC', { exact: true }).fill('1');
     await pcDialog.getByRole('button', { name: 'Confirmar' }).click();
     await expect(page.getByRole('dialog', { name: 'Seleccionar enemigo manualmente' })).toHaveCount(0);
     await expect.poll(async () => page.evaluate(() => {
