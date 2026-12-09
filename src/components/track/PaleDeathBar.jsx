@@ -1,4 +1,5 @@
 import { GiDeathSkull } from 'react-icons/gi';
+import { countPaleDeathDeathCards, getPaleDeathCardLabel, PALE_DEATH_DEATH_CARD_COUNT } from '@/data/paleDeath';
 
 export default function PaleDeathBar({ event, onOpen, labels = {} }) {
   if (!event?.active) return null;
@@ -17,13 +18,13 @@ export default function PaleDeathBar({ event, onOpen, labels = {} }) {
             {labels.paleDeathTitle || 'La Muerte se Acerca'}
           </p>
           <p className="mt-1 text-[0.65rem] text-emerald-200/80">
-            {labels.paleDeathRemaining || 'Cartas restantes'}: {event.deck.length}/6
+            {labels.paleDeathRemaining || 'Cartas restantes'}: {countPaleDeathDeathCards(event.deck)}/{PALE_DEATH_DEATH_CARD_COUNT}
           </p>
         </div>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
         <span className="rounded-full border border-emerald-700 bg-slate-950/50 px-2 py-1 text-[0.65rem] text-emerald-100">
-          {labels.paleDeathCurrent || 'Carta actual'}: {current ?? '—'}
+          {labels.paleDeathCurrent || 'Carta actual'}: {getPaleDeathCardLabel(current, labels)}
         </span>
         {current !== null && current !== undefined && (
           <button

@@ -939,6 +939,7 @@
     "paleDeathDeck": "Muerte Pálida",
     "paleDeathDescription": "Mazo Muerte Pálida de 6 cartas. Se revela una al final de cada ronda, después de la Carta de Runa.",
     "paleDeathAdd": "Añadir La Muerte se Acerca",
+    "paleDeathEvent": "Evento",
     "paleDeathRemaining": "Cartas restantes",
     "paleDeathCurrent": "Carta actual",
     "paleDeathView": "Ver carta",

@@ -303,7 +303,7 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
                 data-current-turn={isCurrentTurn ? 'true' : undefined}
                 onClick={() => openPaleDeathDeck?.()}
                 disabled={paleDeathEvent.current === null}
-                aria-label={ti.paleDeathTitle || 'La Muerte se Acerca'}
+                aria-label={ti.paleDeathDeck || 'Muerte Pálida'}
                 className={`relative w-full overflow-hidden rounded-lg border-2 bg-slate-950 text-left shadow-lg disabled:cursor-default ${
                   isCurrentTurn ? 'border-amber-300 ring-2 ring-amber-300/70' : 'border-emerald-600/80'
                 }`}
@@ -312,18 +312,8 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
                 <div className="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-emerald-950/10 to-slate-950/45" />
                 <div className="absolute inset-x-0 top-0 p-1 text-center">
                   <p className="w-full break-words px-0.5 text-center text-[0.55rem] font-black uppercase leading-[1.05] text-emerald-100">
-                    {ti.paleDeathTitle || 'La Muerte se Acerca'}
+                    {ti.paleDeathDeck || 'Muerte Pálida'}
                   </p>
-                </div>
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-1">
-                  <p className="rounded-full bg-slate-950/75 px-2 py-0.5 text-[0.65rem] font-bold text-emerald-200">
-                    {paleDeathEvent.deck.length}/6
-                  </p>
-                  {paleDeathEvent.current !== null && (
-                    <p className="rounded-full bg-slate-950/75 px-2 py-0.5 text-[0.6rem] font-semibold text-emerald-100">
-                      {ti.paleDeathCard || 'Carta'} {paleDeathEvent.current}
-                    </p>
-                  )}
                 </div>
               </button>
             ) : isSiege ? (

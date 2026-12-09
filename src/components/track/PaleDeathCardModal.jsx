@@ -1,6 +1,6 @@
 import { GiDeathSkull } from 'react-icons/gi';
 import { useLanguage } from '@/context/LanguageContext';
-import { getPaleDeathCard, PALE_DEATH_ARTWORK } from '@/data/paleDeath';
+import { getPaleDeathCard, getPaleDeathCardLabel, PALE_DEATH_ARTWORK } from '@/data/paleDeath';
 
 export default function PaleDeathCardModal({ cardNumber, onClose, labels = {} }) {
   const { language } = useLanguage();
@@ -34,7 +34,7 @@ export default function PaleDeathCardModal({ cardNumber, onClose, labels = {} })
               <h2 className="text-lg font-black text-white">{title}</h2>
             </div>
             <span className="rounded-full border border-emerald-500/60 bg-slate-950/80 px-2.5 py-1 text-xs font-bold text-emerald-100">
-              {language === 'en' ? 'Card' : 'Carta'} {card.number}
+              {getPaleDeathCardLabel(card.number, labels)}
             </span>
           </div>
         </div>

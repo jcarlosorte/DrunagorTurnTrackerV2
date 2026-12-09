@@ -12,6 +12,7 @@ import { INCURSION } from '@/data/incursion';
 import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
 import { DEFENSA } from '@/data/defensa';
 import { getScenarioBaseEnemy, getScenarioBaseEnemyName, getScenarioMonsterName, getScenarioMonstersForCampaign } from '@/utils/scenarioCampaign';
+import { countPaleDeathDeathCards, getPaleDeathCardLabel, PALE_DEATH_DEATH_CARD_COUNT } from '@/data/paleDeath';
 import { GENERATION_COLORS, GENERATION_IMAGES } from '@/components/track/GenerationPointsBar';
 import { MAGIC_CANNON_COLORS, MAGIC_CANNON_IMAGES } from '@/components/track/MagicCannonsBar';
 import { } from '@/data/estadosAlterados';
@@ -2103,11 +2104,11 @@ const TopMenu = ({
                 ) : (
                   <div className="mt-3 flex flex-wrap items-center gap-1.5">
                     <span className="rounded-full border border-emerald-700 bg-slate-950/50 px-2 py-1 text-[0.65rem] text-emerald-100">
-                      {t.paleDeathRemaining || 'Cartas restantes'}: {paleDeathEvent.deck.length}/6
+                      {t.paleDeathRemaining || 'Cartas restantes'}: {countPaleDeathDeathCards(paleDeathEvent.deck)}/{PALE_DEATH_DEATH_CARD_COUNT}
                     </span>
                     {paleDeathEvent.current !== null && (
                       <span className="rounded-full border border-emerald-700 bg-slate-950/50 px-2 py-1 text-[0.65rem] text-emerald-100">
-                        {t.paleDeathCurrent || 'Carta actual'}: {paleDeathEvent.current}
+                        {t.paleDeathCurrent || 'Carta actual'}: {getPaleDeathCardLabel(paleDeathEvent.current, t)}
                       </span>
                     )}
                   </div>

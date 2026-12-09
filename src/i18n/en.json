@@ -937,6 +937,7 @@
     "paleDeathDeck": "Pale Death",
     "paleDeathDescription": "A 6-card Pale Death deck. One card is revealed at the end of each round, after the Rune Card.",
     "paleDeathAdd": "Add Death Approaches",
+    "paleDeathEvent": "Event",
     "paleDeathRemaining": "Cards remaining",
     "paleDeathCurrent": "Current card",
     "paleDeathView": "View card",

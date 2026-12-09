@@ -6961,3 +6961,19 @@ E2E        221 tests
 Unit       313 tests
 E2E        221 tests
 ```
+
+### 412.ª tanda — Nombres y recuento de las cartas de Muerte Pálida
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Carta del track** | Se titula “Muerte Pálida” y se elimina el contador visual | `TrackSlot.jsx` |
+| **Recuento** | El evento 0 no cuenta: los paneles muestran 5 cartas de muerte | `paleDeath.js`, `PaleDeathBar.jsx`, `TopMenu.jsx` |
+| **Nombres** | Carta 0 = “Evento”; cartas 1-5 = “Muerte Pálida - N” en mazo, barra y modal | `paleDeath.js`, `PaleDeathBar.jsx`, `TopMenu.jsx`, `PaleDeathCardModal.jsx` |
+| **Pruebas** | Recuento sin evento y etiquetas ES/EN | `paleDeath.test.js`, `muerte-se-acerca.spec.js` |
+
+**Medición**
+
+```text
+Unit       315 tests
+E2E        221 tests
+```

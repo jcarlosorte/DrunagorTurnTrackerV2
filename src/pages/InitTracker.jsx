@@ -77,6 +77,7 @@ import SiegeCardModal from '@/components/track/SiegeCardModal';
 import SiegeDeckModal from '@/components/track/SiegeDeckModal';
 import PaleDeathBar from '@/components/track/PaleDeathBar';
 import PaleDeathCardModal from '@/components/track/PaleDeathCardModal';
+import { getPaleDeathCardLabel } from '@/data/paleDeath';
 import AppAlertDialog from '@/components/AppAlertDialog';
 import TerribleCannonDialog from '@/components/track/TerribleCannonDialog';
 import EventCardModal from '@/components/track/EventCardModal';
@@ -4143,7 +4144,7 @@ const InitTracker = () => {
         return;
       }
       setPaleDeathCardNumber(number);
-      appendGameLog('event', `${ti.paleDeathTitle || 'La Muerte se Acerca'}: ${ti.paleDeathCard || 'Carta'} ${number}`, {
+      appendGameLog('event', `${ti.paleDeathTitle || 'La Muerte se Acerca'}: ${getPaleDeathCardLabel(number, ti)}`, {
         round: roundRef.current,
         turn: turnIndex,
       });

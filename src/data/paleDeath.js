@@ -3,6 +3,15 @@ import paleDeathArtwork from '../assets/events/pale-death.webp';
 export const PALE_DEATH_ARTWORK = paleDeathArtwork;
 
 export const PALE_DEATH_CARD_COUNT = 6;
+export const PALE_DEATH_DEATH_CARD_COUNT = PALE_DEATH_CARD_COUNT - 1;
+
+export const countPaleDeathDeathCards = (deck = []) => deck.filter((number) => number !== 0).length;
+
+export const getPaleDeathCardLabel = (number, labels = {}) => {
+  if (number === null || number === undefined) return '—';
+  if (number === 0) return labels.paleDeathEvent || 'Evento';
+  return `${labels.paleDeathDeck || 'Muerte Pálida'} - ${number}`;
+};
 
 export const PALE_DEATH_CARDS = [
   {
