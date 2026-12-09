@@ -7092,3 +7092,19 @@ E2E        224 tests
 Unit       317 tests
 E2E        224 tests
 ```
+
+### 420.ª tanda — Títulos multilínea con el mayor tamaño posible
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Título** | Parte de 13 px (ataque) o 12 px (runa) y permite hasta 2 líneas; solo baja de 1 en 1 si supera ese alto o una palabra no cabe | `FitText.jsx` |
+| **Reparto** | `text-wrap: balance` para repartir mejor las palabras entre líneas | `FitText.jsx` |
+| **Banda inferior** | Se mantiene al 17% | `CommanderCard.jsx`, `RuneCard.jsx` |
+| **Pruebas** | Hasta dos líneas, sin desbordar el ancho ni la banda inferior | `baraja-comandante.spec.js`, `fichas-tiempo.spec.js` |
+
+**Medición**
+
+```text
+Unit       317 tests
+E2E        224 tests
+```

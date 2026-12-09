@@ -23,7 +23,7 @@ test('las fichas de tiempo de una runa se gestionan y persisten', async ({ page 
   expect(titleBox.y).toBeGreaterThan(cardBox.y + cardBox.height * 0.03);
   expect(titleBox.y + titleBox.height).toBeLessThan(cardBox.y + cardBox.height * 0.2);
   expect(titleBox.width).toBeLessThanOrEqual(cardBox.width * 0.86);
-  expect(titleBox.height).toBeLessThan(cardBox.height * 0.13);
+  expect(titleBox.height).toBeLessThan(cardBox.height * 0.25);
   expect(footerBox.y).toBeGreaterThan(cardBox.y + cardBox.height * 0.72);
   expect(footerBox.y + footerBox.height).toBeLessThan(cardBox.y + cardBox.height * 0.95);
   await runeCard.click();
