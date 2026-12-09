@@ -6867,3 +6867,20 @@ E2E        216 tests
 Unit       309 tests
 E2E        217 tests
 ```
+
+### 406.ª tanda — La Muerte se Acerca
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Mazo** | Seis cartas ES/EN, reveladas en orden al final de la ronda tras la Carta de Runa | `GameContext.jsx`, `paleDeath.js` |
+| **Turno** | Evento `pale_death` en `TURN_ORDER`, dibujo automático y modal de carta | `InitTracker.jsx`, `turnOrder.js` |
+| **Panel** | Barra lateral con cartas restantes, carta actual y acceso a la carta | `PaleDeathBar.jsx` |
+| **Menú** | Eventos disponible en Apocalipsis y ficha para añadir, reiniciar o quitar | `TopMenu.jsx` |
+| **Pruebas** | Datos, apertura, orden 0→1, persistencia y retirada | `paleDeath.test.js`, `muerte-se-acerca.spec.js` |
+
+**Medición**
+
+```text
+Unit       311 tests
+E2E        219 tests
+```

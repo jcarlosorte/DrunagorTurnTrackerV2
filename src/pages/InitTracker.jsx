@@ -75,6 +75,8 @@ import TerribleCannonsBar from '@/components/track/TerribleCannonsBar';
 import FlickeringBoarCardModal from '@/components/track/FlickeringBoarCardModal';
 import SiegeCardModal from '@/components/track/SiegeCardModal';
 import SiegeDeckModal from '@/components/track/SiegeDeckModal';
+import PaleDeathBar from '@/components/track/PaleDeathBar';
+import PaleDeathCardModal from '@/components/track/PaleDeathCardModal';
 import AppAlertDialog from '@/components/AppAlertDialog';
 import TerribleCannonDialog from '@/components/track/TerribleCannonDialog';
 import EventCardModal from '@/components/track/EventCardModal';
@@ -283,10 +285,13 @@ const InitTracker = () => {
   const [siegeResolving, setSiegeResolving] = useState(false);
   const [siegeDeckOpen, setSiegeDeckOpen] = useState(false);
   const [siegeAlertQueue, setSiegeAlertQueue] = useState([]);
+  const [paleDeathCardNumber, setPaleDeathCardNumber] = useState(null);
   const wakenedCommanderRef = useRef(false);
   const wakenedDefeatHandledRef = useRef(null);
   const siegeActiveRef = useRef(false);
   const processedSiegeTurnRef = useRef(new Set());
+  const paleDeathActiveRef = useRef(false);
+  const processedPaleDeathTurnRef = useRef(new Set());
   const [selectedEnemyUuid, setSelectedEnemyUuid] = useState(null);
   const [pendingBoarCard, setPendingBoarCard] = useState(null);
   const [pendingResolutionCard, setPendingResolutionCard] = useState(null);
@@ -328,8 +333,9 @@ const InitTracker = () => {
         ...pilasConcentrada.filter((pila) => pila.estado === 'activa'),
       ];
   };
-  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
+  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
   siegeActiveRef.current = siegeEvent.active;
+  paleDeathActiveRef.current = paleDeathEvent.active;
 
   const { placedRunes, placeRune, removeRuneByUUID, resetPlacedRunes, setPlacedRunes } = useInitRunes();
   const { executedRunes, setExecutedRunes } = useInitRunes();
@@ -2014,6 +2020,7 @@ const InitTracker = () => {
       resetPlacedRunes();
       resetNodeMechanics();
       resetSiegeEvent();
+      resetPaleDeathEvent();
       resetFlickeringBoarDeck();
       resetGenerationPoints();
       resetMagicCannons();
@@ -4120,6 +4127,25 @@ const InitTracker = () => {
       return;
     }
 
+    if (step.type === 'event' && step.id === 'pale_death') {
+      setCurrentTurnEntity({ type: 'event', id: 'pale_death', name: ti.paleDeathTitle || 'La Muerte se Acerca' });
+      if (!paleDeathActiveRef.current) return;
+      const key = `pale-death-${roundRef.current}-${turnIndex}`;
+      if (processedPaleDeathTurnRef.current.has(key)) return;
+      processedPaleDeathTurnRef.current.add(key);
+      const number = drawPaleDeathCard();
+      if (number === null || number === undefined) {
+        showScenarioToast(`💀 ${ti.paleDeathExhausted || 'El mazo de La Muerte se Acerca está agotado'}`);
+        return;
+      }
+      setPaleDeathCardNumber(number);
+      appendGameLog('event', `${ti.paleDeathTitle || 'La Muerte se Acerca'}: ${ti.paleDeathCard || 'Carta'} ${number}`, {
+        round: roundRef.current,
+        turn: turnIndex,
+      });
+      return;
+    }
+
     if (step.type === 'enemy') {
        // 🔹 Cogemos los enemigos de este paso normalmente
       let group = placedEnemies
@@ -4717,10 +4743,13 @@ const InitTracker = () => {
     runes: placedRunes,
     companions: trackerData.companions || [],
     followers: trackerData.followers || [],
-    events: siegeEvent.active ? ['siege'] : [],
+    events: [
+      ...(siegeEvent.active ? ['siege'] : []),
+      ...(paleDeathEvent.active && paleDeathEvent.deck.length > 0 ? ['pale_death'] : []),
+    ],
   });
   const handleNextTurn = () => {
-    if (pendingSiegeCard || siegeAlertQueue.length > 0) return;
+    if (pendingSiegeCard || siegeAlertQueue.length > 0 || paleDeathCardNumber !== null) return;
     // Guardamos el cursor de turno para poder deshacer el último avance.
     if (currentTurnEntity?.bonusAtaqueTemporal) {
       setPlacedEnemies(prev =>
@@ -5039,6 +5068,24 @@ const InitTracker = () => {
           }
           return;
         }
+      } else if (step.type === 'event' && step.id === 'pale_death') {
+        if (paleDeathActiveRef.current) {
+          setTurnIndex(idx);
+          setLastRealTurnIndex(idx);
+          setCurrentTurnEntity({ type: 'event', id: 'pale_death', name: ti.paleDeathTitle || 'La Muerte se Acerca' });
+          setGroupTurnTracker({ group: [], index: 0 });
+          const key = `pale-death-${roundRef.current}-${idx}`;
+          if (!processedPaleDeathTurnRef.current.has(key)) {
+            processedPaleDeathTurnRef.current.add(key);
+            const number = drawPaleDeathCard();
+            if (number === null || number === undefined) {
+              showScenarioToast(`💀 ${ti.paleDeathExhausted || 'El mazo de La Muerte se Acerca está agotado'}`);
+            } else {
+              setPaleDeathCardNumber(number);
+            }
+          }
+          return;
+        }
       } else if (step.type === 'rune') {
         const runes = placedRunes
           .filter(r => r.rune.colorIndex === step.index && r.rune.posicion === step.position)
@@ -5119,6 +5166,7 @@ const InitTracker = () => {
     processedCompanionEffectsRef.current = new Set();
     processedBoarTurnRef.current = new Set();
     processedSiegeTurnRef.current.clear();
+    processedPaleDeathTurnRef.current.clear();
     lastHeroTurnRef.current = null;
     turnTrailRef.current = [];
     turnTimerRef.current = { entity: null, startedAt: Date.now() };
@@ -6234,6 +6282,12 @@ const InitTracker = () => {
                     />
                   </div>
 
+                  <PaleDeathBar
+                    event={paleDeathEvent}
+                    labels={ti}
+                    onOpen={() => setPaleDeathCardNumber(paleDeathEvent.current)}
+                  />
+
                   <PilaStatusPanel />
 
                   {historyOpen && (
@@ -6828,6 +6882,11 @@ const InitTracker = () => {
           }}
           onReset={() => addSiegeEvent()}
           onClose={() => setSiegeDeckOpen(false)}
+        />
+        <PaleDeathCardModal
+          cardNumber={paleDeathCardNumber}
+          labels={ti}
+          onClose={() => setPaleDeathCardNumber(null)}
         />
         <EventCardModal
           card={drawnSorpresaCard}

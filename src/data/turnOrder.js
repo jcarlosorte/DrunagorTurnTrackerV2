@@ -44,4 +44,5 @@ export const TURN_ORDER = [
   { type: 'rune', position: 'abajo', index: 10 },
   // El Asedio de Limiternia actúa después de las cartas de runa.
   { type: 'event', id: 'siege', position: 'abajo', index: 10 },
+  { type: 'event', id: 'pale_death', position: 'abajo', index: 10 },
 ];

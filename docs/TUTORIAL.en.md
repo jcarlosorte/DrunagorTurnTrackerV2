@@ -563,6 +563,7 @@ This menu activates mechanics that do not belong to a specific scene:
   - Swan Ship PS.
   - Siege of Limiternia.
   - Eradren Surprise.
+- **Death Approaches** from Apocalypse: a 6-card Pale Death deck revealed in order at the end of each round, after the Rune Card. The side bar shows the remaining cards and the current card.
 
 Mechanics display a persistent notice above the board. Some are only available in their campaign; for example, Eternal Darkness belongs to the base game.
 

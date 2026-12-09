@@ -1,0 +1,63 @@
+import { test, expect } from '@playwright/test';
+import { buildSeed, openTracker, seedStorage } from './helpers';
+
+const apocalypseSeed = () => buildSeed({
+  mainBox: JSON.stringify('apocalypse'),
+  expansions: JSON.stringify(['base', 'apocalypse_adventures']),
+});
+
+async function addPaleDeath(page) {
+  await page.getByRole('button', { name: 'Eventos' }).click();
+  await page.getByRole('button', { name: /Añadir La Muerte se Acerca/ }).click();
+  await page.getByRole('button', { name: 'Eventos' }).click();
+  await expect(page.getByTestId('pale-death-bar')).toBeVisible();
+}
+
+async function advanceUntilCard(page, number) {
+  const modal = page.getByTestId('pale-death-card-modal');
+  for (let i = 0; i < 8; i += 1) {
+    if (await modal.isVisible().catch(() => false)) break;
+    await page.getByTestId('next-turn').click({ force: true });
+    await page.waitForTimeout(180);
+  }
+  await expect(modal).toBeVisible();
+  await expect(modal).toContainText(`Carta ${number}`);
+}
+
+test.describe('La Muerte se Acerca', () => {
+  test('añade el mazo, revela la carta 0 y la conserva al recargar', async ({ page }) => {
+    await seedStorage(page, apocalypseSeed());
+    await openTracker(page);
+    await addPaleDeath(page);
+
+    await advanceUntilCard(page, 0);
+    const modal = page.getByTestId('pale-death-card-modal');
+    await expect(modal).toContainText('APOC1-F');
+    await expect(modal).toContainText('FICHA DE DERRUMBE');
+    await modal.getByRole('button', { name: 'Cerrar' }).click();
+    await expect(page.getByTestId('pale-death-bar')).toContainText('Carta actual: 0');
+
+    await page.reload();
+    await page.waitForSelector('.track-slot');
+    await expect(page.getByTestId('pale-death-bar')).toContainText('Cartas restantes: 5/6');
+    await expect(page.getByTestId('pale-death-bar')).toContainText('Carta actual: 0');
+  });
+
+  test('continúa el orden por la carta 1 y permite quitar el mazo', async ({ page }) => {
+    await seedStorage(page, apocalypseSeed());
+    await openTracker(page);
+    await addPaleDeath(page);
+    await advanceUntilCard(page, 0);
+    await page.getByTestId('pale-death-card-modal').getByRole('button', { name: 'Cerrar' }).click();
+
+    await advanceUntilCard(page, 1);
+    const modal = page.getByTestId('pale-death-card-modal');
+    await expect(modal).toContainText('B3-B');
+    await expect(modal).toContainText('E4-B');
+    await modal.getByRole('button', { name: 'Cerrar' }).click();
+
+    await page.getByRole('button', { name: 'Eventos' }).click();
+    await page.getByRole('button', { name: 'Quitar' }).click();
+    await expect(page.getByTestId('pale-death-bar')).toHaveCount(0);
+  });
+});

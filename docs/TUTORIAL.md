@@ -567,6 +567,7 @@ Aquí se activan las mecánicas que no pertenecen a una escena concreta:
   - PS del Buque Cisne.
   - Asedio de Limiternia.
   - Sorpresa de Eradren.
+- **La Muerte se Acerca** de Apocalipsis: mazo de 6 cartas (Muerte Pálida) que se revela en orden al final de cada ronda, después de la Carta de Runa. La barra lateral muestra las cartas restantes y la carta actual.
 
 Las mecánicas muestran un aviso persistente sobre el track. Algunas solo están disponibles en su campaña; por ejemplo, Ocuridad Eterna pertenece al juego base.
 

@@ -11,6 +11,7 @@ import { appNotify } from '@/utils/appDialogs';
 import { ERRADEN_CARDS, CORRUPT_SHIP_CARDS, SWAN_SHIP_CARDS } from '@/data/eventosEspeciales';
 import { createFlickeringBoarDeck, drawFlickeringBoarCard, emptyFlickeringBoarDeck } from '@/utils/flickeringBoarDeck';
 import { SIEGE_CARD_IDS } from '@/data/siegeOfEveredge';
+import { PALE_DEATH_CARD_COUNT } from '@/data/paleDeath';
 
 const GameContext = createContext();
 const defaultRunes = { rojo: 0, azul: 0, verde: 0, naranja: 0, gris: 0 };
@@ -76,6 +77,11 @@ export const GameProvider = ({ children }) => {
   ));
   const siegeEventRef = useRef(siegeEvent);
   siegeEventRef.current = siegeEvent;
+  const [paleDeathEvent, setPaleDeathEvent] = useState(() => (
+    persisted.paleDeathEvent || { active: false, deck: [], current: null }
+  ));
+  const paleDeathEventRef = useRef(paleDeathEvent);
+  paleDeathEventRef.current = paleDeathEvent;
   const [visionClaraActive, setVisionClaraActive] = useState(Boolean(persisted.visionClaraActive));
   const [eternalDarknessActive, setEternalDarknessActive] = useState(Boolean(persisted.eternalDarknessActive));
   const [terribleCannons, setTerribleCannons] = useState(() => (
@@ -124,6 +130,7 @@ export const GameProvider = ({ children }) => {
       swanShipEvent,
       flickeringBoarDeck,
       siegeEvent,
+      paleDeathEvent,
       visionClaraActive,
       eternalDarknessActive,
       terribleCannons,
@@ -135,7 +142,7 @@ export const GameProvider = ({ children }) => {
     aldeanos, aldeanosRescatados,
     aldeanoDeck, errantesDeck, codigosPilas, campamento, erradenEvent,
     sorpresaEvent,
-    corruptShipEvent, swanShipEvent, flickeringBoarDeck, siegeEvent, visionClaraActive, eternalDarknessActive, terribleCannons,
+    corruptShipEvent, swanShipEvent, flickeringBoarDeck, siegeEvent, paleDeathEvent, visionClaraActive, eternalDarknessActive, terribleCannons,
   ]);
 
   const handleCodigoChange = (pilaId, nuevoCodigo) => {
@@ -299,6 +306,7 @@ export const GameProvider = ({ children }) => {
     setSwanShipEvent({ active: false, deck: [], discarded: [] });
     setFlickeringBoarDeck(emptyFlickeringBoarDeck());
     setSiegeEvent({ active: false, deck: [], discarded: [], current: null });
+    setPaleDeathEvent({ active: false, deck: [], current: null });
     setVisionClaraActive(false);
     setEternalDarknessActive(false);
     setTerribleCannons([{ id: 'terrible_1', time: 0 }, { id: 'terrible_2', time: 0 }]);
@@ -1144,6 +1152,32 @@ export const GameProvider = ({ children }) => {
     setSiegeEvent({ active: false, deck: [], discarded: [], current: null });
   };
 
+  const addPaleDeathEvent = () => {
+    const next = {
+      active: true,
+      deck: Array.from({ length: PALE_DEATH_CARD_COUNT }, (_, index) => index),
+      current: null,
+    };
+    paleDeathEventRef.current = next;
+    setPaleDeathEvent(next);
+  };
+
+  const drawPaleDeathCard = () => {
+    const currentState = paleDeathEventRef.current;
+    if (!currentState?.active || currentState.deck.length === 0) return null;
+    const [current, ...deck] = currentState.deck;
+    const next = { ...currentState, current, deck };
+    paleDeathEventRef.current = next;
+    setPaleDeathEvent(next);
+    return current;
+  };
+
+  const resetPaleDeathEvent = () => {
+    const next = { active: false, deck: [], current: null };
+    paleDeathEventRef.current = next;
+    setPaleDeathEvent(next);
+  };
+
   const activateVisionClara = () => setVisionClaraActive(true);
   const deactivateVisionClara = () => setVisionClaraActive(false);
 
@@ -1538,6 +1572,7 @@ export const GameProvider = ({ children }) => {
         swanShipEvent, addSwanShipEvent, drawSwanShipCard, resetSwanShipEvent,
         flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck,
         siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent,
+        paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent,
         visionClaraActive, activateVisionClara, deactivateVisionClara,
         eternalDarknessActive, setEternalDarknessActive,
         terribleCannons, addTerribleCannonTime, tickTerribleCannons,

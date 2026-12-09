@@ -197,7 +197,7 @@ const TopMenu = ({
   const [showEmbrujoOptions, setShowEmbrujoOptions] = useState(false);
   const [showScenarioFaceOptions, setShowScenarioFaceOptions] = useState({ incursion: false, defensa: false });
   const [pendingRuneAction, setPendingRuneAction] = useState(null);
-  const { removeRune, availableTiles, usedTiles, showTileToast, drawTileByColor, addRunesCascade, resetTiles, resetNodeMechanics, deleteAvailableTileByColor, scenarioMonster, setScenarioMonster, manifestTile, pilas, pilasConcentrada, spawnPoints, generationPoints, addGenerationPoint, removeGenerationPoint, magicCannons, addMagicCannon, toggleMagicCannon, removeMagicCannon, controlPoints, runeKeys, rescue, erradenEvent, addErradenEvent, resetErradenEvent, sorpresaEvent, addSorpresaEvent, resetSorpresaEvent, corruptShipEvent, addCorruptShipEvent, resetCorruptShipEvent, swanShipEvent, addSwanShipEvent, resetSwanShipEvent, siegeEvent, addSiegeEvent, resetSiegeEvent, eternalDarknessActive, setEternalDarknessActive } = useGame();
+  const { removeRune, availableTiles, usedTiles, showTileToast, drawTileByColor, addRunesCascade, resetTiles, resetNodeMechanics, deleteAvailableTileByColor, scenarioMonster, setScenarioMonster, manifestTile, pilas, pilasConcentrada, spawnPoints, generationPoints, addGenerationPoint, removeGenerationPoint, magicCannons, addMagicCannon, toggleMagicCannon, removeMagicCannon, controlPoints, runeKeys, rescue, erradenEvent, addErradenEvent, resetErradenEvent, sorpresaEvent, addSorpresaEvent, resetSorpresaEvent, corruptShipEvent, addCorruptShipEvent, resetCorruptShipEvent, swanShipEvent, addSwanShipEvent, resetSwanShipEvent, siegeEvent, addSiegeEvent, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, resetPaleDeathEvent, eternalDarknessActive, setEternalDarknessActive } = useGame();
   const { trackerData, setTrackerData } = useTracker();
   const { placedRunes, setPlacedRunes, resetPlacedRunes } = useInitRunes();
   const [gameMenuOpen, setGameMenuOpen] = useState(false);
@@ -360,7 +360,7 @@ const TopMenu = ({
   }, [mainBox, previewOtherBoxes, scenarioMonster, scenarioMonsterCampaigns, setScenarioMonster]);
 
   useEffect(() => {
-    if (!['awakenings', 'core'].includes(mainBox) && activeMenu === 'events') {
+    if (!['awakenings', 'core', 'apocalypse'].includes(mainBox) && activeMenu === 'events') {
       setActiveMenu(null);
     }
     if (!['awakenings', 'core'].includes(mainBox) && activeMenu === 'scenes') {
@@ -592,7 +592,7 @@ const TopMenu = ({
               { id: 'nodes', icon: RuneStackIcon, label: t.nodesMenu || 'Nodos', tone: 'cyan' },
               { id: 'scenario', icon: GiVillage, label: t.scenarioMenu || 'Escenario', tone: 'amber' },
               { id: 'companions', icon: GiPawPrint, label: t.companionsMenu || 'Compañeros', tone: 'amber' },
-              ...(['awakenings', 'core'].includes(mainBox) ? [
+              ...(['awakenings', 'core', 'apocalypse'].includes(mainBox) ? [
                 { id: 'events', icon: SpecialEventIcon, label: t.eventsMenu || 'Eventos', tone: 'amber' },
               ] : []),
               ...(['awakenings', 'core'].includes(mainBox) ? [
@@ -2068,6 +2068,40 @@ const TopMenu = ({
               </div>
             )}
 
+            {mainBox === 'apocalypse' && (
+              <div
+                data-testid="pale-death-event"
+                className="rounded-xl border border-emerald-700/60 bg-emerald-950/30 p-2"
+              >
+                <p className="text-xs font-bold text-emerald-100">
+                  {t.paleDeathTitle || 'La Muerte se Acerca'}
+                </p>
+                <p className="mt-1 line-clamp-2 text-[0.6rem] text-emerald-200/80">
+                  {t.paleDeathDescription || 'Mazo Muerte Pálida de 6 cartas. Se revela una al final de cada ronda, después de la Carta de Runa.'}
+                </p>
+                {!paleDeathEvent.active ? (
+                  <button
+                    type="button"
+                    onClick={addPaleDeathEvent}
+                    className="mt-3 min-h-9 rounded-lg bg-emerald-700 px-3 text-xs font-bold text-white hover:bg-emerald-600"
+                  >
+                    ➕ {t.paleDeathAdd || 'Añadir La Muerte se Acerca'}
+                  </button>
+                ) : (
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-full border border-emerald-700 bg-slate-950/50 px-2 py-1 text-[0.65rem] text-emerald-100">
+                      {t.paleDeathRemaining || 'Cartas restantes'}: {paleDeathEvent.deck.length}/6
+                    </span>
+                    {paleDeathEvent.current !== null && (
+                      <span className="rounded-full border border-emerald-700 bg-slate-950/50 px-2 py-1 text-[0.65rem] text-emerald-100">
+                        {t.paleDeathCurrent || 'Carta actual'}: {paleDeathEvent.current}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
             {showCoreContent && (
               <div className="rounded-xl border border-fuchsia-800/60 bg-fuchsia-950/30 p-2">
                 <p className="text-xs font-bold text-fuchsia-100">{t.buriedSurpriseTitle || 'Sorpresa Enterrada'}</p>
@@ -2226,6 +2260,15 @@ const TopMenu = ({
                     <div className="flex flex-wrap gap-1.5">
                       <button type="button" onClick={addSiegeEvent} className="min-h-8 rounded bg-slate-700 px-2 text-[0.65rem] font-bold text-white hover:bg-slate-600">{t.resetDeck || 'Reiniciar mazo'}</button>
                       <button type="button" onClick={resetSiegeEvent} className="min-h-8 rounded bg-red-900 px-2 text-[0.65rem] font-bold text-white hover:bg-red-800">{t.removeDeck || 'Quitar'}</button>
+                    </div>
+                  </div>
+                )}
+                {paleDeathEvent.active && (
+                  <div className="rounded-xl border border-red-900/60 bg-slate-950/50 p-2">
+                    <p className="mb-1 text-xs font-semibold text-red-200">{t.paleDeathTitle || 'La Muerte se Acerca'}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button type="button" onClick={addPaleDeathEvent} className="min-h-8 rounded bg-slate-700 px-2 text-[0.65rem] font-bold text-white hover:bg-slate-600">{t.resetDeck || 'Reiniciar mazo'}</button>
+                      <button type="button" onClick={resetPaleDeathEvent} className="min-h-8 rounded bg-red-900 px-2 text-[0.65rem] font-bold text-white hover:bg-red-800">{t.removeDeck || 'Quitar'}</button>
                     </div>
                   </div>
                 )}

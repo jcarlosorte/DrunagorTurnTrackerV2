@@ -27,6 +27,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   bolsa de colores, jefes con inmunidades y ficha ampliada con **Estadísticas** y
   **Estados** sin scroll, imagen adaptable, inmunidades con icono y anillo desplegable.
 - **Mazos de ataque**: panel bajo la imagen del comandante o del Jabalí, a la izquierda de la vida, con cartas restantes y robar 1; los comandantes añaden barajar y robar según héroes. El estado se guarda con la partida y se puede deshacer; respeta la baraja manual o aleatoria elegida al invocar.
+- **La Muerte se Acerca**: mazo de 6 cartas de Apocalipsis que se revela en orden al final de la ronda, tras la Carta de Runa, con su texto completo en español e inglés y panel lateral para consultar la carta actual.
 - **Runas**: cartas de runa (oscuridad, asalto, rey redivivo, huésped, invadidos),
   estado de la bolsa, manifestar, fichas, Oscuridad Inquieta (+1 a +6 por color) y zona
   de riesgo con confirmaciones.
@@ -225,8 +226,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      309 tests
-e2e       217 tests
+unit      311 tests
+e2e       219 tests
 build     OK
 ```
 
