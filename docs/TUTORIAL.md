@@ -276,7 +276,7 @@ De izquierda a derecha:
 
 ### 7.2 Barra del tablero
 
-- **Panel de turno**: a la izquierda, con ronda, miniatura, tipo, nombre, cronómetro y acciones.
+- **Panel de turno**: centrado con el track, con ronda, miniatura, tipo, nombre, cronómetro y acciones.
 - **Tablero / Lista**: un único icono dentro de los controles de la derecha, entre mostrar/ocultar controles y la bolsa; cambia de forma según la vista activa.
 - **Densidad**: cartas más compactas.
 - **Vista simplificada**: enemigos como fichas compactas.
@@ -290,8 +290,9 @@ De izquierda a derecha:
 
 ### 7.3 Panel de turno
 
-- Panel compacto integrado en la barra superior, a la izquierda, ocupando el lugar del antiguo selector Tablero/Lista.
-- Muestra la **ronda**, una **miniatura** y el **nombre** de la entidad activa (héroe, enemigo, compañero, seguidor, runa o evento), el **cronómetro** y los botones **Deshacer turno** y **Siguiente Turno**.
+- Panel compacto integrado en la barra superior y centrado con el track, no con la barra completa: al abrir o cerrar menús no se desplaza.
+- Ocupa como máximo la mitad del ancho y mantiene todos sus elementos en una sola línea; los botones **Deshacer turno** y **Siguiente Turno** van dentro del panel.
+- Muestra la **ronda**, una **miniatura** y el **nombre** de la entidad activa (héroe, enemigo, compañero, seguidor, runa o evento), el **cronómetro** y los botones de acción.
 - No muestra el número interno del turno: el nombre y el tipo identifican la activación.
 
 ### 7.4 Zona central
@@ -400,6 +401,7 @@ Dos zonas principales:
 - Elige color y comportamiento.
 - La app escoge un enemigo de las expansiones y versiones marcadas en **Expansiones incluidas** y **Versiones incluidas**; el resto no entra en el sorteo.
 - Los **monstruos de escenario** (apariciones especiales, esbirros y comandantes de escenario) no aparecen en **Ver enemigos incluidos** ni entran en el sorteo aleatorio.
+- Si hay un monstruo de escenario seleccionado, su **monstruo base** equivalente tampoco entra en el sorteo. Sin escenario seleccionado vuelve a estar disponible.
 - Los enemigos aleatorios se usan como bolsa de candidatos.
 
 #### Enemigos manuales
@@ -420,7 +422,13 @@ Al añadir un enemigo:
 
 #### Comandantes
 
-Al añadir un comandante, la app pregunta por el **valor de PC** y permite escoger una baraja manual. Después coloca sus cartas de ataque.
+Al añadir un comandante, la app pregunta por el **valor de PC** y el **multiplicador** de vida. La vida resultante se calcula como **(PC + multiplicador × número de héroes) × vida base**. También permite escoger la baraja manual o aleatoria; si se creó con una baraja propia, el panel de la ficha usa esa misma baraja.
+
+La ficha del comandante incluye el panel **Mazo de ataque**:
+- **Robar 1** añade una carta de ataque al track, en la posición de runa del comandante.
+- **Barajar y robar** devuelve al mazo las cartas de ataque de ese comandante que ya están en el track y las descartadas, las baraja y reparte tantas como héroes haya.
+- Muestra solo el número de cartas restantes.
+- El estado del mazo, las descartadas y la baraja elegida se guardan con la partida.
 
 #### Jefes
 
@@ -530,6 +538,8 @@ El menú **Escenario** contiene:
 
 La selección del monstruo condiciona algunas cartas de incursión. Si una carta necesita un monstruo y no hay ninguno seleccionado, el botón queda deshabilitado.
 
+Debajo de **Seleccionado** se muestra también su **monstruo base** y la indicación de que no se invocará. Mientras ese escenario siga activo, el monstruo base queda excluido del sorteo aleatorio; al quitarlo, vuelve a la bolsa.
+
 Al final hay una **zona de riesgo** para quitar:
 
 - El monstruo de escenario.
@@ -568,6 +578,7 @@ Aquí se activan las mecánicas que no pertenecen a una escena concreta:
   - Asedio de Limiternia.
   - Sorpresa de Eradren.
 - **La Muerte se Acerca** de Apocalipsis: mazo de 6 cartas (Muerte Pálida) que se revela en orden al final de cada ronda, después de la Carta de Runa. La barra lateral muestra las cartas restantes y la carta actual.
+- Al activarlo, la mecánica aparece como **carta en el track**, en la posición de Runa de la línea inferior. Muestra el título, las cartas restantes y la carta actual; al pulsarla abre la carta revelada. Cuando llega su turno, recibe el borde y el indicador de turno como cualquier otra entidad, y el carrusel la muestra como **Evento · Turno actual**.
 
 Las mecánicas muestran un aviso persistente sobre el track. Algunas solo están disponibles en su campaña; por ejemplo, Ocuridad Eterna pertenece al juego base.
 

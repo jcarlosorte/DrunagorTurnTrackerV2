@@ -272,7 +272,7 @@ If something is missing, the app moves you to the right step and shows a message
 
 ### 7.2 Board toolbar
 
-- **Turn panel**: on the left, with round, thumbnail, type, name, timer and actions.
+- **Turn panel**: centered with the board, with round, thumbnail, type, name, timer and actions.
 - **Board / List**: a single icon inside the right-hand controls, between show/hide controls and the bag; its shape reflects the active view.
 - **Density**: compact cards.
 - **Simplified view**: enemies as compact tokens.
@@ -286,8 +286,9 @@ If something is missing, the app moves you to the right step and shows a message
 
 ### 7.3 Turn panel
 
-- Compact panel integrated into the top toolbar on the left, replacing the old Board/List selector.
-- Shows the **round**, a **thumbnail** and **name** of the active entity (hero, enemy, companion, follower, rune or event), the **timer** and the **Undo turn** / **Next Turn** buttons.
+- Compact panel integrated into the top toolbar and centered with the board, not with the full bar: opening or closing menus does not shift it.
+- It takes at most half the width and keeps every element on one line; **Undo turn** and **Next Turn** live inside the panel.
+- Shows the **round**, a **thumbnail** and **name** of the active entity (hero, enemy, companion, follower, rune or event), the **timer** and the action buttons.
 - It does not show the internal turn number; the type and name identify the activation.
 
 ### 7.4 Main area
@@ -396,6 +397,7 @@ Two main areas:
 - Choose color and behavior.
 - The app picks an enemy from the expansions and versions checked under **Included expansions** and **Included behaviors**; everything else is excluded from the draw.
 - **Scenario monsters** (special appearances, minions and scenario commanders) do not appear under **View included enemies** and never enter the random draw.
+- When a scenario monster is selected, its equivalent **base monster** also leaves the draw. Without a selected scenario it becomes available again.
 - Random enemies form a candidate pool.
 
 #### Manual enemies
@@ -416,7 +418,13 @@ When an enemy is added:
 
 #### Commanders
 
-When adding a commander, the app asks for the **PC value** and allows a manual deck. It then places attack cards.
+When adding a commander, the app asks for the **PC value** and the **health multiplier**. Health is calculated as **(PC + multiplier × number of heroes) × base health**. It also lets you choose a manual or random deck; a commander created with a custom deck keeps using that deck in its sheet.
+
+The commander sheet includes the **Attack deck** panel:
+- **Draw 1** adds an attack card to the board, in the commander's rune position.
+- **Shuffle and draw** returns that commander's attack cards from the board and the discard pile, shuffles them and deals as many as there are heroes.
+- It shows only the number of remaining cards.
+- The deck state, discard pile and selected deck are saved with the game.
 
 #### Bosses
 
@@ -526,6 +534,8 @@ The **Scenario** menu contains:
 
 The monster selection affects some incursion cards. If a card needs a monster and none is selected, the button is disabled.
 
+Under **Selected**, the app also shows the equivalent **base monster** with a note that it will not be summoned. While that scenario is active, the base monster is excluded from the random draw; removing the scenario makes it available again.
+
 The final **risk zone** removes:
 
 - The scenario monster.
@@ -564,6 +574,7 @@ This menu activates mechanics that do not belong to a specific scene:
   - Siege of Limiternia.
   - Eradren Surprise.
 - **Death Approaches** from Apocalypse: a 6-card Pale Death deck revealed in order at the end of each round, after the Rune Card. The side bar shows the remaining cards and the current card.
+- When enabled, the mechanic also appears as a **card on the board**, in the bottom-row Rune position. It shows the title, remaining cards and current card; clicking it opens the revealed card. On its turn it receives the turn border and marker like any entity, and the carousel labels it **Event · Current turn**.
 
 Mechanics display a persistent notice above the board. Some are only available in their campaign; for example, Eternal Darkness belongs to the base game.
 

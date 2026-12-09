@@ -224,6 +224,11 @@ export default function Tutorial() {
                 <a
                   key={heading.id}
                   href={`#${heading.id}`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    contentRef.current?.querySelector(`#${CSS.escape(heading.id)}`)
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
                   className="shrink-0 rounded-lg px-2 py-1.5 text-[0.68rem] font-semibold text-slate-300 hover:bg-slate-800 hover:text-white lg:shrink"
                 >
                   {heading.title}
