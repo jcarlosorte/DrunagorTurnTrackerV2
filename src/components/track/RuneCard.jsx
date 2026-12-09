@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
+import FitText from '@/components/track/FitText';
 import { RiArrowTurnBackLine, RiArrowTurnForwardLine } from 'react-icons/ri';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTracker } from '@/context/TrackerContext';
@@ -177,11 +178,13 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
       >
         <img src={background} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
         <span className="absolute left-1/2 top-[5.5%] flex w-[82%] -translate-x-1/2 flex-col items-center text-center">
-          <span
-            data-testid="rune-card-title"
-            className="w-full break-words text-center text-[0.64rem] font-black uppercase leading-[1.05] text-amber-100 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]"
-          >
-            {title}
+          <span data-testid="rune-card-title" className="w-full text-center">
+            <FitText
+              text={title}
+              baseSize={12}
+              minSize={8}
+              className="font-black uppercase leading-[1.05] text-amber-100 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]"
+            />
           </span>
           {actionLine && (
             <span className="mt-0.5 w-full truncate text-[0.48rem] font-semibold leading-tight text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]">
@@ -192,7 +195,7 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
         {rune.cara && (
           <span
             data-testid="rune-card-footer"
-            className="absolute bottom-[10.5%] left-1/2 flex w-[72%] -translate-x-1/2 items-center justify-center gap-1 text-[0.55rem] font-black text-slate-800"
+            className="absolute bottom-[17%] left-1/2 flex w-[72%] -translate-x-1/2 items-center justify-center gap-1 text-[0.55rem] font-black text-slate-800"
           >
             <RiArrowTurnBackLine className="text-[0.55rem]" />
             {ti.cara || 'Cara'} {rune.cara}

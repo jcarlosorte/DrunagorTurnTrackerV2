@@ -36,7 +36,8 @@ test('el PC permite elegir una baraja manual de comandante', async ({ page }) =>
   const footerBox = await card.getByTestId('attack-card-footer').boundingBox();
   expect(titleBox.x).toBeGreaterThanOrEqual(box.x + box.width * 0.06);
   expect(titleBox.x + titleBox.width).toBeLessThanOrEqual(box.x + box.width * 0.94);
-  expect(footerBox.y).toBeGreaterThan(box.y + box.height * 0.7);
+  expect(titleBox.height).toBeLessThan(box.height * 0.14);
+  expect(footerBox.y).toBeGreaterThan(box.y + box.height * 0.72);
   expect(footerBox.y + footerBox.height).toBeLessThan(box.y + box.height * 0.93);
 
   await page.getByRole('button', { name: 'Cerrar', exact: true }).last().click();

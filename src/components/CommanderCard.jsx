@@ -5,6 +5,7 @@ import { useInitEnemies } from '@/context/InitEnemiesContext';
 import { ESTADOS_ALTERADOS } from '@/data/estadosAlterados';
 import { getEnemyTone } from '@/components/track/enemyVisuals';
 import CommanderCardModal from '@/components/CommanderCardModal';
+import FitText from '@/components/track/FitText';
 import attackCardCommander from '@/assets/attack-cards/card-commander.webp';
 import attackCardOverlord from '@/assets/attack-cards/card-overlord.webp';
 import attackCardBoss from '@/assets/attack-cards/card-boss.webp';
@@ -175,14 +176,18 @@ const CommanderCard = ({ carta }) => {
           
             <div
               data-testid="attack-card-title"
-              className={`absolute left-1/2 top-[5.5%] w-[82%] -translate-x-1/2 break-words text-center text-[0.64rem] leading-[1.05] drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)] ${titleTextClass}`}
-              style={{ fontFamily: 'Impact, Charcoal, sans-serif' }}
+              className={`absolute left-1/2 top-[5.5%] w-[82%] -translate-x-1/2 text-center leading-[1.05] drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)] ${titleTextClass}`}
             >
-              {nombre}
+              <FitText
+                text={nombre}
+                baseSize={13}
+                minSize={8}
+                style={{ fontFamily: 'Impact, Charcoal, sans-serif' }}
+              />
             </div>
             <div
               data-testid="attack-card-footer"
-              className="absolute bottom-[10%] left-1/2 w-[74%] -translate-x-1/2 text-center text-[0.43rem] italic leading-tight text-slate-100 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]"
+              className="absolute bottom-[17%] left-1/2 w-[74%] -translate-x-1/2 text-center text-[0.43rem] italic leading-tight text-slate-100 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]"
               style={{ fontFamily: 'Impact, Charcoal, sans-serif' }}
             >
               <div className="whitespace-nowrap">-{enemyClass}-</div>

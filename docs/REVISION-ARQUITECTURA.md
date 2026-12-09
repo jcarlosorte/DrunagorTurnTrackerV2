@@ -7077,3 +7077,18 @@ E2E        224 tests
 Unit       317 tests
 E2E        224 tests
 ```
+
+### 419.ª tanda — Ajuste automático de títulos en cartas
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Título** | Sin saltos de línea; parte de 13 px (ataque) o 12 px (runa) y baja de 1 en 1 hasta caber en el 82% | `FitText.jsx`, `CommanderCard.jsx`, `RuneCard.jsx` |
+| **Banda inferior** | Subida al 17% para quedar centrada en la banderola | `CommanderCard.jsx`, `RuneCard.jsx` |
+| **Pruebas** | Una sola línea, dentro del ancho y pie sobre la banderola | `baraja-comandante.spec.js`, `fichas-tiempo.spec.js` |
+
+**Medición**
+
+```text
+Unit       317 tests
+E2E        224 tests
+```
