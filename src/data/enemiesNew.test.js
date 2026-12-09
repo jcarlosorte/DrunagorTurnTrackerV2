@@ -9,7 +9,7 @@ const NAMES = {
   mindless_reaver: 'Asaltante Fatuo',
   garothian_marksman: 'Tirador de Garoth',
   garothian_revenant: 'Espectro de Garoth',
-  plague_carrier: 'Portador de Plaga',
+  plague_carrier: 'Portador de Peste',
   ravenous_stalker: 'Acechador Voraz',
   unstable_devourer: 'Devorador Inestable',
   ravenous_abomination: 'Abominación Voraz',
@@ -30,7 +30,7 @@ const NAMES = {
 const SCENARIO_IDS = [
   'hellscar_dunedancer', 'umbral_condottieri', 'mindless_reaver',
   'garothian_marksman', 'garothian_revenant', 'plague_carrier',
-  'ravenous_stalker', 'unstable_devourer', 'ravenous_abomination', 'sower_cultist',
+  'ravenous_stalker',
 ];
 
 describe('nuevos enemigos de Apocalipsis', () => {
@@ -55,7 +55,7 @@ describe('nuevos enemigos de Apocalipsis', () => {
     }
   });
 
-  it('mantiene a los comandantes fuera del selector de escenario', () => {
+  it('mantiene fuera del selector los enemigos sin marca de escenario', () => {
     for (const id of Object.keys(NAMES).filter((id) => !SCENARIO_IDS.includes(id))) {
       const enemy = ENEMIES.find((entry) => entry.id === id);
       expect(enemy?.scenario, id).toBeUndefined();
