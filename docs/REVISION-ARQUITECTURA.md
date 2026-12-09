@@ -7044,3 +7044,20 @@ E2E        224 tests
 Unit       317 tests
 E2E        224 tests
 ```
+
+### 417.ª tanda — Saltar turno al agotar Fichas de Tiempo
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Opción** | Casilla compacta en el panel de Fichas de Tiempo de runas e incursiones | `RuneCard.jsx` |
+| **Por defecto** | Desactivada; el turno no se salta al llegar a 0 | `InitTracker.jsx` |
+| **Persistencia** | La elección se guarda con la carta | `initRunesContext.jsx` |
+| **Regla** | Solo salta si la ficha llega a 0 y la opción está activa | `timeTokens.js` |
+| **Pruebas** | Estado inicial, persistencia y regla de salto | `fichas-tiempo.spec.js`, `timeTokens.test.js` |
+
+**Medición**
+
+```text
+Unit       317 tests
+E2E        224 tests
+```

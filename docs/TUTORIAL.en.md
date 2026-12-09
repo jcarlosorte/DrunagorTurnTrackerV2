@@ -800,6 +800,13 @@ The app distinguishes three areas:
 - Rune cards do not always return to the bag when removed.
 - The bag shows per-color totals so mismatches are easy to spot.
 
+### Time Tokens
+
+- At the start of a card's turn with Time Tokens, one token is removed and a notice is shown.
+- Heroes, enemies and runes still resolve their mechanics normally.
+- On rune and incursion cards you can enable **Skip turn at 0** from their Time Token panel.
+- The option is off by default, so the turn is not skipped.
+
 ### Stacks and nodes
 
 - **Rune stack**: rune group that can be activated, returned or used in close combat.

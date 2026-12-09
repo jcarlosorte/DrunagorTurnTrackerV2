@@ -130,7 +130,7 @@ import { boardSlotHeightFrom, simplifiedSlotHeightFrom } from '@/components/trac
 import { CAMPAIGN_EXPANSIONS, getExpansionCampaigns, getScenarioExpansionIds } from '@/data/boxes';
 import { getCommanderCandidates } from '@/utils/commanderSelection';
 import { resolveSoulHarvesterTimeZero, getSoulHarvesterTime, formatEstadoAlterado } from '@/utils/soulHarvester';
-import { TIME_TOKEN_ACTION, resolveTimeTokenAction } from '@/utils/timeTokens';
+import { shouldSkipTimeTurn } from '@/utils/timeTokens';
 
 
 const rolesPositionMap = {
@@ -3465,8 +3465,16 @@ const InitTracker = () => {
   
     const nuevosEstados = [...entity.estadosAlterados];
     nuevosEstados[idx] = { ...estado, count: nuevoCount };
+    const finished = nuevoCount === 0 && countOri > 0;
   
-    return { skipped: countOri > 0, nuevosEstados, finished: nuevoCount === 0 && countOri > 0 };
+    return {
+      skipped: shouldSkipTimeTurn({
+        reachedZero: finished,
+        skipTurnOnTimeZero: entity.skipTurnOnTimeZero,
+      }),
+      nuevosEstados,
+      finished,
+    };
   };
 
   const notifyTimeReduction = (name, skippedData) => {
@@ -3627,7 +3635,7 @@ const InitTracker = () => {
     if (!processedTiempoRef.current.has(enemy.uuid)) {
       processedTiempoRef.current.add(enemy.uuid);
       const skippedData = checkTiempoSkip(enemy);
-      if (skippedData?.skipped) {
+      if (skippedData) {
         const timeZero = enemy.id === 'soul_harvester_boss' && skippedData.finished
           ? resolveSoulHarvesterTimeZero({ ...enemy, estadosAlterados: skippedData.nuevosEstados })
           : null;
@@ -3648,6 +3656,7 @@ const InitTracker = () => {
             || enemy.id
           : tee?.[enemy.id] || enemy.nombre || enemy.id;
         notifyTimeReduction(nombreEnemy, skippedData);
+        if (skippedData.skipped) return;
       }
     }
   
@@ -4215,7 +4224,7 @@ const InitTracker = () => {
         if (!processedTiempoRef.current.has(current.uuid)) {
           processedTiempoRef.current.add(current.uuid);
           const skippedData = checkTiempoSkip(current);
-          if (skippedData?.skipped) {
+          if (skippedData) {
             currentForResolution = { ...current, estadosAlterados: skippedData.nuevosEstados };
             const timeZero = current.id === 'soul_harvester_boss' && skippedData.finished
               ? resolveSoulHarvesterTimeZero({ ...current, estadosAlterados: skippedData.nuevosEstados })
@@ -4371,7 +4380,7 @@ const InitTracker = () => {
           processedTiempoRef.current.add(currentRune.uuid);
           const skippedData = checkTiempoSkip({ ...currentRune, type: step.type });
     
-          if (skippedData?.skipped) {
+          if (skippedData) {
             setPlacedRunes(prev => {
                 const updated = prev.map(e =>
                   e.rune.uuid === currentRune.uuid
@@ -4396,8 +4405,7 @@ const InitTracker = () => {
               }
             }
             notifyTimeReduction(runeName, skippedData);
-            const skipIncursionTurn = resolveTimeTokenAction(currentRune.tipo, mainBox) === TIME_TOKEN_ACTION.skip;
-            if (skipIncursionTurn) return;
+            if (skippedData.skipped) return;
           }
           
          
@@ -5005,7 +5013,7 @@ const InitTracker = () => {
             processedTiempoRef.current.add(hero.id);
             const heroExtras = getHeroExtras(hero.id);
             const skippedData = checkTiempoSkip({ ...hero, estadosAlterados: heroExtras.estadosAlterados || [] });
-            if (skippedData?.skipped) {
+            if (skippedData) {
               updateHeroExtras(hero.id, { estadosAlterados: skippedData.nuevosEstados });
               notifyTimeReduction(getHeroName(hero.id), skippedData);
             }

@@ -43,7 +43,7 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
   const { translations } = useLanguage();
   const { trackerData } = useTracker();
   const { magicCannons, setMagicCannonLoaded } = useGame();
-  const { toggleRuneEffect, setRuneEstadoCount, setPlacedRunes } = useInitRunes();
+  const { toggleRuneEffect, setRuneEstadoCount, setRuneSkipTurn, setPlacedRunes } = useInitRunes();
   const { placedEnemies, setPlacedEnemies } = useInitEnemies();
   const [expanded, setExpanded] = useState(false);
 
@@ -71,6 +71,7 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
   const tiempoConfig = ESTADOS_ALTERADOS.find((estado) => estado.id === 'TIEMPO');
   const tiempoEstado = estados.find((estado) => estado.id === 'TIEMPO');
   const tiempoCount = tiempoEstado?.count || 0;
+  const skipTurnOnTimeZero = rune.skipTurnOnTimeZero === true;
   const setTiempo = (next) => {
     const max = tiempoConfig?.max || 4;
     const clamped = Math.max(0, Math.min(max, next));
@@ -269,6 +270,16 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
                       ↺
                     </button>
                   </div>
+                  <label className="mt-1 flex cursor-pointer items-center justify-between gap-2 border-t border-amber-800/40 pt-1 text-[0.55rem] font-semibold text-amber-100/90">
+                    <span>{ti.saltarTurnoAlCero || 'Saltar turno al llegar a 0'}</span>
+                    <input
+                      type="checkbox"
+                      checked={skipTurnOnTimeZero}
+                      onChange={(event) => setRuneSkipTurn(rune.uuid, event.target.checked)}
+                      aria-label={ti.saltarTurnoAlCero || 'Saltar turno al llegar a 0'}
+                      className="h-3.5 w-3.5 accent-amber-500"
+                    />
+                  </label>
                   {rune.id === 'runa_despertar_furia' && (
                     <button
                       type="button"

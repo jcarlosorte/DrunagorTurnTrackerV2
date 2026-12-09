@@ -603,6 +603,7 @@
     "quitarTiempo": "Quitar ficha de tiempo",
     "anadirTiempo": "Añadir ficha de tiempo",
     "reiniciarTiempo": "Reiniciar fichas de tiempo",
+    "saltarTurnoAlCero": "Saltar turno al llegar a 0",
     "tiempoCartaAyuda": "Al llegar el turno de esta carta se retira 1 ficha de tiempo.",
     "runaFuriaTime": "Retirar 1 Ficha de Tiempo de esta carta y del Cosechador",
     "bossRuneGray": "ARMADURA",

@@ -804,6 +804,13 @@ La app distingue tres zonas:
 - Las cartas de runa no siempre vuelven a la bolsa al retirarse.
 - La bolsa muestra el total por color para detectar desajustes.
 
+### Fichas de Tiempo
+
+- Al inicio del turno de una carta con Fichas de Tiempo se retira una ficha y se avisa.
+- En héroes, enemigos y runas la mecánica se resuelve con normalidad.
+- En las runas e incursiones puedes activar **Saltar turno al llegar a 0** desde su panel de Fichas de Tiempo.
+- Por defecto la opción está desactivada y el turno no se salta.
+
 ### Pilas y nodos
 
 - **Pila de runas**: agrupación de runas que se puede activar, devolver o usar en combate estrecho.

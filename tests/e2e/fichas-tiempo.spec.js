@@ -20,6 +20,9 @@ test('las fichas de tiempo de una runa se gestionan y persisten', async ({ page 
   const control = page.getByTestId('rune-time-control');
   await expect(control).toBeVisible();
   await expect(page.getByTestId('rune-time-value')).toHaveText('0');
+  const skipAtZero = control.getByRole('checkbox', { name: 'Saltar turno al llegar a 0' });
+  await expect(skipAtZero).not.toBeChecked();
+  await skipAtZero.check();
 
   await control.getByRole('button', { name: 'Añadir ficha de tiempo' }).click();
   await control.getByRole('button', { name: 'Añadir ficha de tiempo' }).click();
@@ -29,6 +32,7 @@ test('las fichas de tiempo de una runa se gestionan y persisten', async ({ page 
   await openTracker(page);
   await page.getByRole('button').filter({ hasText: 'Oscuridad de Caza' }).first().click();
   await expect(page.getByTestId('rune-time-value')).toHaveText('2');
+  await expect(page.getByTestId('rune-time-control').getByRole('checkbox', { name: 'Saltar turno al llegar a 0' })).toBeChecked();
 
   await control.getByRole('button', { name: 'Reiniciar fichas de tiempo' }).click();
   await expect(page.getByTestId('rune-time-value')).toHaveText('0');
