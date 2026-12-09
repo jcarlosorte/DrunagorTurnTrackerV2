@@ -6900,3 +6900,18 @@ E2E        219 tests
 Unit       311 tests
 E2E        220 tests
 ```
+
+### 408.ª tanda — Efecto de cartas de comandante
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Animación** | Se elimina `animate-pulse`, que bajaba la opacidad de toda la carta de comandante | `CommanderCard.jsx` |
+| **Efecto** | Se sustituye por un halo estático del color de la categoría, sin transparencia | `CommanderCard.jsx` |
+| **Prueba** | La carta de comandante no usa la animación de opacidad | `baraja-comandante.spec.js` |
+
+**Medición**
+
+```text
+Unit       311 tests
+E2E        220 tests
+```

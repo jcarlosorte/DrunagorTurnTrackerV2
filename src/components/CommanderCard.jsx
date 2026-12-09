@@ -33,13 +33,13 @@ const CommanderCard = ({ carta }) => {
   // 🎨 Clases visuales condicionales por tipo
   const ringClass =
     carta.categoria === "overlord"
-      ? 'ring-4 ring-violet-500 animate-pulse'
+      ? 'ring-4 ring-violet-500 shadow-[0_0_18px_rgba(139,92,246,0.5)]'
       : carta.categoria === "comandante"
-      ? 'ring-4 ring-amber-500 animate-pulse'
+      ? 'ring-4 ring-amber-500 shadow-[0_0_18px_rgba(245,158,11,0.5)]'
       : carta.categoria === "hero"
-      ? 'ring-4 ring-emerald-500 animate-pulse'
+      ? 'ring-4 ring-emerald-500 shadow-[0_0_18px_rgba(16,185,129,0.5)]'
       : carta.categoria === "jefe"
-      ? 'ring-4 ring-fuchsia-500 animate-pulse'
+      ? 'ring-4 ring-fuchsia-500 shadow-[0_0_18px_rgba(217,70,239,0.5)]'
       : '';
 
   const borderClass =

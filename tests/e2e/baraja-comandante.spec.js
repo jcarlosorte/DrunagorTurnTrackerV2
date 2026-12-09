@@ -28,6 +28,7 @@ test('el PC permite elegir una baraja manual de comandante', async ({ page }) =>
   await expect(cardBackground).toBeVisible();
   await expect(cardBackground).toHaveAttribute('src', /card-commander/);
   const card = page.getByTestId('commander-attack-card').first();
+  await expect(card).not.toHaveClass(/animate-pulse/);
   const box = await card.boundingBox();
   expect(box.height).toBeGreaterThan(box.width * 1.2);
 
