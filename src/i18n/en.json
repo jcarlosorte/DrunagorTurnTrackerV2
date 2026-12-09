@@ -1097,7 +1097,7 @@
     "restartHeroesGroupHint": "Full life, no conditions or resources, and action cubes refilled for the whole group.",
     "restartEnemies": "Reset enemies",
     "restartEnemiesHint": "Remove enemies, attack cards and the scenario monster.",
-    "restartEventsGroup": "Events, special decks and villagers",
+    "restartEventsGroup": "Special Mechanics",
     "restartEventsGroupHint": "Surprises, scenario decks, cannons, Clear Vision and villagers in distress.",
     "restartEffectsGroup": "Auras, outcomes and statuses",
     "restartEffectsGroupHint": "Removes all hero effects and shared party effects.",

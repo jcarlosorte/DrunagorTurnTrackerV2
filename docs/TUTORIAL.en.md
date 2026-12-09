@@ -875,11 +875,13 @@ Restart options are grouped to avoid too many choices:
 
 | Option | What it resets |
 |---|---|
-| **Runes** | Runes, tiles, stacks, nodes and active mechanics |
-| **Heroes, companions, pets and followers** | Health, conditions, resources and cubes |
-| **Enemies** | Enemies, attack cards and scenario monster. Enabled by default |
-| **Events, special decks and villagers** | Surprises, decks, cannons, Clear Vision and villagers |
-| **Auras, outcomes and statuses** | Every hero's effects and the party's shared ones. Enabled by default |
+| **Reset runes** | Runes, tiles, stacks, nodes and active mechanics. Enabled by default |
+| **Heroes, companions, pets and followers** | Health, conditions, resources and cubes. Disabled by default |
+| **Reset enemies** | Enemies, attack cards and scenario monster. Enabled by default |
+| **Special Mechanics** | Surprises, decks, cannons, Clear Vision and villagers. Enabled by default |
+| **Auras, outcomes and statuses** | Every hero's effects and the party's shared ones. Disabled by default |
+
+By default, **Reset runes**, **Reset enemies** and **Special Mechanics** are checked; heroes and effects are unchecked.
 
 Always reset:
 
@@ -1074,7 +1076,7 @@ The app validates data. A file from another version may contain unknown entries,
 - Enemy sheet with immunities and flip button.
 - Boss banner with portrait and immunities.
 - Scenario menu with monster, incursion and defense.
-- Restart dialog with its four groups.
+- Restart dialog with its five groups and default selections.
 - Camp Phase screen.
 
 ### Recommended diagrams

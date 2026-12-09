@@ -879,11 +879,13 @@ El reinicio está agrupado para evitar opciones excesivas:
 
 | Opción | Qué reinicia |
 |---|---|
-| **Runas** | Runas, fichas, pilas, nodos y mecánicas activas |
-| **Héroes, compañeros, mascotas y seguidores** | Vida, estados, recursos y cubos |
-| **Enemigos** | Enemigos, cartas de ataque y monstruo de escenario. Activado por defecto |
-| **Eventos, mazos especiales y aldeanos** | Sorpresas, mazos, cañones, Visión Clara y aldeanos |
-| **Auras, consecuencias y estados** | Efectos de todos los héroes y los compartidos del grupo. Activado por defecto |
+| **Reiniciar runas** | Runas, fichas, pilas, nodos y mecánicas activas. Activado por defecto |
+| **Héroes, compañeros, mascotas y seguidores** | Vida, estados, recursos y cubos. Desactivado por defecto |
+| **Reiniciar enemigos** | Enemigos, cartas de ataque y monstruo de escenario. Activado por defecto |
+| **Mecánicas Especiales** | Sorpresas, mazos, cañones, Visión Clara y aldeanos. Activado por defecto |
+| **Auras, consecuencias y estados** | Efectos de todos los héroes y los compartidos del grupo. Desactivado por defecto |
+
+Por defecto se marcan **Reiniciar runas**, **Reiniciar enemigos** y **Mecánicas Especiales**; héroes y efectos quedan desmarcados.
 
 Siempre se reinician:
 
@@ -1078,7 +1080,7 @@ La app valida los datos. Un archivo de otra versión puede tener entradas descon
 - Ficha de enemigo con inmunidades y botón de volteo.
 - Banner de jefe con retrato e inmunidades.
 - Menú de Escenario con monstruo, incursión y defensa.
-- Diálogo de reinicio de partida con sus cuatro grupos.
+- Diálogo de reinicio de partida con sus cinco grupos y sus valores por defecto.
 - Fase de Campamento.
 
 ### Diagramas recomendados

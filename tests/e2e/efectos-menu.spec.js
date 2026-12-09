@@ -116,8 +116,13 @@ test.describe('Menú de Efectos', () => {
     await page.getByRole('button', { name: 'Menú de juego' }).click();
     await page.getByRole('menuitem', { name: 'Reiniciar partida' }).click();
     const dialog = page.getByRole('dialog', { name: 'Reiniciar partida' });
+    await expect(dialog.getByRole('checkbox', { name: /Reiniciar runas/ })).toBeChecked();
+    await expect(dialog.getByRole('checkbox', { name: /Reiniciar enemigos/ })).toBeChecked();
+    await expect(dialog.getByRole('checkbox', { name: /Mecánicas Especiales/ })).toBeChecked();
+    await expect(dialog.getByRole('checkbox', { name: /Héroes, compañeros/ })).not.toBeChecked();
     const effects = dialog.getByRole('checkbox', { name: /Auras, consecuencias y estados/ });
-    await expect(effects).toBeChecked();
+    await expect(effects).not.toBeChecked();
+    await effects.check();
     await dialog.getByRole('button', { name: 'Reiniciar partida' }).click();
 
     await openEffects(page);
@@ -126,14 +131,14 @@ test.describe('Menú de Efectos', () => {
     await expect(page.getByTestId('effects-outcome-humillacion')).toHaveCount(0);
   });
 
-  test('se pueden conservar los efectos al desmarcar su opción en el reinicio', async ({ page }) => {
+  test('los efectos se conservan por defecto en el reinicio', async ({ page }) => {
     await seedStorage(page, baseSeed());
     await openTracker(page);
 
     await page.getByRole('button', { name: 'Menú de juego' }).click();
     await page.getByRole('menuitem', { name: 'Reiniciar partida' }).click();
     const dialog = page.getByRole('dialog', { name: 'Reiniciar partida' });
-    await dialog.getByRole('checkbox', { name: /Auras, consecuencias y estados/ }).uncheck();
+    await expect(dialog.getByRole('checkbox', { name: /Auras, consecuencias y estados/ })).not.toBeChecked();
     await dialog.getByRole('button', { name: 'Reiniciar partida' }).click();
 
     await openEffects(page);

@@ -92,10 +92,10 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   mismo hueco del track (no pueden convivir).
 - **Dice Tower Exclusive**: expansión con el rol **Lanza Dados**, alternativa a Líder en
   el mismo hueco del track (no pueden convivir).
-- **Reinicio de partida por capas**: turno, historial y enemigos, con opción de
-  reiniciar runas, héroes (vida, cubos y estados) y **auras, consecuencias y estados**.
-  La limpieza de efectos viene marcada por defecto y también se aplica al reiniciar un
-  héroe desde su ficha, incluidos los efectos compartidos del grupo.
+- **Reinicio de partida por capas**: turno e historial siempre; por defecto se marcan
+  runas, enemigos y **Mecánicas Especiales**. Héroes y **auras, consecuencias y estados**
+  quedan desmarcados. La limpieza de efectos también se aplica al reiniciar un héroe
+  desde su ficha, incluidos los efectos compartidos del grupo.
 - **Guardados**: autoguardado, hasta 10 partidas con nombre, exportación e
   importación JSON (partida completa, solo configuración o solo track).
 - **Bilingüe** español/inglés, con detección y selector de idioma.

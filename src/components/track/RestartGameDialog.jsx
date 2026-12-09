@@ -11,19 +11,19 @@ import { useLanguage } from '@/context/LanguageContext';
 export default function RestartGameDialog({ open, onClose, onConfirm }) {
   const { translations } = useLanguage();
   const t = translations.trackerInit || {};
-  const [runas, setRunas] = useState(false);
+  const [runas, setRunas] = useState(true);
   const [heroes, setHeroes] = useState(false);
   const [enemies, setEnemies] = useState(true);
-  const [events, setEvents] = useState(false);
-  const [effects, setEffects] = useState(true);
+  const [events, setEvents] = useState(true);
+  const [effects, setEffects] = useState(false);
 
   useEffect(() => {
     if (open) {
-      setRunas(false);
+      setRunas(true);
       setHeroes(false);
       setEnemies(true);
-      setEvents(false);
-      setEffects(true);
+      setEvents(true);
+      setEffects(false);
     }
   }, [open]);
 
@@ -91,7 +91,7 @@ export default function RestartGameDialog({ open, onClose, onConfirm }) {
             className="mt-0.5 h-4 w-4 shrink-0 accent-fuchsia-400"
           />
           <span>
-            <span className="block font-semibold text-slate-100">{t.restartEventsGroup || 'Eventos, mazos especiales y aldeanos'}</span>
+            <span className="block font-semibold text-slate-100">{t.restartEventsGroup || 'Mecánicas Especiales'}</span>
             <span className="block text-xs text-slate-400">
               {t.restartEventsGroupHint || 'Sorpresas, mazos de escenario, cañones, Visión Clara y aldeanos en apuros.'}
             </span>

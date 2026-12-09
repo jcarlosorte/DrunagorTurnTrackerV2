@@ -6977,3 +6977,19 @@ E2E        221 tests
 Unit       315 tests
 E2E        221 tests
 ```
+
+### 413.ª tanda — Valores por defecto del reinicio de partida
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Marcadas** | Runas, enemigos y Mecánicas Especiales | `RestartGameDialog.jsx` |
+| **Desmarcadas** | Héroes y auras, consecuencias y estados | `RestartGameDialog.jsx` |
+| **Etiqueta** | “Eventos, mazos especiales y aldeanos” pasa a “Mecánicas Especiales” | `RestartGameDialog.jsx`, `es.json`, `en.json` |
+| **Pruebas** | Valores iniciales y conservación de efectos al no marcarlos | `efectos-menu.spec.js`, `fase-e.spec.js` |
+
+**Medición**
+
+```text
+Unit       315 tests
+E2E        221 tests
+```
