@@ -185,7 +185,7 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
       const handlePointerLeave = () => setHoveredCardKey((current) => (current === cardKey ? null : current));
       const isCurrentTurn = currentTurnEntity && (
         (type === 'enemy' && item.enemy.uuid === currentTurnEntity.uuid) ||
-        (type === 'rune' && item.uuid === currentTurnEntity.uuid) ||
+        (type === 'rune' && Boolean(item.uuid) && item.uuid === currentTurnEntity.uuid) ||
         (isSiege && currentTurnEntity.type === 'event' && currentTurnEntity.id === 'siege') ||
         (isPaleDeath && currentTurnEntity.type === 'event' && currentTurnEntity.id === 'pale_death') ||
         (type === 'hero' && isCompanion && currentTurnEntity.type === 'companion' && item.uid === currentTurnEntity.uid) ||

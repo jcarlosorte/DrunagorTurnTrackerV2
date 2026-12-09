@@ -6946,3 +6946,18 @@ E2E        220 tests
 Unit       313 tests
 E2E        221 tests
 ```
+
+### 411.ª tanda — Indicador de turno de La Muerte se Acerca
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Causa** | La comparación de runas usaba `item.uuid === currentTurnEntity.uuid`; al no tener UUID ambos, `undefined === undefined` marcaba la carta como turno actual | `TrackSlot.jsx` |
+| **Corrección** | Solo se compara un UUID de runa cuando existe | `TrackSlot.jsx` |
+| **Prueba** | La carta no tiene el indicador antes de su turno y lo pierde al avanzar | `muerte-se-acerca.spec.js` |
+
+**Medición**
+
+```text
+Unit       313 tests
+E2E        221 tests
+```

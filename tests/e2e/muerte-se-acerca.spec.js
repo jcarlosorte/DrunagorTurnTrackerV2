@@ -32,6 +32,7 @@ test.describe('La Muerte se Acerca', () => {
     const trackCard = page.getByTestId('pale-death-track-card');
     await expect(trackCard).toBeVisible();
     await expect(trackCard).toContainText('6/6');
+    await expect(trackCard).not.toHaveAttribute('data-current-turn', 'true');
 
     await advanceUntilCard(page, 0);
     await expect(trackCard).toHaveAttribute('data-current-turn', 'true');
@@ -40,6 +41,9 @@ test.describe('La Muerte se Acerca', () => {
     await expect(modal).toContainText('FICHA DE DERRUMBE');
     await modal.getByRole('button', { name: 'Cerrar' }).click();
     await expect(page.getByTestId('pale-death-bar')).toContainText('Carta actual: 0');
+
+    await page.getByTestId('next-turn').click({ force: true });
+    await expect(trackCard).not.toHaveAttribute('data-current-turn', 'true');
 
     await page.reload();
     await page.waitForSelector('.track-slot');
