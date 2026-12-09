@@ -7061,3 +7061,19 @@ E2E        224 tests
 Unit       317 tests
 E2E        224 tests
 ```
+
+### 418.ª tanda — Encuadre de textos en runas e incursiones
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Título** | Limitado al 82% del ancho interior y dentro de la zona coloreada | `RuneCard.jsx` |
+| **Acción** | Línea secundaria truncada bajo el título | `RuneCard.jsx` |
+| **Banda inferior** | “Cara A/B” centrada dentro de la banderola | `RuneCard.jsx` |
+| **Pruebas** | Límites del título y posición del pie en una runa real | `fichas-tiempo.spec.js` |
+
+**Medición**
+
+```text
+Unit       317 tests
+E2E        224 tests
+```

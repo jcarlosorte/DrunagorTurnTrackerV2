@@ -16,6 +16,15 @@ test('las fichas de tiempo de una runa se gestionan y persisten', async ({ page 
   await activateScene(page, 'base_chapter2');
 
   const runeCard = page.getByRole('button').filter({ hasText: 'Oscuridad de Caza' }).first();
+  const cardBox = await runeCard.boundingBox();
+  const titleBox = await runeCard.getByTestId('rune-card-title').boundingBox();
+  const footerBox = await runeCard.getByTestId('rune-card-footer').boundingBox();
+  expect(cardBox && titleBox && footerBox).toBeTruthy();
+  expect(titleBox.y).toBeGreaterThan(cardBox.y + cardBox.height * 0.03);
+  expect(titleBox.y + titleBox.height).toBeLessThan(cardBox.y + cardBox.height * 0.2);
+  expect(titleBox.width).toBeLessThanOrEqual(cardBox.width * 0.86);
+  expect(footerBox.y).toBeGreaterThan(cardBox.y + cardBox.height * 0.68);
+  expect(footerBox.y + footerBox.height).toBeLessThan(cardBox.y + cardBox.height * 0.95);
   await runeCard.click();
   const control = page.getByTestId('rune-time-control');
   await expect(control).toBeVisible();

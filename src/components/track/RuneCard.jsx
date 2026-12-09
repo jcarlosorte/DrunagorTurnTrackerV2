@@ -176,21 +176,27 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
         aria-label={`${title}${rune.cara ? ` · ${ti.cara || 'Cara'} ${rune.cara}` : ''}`}
       >
         <img src={background} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
-        <span className="absolute inset-x-0 top-0 flex flex-col items-center px-2 pt-2 text-center">
-          <span className="w-full break-words text-center text-[0.62rem] font-black uppercase leading-tight text-amber-100 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] sm:text-[0.72rem]">
+        <span className="absolute left-1/2 top-[5.5%] flex w-[82%] -translate-x-1/2 flex-col items-center text-center">
+          <span
+            data-testid="rune-card-title"
+            className="w-full break-words text-center text-[0.64rem] font-black uppercase leading-[1.05] text-amber-100 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]"
+          >
             {title}
           </span>
           {actionLine && (
-            <span className="mt-0.5 text-[0.5rem] font-semibold leading-tight text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] sm:text-[0.55rem]">
+            <span className="mt-0.5 w-full truncate text-[0.48rem] font-semibold leading-tight text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]">
               {actionLine}
             </span>
           )}
         </span>
         {rune.cara && (
-          <span className="absolute inset-x-0 bottom-[8%] flex items-center justify-center gap-1 text-[0.6rem] font-black text-slate-800">
-            <RiArrowTurnBackLine className="text-[0.6rem]" />
+          <span
+            data-testid="rune-card-footer"
+            className="absolute bottom-[10.5%] left-1/2 flex w-[72%] -translate-x-1/2 items-center justify-center gap-1 text-[0.55rem] font-black text-slate-800"
+          >
+            <RiArrowTurnBackLine className="text-[0.55rem]" />
             {ti.cara || 'Cara'} {rune.cara}
-            <RiArrowTurnForwardLine className="text-[0.6rem]" />
+            <RiArrowTurnForwardLine className="text-[0.55rem]" />
           </span>
         )}
         {tiempoCount > 0 && (
