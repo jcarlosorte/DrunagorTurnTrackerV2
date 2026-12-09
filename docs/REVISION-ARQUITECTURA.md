@@ -6915,3 +6915,18 @@ E2E        220 tests
 Unit       311 tests
 E2E        220 tests
 ```
+### 409.ª tanda — Multiplicador de vida del comandante
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Pregunta** | El modal de invocación muestra PC y multiplicador en dos columnas | `ModalCommanderPC.jsx` |
+| **Fórmula** | La vida pasa a `(PC + multiplicador × héroes) × vida` | `InitTracker.jsx` |
+| **Aleatorios** | La invocación aleatoria aplica el mismo multiplicador | `InitTracker.jsx` |
+| **Prueba** | Cinco héroes, PC 2 y multiplicador 4 verifican la vida resultante | `baraja-comandante.spec.js` |
+
+**Medición**
+
+```text
+Unit       311 tests
+E2E        220 tests
+```

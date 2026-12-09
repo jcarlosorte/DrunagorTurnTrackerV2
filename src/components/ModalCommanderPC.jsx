@@ -20,6 +20,7 @@ const COLOR_LABELS = {
 
 const ModalCommanderPC = ({ commander, onConfirm, onCancel }) => {
   const [pcValue, setPcValue] = useState('');
+  const [multiplier, setMultiplier] = useState('1');
   const [deckMode, setDeckMode] = useState('standard');
   const [manualDeck, setManualDeck] = useState(() => {
     const next = {};
@@ -36,6 +37,7 @@ const ModalCommanderPC = ({ commander, onConfirm, onCancel }) => {
   const inputRef = useRef(null);
   const titleId = useId();
   const inputId = useId();
+  const multiplierId = useId();
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -56,6 +58,8 @@ const ModalCommanderPC = ({ commander, onConfirm, onCancel }) => {
     setError('');
     const parsed = parseInt(pcValue, 10);
     const nextPc = Number.isNaN(parsed) || parsed <= 0 ? 1 : parsed;
+    const parsedMultiplier = parseInt(multiplier, 10);
+    const nextMultiplier = Number.isNaN(parsedMultiplier) || parsedMultiplier < 0 ? 1 : parsedMultiplier;
 
     if (deckMode === 'manual') {
       const deck = buildManualDeck();
@@ -63,7 +67,7 @@ const ModalCommanderPC = ({ commander, onConfirm, onCancel }) => {
         setError(ti.deckIncomplete || 'Completa una carta por cada color y posición (10 en total).');
         return;
       }
-      onConfirm({ pcValue: nextPc, deck, mode: 'manual' });
+      onConfirm({ pcValue: nextPc, multiplier: nextMultiplier, deck, mode: 'manual' });
       return;
     }
 
@@ -73,11 +77,11 @@ const ModalCommanderPC = ({ commander, onConfirm, onCancel }) => {
         setError(ti.deckIncomplete || 'No hay cartas suficientes para completar la baraja.');
         return;
       }
-      onConfirm({ pcValue: nextPc, deck, mode: 'random' });
+      onConfirm({ pcValue: nextPc, multiplier: nextMultiplier, deck, mode: 'random' });
       return;
     }
 
-    onConfirm({ pcValue: nextPc, deck: null, mode: 'standard' });
+    onConfirm({ pcValue: nextPc, multiplier: nextMultiplier, deck: null, mode: 'standard' });
   };
 
   const modeButtonClass = (mode) => (
@@ -100,17 +104,37 @@ const ModalCommanderPC = ({ commander, onConfirm, onCancel }) => {
           {commander?.nombre ? ` · ${commander.nombre}` : ''}
         </p>
 
-        <label htmlFor={inputId} className="mt-4 text-sm font-semibold">{ti.PC || 'PC'}</label>
-        <input
-          id={inputId}
-          ref={inputRef}
-          type="number"
-          min="1"
-          value={pcValue}
-          onChange={(event) => setPcValue(event.target.value)}
-          onKeyDown={(event) => { if (event.key === 'Enter') handleSubmit(); }}
-          className="mt-1 w-full rounded border border-slate-600 bg-slate-950 p-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
-        />
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <label className="text-sm font-semibold">
+            <span>{ti.pcShort || 'PC'}</span>
+            <input
+              id={inputId}
+              ref={inputRef}
+              type="number"
+              min="1"
+              value={pcValue}
+              onChange={(event) => setPcValue(event.target.value)}
+              onKeyDown={(event) => { if (event.key === 'Enter') handleSubmit(); }}
+              className="mt-1 w-full rounded border border-slate-600 bg-slate-950 p-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+            />
+          </label>
+          <label htmlFor={multiplierId} className="text-sm font-semibold">
+            <span>{ti.multiplier || 'Multiplicador'}</span>
+            <input
+              id={multiplierId}
+              type="number"
+              min="0"
+              step="1"
+              value={multiplier}
+              onChange={(event) => setMultiplier(event.target.value)}
+              onKeyDown={(event) => { if (event.key === 'Enter') handleSubmit(); }}
+              className="mt-1 w-full rounded border border-slate-600 bg-slate-950 p-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+            />
+          </label>
+        </div>
+        <p className="mt-1 text-xs text-slate-400">
+          {ti.commanderHealthFormula || '(PC + multiplicador × héroes) × vida'}
+        </p>
 
         <fieldset className="mt-4">
           <legend className="text-sm font-semibold">{ti.deckType || 'Tipo de baraja'}</legend>

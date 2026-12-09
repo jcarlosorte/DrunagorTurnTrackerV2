@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { buildSeed, openTracker, seedStorage } from './helpers';
+import { buildSeed, openTracker, readStorage, seedStorage } from './helpers';
 
 const MODAL = 'Seleccionar enemigo manualmente';
 
@@ -13,6 +13,7 @@ test('el PC permite elegir una baraja manual de comandante', async ({ page }) =>
   const dialog = page.getByRole('dialog', { name: MODAL });
   await expect(dialog).toBeVisible();
   await dialog.getByRole('searchbox').fill('Arconte');
+  await expect(dialog.getByText('Comandante Arconte', { exact: true })).toBeVisible();
   await dialog.getByRole('button', { name: /Añadir · Comandante/ }).first().click();
 
   const pc = page.getByRole('dialog', { name: 'PC' });
@@ -55,11 +56,17 @@ test('la baraja de comandante roba hasta cinco cartas con cinco héroes', async 
 
   const dialog = page.getByRole('dialog', { name: MODAL });
   await dialog.getByRole('searchbox').fill('Arconte');
+  await expect(dialog.getByText('Comandante Arconte', { exact: true })).toBeVisible();
   await dialog.getByRole('button', { name: /Añadir · Comandante/ }).first().click();
   const pc = page.getByRole('dialog', { name: 'PC' });
   await expect(pc).toBeVisible();
+  await pc.getByLabel('PC', { exact: true }).fill('2');
+  await pc.getByLabel('Multiplicador', { exact: true }).fill('4');
   await pc.getByRole('button', { name: 'Confirmar' }).click();
   await expect(pc).not.toBeVisible();
+  const enemyState = await readStorage(page, 'initEnemiesState');
+  const commander = enemyState.placedEnemies.find(({ enemy }) => enemy.categoria === 'comandante');
+  expect(commander.enemy.vidaMax).toBe((2 + 4 * 5) * 8);
   await page.getByRole('button', { name: 'Cerrar', exact: true }).last().click();
 
   await page.locator('[data-enemy-card]').first().click();

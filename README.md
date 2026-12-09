@@ -22,7 +22,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Historial** de hasta 300 eventos con filtros por tipo y búsqueda.
 - **Enemigos**: alta aleatoria por color respetando las expansiones y versiones
   incluidas (los monstruos de escenario quedan fuera del listado y del sorteo),
-  comandantes aleatorios con vida calculada por PC, alta manual con buscador,
+  comandantes aleatorios con vida calculada por PC y multiplicador, alta manual con buscador,
   filtro de campaña y acceso filtrado por color (sin selectores de color/categoría),
   bolsa de colores, jefes con inmunidades y ficha ampliada con **Estadísticas** y
   **Estados** sin scroll, imagen adaptable, inmunidades con icono y anillo desplegable.

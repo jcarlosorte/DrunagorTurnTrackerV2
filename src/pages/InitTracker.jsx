@@ -1291,10 +1291,10 @@ const InitTracker = () => {
       if (tiempoState) tiempoState.count = selected.tiempo;
     }
     if (selected.categoria === 'comandante') {
-      const createAndPlaceCommander = (pcValue = null, deckOverride = null) => {
+      const createAndPlaceCommander = (pcValue = null, deckOverride = null, multiplier = 1) => {
         const totalVida = commanderNoPc.includes(selected.id)
           ? selected.vida
-          : selected.vida * (pcValue + numHeroes);
+          : selected.vida * ((Number.isFinite(pcValue) ? pcValue : 0) + multiplier * numHeroes);
         const runeIndex = runesColorMap[selected.rune];
         const runePosition = selected.runePosition;
         const adjustedCaps = adjustCapabilitiesByRunes(selected.capacidades, selected.rune, getRuneCount);
@@ -1340,7 +1340,9 @@ const InitTracker = () => {
         openCommanderPCModal((result) => {
           const nextPc = typeof result === 'number' ? result : result?.pcValue;
           const deck = typeof result === 'object' ? result?.deck : null;
-          createAndPlaceCommander(nextPc, deck);
+          const rawMultiplier = typeof result === 'object' ? Number(result?.multiplier) : 1;
+          const nextMultiplier = Number.isFinite(rawMultiplier) && rawMultiplier >= 0 ? rawMultiplier : 1;
+          createAndPlaceCommander(nextPc, deck, nextMultiplier);
         }, selected);
       }
       return uuid;
@@ -1635,9 +1637,11 @@ const InitTracker = () => {
     const placeRandomCommander = (result) => {
       const pcValue = typeof result === 'number' ? result : result?.pcValue;
       const deck = typeof result === 'object' ? result?.deck : null;
+      const rawMultiplier = typeof result === 'object' ? Number(result?.multiplier) : 1;
+      const multiplier = Number.isFinite(rawMultiplier) && rawMultiplier >= 0 ? rawMultiplier : 1;
       const baseVida = commanderNoPc.includes(selected.id)
         ? selected.vida
-        : selected.vida * ((Number.isFinite(pcValue) ? pcValue : 0) + numHeroes);
+        : selected.vida * ((Number.isFinite(pcValue) ? pcValue : 0) + multiplier * numHeroes);
       const totalVida = baseVida;
       const runeIndex = runesColorMap[selected.rune];
       const runePosition = selected.runePosition;
