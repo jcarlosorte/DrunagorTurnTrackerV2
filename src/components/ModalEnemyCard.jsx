@@ -18,6 +18,7 @@ import ResponsiveImage from '@/components/track/ResponsiveImage';
 import { applyBossRuneEffect } from '@/utils/bossRunes';
 import { resolveSoulHarvesterTimeZero, formatEstadoAlterado } from '@/utils/soulHarvester';
 import { appendGameLog } from '@/utils/gameLog';
+import { ENEMIES } from '@/data/enemies';
 import BossRunesColumn from '@/components/track/BossRunesColumn';
 import CommanderDeckPanel from '@/components/track/CommanderDeckPanel';
 import boarBackground from '@/assets/interactions/runic.avif';
@@ -382,6 +383,43 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
     return translations.enemies?.[id] || enemy?.name || id;
   };
 
+  const phaseTarget = enemy.id === 'unstable_devourer'
+    ? ENEMIES.find((item) => item.id === 'ravenous_abomination')
+    : null;
+
+  const handleChangePhase = () => {
+    if (!phaseTarget) return;
+
+    const transformed = {
+      ...phaseTarget,
+      uuid: enemy.uuid,
+      vida: vidaLocal,
+      vidaMax: phaseTarget.vida,
+      estadosAlterados: estadosLocal,
+      ringColor: enemy.ringColor,
+      name: phaseTarget.nombre,
+      capacidades: phaseTarget.capacidades,
+      capacidadesOriginales: phaseTarget.capacidades,
+    };
+
+    setPlacedEnemies((prev) => prev.map((entry) => (
+      entry.enemy.uuid === enemy.uuid ? { ...entry, enemy: transformed } : entry
+    )));
+    setVidaMaxLocal(phaseTarget.vida);
+    setEstadosLocal(transformed.estadosAlterados);
+    setOverhealedEnemies?.((prev) => {
+      const next = new Set(prev);
+      next.delete(enemy.uuid);
+      return next;
+    });
+
+    const nextName = translations.enemies?.escenario?.[phaseTarget.id] || phaseTarget.nombre;
+    appendGameLog(
+      'event',
+      `${enemy.nombre || enemy.id} cambia de fase a ${nextName}. Vida conservada: ${vidaLocal}.`,
+    );
+  };
+
   const handleEstadoChangeLocal = async (estadoId, delta) => {
     if (delta > 0 && (enemy.kingInvulnerable || enemy.kingStateImmune)) {
       mostrarAviso(ti.kingNoStates || 'El Rey Avivado es inmune a estados alterados ahora mismo.');
@@ -588,7 +626,11 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                   >
                     {getEnemyStatusCatalog(rulesVersion)
                       .filter((config) => config.mostrar === 'si' || config.id === 'TIEMPO')
-                      .filter((config) => !todasInmunidades?.includes(config.id) && !(todasInmunidades?.includes('GRANDE') && ['DERRIBO_I', 'ATURDIMIENTO_I'].includes(config.id)))
+                      .filter((config) => {
+                        const isActive = estadosLocal.some((estado) => estado.id === config.id && (estado.count || 0) > 0);
+                        return isActive || (!todasInmunidades?.includes(config.id)
+                          && !(todasInmunidades?.includes('GRANDE') && ['DERRIBO_I', 'ATURDIMIENTO_I'].includes(config.id)));
+                      })
                       .map((estadoConfig) => {
                         const activo = estadosLocal.find((item) => item.id === estadoConfig.id);
                         const estado = activo || { id: estadoConfig.id, count: 0 };
@@ -598,6 +640,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                           <div
                             key={estado.id}
                             data-testid={`enemy-state-${estado.id}`}
+                            data-count={estado.count || 0}
                             className="state-chip flex min-h-7 min-w-0 items-center justify-between gap-0.5 rounded-lg border px-0.5"
                           >
                             <button
@@ -740,7 +783,11 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                   >
                     {getEnemyStatusCatalog(rulesVersion)
                       .filter((config) => config.mostrar === 'si' || config.id === 'TIEMPO')
-                      .filter((config) => !todasInmunidades?.includes(config.id) && !(todasInmunidades?.includes('GRANDE') && ['DERRIBO_I', 'ATURDIMIENTO_I'].includes(config.id)))
+                      .filter((config) => {
+                        const isActive = estadosLocal.some((estado) => estado.id === config.id && (estado.count || 0) > 0);
+                        return isActive || (!todasInmunidades?.includes(config.id)
+                          && !(todasInmunidades?.includes('GRANDE') && ['DERRIBO_I', 'ATURDIMIENTO_I'].includes(config.id)));
+                      })
                       .map((estadoConfig) => {
                         const activo = estadosLocal.find((item) => item.id === estadoConfig.id);
                         const estado = activo || { id: estadoConfig.id, count: 0 };
@@ -750,6 +797,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                           <div
                             key={estado.id}
                             data-testid={`enemy-state-${estado.id}`}
+                            data-count={estado.count || 0}
                             className="state-chip flex min-h-7 min-w-0 items-center justify-between gap-0.5 rounded-lg border px-0.5"
                           >
                             <button
@@ -866,6 +914,16 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
               🗑 {ti.remove || 'Eliminar'}
             </button>
           ) : <span />}
+          {phaseTarget && (
+            <button
+              type="button"
+              data-testid="change-phase-button"
+              onClick={handleChangePhase}
+              className="min-h-11 rounded-xl border border-fuchsia-500/70 bg-fuchsia-900/70 px-4 text-sm font-bold text-fuchsia-100 hover:bg-fuchsia-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-300"
+            >
+              {ti.changePhase || 'Cambiar fase'}
+            </button>
+          )}
           {isBoar && onFlip && (
             <button
               type="button"

@@ -7108,3 +7108,20 @@ E2E        224 tests
 Unit       317 tests
 E2E        224 tests
 ```
+
+### 421.ª tanda — Cambio de fase del Devorador Inestable
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Botón** | Solo en la ficha de `unstable_devourer`: transforma en `ravenous_abomination` | `ModalEnemyCard.jsx` |
+| **Conservación** | Mantiene vida actual, estados alterados, uuid y color de anillo; sustituye el resto | `ModalEnemyCard.jsx` |
+| **Estados inmunes** | Un estado conservado sigue visible aunque la nueva fase sea inmune a él | `ModalEnemyCard.jsx` |
+| **Persistencia** | La transformación se guarda en `initEnemiesState` | `InitEnemiesContext.jsx` |
+| **Prueba** | Vida 8/30, DERRIBO ×1 e inmunidad GRANDE tras el cambio | `fase-devorador.spec.js` |
+
+**Medición**
+
+```text
+Unit       317 tests
+E2E        225 tests
+```

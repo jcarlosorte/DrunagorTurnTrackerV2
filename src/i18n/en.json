@@ -1054,6 +1054,7 @@
     "companionsTypeEmpty": "None available.",
     "open": "Open",
     "remove": "Remove",
+    "changePhase": "Change Phase",
     "restartMenu": "Restart game",
     "campPhaseMenu": "Camp Phase",
     "campPhaseTitle": "Camp Phase",
