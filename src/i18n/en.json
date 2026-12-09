@@ -600,6 +600,7 @@
     "gestionTiempo": "Time Tokens",
     "quitarTiempo": "Remove time token",
     "anadirTiempo": "Add time token",
+    "reiniciarTiempo": "Reset time tokens",
     "tiempoCartaAyuda": "When this card's turn arrives, remove 1 time token.",
     "runaFuriaTime": "Remove 1 Time Token from this card and the Harvester",
     "bossRuneGray": "ARMOR",

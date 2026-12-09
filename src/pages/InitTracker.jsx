@@ -130,6 +130,7 @@ import { boardSlotHeightFrom, simplifiedSlotHeightFrom } from '@/components/trac
 import { CAMPAIGN_EXPANSIONS, getExpansionCampaigns, getScenarioExpansionIds } from '@/data/boxes';
 import { getCommanderCandidates } from '@/utils/commanderSelection';
 import { resolveSoulHarvesterTimeZero, getSoulHarvesterTime, formatEstadoAlterado } from '@/utils/soulHarvester';
+import { TIME_TOKEN_ACTION, resolveTimeTokenAction } from '@/utils/timeTokens';
 
 
 const rolesPositionMap = {
@@ -3456,7 +3457,7 @@ const InitTracker = () => {
     const config = ESTADOS_ALTERADOS.find(e => e.id === "TIEMPO");
     const reduce = config?.numReduce || 1;
     let nuevoCount = estado.count;
-    let countOri = estado.count;
+    const countOri = estado.count;
     
     if (config?.reduce === "si") {
       nuevoCount = Math.max(0, estado.count - reduce);
@@ -3466,6 +3467,14 @@ const InitTracker = () => {
     nuevosEstados[idx] = { ...estado, count: nuevoCount };
   
     return { skipped: countOri > 0, nuevosEstados, finished: nuevoCount === 0 && countOri > 0 };
+  };
+
+  const notifyTimeReduction = (name, skippedData) => {
+    showScenarioToast(`⏳ ${name}: ${ti.tiempoReducido || 'Se reduce 1 Ficha de Tiempo'}`);
+    if (skippedData?.finished) {
+      const template = ti.contadorCartaTerminado || 'El contador sobre la carta {carta} ha terminado.';
+      showScenarioToast(`⏳ ${template.replace('{carta}', name)}`);
+    }
   };
 
   const interpretarTexto = (textoOriginal, runeColor, traductor) => {
@@ -3638,17 +3647,7 @@ const InitTracker = () => {
             || enemy.nombre
             || enemy.id
           : tee?.[enemy.id] || enemy.nombre || enemy.id;
-        if (mainBox === 'awakenings') {
-          showScenarioToast(`⏳ ${nombreEnemy}: ${ti.tiempoReducido || 'Se reduce 1 Ficha de Tiempo'}`);
-          if (skippedData.finished) {
-            const template = ti.contadorCartaTerminado || 'El contador sobre la carta {carta} ha terminado.';
-            showScenarioToast(`⏳ ${template.replace('{carta}', nombreEnemy)}`);
-          }
-          // En Despertar la ficha se reduce pero el turno no se salta.
-        } else {
-          showScenarioToast(`⏳ ${nombreEnemy} ${ti.saltaTurnoPorTiempo}`);
-          return false; // turno saltado
-        }
+        notifyTimeReduction(nombreEnemy, skippedData);
       }
     }
   
@@ -4239,18 +4238,7 @@ const InitTracker = () => {
                   || current.nombre
                   || current.id
                 : tee?.[current.id] || current.nombre || current.id;
-            if (mainBox === 'awakenings') {
-              showScenarioToast(`⏳ ${nombreEnemy}: ${ti.tiempoReducido || 'Se reduce 1 Ficha de Tiempo'}`);
-              if (skippedData.finished) {
-                const template = ti.contadorCartaTerminado || 'El contador sobre la carta {carta} ha terminado.';
-                showScenarioToast(`⏳ ${template.replace('{carta}', nombreEnemy)}`);
-              }
-              // En Despertar no se salta el turno.
-            } else {
-              showScenarioToast(`⏳ ${nombreEnemy} ${ti.saltaTurnoPorTiempo}`);
-              //setTimeout(() => handleNextTurn(), 1500);
-              return;
-            }
+              notifyTimeReduction(nombreEnemy, skippedData);
           }
 
           // ✅ Si es carta especial → ejecutar lógica y salir
@@ -4407,21 +4395,9 @@ const InitTracker = () => {
                 }
               }
             }
-            const template = ti.contadorCartaTerminado || 'El contador sobre la carta {carta} ha terminado.';
-            if (mainBox === 'awakenings') {
-              showScenarioToast(`⏳ ${runeName}: ${ti.tiempoReducido || 'Se reduce 1 Ficha de Tiempo'}`);
-              if (skippedData.finished) {
-                showScenarioToast(`⏳ ${template.replace('{carta}', runeName)}`);
-              }
-              // En Despertar no se salta el turno.
-            } else {
-              showScenarioToast(`⏳ ${ti.saltaTurnoPorTiempo}`);
-              if (skippedData.finished) {
-                showScenarioToast(`⏳ ${template.replace('{carta}', runeName)}`);
-              }
-              //setTimeout(() => handleNextTurn(), 800);
-              return;
-            }
+            notifyTimeReduction(runeName, skippedData);
+            const skipIncursionTurn = resolveTimeTokenAction(currentRune.tipo, mainBox) === TIME_TOKEN_ACTION.skip;
+            if (skipIncursionTurn) return;
           }
           
          
@@ -5025,6 +5001,15 @@ const InitTracker = () => {
           h.role === step.role && h.position === step.index
             && (!step.position || step.position === getRoleSide(h.role)));
         if (hero) {
+          if (!processedTiempoRef.current.has(hero.id)) {
+            processedTiempoRef.current.add(hero.id);
+            const heroExtras = getHeroExtras(hero.id);
+            const skippedData = checkTiempoSkip({ ...hero, estadosAlterados: heroExtras.estadosAlterados || [] });
+            if (skippedData?.skipped) {
+              updateHeroExtras(hero.id, { estadosAlterados: skippedData.nuevosEstados });
+              notifyTimeReduction(getHeroName(hero.id), skippedData);
+            }
+          }
           setTurnIndex(idx);
           setLastRealTurnIndex(idx);
           setCurrentTurnEntity({ ...hero, type: 'hero' });

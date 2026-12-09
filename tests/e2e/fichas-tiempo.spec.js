@@ -1,0 +1,35 @@
+import { expect, test } from '@playwright/test';
+import { buildSeed, expandAllSceneGroups, openTracker, seedStorage } from './helpers';
+
+async function activateScene(page, id) {
+  await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+  await expandAllSceneGroups(page);
+  await page.getByTestId(`scene-${id}`).getByRole('button', { name: /Activar capítulo/ }).click();
+}
+
+test('las fichas de tiempo de una runa se gestionan y persisten', async ({ page }) => {
+  await seedStorage(page, buildSeed({
+    mainBox: JSON.stringify('core'),
+    expansions: JSON.stringify(['base']),
+  }));
+  await openTracker(page);
+  await activateScene(page, 'base_chapter2');
+
+  const runeCard = page.getByRole('button').filter({ hasText: 'Oscuridad de Caza' }).first();
+  await runeCard.click();
+  const control = page.getByTestId('rune-time-control');
+  await expect(control).toBeVisible();
+  await expect(page.getByTestId('rune-time-value')).toHaveText('0');
+
+  await control.getByRole('button', { name: 'Añadir ficha de tiempo' }).click();
+  await control.getByRole('button', { name: 'Añadir ficha de tiempo' }).click();
+  await expect(page.getByTestId('rune-time-value')).toHaveText('2');
+
+  await page.reload();
+  await openTracker(page);
+  await page.getByRole('button').filter({ hasText: 'Oscuridad de Caza' }).first().click();
+  await expect(page.getByTestId('rune-time-value')).toHaveText('2');
+
+  await control.getByRole('button', { name: 'Reiniciar fichas de tiempo' }).click();
+  await expect(page.getByTestId('rune-time-value')).toHaveText('0');
+});

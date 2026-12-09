@@ -7011,3 +7011,20 @@ E2E        221 tests
 Unit       315 tests
 E2E        223 tests
 ```
+
+### 415.ª tanda — Fichas de Tiempo por tipo de carta
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Héroes y enemigos** | Reducen la ficha y muestran el aviso; no se saltan su mecánica | `InitTracker.jsx` |
+| **Runas** | Reducen la ficha, muestran el aviso y resuelven su efecto normal | `InitTracker.jsx` |
+| **Incursiones** | Solo se saltan la mecánica en el juego base; en Despertar y Apocalipsis se resuelven | `timeTokens.js`, `InitTracker.jsx` |
+| **Runas e incursiones** | Gestión compacta de fichas en la ficha ampliada | `RuneCard.jsx`, `es.json`, `en.json` |
+| **Pruebas** | Reglas por tipo y persistencia de fichas en una runa | `timeTokens.test.js`, `fichas-tiempo.spec.js` |
+
+**Medición**
+
+```text
+Unit       317 tests
+E2E        224 tests
+```

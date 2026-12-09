@@ -228,43 +228,53 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
                 {renderMechanics()}
               </div>
 
-              {tipo === 'runa' && (
-                <div className="rounded-xl border border-amber-700/60 bg-amber-950/25 p-3">
-                  <div className="flex items-center gap-2">
+              {(tipo === 'runa' || tipo === 'incursion') && (
+                <div
+                  className="rounded-lg border border-amber-700/60 bg-amber-950/25 px-2 py-1.5"
+                  data-testid="rune-time-control"
+                  title={ti.tiempoCartaAyuda || 'Al llegar el turno de esta carta se retira 1 ficha de tiempo.'}
+                >
+                  <div className="flex items-center gap-1.5">
                     {tiempoConfig?.imagen && (
-                      <img src={tiempoConfig.imagen} alt="" className="h-5 w-5 rounded-full" />
+                      <img src={tiempoConfig.imagen} alt="" className="h-4 w-4 rounded-full" />
                     )}
-                    <span className="min-w-0 flex-1 text-xs font-bold uppercase tracking-wide text-amber-200">
-                      {ti.gestionTiempo || 'Fichas de Tiempo'}
+                    <span className="min-w-0 flex-1 truncate text-[0.6rem] font-bold uppercase tracking-wide text-amber-200">
+                      {ti.gestionTiempo || ti.fichasTiempo || 'Fichas de Tiempo'}
                     </span>
+                    <span className="min-w-5 text-center text-sm font-black text-amber-100" data-testid="rune-time-value">{tiempoCount}</span>
                     <button
                       type="button"
                       onClick={() => setTiempo(tiempoCount - 1)}
                       disabled={tiempoCount <= 0}
                       aria-label={ti.quitarTiempo || 'Quitar ficha de tiempo'}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-700 text-lg font-black text-white hover:bg-slate-600 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                      className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-700 text-xs font-black text-white hover:bg-slate-600 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                     >
                       −
                     </button>
-                    <span className="min-w-6 text-center text-lg font-black text-amber-100">{tiempoCount}</span>
                     <button
                       type="button"
                       onClick={() => setTiempo(tiempoCount + 1)}
                       aria-label={ti.anadirTiempo || 'Añadir ficha de tiempo'}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-700 text-lg font-black text-white hover:bg-amber-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                      className="flex h-6 w-6 items-center justify-center rounded-md bg-amber-700 text-xs font-black text-white hover:bg-amber-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                     >
                       +
                     </button>
+                    <button
+                      type="button"
+                      onClick={() => setTiempo(0)}
+                      disabled={tiempoCount <= 0}
+                      aria-label={ti.reiniciarTiempo || 'Reiniciar fichas de tiempo'}
+                      className="flex h-6 w-6 items-center justify-center rounded-md border border-slate-600 text-[0.65rem] font-black text-slate-200 hover:bg-slate-700 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                    >
+                      ↺
+                    </button>
                   </div>
-                  <p className="mt-2 text-[0.7rem] leading-relaxed text-amber-100/70">
-                    {ti.tiempoCartaAyuda || 'Al llegar el turno de esta carta se retira 1 ficha de tiempo.'}
-                  </p>
                   {rune.id === 'runa_despertar_furia' && (
                     <button
                       type="button"
                       onClick={reduceFuriaTime}
                       disabled={tiempoCount <= 0 && !placedEnemies.some((entry) => entry.enemy?.id === 'soul_harvester_boss')}
-                      className="mt-2 min-h-8 w-full rounded-lg bg-amber-700 px-2 text-[0.65rem] font-bold text-white hover:bg-amber-600 disabled:opacity-40"
+                      className="mt-1 min-h-6 w-full rounded-md bg-amber-700 px-2 text-[0.58rem] font-bold text-white hover:bg-amber-600 disabled:opacity-40"
                     >
                       {ti.runaFuriaTime || 'Retirar 1 Ficha de Tiempo de esta carta y del Cosechador'}
                     </button>
