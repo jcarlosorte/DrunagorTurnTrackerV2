@@ -1,3 +1,5 @@
+import { APOCALIPSIS_ESTADOS } from './estadosApocalipsis';
+
 const leaderPrivate = (id, nameEs, nameEn, effectEs = null, effectEn = null) => ({
   id,
   name: { es: nameEs, en: nameEn },
@@ -519,4 +521,4 @@ const ESTADOS_HEROE_SOURCE = [
   )),
 ];
 
-export default ESTADOS_HEROE_SOURCE;
+export default [...ESTADOS_HEROE_SOURCE, ...APOCALIPSIS_ESTADOS];

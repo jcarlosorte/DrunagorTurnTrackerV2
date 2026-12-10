@@ -1,6 +1,8 @@
 // Consecuencias (Outcomes) compartidas por todo el grupo.
 // Son un registro de historia: no tienen efecto mecánico en la ficha.
 
+import { APOCALIPSIS_CONSECUENCIAS } from './consecuenciasApocalipsis';
+
 export const CONSECUENCIAS = [
   {
     id: 'humillacion',
@@ -166,4 +168,4 @@ export const CONSECUENCIAS = [
   },
 ];
 
-export default CONSECUENCIAS;
+export default [...CONSECUENCIAS, ...APOCALIPSIS_CONSECUENCIAS];

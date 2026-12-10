@@ -1,6 +1,6 @@
 import { FLUSH_EVENT, isPlainObject, readJsonStorage, writeJsonStorage } from '@/utils/storage';
 import { HEROES } from '@/data/heroes';
-import { ALL_HERO_EFFECTS, AURAS } from '@/data/heroes/index';
+import { ALL_HERO_EFFECTS, AURAS, CONSECUENCIAS } from '@/data/heroes/index';
 import { ESTADOS_ALTERADOS } from '@/data/estadosAlterados';
 import { CHAOS_SEED_DAMAGE, isChaosSeedBurst } from '@/utils/chaosSeed';
 
@@ -325,6 +325,15 @@ export function setHeroAura(heroId, auraId) {
   return patchHeroExtras(heroId, { auras: valid ? [auraId] : [] });
 }
 
+/** Guarda las consecuencias individuales del héroe. */
+export function setHeroConsecuencias(heroId, consecuencias) {
+  const valid = new Set(CONSECUENCIAS.map((consecuencia) => consecuencia.id));
+  const list = Array.isArray(consecuencias) ? consecuencias : [];
+  return patchHeroExtras(heroId, {
+    consecuencias: [...new Set(list.filter((id) => valid.has(id)))],
+  });
+}
+
 /**
  * Sustituye la lista de estados del héroe.
  * Sin límite y permitiendo repetir el mismo estado: las repeticiones se
@@ -508,6 +517,7 @@ export function resetHero(heroId, { resetEffects = true } = {}) {
   };
   if (resetEffects) {
     patch.auras = [];
+    patch.consecuencias = [];
     patch.estados = [];
   }
   return patchHeroExtras(heroId, patch);

@@ -120,7 +120,7 @@ test('Despertar muestra sus auras y consecuencias, no las del juego base', async
   await expect(outcomes.getByTestId('camp-consequences-option-humillacion')).toHaveCount(0);
 });
 
-test('Apocalipsis no muestra auras ni consecuencias base, pero sí sus propias auras', async ({ page }) => {
+test('Apocalipsis muestra sus propias auras y consecuencias, pero no las base', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await seedStorage(page, buildSeed({
     mainBox: JSON.stringify('apocalypse'),
@@ -138,13 +138,17 @@ test('Apocalipsis no muestra auras ni consecuencias base, pero sí sus propias a
   await hero.getByTestId('hero-aura-add').click();
   await expect(hero.getByTestId('hero-aura-option-discreto')).toBeVisible();
   await expect(hero.getByTestId('hero-aura-option-corazon_bravo')).toHaveCount(0);
-  await expect(hero.getByTestId('hero-consequences')).toHaveCount(0);
+  await expect(hero.getByTestId('hero-consequences')).toBeVisible();
+  await hero.getByTestId('hero-consequences-add').click();
+  await expect(hero.getByTestId('hero-consequences-option-suenos_rotos')).toBeVisible();
+  await expect(hero.getByTestId('hero-consequences-option-humillacion')).toHaveCount(0);
+  await hero.getByTestId('hero-consequences-add').click();
   await page.keyboard.press('Escape');
 
   const camp = await openCamp(page);
-  await expect(camp.getByTestId('camp-consequences')).toHaveCount(0);
-  await expect(camp.getByTestId('hero-status-section')).toHaveCount(0);
-  await expect(camp.getByTestId('camp-hero-effects').getByRole('heading', { name: 'Efectos del héroe' })).toBeVisible();
+  await expect(camp.getByTestId('camp-consequences')).toBeVisible();
+  await expect(camp.getByTestId('hero-status-section')).toBeVisible();
+  await expect(camp.getByTestId('camp-hero-effects').getByRole('heading', { name: 'Consecuencias y estados' })).toBeVisible();
 });
 
 test('permite anotar las 15 consecuencias base y las conserva al recargar', async ({ page }) => {

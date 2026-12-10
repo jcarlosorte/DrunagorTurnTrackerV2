@@ -46,7 +46,7 @@ describe('consecuencias compartidas', () => {
   it('contiene las 15 consecuencias base con nombres bilingües', () => {
     const base = CONSECUENCIAS.filter((item) => item.campaign === 'core');
     expect(base).toHaveLength(EXPECTED.length);
-    expect(new Set(CONSECUENCIAS.map((item) => item.id)).size).toBe(29);
+    expect(new Set(CONSECUENCIAS.map((item) => item.id)).size).toBe(62);
 
     EXPECTED.forEach(([id, es, en]) => {
       expect(getConsecuencia(id)).toBeTruthy();
@@ -82,5 +82,21 @@ describe('consecuencias compartidas', () => {
     expect(getConsecuenciasForCampaign('awakenings')).toHaveLength(0);
     expect(getConsecuenciasForCampaign('awakenings', ['apocalypse_awakenings'])).toHaveLength(14);
     expect(getConsecuenciasForCampaign('apocalypse')).toHaveLength(0);
+    expect(getConsecuenciasForCampaign('apocalypse', ['apocalypse_adventures'])).toHaveLength(33);
+  });
+
+  it('incluye las 33 consecuencias de Apocalipsis y sus grupos', () => {
+    const apocalypse = CONSECUENCIAS.filter((item) => item.campaign === 'apocalypse');
+    expect(apocalypse).toHaveLength(33);
+    expect(apocalypse.filter((item) => item.group === 'shared')).toHaveLength(31);
+    expect(apocalypse.filter((item) => item.group === 'leader-private')).toHaveLength(1);
+    expect(apocalypse.filter((item) => item.group === 'hero-private')).toHaveLength(1);
+    expect(getConsecuenciaName('suenos_rotos', 'es')).toBe('Sueños Rotos');
+    expect(getConsecuenciaName('suenos_rotos', 'en')).toBe('Shattered Dreams');
+    expect(getConsecuenciaName('conde_de_rionegro', 'es')).toBe('El Conde de Rionegro');
+    expect(getConsecuencia('honrado').effect.es).toContain('Ataque con Armas');
+    expect(getConsecuencia('impostor').effect.en).toContain('Curse Cube');
+    expect(getConsecuencia('herida_profunda').group).toBe('leader-private');
+    expect(getConsecuencia('mordido').group).toBe('hero-private');
   });
 });

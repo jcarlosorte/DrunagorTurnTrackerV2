@@ -210,6 +210,8 @@
     "consecuenciasHint": "Se comparten con todo el grupo y se guardan en el Seguimiento de Historia.",
     "consecuenciasEmpty": "Sin consecuencias anotadas.",
     "consecuenciasShared": "Compartidas",
+    "consecuenciasLocal": "Individuales",
+    "consecuenciasLocalHint": "Solo se anotan en este Diario de Campaña. Las compartidas están en el Seguimiento de Historia.",
     "consecuenciasSpecial": "Especial",
     "sharedStatuses": "Estados compartidos",
     "sharedStatusesBadge": "Compartidos",
@@ -1488,6 +1490,7 @@
   },
   "condiciones_t": {
     "none": "",
+    "AURA_ENFERMIZA": "AURA ENFERMIZA",
     "SI EL JABALÍ RECIBE DAÑO, DESAPARECE": "SI EL JABALÍ RECIBE DAÑO, DESAPARECE",
     "ESTE MONSTRUO SE MUEVE HACIA EL CAÑÓN TERRORÍFICO MÁS CERCANO Y LO DISPARA": "ESTE MONSTRUO SE MUEVE HACIA EL CAÑÓN TERRORÍFICO MÁS CERCANO Y LO DISPARA",
     "ESPARCIR": "ESPARCIR",

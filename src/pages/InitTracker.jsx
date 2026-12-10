@@ -5423,6 +5423,10 @@ const InitTracker = () => {
           if (!auraNames.includes(name)) auraNames.push(name);
         });
 
+      const localConsequenceNames = (extras?.consecuencias || [])
+        .filter((id) => allowedConsequences.has(id))
+        .map((id) => getConsecuenciaLabel(id, language, hero.id === leaderEntry?.id ? getHeroName(hero.id) : ''));
+
       const statusNames = [
         ...sharedStatusNames,
         ...(extras?.estados || []).map(statusName).filter(Boolean),
@@ -5435,7 +5439,7 @@ const InitTracker = () => {
 
       return [hero.id, {
         aura: [...new Set(auraNames)],
-        consequences: [...new Set(consequenceNames)],
+        consequences: [...new Set([...consequenceNames, ...localConsequenceNames])],
         statuses: [...new Set(statusNames)],
       }];
     }));

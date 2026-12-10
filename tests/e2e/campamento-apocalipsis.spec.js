@@ -22,9 +22,13 @@ test('el campamento de Apocalipsis muestra y guarda el registro de historia', as
   await expect(camp.getByText('Estado del medidor de runas')).toBeVisible();
   await expect(camp.getByText('Seguidores Reclutados')).toBeVisible();
   await expect(camp.getByText('Sin seguidores guardados.')).toBeVisible();
-  await expect(camp.getByTestId('camp-consequences')).toHaveCount(0);
-  await expect(camp.getByTestId('hero-status-section')).toHaveCount(0);
-  await expect(camp.getByTestId('camp-hero-effects').getByRole('heading', { name: 'Efectos del héroe' })).toBeVisible();
+  await expect(camp.getByTestId('camp-consequences')).toBeVisible();
+  await expect(camp.getByTestId('hero-status-section')).toBeVisible();
+  await camp.getByTestId('camp-consequences-add').click();
+  await expect(camp.getByTestId('camp-consequences-option-suenos_rotos')).toBeVisible();
+  await expect(camp.getByTestId('camp-consequences-option-humillacion')).toHaveCount(0);
+  await camp.getByTestId('camp-consequences-add').click();
+  await expect(camp.getByTestId('camp-hero-effects').getByRole('heading', { name: 'Consecuencias y estados' })).toBeVisible();
   await expect(camp.getByText('Ruta del Legado')).toBeVisible();
   await expect(camp.getByText('Orígenes y Rasgos del Héroe de Darem')).toBeVisible();
   await expect(camp.getByText('Repercusiones')).toBeVisible();
@@ -148,7 +152,7 @@ test('el campamento respeta la jerarquía visual solicitada', async ({ page }) =
   expect(legacyColumns.size).toBe(2);
   expect(legacyRows.size).toBe(2);
 
-  await expect(camp.getByTestId('camp-consequences')).toHaveCount(0);
+  await expect(camp.getByTestId('camp-consequences')).toBeVisible();
 
   const firstAct = await box(camp.getByTestId('camp-unfolding-first'));
   const fourthAct = await box(camp.getByTestId('camp-unfolding-fourth'));

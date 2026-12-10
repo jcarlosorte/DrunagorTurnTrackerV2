@@ -12,22 +12,23 @@ import {
 const effects = ESTADOS_HEROE.filter((estado) => estado.effect);
 
 describe('estados de héroe', () => {
-  it('carga los 58 estados base, 7 de expansión y 33 de Despertar', () => {
-    expect(ESTADOS_HEROE).toHaveLength(98);
-    expect(new Set(ESTADOS_HEROE.map((estado) => estado.id)).size).toBe(98);
+  it('carga los estados base, de expansión, Despertar y Apocalipsis', () => {
+    expect(ESTADOS_HEROE).toHaveLength(187);
+    expect(new Set(ESTADOS_HEROE.map((estado) => estado.id)).size).toBe(187);
     const base = ESTADOS_HEROE.filter(
       (estado) => estado.campaign === 'core' && !estado.expansionId,
     );
     expect(base.filter((estado) => estado.group === 'leader-private')).toHaveLength(9);
     expect(base.filter((estado) => estado.group === 'leader-party')).toHaveLength(14);
     expect(base.filter((estado) => estado.group === 'hero-private')).toHaveLength(35);
-    expect(ESTADOS_HEROE.filter((estado) => estado.expansionId)).toHaveLength(40);
+    expect(ESTADOS_HEROE.filter((estado) => estado.expansionId)).toHaveLength(129);
     expect(ESTADOS_HEROE.filter((estado) => estado.campaign === 'awakenings')).toHaveLength(33);
+    expect(ESTADOS_HEROE.filter((estado) => estado.campaign === 'apocalypse')).toHaveLength(89);
   });
 
   it('mantiene textos bilingües y estados sin capacidad', () => {
-    expect(effects).toHaveLength(57);
-    expect(ESTADOS_HEROE.filter((estado) => !estado.effect)).toHaveLength(41);
+    expect(effects).toHaveLength(111);
+    expect(ESTADOS_HEROE.filter((estado) => !estado.effect)).toHaveLength(76);
     expect(getEstadoName('invencible', 'es')).toBe('Invencible');
     expect(getEstadoName('invencible', 'en')).toBe('Invincible');
     expect(getEstadoEffect('invencible', 'es')).toContain('Trauma');
@@ -45,6 +46,7 @@ describe('estados de héroe', () => {
     expect(getEstadosForCampaign('awakenings')).toEqual([]);
     expect(getEstadosForCampaign('awakenings', ['apocalypse_awakenings'])).toHaveLength(33);
     expect(getEstadosForCampaign('apocalypse')).toEqual([]);
+    expect(getEstadosForCampaign('apocalypse', ['apocalypse_adventures'])).toHaveLength(89);
 
     expect(isLeaderRole('lider')).toBe(true);
     expect(canHeroChooseEstado(getEstado('orgullo'), 'lider')).toBe(true);

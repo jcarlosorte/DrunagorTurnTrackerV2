@@ -7159,3 +7159,23 @@ E2E        226 tests
 Unit       318 tests
 E2E        227 tests
 ```
+
+## Iteración 422 — Efectos de Apocalipsis
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Consecuencias** | 33 nuevas: 31 compartidas, 1 de líder y 1 individual; textos ES/EN cuando existen | `consecuenciasApocalipsis.js` |
+| **Estados** | 89 nuevos: 67 compartidos y 22 individuales; 54 con efecto | `estadosApocalipsis.js` |
+| **Catálogo** | Integrados en `CONSECUENCIAS` y `ESTADOS_HEROE`; 62 y 187 entradas totales | `consecuencias.js`, `estados.js` |
+| **Consecuencias locales** | Panel individual en el Diario de Campaña para las consecuencias de líder/héroe | `HeroConsequenceSection.jsx`, `heroExtras.js` |
+| **Separación** | El panel compartido solo muestra consecuencias de grupo | `SharedConsequencesPanel.jsx` |
+| **Auras** | Las 13 auras de Apocalipsis ya estaban integradas; sin cambios | — |
+| **Traducciones** | Capacidad `AURA_ENFERMIZA` añadida al diccionario de enemigos | `es.json`, `en.json` |
+| **Pruebas** | Datos, grupos, filtros, gestión local y separación compartida/individual | `*.test.js`, `efectos-apocalipsis.spec.js` |
+
+**Medición**
+
+```text
+Unit       320 tests
+E2E        228 tests
+```

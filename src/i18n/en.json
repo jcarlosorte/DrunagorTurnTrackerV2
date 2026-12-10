@@ -210,6 +210,8 @@
     "consecuenciasHint": "Shared by the whole party and stored in the Story Record.",
     "consecuenciasEmpty": "No outcomes recorded.",
     "consecuenciasShared": "Shared",
+    "consecuenciasLocal": "Individual",
+    "consecuenciasLocalHint": "Recorded only in this Campaign Log. Shared outcomes are in the Story Record.",
     "consecuenciasSpecial": "Special",
     "sharedStatuses": "Shared statuses",
     "sharedStatusesBadge": "Shared",
@@ -1470,6 +1472,7 @@
   },
   "condiciones_t": {
     "none": "",
+    "AURA_ENFERMIZA": "SICKLY AURA",
     "SI EL JABALÍ RECIBE DAÑO, DESAPARECE": "IF THE BOAR TAKES DAMAGE, IT DISAPPEARS",
     "ESTE MONSTRUO SE MUEVE HACIA EL CAÑÓN TERRORÍFICO MÁS CERCANO Y LO DISPARA": "THIS MONSTER MOVES TOWARD THE NEAREST FEARSOME CANNON AND FIRES IT",
     "ESPARCIR": "SPREAD",

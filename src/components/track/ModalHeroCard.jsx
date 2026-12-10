@@ -10,6 +10,7 @@ import { getHeroClass } from '@/data/heroClasses';
 import HeroPortrait from '@/components/HeroPortrait';
 import CannonShotControl from '@/components/track/CannonShotControl';
 import HeroAuraSection from '@/components/track/HeroAuraSection';
+import HeroConsequenceSection from '@/components/track/HeroConsequenceSection';
 import HeroStatusSection from '@/components/track/HeroStatusSection';
 import SharedConsequencesPanel from '@/components/track/SharedConsequencesPanel';
 import SharedStatusesPanel from '@/components/track/SharedStatusesPanel';
@@ -18,7 +19,7 @@ import { getCompanion, getCompanionImage } from '@/data/companions';
 import { ESTADOS_ALTERADOS, INMUNIDADES, getHeroStatusCatalog } from '@/data/estadosAlterados';
 import { isLeaderRole } from '@/data/heroes/index';
 import { useExpansions } from '@/context/ExpansionContext';
-import { CUBE_META, MAX_HERO_VIDA, MOD_STATS, SKILLS, DUNGEON_SKILL_COLORS, addAlmacenItem, changeHeroActionCube, changeHeroActionCubeMax, changeHeroCubes, changeHeroVida, changeHeroVidaMax, getEquipmentBonus, getHeroExtras, recobrarCubos, removeAlmacenItem, resetHero, setHeroAura, setHeroEstados, toggleCapacidadNivel, setCapacidadNombre, setDungeonSkillColor, setEquipmentMod, setHeroEquipment, setHeroSkill, setHeroStat, stepHeroEstadoAlterado } from '@/utils/heroExtras';
+import { CUBE_META, MAX_HERO_VIDA, MOD_STATS, SKILLS, DUNGEON_SKILL_COLORS, addAlmacenItem, changeHeroActionCube, changeHeroActionCubeMax, changeHeroCubes, changeHeroVida, changeHeroVidaMax, getEquipmentBonus, getHeroExtras, recobrarCubos, removeAlmacenItem, resetHero, setHeroAura, setHeroConsecuencias, setHeroEstados, toggleCapacidadNivel, setCapacidadNombre, setDungeonSkillColor, setEquipmentMod, setHeroEquipment, setHeroSkill, setHeroStat, stepHeroEstadoAlterado } from '@/utils/heroExtras';
 import { normalizeCampRecord } from '@/utils/campRecord';
 import { formatClock } from '@/utils/turnTimer';
 import ConfirmDialog from '@/components/ConfirmDialog';
@@ -901,6 +902,23 @@ export default function ModalHeroCard({ heroId, role, onClose, onChanged, onOpen
             onSelectAura={(auraId) => apply(setHeroAura(heroId, auraId))}
             onRemoveAura={() => apply(setHeroAura(heroId, null))}
             getHeroName={(id) => translations.heroes?.[id] || id}
+          />
+
+          {/* Consecuencias que pertenecen solo al líder o a este héroe. */}
+          <HeroConsequenceSection
+            role={role}
+            language={language}
+            campaign={campaign}
+            expansionIds={selectedExpansions}
+            expansionLabels={translations.expansions || {}}
+            leaderName={leaderName}
+            t={t}
+            extras={extras}
+            onSelect={(id) => apply(setHeroConsecuencias(heroId, [...(extras.consecuencias || []), id]))}
+            onRemove={(id) => apply(setHeroConsecuencias(
+              heroId,
+              (extras.consecuencias || []).filter((entryId) => entryId !== id),
+            ))}
           />
 
           {/* Consecuencias compartidas por todo el grupo. */}

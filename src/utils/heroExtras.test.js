@@ -8,6 +8,7 @@ import {
   getHeroExtras,
   getHeroExtraId,
   setHeroAura,
+  setHeroConsecuencias,
   setHeroEstados,
   toggleHeroExtra,
   patchHeroExtras,
@@ -215,6 +216,20 @@ describe('auras', () => {
 
     const cursed = changeHeroCubes('vorn', 'maldicion', 1);
     expect(cursed.auras).toEqual(['corazon_frio']);
+  });
+});
+
+describe('consecuencias individuales', () => {
+  it('guarda solo ids válidos, sin duplicados', () => {
+    patchHeroExtras('vorn', { consecuencias: [] });
+    const saved = setHeroConsecuencias('vorn', [
+      'herida_profunda',
+      'mordido',
+      'herida_profunda',
+      'no_existe',
+    ]);
+    expect(saved.consecuencias).toEqual(['herida_profunda', 'mordido']);
+    expect(resetHero('vorn').consecuencias).toEqual([]);
   });
 });
 

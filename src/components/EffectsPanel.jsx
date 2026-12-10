@@ -112,7 +112,8 @@ export default function EffectsPanel({ onClose }) {
     [campaign, selectedExpansions],
   );
   const outcomes = useMemo(
-    () => getConsecuenciasForCampaign(campaign, selectedExpansions),
+    () => getConsecuenciasForCampaign(campaign, selectedExpansions)
+      .filter((consequence) => !consequence.group || consequence.group === 'shared'),
     [campaign, selectedExpansions],
   );
   const statuses = useMemo(

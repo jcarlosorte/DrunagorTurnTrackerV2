@@ -22,7 +22,8 @@ export default function SharedConsequencesPanel({
   testId = 'camp-consequences',
 }) {
   const [pickerOpen, setPickerOpen] = useState(false);
-  const catalogue = getConsecuenciasForCampaign(campaign, expansionIds);
+  const catalogue = getConsecuenciasForCampaign(campaign, expansionIds)
+    .filter((consequence) => !consequence.group || consequence.group === 'shared');
   const catalogueIds = new Set(catalogue.map((consequence) => consequence.id));
   const normalized = normalizeCampRecord(record);
   const selected = normalized.consecuencias.filter((id) => catalogueIds.has(id));
