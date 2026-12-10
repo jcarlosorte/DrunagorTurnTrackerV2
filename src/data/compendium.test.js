@@ -42,6 +42,16 @@ describe('compendio', () => {
     expect(withIcon.every((entry) => Boolean(entry.icon))).toBe(true);
   });
 
+  it('incluye la palabra clave Reciclar de Despertar', () => {
+    const entry = COMPENDIUM_ENTRIES.find((item) => item.key === 'RECICLAR');
+    expect(entry).toBeTruthy();
+    expect(entry.term.es).toBe('Reciclar');
+    expect(entry.term.en).toBe('Recycle');
+    expect(entry.category).toBe('campaign');
+    expect(entry.description.es).toContain('carta de Cofre');
+    expect(entry.description.en).toContain('Chest card');
+  });
+
   it('no deja etiquetas con viñetas ni claves técnicas', () => {
     for (const entry of COMPENDIUM_ENTRIES) {
       expect(entry.term.es.startsWith('•'), entry.key).toBe(false);

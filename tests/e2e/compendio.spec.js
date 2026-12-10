@@ -38,6 +38,19 @@ test.describe('Compendio', () => {
     await expect(page.getByRole('button', { name: 'Compendio' })).toBeFocused();
   });
 
+  test('incluye la palabra clave Reciclar', async ({ page }) => {
+    await seedStorage(page, buildSeed({ lang: JSON.stringify('es') }));
+    await openTracker(page);
+    await page.getByRole('button', { name: 'Compendio' }).click();
+    await page.getByTestId('compendium-search').fill('reciclar');
+
+    await expect(page.getByTestId('compendium-result-reciclar')).toBeVisible();
+    await page.getByTestId('compendium-result-reciclar').click();
+    await expect(page.getByTestId('compendium-detail')).toContainText('Reciclar');
+    await expect(page.getByTestId('compendium-detail')).toContainText('carta de Cofre');
+    await expect(page.getByTestId('compendium-detail')).toContainText('Campaña');
+  });
+
   test('funciona en inglés', async ({ page }) => {
     await seedStorage(page, buildSeed({ lang: JSON.stringify('en') }));
     await openTracker(page);

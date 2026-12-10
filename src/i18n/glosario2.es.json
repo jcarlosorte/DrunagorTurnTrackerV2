@@ -146,6 +146,7 @@
   "REACCION": "Habilidad activada en respuesta a una amenaza (daño prevenible recibido por un Héroe).",
   "REAPRENDER": "Proceso de reconfiguración de progresión para cambiar una habilidad o rol aprendido por otro.",
   "RECIBIR": "Término para aplicar daño, condiciones o cubos de Maldición a un personaje.",
+  "RECICLAR": "La basura de un héroe es el tesoro de otro. Cuando un Héroe RECICLA, puede descartar 1 carta de Cofre de su bolsa. Si lo hace, ese Héroe roba una nueva carta de Cofre.",
   "RECOBRAR_X": "Recupera hasta {x} cubos de acción gastados o consumidos a la zona de disponibles.",
   "RECOMPENSA": "Efecto colateral que hace que un Monstruo derrotado suelte una ficha de Botín segura.",
   "RECUPERAR_EL_ALIENTO": "Recuperarse tras haber sido noqueado a 0 de Salud.",

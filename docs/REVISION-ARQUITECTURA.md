@@ -7143,3 +7143,19 @@ E2E        225 tests
 Unit       317 tests
 E2E        226 tests
 ```
+
+## Iteración 421 — Palabra clave Reciclar
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Glosario ES** | Añadida `RECICLAR` con la regla completa de Despertar | `glosario2.es.json` |
+| **Glosario EN** | Añadida `RECICLAR` como **Recycle** | `glosario2.en.json` |
+| **Etiqueta** | Override ES/EN y categoría **Campaña** | `compendium.js` |
+| **Pruebas** | Entrada, etiquetas, categoría y descripciones | `compendium.test.js`, `compendio.spec.js` |
+
+**Medición**
+
+```text
+Unit       318 tests
+E2E        227 tests
+```
