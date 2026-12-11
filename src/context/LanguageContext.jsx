@@ -36,7 +36,7 @@ export const LanguageProvider = ({ children }) => {
     document.documentElement.lang = language;
 
     // Cambiar el título del documento si está definido en los textos
-    const newTitle = translationsByLang[language]?.home?.title || 'Drunagor Turn Tracker';
+    const newTitle = translationsByLang[language]?.home?.title || 'Crónicas de Drunagor · Turn Tracker';
     document.title = newTitle;
   }, [language]);
 

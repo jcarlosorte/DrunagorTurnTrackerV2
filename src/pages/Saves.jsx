@@ -7,12 +7,13 @@ export default function Saves() {
   const navigate = useNavigate();
   const { translations } = useLanguage();
   const t = translations?.saves || {};
+  const home = translations?.home || {};
 
   return (
     <PageTransition>
       <main className="mx-auto min-h-[calc(100dvh-3.5rem)] max-w-3xl space-y-6 bg-slate-950 px-4 py-6 text-white sm:px-6">
         <header>
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-300">Drunagor</p>
+          <p className="font-brand text-sm font-semibold tracking-[0.12em] text-emerald-300">{home.title_line1 || 'Crónicas de Drunagor'}</p>
           <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{t.title || 'Partidas'}</h1>
           <p className="mt-2 text-slate-300">
             {t.subtitle || 'Guarda, carga, exporta e importa el estado de tus campañas en este dispositivo.'}

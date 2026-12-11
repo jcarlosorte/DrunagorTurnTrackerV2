@@ -55,6 +55,7 @@ const TrackerSelect = () => {
   const [groupName, setGroupName] = useState(() => trackerData.groupName || '');
   const t = translations?.trackerSelect || {};
   const config = translations?.config || {};
+  const home = translations?.home || {};
   const navigate = useNavigate();
 
   const expansionKey = selectedExpansions.join(',');
@@ -372,7 +373,7 @@ const TrackerSelect = () => {
     <PageTransition>
       <main className="mx-auto min-h-[calc(100dvh-3.5rem)] max-w-7xl bg-slate-950 px-3 pb-40 pt-5 text-slate-100 sm:px-6 lg:px-8">
         <header className="mb-6">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-300">Drunagor</p>
+          <p className="font-brand text-sm font-semibold tracking-[0.12em] text-emerald-300">{home.title_line1 || 'Crónicas de Drunagor'}</p>
           <h1 className="mt-2 flex items-center gap-3 text-3xl font-black tracking-tight text-white sm:text-4xl">
             <span className="h-8 w-1.5 rounded-full bg-gradient-to-b from-emerald-300 to-emerald-600" aria-hidden="true" />
             <span>{t.title || 'Configurar partida'}</span>

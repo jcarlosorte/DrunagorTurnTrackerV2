@@ -19,6 +19,7 @@ export default function Config() {
   const [heroManagement, setHeroManagement] = useState(isHeroManagementEnabled);
   const config = translations.config || {};
   const saves = translations.saves || {};
+  const home = translations.home || {};
 
   const activeExpansions = EXPANSIONS.filter((exp) => exp.active !== 'off');
 
@@ -32,7 +33,7 @@ export default function Config() {
     <PageTransition>
       <main className="mx-auto min-h-[calc(100dvh-3.5rem)] max-w-7xl space-y-8 bg-slate-950 px-4 py-6 text-white sm:px-6 lg:px-8">
         <header>
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-300">Drunagor</p>
+          <p className="font-brand text-sm font-semibold tracking-[0.12em] text-emerald-300">{home.title_line1 || 'Crónicas de Drunagor'}</p>
           <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{config.title || 'Contenido'}</h1>
           <p className="mt-2 max-w-2xl text-slate-300">
             {config.subtitle || 'Elige el idioma y las expansiones que estarán disponibles al preparar una partida.'}

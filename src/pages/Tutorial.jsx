@@ -11,7 +11,8 @@ const UI = {
   es: {
     eyebrow: 'Manual del jugador',
     title: 'Tutorial completo',
-    subtitle: 'Aprende a usar Drunagor Turn Tracker desde cero: configuración, tablero, turnos, menús, guardados y solución de problemas.',
+    subtitle: 'Aprende a usar Crónicas de Drunagor Turn Tracker desde cero: configuración, tablero, turnos, menús, guardados y solución de problemas.',
+    brand: 'Crónicas de Drunagor',
     contents: 'Contenido',
     sections: 'secciones',
     print: 'Imprimir / PDF',
@@ -22,7 +23,8 @@ const UI = {
   en: {
     eyebrow: 'Player manual',
     title: 'Complete tutorial',
-    subtitle: 'Learn Drunagor Turn Tracker from scratch: setup, board, turns, menus, saves and troubleshooting.',
+    subtitle: 'Learn Chronicles of Drunagor Turn Tracker from scratch: setup, board, turns, menus, saves and troubleshooting.',
+    brand: 'Chronicles of Drunagor',
     contents: 'Contents',
     sections: 'sections',
     print: 'Print / PDF',
@@ -212,7 +214,7 @@ export default function Tutorial() {
           <div className="mt-4 flex flex-wrap gap-2 text-[0.65rem] font-semibold text-emerald-100">
             <span className="inline-flex items-center gap-1 rounded-full border border-emerald-700/60 bg-emerald-950/50 px-2 py-1"><GiCardPlay /> {headings.length} {ui.sections}</span>
             <span className="inline-flex items-center gap-1 rounded-full border border-slate-600 bg-slate-900/70 px-2 py-1"><GiSave /> Local-first</span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-slate-600 bg-slate-900/70 px-2 py-1"><GiGearHammer /> Drunagor</span>
+            <span className="font-brand inline-flex items-center gap-1 rounded-full border border-slate-600 bg-slate-900/70 px-2 py-1 text-[0.72rem]"><GiGearHammer /> {ui.brand}</span>
           </div>
         </header>
 

@@ -7179,3 +7179,12 @@ E2E        227 tests
 Unit       320 tests
 E2E        228 tests
 ```
+
+## Iteración 423 — Identidad «Crónicas de Drunagor»
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Marca** | Portada, cabeceras, configuración, partidas, tutorial y pie usan el nombre completo | `HomeMenu.jsx`, `TopMenu.jsx`, `TopMenuLanguage.jsx`, páginas |
+| **Tipografía** | Grenze Gotisch para la marca, con Uncial Antiqua como respaldo | `index.html`, `index.css` |
+| **Metadatos** | Título, Open Graph, Twitter y manifiesto actualizados | `index.html`, `site.webmanifest` |
+| **Pruebas** | Portada, título del documento y familia tipográfica | `fase-a.spec.js` |

@@ -17,7 +17,7 @@ import bg from "@/assets/home/dungeon-bg.webp";
 import SiteFooter from "@/components/SiteFooter";
 
 const HOME_LOGOS = [
-  { src: logo, alt: 'Drunagor', tone: '#fbbf24' },
+  { src: logo, alt: 'Crónicas de Drunagor', tone: '#fbbf24' },
   { src: logoApocalypse, alt: 'Apocalipsis', tone: '#f87171' },
   { src: logoAwakenings, alt: 'Awakenings', tone: '#a78bfa' },
 ];
@@ -83,10 +83,10 @@ export default function HomeMenu() {
           <section className="flex flex-col justify-center">
             <h1
               className="max-w-xl"
-              aria-label={`${home.title_line1 || 'Drunagor'} ${home.title_line2 || 'Control de Turnos'}`}
+              aria-label={`${home.title_line1 || 'Crónicas de Drunagor'} ${home.title_line2 || 'Control de Turnos'}`}
             >
-              <span className="block bg-gradient-to-r from-emerald-200 via-slate-50 to-emerald-300 bg-clip-text text-4xl font-black uppercase leading-none tracking-[0.14em] text-transparent drop-shadow-[0_2px_12px_rgba(16,185,129,0.18)] sm:text-5xl">
-                {home.title_line1 || 'Drunagor'}
+              <span className="font-brand block bg-gradient-to-r from-emerald-200 via-slate-50 to-emerald-300 bg-clip-text text-[2rem] font-semibold normal-case leading-[0.92] tracking-[0.015em] text-transparent drop-shadow-[0_2px_12px_rgba(16,185,129,0.18)] sm:text-[2.6rem] lg:text-[2.8rem]">
+                {home.title_line1 || 'Crónicas de Drunagor'}
               </span>
               <span className="mt-2 block text-2xl font-black leading-tight tracking-tight text-slate-50 sm:text-3xl">
                 {home.title_line2 || 'Control de Turnos'}

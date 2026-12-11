@@ -24,7 +24,11 @@ test.describe('Fase A · navegación y configuración', () => {
     await page.setViewportSize({ width: 1440, height: 950 });
     await page.goto('./', { waitUntil: 'networkidle' });
 
-    await expect(page.getByRole('heading', { name: 'Drunagor Control de Turnos' })).toBeVisible();
+    await expect(page).toHaveTitle(/Crónicas de Drunagor/);
+    await expect(page.getByRole('heading', { name: 'Crónicas de Drunagor Control de Turnos' })).toBeVisible();
+    await expect(page.locator('header').getByRole('link', { name: 'Crónicas de Drunagor' })).toBeVisible();
+    const brandFont = await page.locator('h1 .font-brand').first().evaluate((element) => getComputedStyle(element).fontFamily);
+    expect(brandFont).toContain('Grenze Gotisch');
     await expect(page.getByText('Organiza héroes, enemigos, runas y mecánicas especiales desde cualquier dispositivo.')).toBeVisible();
 
     const accessButtons = [

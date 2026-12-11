@@ -36,7 +36,7 @@ export default function SiteFooter() {
           />
           <span>
             <span className="block text-sm font-black tracking-wide text-slate-100">DaRkFiDoDiDo</span>
-            <span className="block text-xs">{home.footerTagline || 'Herramienta no oficial para Drunagor'}</span>
+            <span className="block text-xs">{home.footerTagline || 'Herramienta no oficial para Crónicas de Drunagor'}</span>
           </span>
         </div>
 

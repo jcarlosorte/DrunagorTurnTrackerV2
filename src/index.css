@@ -796,3 +796,9 @@ textarea:focus-visible {
 .siege-draw {
   animation: siegeDraw 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+.font-brand {
+  font-family: 'Grenze Gotisch', 'Uncial Antiqua', serif;
+  font-weight: 600;
+}
+

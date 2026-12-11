@@ -580,9 +580,9 @@ const TopMenu = ({
     <div ref={containerRef} className="layer-track-bar fixed inset-x-0 top-0 border-b border-slate-700/70 bg-slate-900/95 shadow-lg backdrop-blur-xl">
       <div className="mx-auto flex max-w-screen-2xl items-center justify-between gap-2 px-3 py-2 sm:px-6">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="mr-1 hidden items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-white lg:flex">
+          <span className="font-brand mr-1 hidden items-center gap-2 whitespace-nowrap text-sm font-semibold normal-case tracking-[0.04em] text-white lg:flex">
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" aria-hidden="true" />
-            Drunagor
+            {translations?.home?.title_line1 || 'Crónicas de Drunagor'}
           </span>
           <div
             className="flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-950/70 p-0.5"
