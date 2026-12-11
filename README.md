@@ -1,4 +1,4 @@
-﻿# Drunagor Turn Tracker V2
+# Drunagor Turn Tracker V2
 
 AplicaciÃ³n web para dirigir las partidas de **Chronicles of Drunagor**: iniciativa,
 turnos, runas, estados alterados, enemigos y escenario en una sola pantalla.
@@ -227,7 +227,7 @@ Suite esperada antes de cada entrega:
 ```text
 lint      0 errores / 0 avisos
 unit      320 tests
-e2e       228 tests
+e2e       230 tests
 build     OK
 ```
 

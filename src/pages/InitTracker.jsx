@@ -2004,6 +2004,27 @@ const InitTracker = () => {
     }
   };
 
+  const resetSpecialMechanics = () => {
+    resetErradenEvent();
+    resetSorpresaEvent();
+    resetCorruptShipEvent();
+    resetSwanShipEvent();
+    resetSiegeEvent();
+    resetPaleDeathEvent();
+    resetFlickeringBoarDeck();
+    resetGenerationPoints();
+    resetMagicCannons();
+    resetTerribleCannons();
+    deactivateVisionClara();
+    setEternalDarknessActive(false);
+    setDeathCloudActive(false);
+    resetAldeanos();
+    setMistsSofocantesActive(false);
+    setScenarioMonster(null);
+    eternalDarknessRef.current = false;
+    sceneEternalDarknessRef.current = false;
+  };
+
   const activateScene = async (scene) => {
     const needsSceneReset = scene.forceSceneReset
       || (!scene.preserveBoard && !scene.preserveRunesOnly && shouldResetSceneBoard(scene.id));
@@ -2012,22 +2033,12 @@ const InitTracker = () => {
       resetPlacedRunes();
       resetGameState();
       resetNodeMechanics();
+      resetSpecialMechanics();
     } else if (scene.preserveRunesOnly) {
       resetEnemySession();
       resetPlacedRunes();
       resetNodeMechanics();
-      resetSiegeEvent();
-      resetPaleDeathEvent();
-      resetFlickeringBoarDeck();
-      resetGenerationPoints();
-      resetMagicCannons();
-      resetErradenEvent();
-      resetSorpresaEvent();
-      resetCorruptShipEvent();
-      resetSwanShipEvent();
-      resetTerribleCannons();
-      deactivateVisionClara();
-      setScenarioMonster(null);
+      resetSpecialMechanics();
     } else if (scene.clearEnemiesBefore) {
       resetEnemySession();
     }
@@ -2189,7 +2200,11 @@ const InitTracker = () => {
     }
 
     if (scene.removeAllCompanions) {
-      setTrackerData((prev) => ({ ...prev, companions: [] }));
+      setTrackerData((prev) => ({
+        ...prev,
+        companions: [],
+        followers: (prev.followers || []).filter((follower) => !isCohortFollower(follower.id)),
+      }));
     }
 
     const companionIds = scene.addCompanionIds || (scene.addCompanionId ? [scene.addCompanionId] : []);
@@ -5693,10 +5708,7 @@ const InitTracker = () => {
     resetPlacedRunes();
     resetGameState();
     resetNodeMechanics();
-    resetSiegeEvent();
-    resetFlickeringBoarDeck();
-    resetGenerationPoints();
-    resetMagicCannons();
+    resetSpecialMechanics();
 
     const keptStates = new Set(['ESCUDO', 'KI', 'CONCENTRACION', 'FRUTO_DE_VIDA', 'FURIA', 'ENTROPIA']);
     (trackerData.heroes || []).forEach((heroId) => {
@@ -5719,12 +5731,14 @@ const InitTracker = () => {
           estadosAlterados: [],
           estados: [],
         })),
-      followers: (prev.followers || []).map((follower) => ({
-        ...follower,
-        vida: follower.vidaMax ?? follower.vida,
-        estadosAlterados: [],
-        estados: [],
-      })),
+      followers: (prev.followers || [])
+        .filter((follower) => !isCohortFollower(follower.id))
+        .map((follower) => ({
+          ...follower,
+          vida: follower.vidaMax ?? follower.vida,
+          estadosAlterados: [],
+          estados: [],
+        })),
     }));
     refreshHeroExtras();
     setIsSequentialAdventureOpen(false);

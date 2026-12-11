@@ -1091,7 +1091,7 @@
     "sequentialAdventureCount": "Count the runes on the track by color.",
     "sequentialAdventureResetRunes": "Reset runes.",
     "sequentialAdventureNodes": "Reset Nodes and areas.",
-    "sequentialAdventurePets": "Remove pets.",
+    "sequentialAdventurePets": "Remove pets and Cohorts.",
     "sequentialAdventureHealth": "Restore maximum health to heroes, companions and followers.",
     "sequentialAdventureCubes": "Recover action cubes.",
     "sequentialAdventureStates": "Remove states except Shield, Ki, Concentration, Life Fruit, Fury and Entropy.",

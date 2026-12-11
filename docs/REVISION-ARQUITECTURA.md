@@ -7188,3 +7188,20 @@ E2E        228 tests
 | **Tipografía** | Grenze Gotisch para la marca, con Uncial Antiqua como respaldo | `index.html`, `index.css` |
 | **Metadatos** | Título, Open Graph, Twitter y manifiesto actualizados | `index.html`, `site.webmanifest` |
 | **Pruebas** | Portada, título del documento y familia tipográfica | `fase-a.spec.js` |
+
+## Iteración 424 — Limpieza de Acompañantes y mecánicas especiales
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Capítulos** | `removeAllCompanions` retira mascotas, seguidores normales y Acompañantes (Cohort) | `InitTracker.jsx` |
+| **Aventura Secuencial** | Conserva seguidores normales y descarta los Cohort | `InitTracker.jsx` |
+| **Mecánicas** | Un único `resetSpecialMechanics` limpia mazos, eventos, nodos, cañones y avisos | `InitTracker.jsx` |
+| **Textos** | La confirmación indica que también se eliminan los Acompañantes | `es.json`, `en.json` |
+| **Pruebas** | Capítulo 10 y Aventura Secuencial con Cohort; eventos y mazos persistidos | `limpieza-cohorts.spec.js` |
+
+**Medición**
+
+```text
+Unit       320 tests
+E2E        230 tests
+```
