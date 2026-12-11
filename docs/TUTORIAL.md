@@ -1,4 +1,4 @@
-# Tutorial completo de Drunagor Turn Tracker
+# Manual completo de Crónicas de Drunagor Turn Tracker
 
 > **Guía para nuevos usuarios · Edición 2026**  
 > Esta guía explica cómo usar la aplicación, no sustituye al reglamento de *Chronicles of Drunagor*. La app registra el estado de la partida y automatiza parte de la preparación; las reglas, decisiones y excepciones siguen siendo responsabilidad de la mesa.
@@ -9,7 +9,7 @@
 
 ## 1. Qué es esta aplicación
 
-**Drunagor Turn Tracker** es un compañero digital para dirigir partidas de *Chronicles of Drunagor*. Reúne en una sola pantalla:
+**Crónicas de Drunagor Turn Tracker** es un compañero digital para dirigir partidas de *Chronicles of Drunagor*. Reúne en una sola pantalla:
 
 - El **orden de iniciativa**.
 - El **turno actual**, la ronda y el cronómetro.
@@ -38,22 +38,42 @@
 ## 2. Mapa general del flujo
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'ui-sans-serif, system-ui, sans-serif','primaryColor':'#052e2b','primaryTextColor':'#ecfdf5','primaryBorderColor':'#34d399','lineColor':'#fbbf24','secondaryColor':'#1e1b4b','tertiaryColor':'#0f172a'}}}%%
 flowchart TD
-    A[Inicio] --> B{¿Primera vez?}
-    B -- Sí --> C[Configurar entorno]
-    B -- No --> D[Continuar partida]
-    C --> E[Crear nueva partida]
-    D --> E
-    E --> F[Elegir campaña]
-    F --> G[Elegir héroes]
-    G --> H[Asignar roles]
-    H --> I[Elegir enemigos y comportamientos]
-    I --> J[Tablero de iniciativa]
-    J --> K[Bucle de turnos]
-    K --> L[Menús de apoyo]
-    L --> K
-    J --> M[Campamento y aventura secuencial]
-    J --> N[Guardados y exportación]
+    subgraph PREP["⚙️ PREPARACIÓN"]
+      direction LR
+      A["🏠 Inicio"] --> B{"¿Primera vez?"}
+      B -->|Sí| C["🛠️ Configurar entorno"]
+      B -->|No| D["📂 Continuar partida"]
+      C --> E["⚔️ Crear partida"]
+      D --> E
+      E --> F["📜 Campaña"]
+      F --> G["🦸 Héroes"]
+      G --> H["🎯 Roles"]
+      H --> I["👹 Enemigos"]
+    end
+    subgraph PLAY["🎲 AVENTURA"]
+      direction LR
+      J["🗺️ Tablero de iniciativa"] --> K["⏳ Bucle de turnos"]
+      K --> L["🧰 Menús de apoyo"]
+      L --> K
+      K --> M["🔥 Eventos y efectos"]
+      M --> K
+    end
+    subgraph CAMP["🏕️ CAMPAÑA"]
+      direction LR
+      N["📖 Historia y campamento"] --> O["💾 Guardados"]
+      O --> P["📤 Exportar / importar"]
+    end
+    I --> J
+    J --> N
+    K --> N
+    classDef prep fill:#0f2a2a,stroke:#34d399,color:#ecfdf5,stroke-width:1px
+    classDef play fill:#1e1b4b,stroke:#a78bfa,color:#f5f3ff,stroke-width:1px
+    classDef meta fill:#3b1f0b,stroke:#fbbf24,color:#fffbeb,stroke-width:1px
+    class A,B,C,D,E,F,G,H,I prep
+    class J,K,L,M play
+    class N,O,P meta
 ```
 
 ### Ruta recomendada para empezar
@@ -646,6 +666,8 @@ Las escenas con letra (`01b`, `02b`, `02c`…) suelen ser continuaciones. Su com
 
 El botón **Efectos**, situado justo antes de **Compendio**, reúne todo lo que está activo en la partida:
 
+![Menú de Efectos con auras, consecuencias y estados](tutorial/assets/11-efectos.webp)
+
 - **Auras** (ámbar): el aura de cada héroe, con su capacidad y efecto.
 - **Consecuencias** (rosa): las compartidas del grupo, incluida la marca **Especial** de *Héroe corrupto*.
 - **Estados** (azul): los compartidos y los de cada héroe, con sus contadores `×N`.
@@ -961,6 +983,8 @@ Usa esta opción entre capítulos cuando quieras mantener la progresión sin emp
 - **Lista**: filas compactas con desplegables.
 - **Vista simplificada**: enemigos como fichas pequeñas.
 - **Modo presentación**: oculta controles secundarios.
+- **Cartas apiladas**: al pasar el ratón, la carta crece y pasa al frente de su columna; al salir recupera su posición.
+- **Insignias del héroe**: tres indicadores flotantes muestran aura, consecuencias y estados; al enfocarlos se despliega el listado completo.
 
 ### Ajustes visuales
 

@@ -23,14 +23,14 @@ export default function TopMenuLanguage() {
       <div className="mx-auto flex h-14 max-w-screen-2xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
         <Link
           to="/"
-          className="font-brand flex min-w-0 items-center gap-2 text-sm font-semibold normal-case tracking-[0.04em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:text-base"
+          className="font-brand flex min-w-0 max-w-[48vw] shrink items-center gap-2 text-sm font-semibold normal-case tracking-[0.04em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 md:max-w-[38vw] sm:text-base"
         >
           <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.7)]" aria-hidden="true" />
           <span className="truncate">{translations?.home?.title_line1 || 'Crónicas de Drunagor'}</span>
         </Link>
 
-        <div className="hidden md:block">
-          <SaveStatusIndicator />
+        <div className="hidden min-w-0 flex-1 justify-center px-1 md:flex">
+          <SaveStatusIndicator className="truncate whitespace-nowrap" />
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2">

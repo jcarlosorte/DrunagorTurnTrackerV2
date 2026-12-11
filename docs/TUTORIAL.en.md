@@ -1,4 +1,4 @@
-# Complete Drunagor Turn Tracker Tutorial
+# Complete Chronicles of Drunagor Turn Tracker Tutorial
 
 > **Beginner guide · 2026 edition**  
 > This guide explains how to use the application. It does not replace the *Chronicles of Drunagor* rulebook. The app tracks the game state and automates part of the setup; rules, decisions and exceptions remain the table's responsibility.
@@ -9,7 +9,7 @@
 
 ## 1. What this application is
 
-**Drunagor Turn Tracker** is a digital companion for running *Chronicles of Drunagor* games. It brings together:
+**Chronicles of Drunagor Turn Tracker** is a digital companion for running *Chronicles of Drunagor* games. It brings together:
 
 - The **initiative order**.
 - The **current turn**, round and timer.
@@ -38,22 +38,42 @@
 ## 2. Overall flow
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'ui-sans-serif, system-ui, sans-serif','primaryColor':'#052e2b','primaryTextColor':'#ecfdf5','primaryBorderColor':'#34d399','lineColor':'#fbbf24','secondaryColor':'#1e1b4b','tertiaryColor':'#0f172a'}}}%%
 flowchart TD
-    A[Home] --> B{First time?}
-    B -- Yes --> C[Configure environment]
-    B -- No --> D[Continue game]
-    C --> E[Create new game]
-    D --> E
-    E --> F[Choose campaign]
-    F --> G[Choose heroes]
-    G --> H[Assign roles]
-    H --> I[Choose enemies and behaviors]
-    I --> J[Initiative board]
-    J --> K[Turn loop]
-    K --> L[Support menus]
-    L --> K
-    J --> M[Camp and sequential adventure]
-    J --> N[Saves and export]
+    subgraph PREP["⚙️ SETUP"]
+      direction LR
+      A["🏠 Home"] --> B{"First time?"}
+      B -->|Yes| C["🛠️ Configure environment"]
+      B -->|No| D["📂 Continue game"]
+      C --> E["⚔️ Create game"]
+      D --> E
+      E --> F["📜 Campaign"]
+      F --> G["🦸 Heroes"]
+      G --> H["🎯 Roles"]
+      H --> I["👹 Enemies"]
+    end
+    subgraph PLAY["🎲 ADVENTURE"]
+      direction LR
+      J["🗺️ Initiative board"] --> K["⏳ Turn loop"]
+      K --> L["🧰 Support menus"]
+      L --> K
+      K --> M["🔥 Events and effects"]
+      M --> K
+    end
+    subgraph CAMP["🏕️ CAMPAIGN"]
+      direction LR
+      N["📖 Story and camp"] --> O["💾 Saves"]
+      O --> P["📤 Export / import"]
+    end
+    I --> J
+    J --> N
+    K --> N
+    classDef prep fill:#0f2a2a,stroke:#34d399,color:#ecfdf5,stroke-width:1px
+    classDef play fill:#1e1b4b,stroke:#a78bfa,color:#f5f3ff,stroke-width:1px
+    classDef meta fill:#3b1f0b,stroke:#fbbf24,color:#fffbeb,stroke-width:1px
+    class A,B,C,D,E,F,G,H,I prep
+    class J,K,L,M play
+    class N,O,P meta
 ```
 
 ### Recommended first-time order
@@ -642,6 +662,8 @@ Scenes with letters (`01b`, `02b`, `02c`...) are usually continuations. Their be
 
 The **Effects** button, right before **Compendium**, gathers everything currently active in the game:
 
+![Effects menu with auras, outcomes and statuses](tutorial/assets/en/11-effects.webp)
+
 - **Auras** (amber): each hero's aura, its capability and full effect.
 - **Outcomes** (rose): the party's shared outcomes, including the **Special** badge on *Corrupted Hero*.
 - **Statuses** (sky): shared and per-hero statuses, with their `×N` counters.
@@ -957,6 +979,8 @@ Use it between chapters when you want to keep progression without starting over.
 - **List**: compact rows with expandable details.
 - **Simplified view**: enemies as small tokens.
 - **Presentation mode**: hides secondary controls.
+- **Stacked cards**: hovering enlarges the card and brings it to the front of its column; leaving restores its position.
+- **Hero badges**: three floating indicators show aura, outcomes and statuses; focusing them reveals the full list.
 
 ### Visual settings
 

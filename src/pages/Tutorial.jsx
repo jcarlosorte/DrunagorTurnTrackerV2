@@ -160,7 +160,7 @@ export default function Tutorial() {
           .tutorial-prose code { border-radius: 0.3rem; background: #1e293b; padding: 0.1rem 0.3rem; color: #fbbf24; font-size: 0.82em; }
           .tutorial-prose pre { overflow-x: auto; border-radius: 0.75rem; background: #020617; padding: 1rem; }
           .tutorial-prose pre code { background: transparent; padding: 0; color: #e2e8f0; }
-          .tutorial-prose .tutorial-diagram { margin: 1rem 0; overflow-x: auto; border: 1px solid #334155; border-radius: 0.75rem; background: #020617; padding: 0.75rem; }
+          .tutorial-prose .tutorial-diagram { position: relative; margin: 1rem 0; overflow-x: auto; border: 1px solid rgb(251 191 36 / 0.35); border-radius: 0.9rem; background: radial-gradient(circle at 12% 10%, rgb(52 211 153 / 0.13), transparent 38%), radial-gradient(circle at 88% 90%, rgb(251 191 36 / 0.1), transparent 42%), linear-gradient(145deg, #041f1e, #0b1220 60%, #1c1917); padding: 0.9rem; box-shadow: inset 0 0 0 1px rgb(15 118 110 / 0.35), 0 18px 40px rgb(0 0 0 / 0.35); }
           .tutorial-prose .tutorial-diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
           .tutorial-prose .tutorial-diagram--error { color: #fca5a5; font-size: 0.8rem; text-align: center; }
           @media print {
