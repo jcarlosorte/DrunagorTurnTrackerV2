@@ -7219,3 +7219,20 @@ E2E        230 tests
 Unit       320 tests
 E2E        230 tests
 ```
+
+## Iteracion 426 - Cinco runas nuevas de Apocalipsis
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Cartas** | Caida del Dominio, Guarida del Hambre, Guarida de la Guerrera, Ola Devoradora y Corriente con caras A/B | `runasApocalipsis.js` |
+| **Robo y volteo** | Se reutiliza el flujo generico de runas: robo, volteo y fichas de tiempo | `TopMenu.jsx`, `RuneCard.jsx` |
+| **Corriente B** | Empieza con 1 ficha de tiempo; la escena segun el contador queda como texto | `runasApocalipsis.js` |
+| **Textos** | Descripciones completas en espanol e ingles y subtitulos de cara | `es.json`, `en.json` |
+| **Pruebas** | 5 cartas visibles en Apocalipsis; 10 caras y valores de robo | `runas-apocalipsis.spec.js`, `runasApocalipsis.test.js` |
+
+**Medicion**
+
+```text
+Unit       323 tests
+E2E        231 tests
+```

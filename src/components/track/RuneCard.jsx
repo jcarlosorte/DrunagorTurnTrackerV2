@@ -12,6 +12,7 @@ import { resolveSoulHarvesterTimeZero, getSoulHarvesterTime, formatEstadoAlterad
 import { ESTADOS_ALTERADOS } from '@/data/estadosAlterados';
 import { RUNAS } from '@/data/runas';
 import { RUNAS_DESPERTAR } from '@/data/runasDespertar';
+import { RUNAS_APOCALIPSIS } from '@/data/runasApocalipsis';
 import { INCURSION } from '@/data/incursion';
 import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
 import runeRed from '@/assets/runes/card.png';
@@ -41,7 +42,7 @@ const TONES = {
  * resuelven en la vista ampliada.
  */
 export default function RuneCard({ rune, onRemove, flipped = false }) {
-  const { translations } = useLanguage();
+  const { language, translations } = useLanguage();
   const { trackerData } = useTracker();
   const { magicCannons, setMagicCannonLoaded } = useGame();
   const { toggleRuneEffect, setRuneEstadoCount, setRuneSkipTurn, setPlacedRunes } = useInitRunes();
@@ -125,7 +126,7 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
   const canFlip = tipo === 'runa' || tipo === 'incursion';
   const flipCard = () => {
     const source = tipo === 'runa'
-      ? [...RUNAS, ...RUNAS_DESPERTAR]
+      ? [...RUNAS, ...RUNAS_DESPERTAR, ...RUNAS_APOCALIPSIS]
       : [...INCURSION, ...INCURSION_DESPERTAR];
     const caraDestino = rune.cara === 'A' ? 'B' : 'A';
     const nueva = source.find((card) => card.id === rune.id && card.cara === caraDestino);
@@ -226,6 +227,11 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
                 <h2 id={`rune-title-${rune.uuid}`} className="mt-1 break-words text-center text-xl font-black text-slate-50">
                   {title}
                 </h2>
+                {rune.subtitulo && (
+                  <p className="mt-1 text-center text-[0.65rem] font-bold uppercase tracking-[0.18em] text-amber-200/80">
+                    {language === 'en' ? rune.subtituloEn || rune.subtitulo : rune.subtitulo}
+                  </p>
+                )}
                 <p className="mt-0.5 text-xs text-slate-400">
                   {tipo}
                   {rune.cara ? ` · ${ti.cara || 'Cara'} ${rune.cara}` : ''}
@@ -236,6 +242,11 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
             <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
               <div className={`rounded-xl border border-slate-700/80 bg-slate-950/60 p-4 text-sm ${tone.text}`}>
                 {renderMechanics()}
+                {rune.descripcion && !rune.pasos?.length && (
+                  <p className="mt-2 border-t border-slate-700/60 pt-2 text-left text-xs leading-relaxed text-slate-300">
+                    {ts[rune.descripcionKey] || rune.descripcion}
+                  </p>
+                )}
               </div>
 
               {(tipo === 'runa' || tipo === 'incursion') && (

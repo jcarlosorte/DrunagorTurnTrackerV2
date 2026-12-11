@@ -8,6 +8,7 @@ import { GiArchiveRegister, GiSwordClash, GiCrownedSkull, GiDaemonSkull, GiBully
 import { MdAddCircleOutline, MdMenu } from 'react-icons/md';
 import { RUNAS, RUNAS_F, ASALTO } from '@/data/runas';
 import { RUNAS_DESPERTAR } from '@/data/runasDespertar';
+import { RUNAS_APOCALIPSIS } from '@/data/runasApocalipsis';
 import { INCURSION } from '@/data/incursion';
 import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
 import { DEFENSA } from '@/data/defensa';
@@ -276,6 +277,12 @@ const TopMenu = ({
   const showBorrowedApocalypseCards = mainBox === 'apocalypse';
   const showHuntingDarkness = showCoreContent || showBorrowedApocalypseCards;
   const showAwakeningsNodes = showAwakeningsContent || showBorrowedApocalypseCards;
+  const visibleRuneCards = showAwakeningsContent
+    ? RUNAS_DESPERTAR
+    : [
+        ...RUNAS_DESPERTAR.filter((card) => card.id === 'runa_despertar_influencia'),
+        ...RUNAS_APOCALIPSIS,
+      ];
   
   const colorMap = {
     rojo: 'state-btn-remove',
@@ -384,7 +391,7 @@ const TopMenu = ({
     }
   
     // ✅ Si no existe, la añadimos
-    onSelectRuneCard(card, timeToken);
+    onSelectRuneCard(card, timeToken, card.timeTokens || 0);
   };
 
   const buildFollowerEntry = (followerId, stateId) => {
@@ -1092,10 +1099,8 @@ const TopMenu = ({
 
                   {(showAwakeningsContent || showBorrowedApocalypseCards) && (
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {RUNAS_DESPERTAR.filter((card) => card.cara === 'A' && (
-                      showAwakeningsContent || card.id === 'runa_despertar_influencia'
-                    )).map((cardA) => {
-                      const cardB = RUNAS_DESPERTAR.find((card) => card.id === cardA.id && card.cara === 'B');
+                    {visibleRuneCards.filter((card) => card.cara === 'A').map((cardA) => {
+                      const cardB = visibleRuneCards.find((card) => card.id === cardA.id && card.cara === 'B');
                       const already = placedRunes.some((entry) => entry.rune.tipo === 'runa');
                       return (
                         <div
@@ -1109,6 +1114,11 @@ const TopMenu = ({
                             </span>
                             <span className="truncate">{translations.scenarioCard?.[cardA.id] || cardA.nombre}</span>
                           </h4>
+                          {cardA.subtitulo && (
+                            <p className="mt-1 text-[0.6rem] font-semibold uppercase tracking-wide text-amber-200/80">
+                              {language === 'en' ? cardA.subtituloEn || cardA.subtitulo : cardA.subtitulo}
+                            </p>
+                          )}
                           <div className="mt-2 flex flex-wrap gap-1.5">
                             <button
                               type="button"
