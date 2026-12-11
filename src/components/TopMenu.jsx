@@ -1090,9 +1090,11 @@ const TopMenu = ({
                   </div>
                   )}
 
-                  {showAwakeningsContent && (
+                  {(showAwakeningsContent || showBorrowedApocalypseCards) && (
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {RUNAS_DESPERTAR.filter((card) => card.cara === 'A').map((cardA) => {
+                    {RUNAS_DESPERTAR.filter((card) => card.cara === 'A' && (
+                      showAwakeningsContent || card.id === 'runa_despertar_influencia'
+                    )).map((cardA) => {
                       const cardB = RUNAS_DESPERTAR.find((card) => card.id === cardA.id && card.cara === 'B');
                       const already = placedRunes.some((entry) => entry.rune.tipo === 'runa');
                       return (

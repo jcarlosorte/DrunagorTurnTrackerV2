@@ -57,7 +57,10 @@ test('Apocalipsis reutiliza Oscuridad de Caza, Nodos de Oscuridad e Incursión A
   await page.getByRole('button', { name: 'Runas', exact: true }).click();
   const runes = page.locator('#track-menu-runes');
   await expect(runes.getByTestId('hunting-darkness-card')).toBeVisible();
-  await expect(runes.getByTestId('despertar-rune-runa_despertar_influencia')).toHaveCount(0);
+  await expect(runes.getByTestId('despertar-rune-runa_despertar_influencia')).toBeVisible();
+  for (const id of ['runa_despertar_oscuridad', 'runa_despertar_furia', 'runa_despertar_caza', 'runa_despertar_naval']) {
+    await expect(runes.getByTestId(`despertar-rune-${id}`)).toHaveCount(0);
+  }
 
   await page.getByTestId('close-menu').click();
   await page.getByRole('button', { name: 'Nodos', exact: true }).click();

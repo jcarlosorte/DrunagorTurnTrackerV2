@@ -7205,3 +7205,17 @@ E2E        228 tests
 Unit       320 tests
 E2E        230 tests
 ```
+
+## Iteración 425 — Influencia Creciente en Apocalipsis
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Runas** | Apocalipsis muestra Influencia Creciente y mantiene fuera las demás runas de Despertar | `TopMenu.jsx` |
+| **Pruebas** | Apocalipsis comprueba Influencia visible y el resto oculto | `apocalipsis.spec.js` |
+
+**Medición**
+
+```text
+Unit       320 tests
+E2E        230 tests
+```
