@@ -15,6 +15,7 @@ import { RUNAS_DESPERTAR } from '@/data/runasDespertar';
 import { RUNAS_APOCALIPSIS } from '@/data/runasApocalipsis';
 import { INCURSION } from '@/data/incursion';
 import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
+import { INCURSION_APOCALIPSIS } from '@/data/incursionApocalipsis';
 import { ENEMIES } from '@/data/enemies';
 import { createId } from '@/utils/id';
 import runeRed from '@/assets/runes/card.png';
@@ -136,7 +137,7 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
   const flipCard = () => {
     const source = tipo === 'runa'
       ? [...RUNAS, ...RUNAS_DESPERTAR, ...RUNAS_APOCALIPSIS]
-      : [...INCURSION, ...INCURSION_DESPERTAR];
+      : [...INCURSION, ...INCURSION_DESPERTAR, ...INCURSION_APOCALIPSIS];
     const caraDestino = rune.cara === 'A' ? 'B' : 'A';
     const nueva = source.find((card) => card.id === rune.id && card.cara === caraDestino);
     if (!nueva) return;

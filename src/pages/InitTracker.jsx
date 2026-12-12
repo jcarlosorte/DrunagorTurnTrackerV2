@@ -14,6 +14,7 @@ import { RUNAS_DESPERTAR } from '@/data/runasDespertar';
 import { RUNAS_APOCALIPSIS } from '@/data/runasApocalipsis';
 import { INCURSION } from '@/data/incursion';
 import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
+import { INCURSION_APOCALIPSIS } from '@/data/incursionApocalipsis';
 import { FLICKERING_BOAR_CARDS } from '@/data/flickeringBoarDeck';
 import { SIEGE_CARDS } from '@/data/siegeOfEveredge';
 import { DEFENSA } from '@/data/defensa';
@@ -328,8 +329,9 @@ const InitTracker = () => {
   );
 
   const getActiveRunePilesForCard = (card) => {
-    const isAwakeningCard = String(card?.id || '').includes('_despertar_');
-    return isAwakeningCard
+    const cardId = String(card?.id || '');
+    const usesDarkNodes = cardId.includes('_despertar_') || cardId.includes('_apocalipsis_');
+    return usesDarkNodes
       ? nodosOscuridad.filter((nodo) => nodo.estado === 'activa')
       : [
         ...pilas.filter((pila) => pila.estado === 'activa'),
@@ -955,6 +957,10 @@ const InitTracker = () => {
 
   const selectIncursionGeneration = (generationId) => {
     setIncursionPlacement((current) => (current ? { ...current, generationId } : current));
+  };
+
+  const selectIncursionPile = (pileId) => {
+    setIncursionPlacement((current) => (current ? { ...current, pileId } : current));
   };
 
   const selectNavalCannon = (cannonId) => {
@@ -2095,7 +2101,7 @@ const InitTracker = () => {
       if (scene.controlAreas) initializeControlPoints(needsSceneReset);
 
       if (scene.incursionId || scene.incursionCard) {
-        const incursion = scene.incursionCard || INCURSION_DESPERTAR.find((card) => card.id === scene.incursionId && card.cara === 'A');
+        const incursion = scene.incursionCard || [...INCURSION_DESPERTAR, ...INCURSION_APOCALIPSIS].find((card) => card.id === scene.incursionId && card.cara === 'A');
         if (incursion) handleAddRuneCard(incursion);
       }
       if (scene.scenarioMonsterId) {
@@ -2256,7 +2262,7 @@ const InitTracker = () => {
     }
 
     if (scene.incursionId || scene.incursionCard) {
-      const incursion = scene.incursionCard || INCURSION_DESPERTAR.find((card) => card.id === scene.incursionId && card.cara === 'A');
+      const incursion = scene.incursionCard || [...INCURSION_DESPERTAR, ...INCURSION_APOCALIPSIS].find((card) => card.id === scene.incursionId && card.cara === 'A');
       if (incursion && (needsSceneReset || !placedRunes.some((entry) => entry.rune.id === incursion.id))) {
         handleAddRuneCard(incursion);
         if (incursion.monsterId) {
@@ -4579,62 +4585,77 @@ const InitTracker = () => {
                   const totalHeroes = trackerData.placedHeroes?.length || 0;
                   const counts = config.counts?.[currentRune.cara] || config.counts?.A || [1, 1, 1];
                   const requested = totalHeroes <= 2 ? counts[0] : totalHeroes <= 4 ? counts[1] : counts[2];
-                  const target = config.fixedMonsterId
+                  let target = config.fixedMonsterId
                     ? ENEMIES.find((enemy) => enemy.id === config.fixedMonsterId)
                     : scenarioMonster;
-                  if (!target) {
+                  if (config.randomMonsterFilter) {
+                    const pool = enemiesInSelectedExpansions.filter((enemy) => (
+                      enemy.color === config.randomMonsterFilter.color
+                      && enemy.categoria === config.randomMonsterFilter.categoria
+                      && (!config.randomMonsterFilter.comportamiento
+                        || enemy.comportamiento === config.randomMonsterFilter.comportamiento)
+                    ));
+                    target = pool.length > 0 ? pool[Math.floor(Math.random() * pool.length)] : null;
+                  }
+                  const tile = manifestTile();
+                  if (!tile) {
+                    showScenarioToast(ti.aviso4 || 'No se ha podido manifestar la runa.');
+                  } else if (requested === 0) {
+                    showScenarioToast(`${currentRune.nombre}: 0 esbirros (${totalHeroes} héroes).`);
+                  } else if (!target) {
                     showScenarioToast(ti.incursionNoTarget || 'Selecciona un monstruo de escenario antes de resolver esta incursión.');
-                  } else if (requested > 0) {
-                    const tile = manifestTile();
-                    if (!tile) {
-                      showScenarioToast(ti.aviso4 || 'No se ha podido manifestar la runa.');
-                    } else {
-                      const usesCannons = config.spawnSource === 'cannon';
-                      const usesGeneration = config.spawnSource === 'generation';
-                      const cannonOptions = usesCannons
-                        ? (tile.runa === 'azul'
-                          ? magicCannons
-                          : magicCannons.filter((cannon) => cannon.color === tile.runa))
-                        : [];
-                      const generationOptions = usesGeneration
-                        ? (tile.runa === 'azul'
-                          ? generationPoints
-                          : generationPoints.filter((point) => point.color === tile.runa))
-                        : [];
-                      let canSpawn = false;
-                      if (usesCannons) {
-                        canSpawn = cannonOptions.length > 0;
-                      } else if (usesGeneration) {
-                        canSpawn = generationOptions.length > 0;
-                      } else {
-                        const pilasActivas = getActiveRunePilesForCard(currentRune);
-                        canSpawn = pilasActivas.some((pila) => (
+                  } else {
+                    const usesCannons = config.spawnSource === 'cannon';
+                    const usesGeneration = config.spawnSource === 'generation';
+                    const usesPiles = config.spawnSource === 'pile';
+                    const cannonOptions = usesCannons
+                      ? (tile.runa === 'azul'
+                        ? magicCannons
+                        : magicCannons.filter((cannon) => cannon.color === tile.runa))
+                      : [];
+                    const generationOptions = usesGeneration
+                      ? (tile.runa === 'azul'
+                        ? generationPoints
+                        : generationPoints.filter((point) => point.color === tile.runa))
+                      : [];
+                    const pileOptions = usesPiles ? getActiveRunePilesForCard(currentRune) : [];
+                    let canSpawn = false;
+                    if (usesCannons) {
+                      canSpawn = cannonOptions.length > 0;
+                    } else if (usesGeneration) {
+                      canSpawn = generationOptions.length > 0;
+                    } else if (usesPiles) {
+                      canSpawn = config.pileChoice
+                        ? pileOptions.length > 0
+                        : pileOptions.some((pila) => (
                           pila.tiles.some((tileEntry) => tileEntry.runa === tile.runa)
                         ));
-                      }
-                      if (!canSpawn) {
+                    }
+                    if (!canSpawn) {
+                      showIncursionFailure(requested);
+                    } else {
+                      const existing = placedEnemies.filter((entry) => entry.enemy.id === target.id).length;
+                      const totalMonsters = placedEnemies.filter((entry) => entry.enemy.tipo !== 'especial').length;
+                      const capacity = Math.max(0, Math.min(4 - existing, 12 - totalMonsters));
+                      if (capacity <= 0) {
                         showIncursionFailure(requested);
                       } else {
-                        const existing = placedEnemies.filter((entry) => entry.enemy.id === target.id).length;
-                        const totalMonsters = placedEnemies.filter((entry) => entry.enemy.tipo !== 'especial').length;
-                        const capacity = Math.max(0, Math.min(4 - existing, 12 - totalMonsters));
-                        if (capacity <= 0) {
-                          showIncursionFailure(requested);
-                        } else {
-                          setIncursionPlacement({
-                            target,
-                            requested,
-                            remaining: Math.min(requested, capacity),
-                            placed: 0,
-                            color: tile.runa,
-                            usesCannons,
-                            usesGeneration,
-                            cannonOptions,
-                            cannonId: cannonOptions[0]?.id || null,
-                            generationOptions,
-                            generationId: generationOptions[0]?.id || null,
-                          });
-                        }
+                        setIncursionPlacement({
+                          target,
+                          requested,
+                          remaining: Math.min(requested, capacity),
+                          placed: 0,
+                          color: tile.runa,
+                          usesCannons,
+                          usesGeneration,
+                          usesPiles,
+                          cannonOptions,
+                          cannonId: cannonOptions[0]?.id || null,
+                          generationOptions,
+                          generationId: generationOptions[0]?.id || null,
+                          pileOptions,
+                          pileId: pileOptions[0]?.id || null,
+                        });
                       }
                     }
                   }
@@ -4998,7 +5019,7 @@ const InitTracker = () => {
         // Detectamos la lista de origen según su tipo
         let dataSource = [...RUNAS, ...RUNAS_DESPERTAR];
         if (currentTurnEntity.tipo === 'defensa') dataSource = DEFENSA;
-        if (currentTurnEntity.tipo === 'incursion') dataSource = [...INCURSION, ...INCURSION_DESPERTAR];
+        if (currentTurnEntity.tipo === 'incursion') dataSource = [...INCURSION, ...INCURSION_DESPERTAR, ...INCURSION_APOCALIPSIS];
         if (currentTurnEntity.tipo === 'asalto') dataSource = ASALTO;
         // La cara actual se toma del tablero para no repetir siempre la misma.
         const runaEnTablero = placedRunes.find(r => r.rune.uuid === currentTurnEntity.uuid)?.rune;
@@ -6733,6 +6754,22 @@ const InitTracker = () => {
                 {incursionPlacement.generationOptions.map((point) => (
                   <option key={point.id} value={point.id}>
                     {ti.colores?.[point.color] || point.color}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {incursionPlacement?.pileOptions?.length > 1 && (
+            <label className="flex items-center gap-2 text-xs text-slate-200">
+              {ti.runePile || 'Pila de Runas'}:
+              <select
+                value={incursionPlacement.pileId || ''}
+                onChange={(event) => selectIncursionPile(event.target.value)}
+                className="rounded border border-slate-600 bg-slate-900 px-2 py-1 text-xs text-white"
+              >
+                {incursionPlacement.pileOptions.map((pile, index) => (
+                  <option key={pile.id} value={pile.id}>
+                    {pile.codigo || `${ti.runePile || 'Pila'} ${index + 1}`}
                   </option>
                 ))}
               </select>

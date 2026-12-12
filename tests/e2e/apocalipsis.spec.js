@@ -66,7 +66,7 @@ test('Apocalipsis reutiliza Oscuridad de Caza, Nodos de Oscuridad e Incursión A
   await page.getByRole('button', { name: 'Nodos', exact: true }).click();
   const nodes = page.locator('#track-menu-nodes');
   await expect(nodes.getByText('Nodos de Oscuridad', { exact: true }).first()).toBeVisible();
-  await expect(nodes.getByText('Fichas de Generación')).toHaveCount(0);
+  await expect(nodes.getByText('Fichas de Generación', { exact: true })).toHaveCount(1);
 
   await page.getByTestId('close-menu').click();
   await page.getByRole('button', { name: 'Escenario', exact: true }).click();
@@ -74,4 +74,6 @@ test('Apocalipsis reutiliza Oscuridad de Caza, Nodos de Oscuridad e Incursión A
   await expect(scenario.getByTestId('despertar-incursion-incursion_despertar_atroz')).toBeVisible();
   await expect(scenario.getByTestId('despertar-incursion-incursion_despertar_incansable')).toHaveCount(0);
   await expect(scenario.getByTestId('despertar-incursion-incursion_despertar_naval')).toHaveCount(0);
+  await expect(scenario.getByTestId('apocalypse-incursion-incursion_apocalipsis_final')).toBeVisible();
+  await expect(scenario.getByTestId('apocalypse-incursion-incursion_apocalipsis_empirea')).toBeVisible();
 });

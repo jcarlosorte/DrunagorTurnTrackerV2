@@ -562,6 +562,8 @@ La selección del monstruo condiciona algunas cartas de incursión. Si una carta
 
 Debajo de **Seleccionado** se muestra también su **monstruo base** y la indicación de que no se invocará. Mientras ese escenario siga activo, el monstruo base queda excluido del sorteo aleatorio; al quitarlo, vuelve a la bolsa.
 
+En **Apocalipsis** aparecen además **Incursión Final** e **Incursión de Empírea**. Final necesita una **Ficha de Generación** activa del color manifestado; Empírea necesita una **pila de runas** y deja elegir cuál. La cara A de Empírea invoca un blanco Bisoño al azar. Si no hay ficha o pila disponible, no se invoca nada, pero la carta se voltea igualmente.
+
 Al final hay una **zona de riesgo** para quitar:
 
 - El monstruo de escenario.

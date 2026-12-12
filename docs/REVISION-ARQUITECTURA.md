@@ -7253,3 +7253,20 @@ E2E        231 tests
 Unit       324 tests
 E2E        235 tests
 ```
+
+## Iteración 428 — Incursiones Final y de Empírea en Apocalipsis
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Cartas** | Incursión Final e Incursión de Empírea, con caras A/B y recuentos por héroes | `incursionApocalipsis.js` |
+| **Condiciones** | Final usa ficha de generación; Empírea exige pila de runas y permite elegirla; la cara A elige un blanco Bisoño al azar | `InitTracker.jsx` |
+| **Menú** | Las dos incursiones se añaden desde Escenario y comparten el volteo automático | `TopMenu.jsx`, `RuneCard.jsx` |
+| **Fichas de generación** | Se habilitan también en Apocalipsis y el líder elige cuando la runa es azul | `TopMenu.jsx`, `InitTracker.jsx` |
+| **Pruebas** | Datos de las cuatro caras y visibilidad en el menú de Apocalipsis | `incursionApocalipsis.test.js`, `apocalipsis.spec.js` |
+
+**Medición**
+
+```text
+Unit       326 tests
+E2E        235 tests
+```

@@ -11,6 +11,7 @@ import { RUNAS_DESPERTAR } from '@/data/runasDespertar';
 import { RUNAS_APOCALIPSIS } from '@/data/runasApocalipsis';
 import { INCURSION } from '@/data/incursion';
 import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
+import { INCURSION_APOCALIPSIS } from '@/data/incursionApocalipsis';
 import { DEFENSA } from '@/data/defensa';
 import { getScenarioBaseEnemy, getScenarioBaseEnemyName, getScenarioMonsterName, getScenarioMonstersForCampaign } from '@/utils/scenarioCampaign';
 import { countPaleDeathDeathCards, getPaleDeathCardLabel, PALE_DEATH_DEATH_CARD_COUNT } from '@/data/paleDeath';
@@ -1566,7 +1567,7 @@ const TopMenu = ({
                 <ScenarioPanels />
                 <div className="mt-2 grid items-start gap-2 lg:grid-cols-3">
                 {showAwakeningsNodes && <NodosOscuridadPanel />}
-                {showAwakeningsContent && (
+                {(showAwakeningsContent || showBorrowedApocalypseCards) && (
                   <div className="rounded-xl border border-cyan-700/60 bg-cyan-950/30 p-1.5">
                     <div className="mb-2 text-xs font-bold uppercase tracking-wide text-cyan-200">
                       {t.generationPoints || 'Fichas de Generación'}
@@ -1882,6 +1883,55 @@ const TopMenu = ({
                                   disabled={disabled}
                                   onClick={() => handleSelectUniqueCard(cardB)}
                                   className={`bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                >
+                                  Cara B
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                  </div>
+                  )}
+
+                  {showBorrowedApocalypseCards && (
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {INCURSION_APOCALIPSIS
+                      .filter((card) => card.cara === 'A')
+                      .map((cardA) => {
+                        const cardB = INCURSION_APOCALIPSIS.find((card) => card.id === cardA.id && card.cara === 'B');
+                        const already = placedRunes.some((entry) => entry.rune.tipo === 'incursion');
+                        const needsScenarioA = !cardA.incursion?.fixedMonsterId && !cardA.incursion?.randomMonsterFilter;
+                        const needsScenarioB = !cardB?.incursion?.fixedMonsterId && !cardB?.incursion?.randomMonsterFilter;
+                        const disabledA = already || (needsScenarioA && !scenarioMonster);
+                        const disabledB = already || (needsScenarioB && !scenarioMonster);
+                        return (
+                          <div
+                            key={cardA.id}
+                            data-testid={`apocalypse-incursion-${cardA.id}`}
+                            className="rounded-xl border border-violet-700/70 bg-violet-950/30 p-2"
+                          >
+                            <h4 className="flex min-w-0 items-center gap-1.5 text-xs font-bold text-slate-100">
+                              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-violet-950/70 text-violet-300">
+                                <GiUprising className="text-sm" />
+                              </span>
+                              <span className="truncate">{translations.scenarioCard?.[cardA.id] || cardA.nombre}</span>
+                            </h4>
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                              <button
+                                type="button"
+                                disabled={disabledA}
+                                onClick={() => handleSelectUniqueCard(cardA)}
+                                className={`state-btn-add text-white text-xs px-2 py-1 rounded ${disabledA ? 'opacity-50 cursor-not-allowed' : ''}`}
+                              >
+                                Añadir (A)
+                              </button>
+                              {cardB && (
+                                <button
+                                  type="button"
+                                  disabled={disabledB}
+                                  onClick={() => handleSelectUniqueCard(cardB)}
+                                  className={`bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded ${disabledB ? 'opacity-50 cursor-not-allowed' : ''}`}
                                 >
                                   Cara B
                                 </button>

@@ -1424,6 +1424,7 @@
     "removeMagicCannon": "Quitar",
     "generationPoints": "Fichas de Generación",
     "generationNoPoint": "No hay una Ficha de Generación activa del color de la runa robada.",
+    "runePile": "Pila de Runas",
     "incursionNoSpawn": "El Monstruo no se ha podido invocar por lo que Activa el Monstruo que no sea Jefe que ocupe la posición jerárquica más alta. Si 2 o más ocupan la misma categoría, activa el que está más arriba en la hoja de Estado de Monstruos.",
     "incursionNoTarget": "Selecciona un monstruo de escenario antes de resolver esta incursión.",
     "incursionConfirm": "¿Colocar",
@@ -1502,7 +1503,13 @@
     "incursion_despertar_atroz_A": "Chequeo Previo: Si hay Monstruos en el tablero, esta carta no tiene efecto durante este turno. Voltéala. Si lo anterior no se cumple: Manifiesta 1 runa. Luego, invoca un Grupo de Esbirros Incursores adyacente a una Pila de Runas en el tablero, a elección del líder del grupo, que contenga 1 Runa que coincida con el color de la ficha revelada: 1-2 Héroes: 1 esbirro; 3-4 Héroes: 2 esbirros; 5 Héroes: 3 esbirros. Por último, voltea esta carta.",
     "incursion_despertar_atroz_B": "Manifiesta 1 runa. Luego, invoca un Grupo de Esbirros Incursores adyacente a una Pila de Runas en el tablero, a elección del líder del grupo, que contenga 1 Runa que coincida con el color de la ficha revelada: 1-2 Héroes: 1 esbirro; 3-4 Héroes: 2 esbirros; 5 Héroes: 3 esbirros. Por último, voltea esta carta.",
     "incursion_despertar_naval_A": "Manifiesta 1 runa. Luego, invoca un Grupo de Esbirros Cazamareas adyacente al Cañón del Buque Cisne que coincida con el color de la Runa revelada: 1-2 Héroes: 1 Cazamareas; 3-4 Héroes: 2 Cazamareas; 5 Héroes: 3 Cazamareas. (Si se ha manifestado una Runa Azul, el Líder del grupo escoge el Cañón que será el Punto de Generación). Por último, voltea esta carta.",
-    "incursion_despertar_naval_B": "Manifiesta 1 runa. Luego, invoca un Grupo de Esbirros Contramaestres adyacente a la Ficha de Generación que coincida con el color de la Runa revelada: 1-2 Héroes: 1 Contramaestre; 3-4 Héroes: 2 Contramaestres; 5 Héroes: 3 Contramaestres. (Si se ha manifestado una Runa Azul, el Líder del grupo escoge la Ficha de Generación que será el Punto de Generación). Por último, voltea esta carta."
+    "incursion_despertar_naval_B": "Manifiesta 1 runa. Luego, invoca un Grupo de Esbirros Contramaestres adyacente a la Ficha de Generación que coincida con el color de la Runa revelada: 1-2 Héroes: 1 Contramaestre; 3-4 Héroes: 2 Contramaestres; 5 Héroes: 3 Contramaestres. (Si se ha manifestado una Runa Azul, el Líder del grupo escoge la Ficha de Generación que será el Punto de Generación). Por último, voltea esta carta.",
+    "incursion_apocalipsis_final": "Incursión Final",
+    "incursion_apocalipsis_empirea": "Incursión de Empírea",
+    "incursion_apocalipsis_final_A": "Manifiesta 1 runa. Luego, invoca 1/2/3 esbirros (1-2/3-4/5 héroes) adyacentes a la ficha de generación del color manifestado. Si manifiestas una runa azul, el líder elige la ficha de generación. Por último, voltea esta carta.",
+    "incursion_apocalipsis_final_B": "Manifiesta 1 runa. Luego, invoca 0/1/2 esbirros (1/2-3/4-5 héroes) adyacentes a la ficha de generación del color manifestado. Si manifiestas una runa azul, el líder elige la ficha de generación. Por último, voltea esta carta.",
+    "incursion_apocalipsis_empirea_A": "Si hay una pila de runas en el tablero, invoca 1/2/3 esbirros (1-2/3-4/5 héroes) junto a una pila elegida por el líder. El esbirro es un Monstruo Blanco de categoría Bisoño elegido al azar. Por último, voltea esta carta.",
+    "incursion_apocalipsis_empirea_B": "Si hay una pila de runas en el tablero, invoca 0/1/2 esbirros (1/2-3/4-5 héroes) junto a una pila elegida por el líder. Por último, voltea esta carta."
   },
   "condiciones_t": {
     "none": "",

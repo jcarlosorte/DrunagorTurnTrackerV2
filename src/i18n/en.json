@@ -1422,6 +1422,7 @@
     "removeMagicCannon": "Remove",
     "generationPoints": "Generation tokens",
     "generationNoPoint": "There is no active Generation token matching the drawn rune color.",
+    "runePile": "Rune pile",
     "incursionNoSpawn": "The Monster could not be summoned, so activate the highest-ranking non-Boss Monster. If two or more share the same category, activate the one higher on the Monster Status sheet.",
     "incursionNoTarget": "Select a scenario monster before resolving this incursion.",
     "incursionConfirm": "Place",
@@ -1484,7 +1485,13 @@
     "runa_apocalipsis_corriente_B": "Unlocked Crank. Place 1 time token on this card and read the scene matching the number of tokens here: 1. Unwanted Guests, p. 24; 2. Through the Hole, p. 24; 3. What Lies Below, p. 24.",
     "incursion_despertar_incansable": "Relentless Incursion",
     "incursion_despertar_atroz": "Dreadful Raid",
-    "incursion_despertar_naval": "Naval Incursion"
+    "incursion_despertar_naval": "Naval Incursion",
+    "incursion_apocalipsis_final": "Final Incursion",
+    "incursion_apocalipsis_empirea": "Empyrean Incursion",
+    "incursion_apocalipsis_final_A": "Manifest 1 rune. Then summon 1/2/3 minions (1-2/3-4/5 heroes) adjacent to the matching generation point. If you manifest a blue rune, the party leader chooses the generation point. Then flip this card.",
+    "incursion_apocalipsis_final_B": "Manifest 1 rune. Then summon 0/1/2 minions (1/2-3/4-5 heroes) adjacent to the matching generation point. If you manifest a blue rune, the party leader chooses the generation point. Then flip this card.",
+    "incursion_apocalipsis_empirea_A": "If there is a rune pile on the board, summon 1/2/3 minions (1-2/3-4/5 heroes) next to a pile chosen by the party leader. The minion is a random White Monster of the Minion rank. Then flip this card.",
+    "incursion_apocalipsis_empirea_B": "If there is a rune pile on the board, summon 0/1/2 minions (1/2-3/4-5 heroes) next to a pile chosen by the party leader. Then flip this card."
   },
   "condiciones_t": {
     "none": "",
