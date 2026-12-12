@@ -11,6 +11,7 @@ import { ENEMIES } from '@/data/enemies';
 import { EXPANSIONS } from '@/data/expansions';
 import { RUNAS, ASALTO } from '@/data/runas';
 import { RUNAS_DESPERTAR } from '@/data/runasDespertar';
+import { RUNAS_APOCALIPSIS } from '@/data/runasApocalipsis';
 import { INCURSION } from '@/data/incursion';
 import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
 import { FLICKERING_BOAR_CARDS } from '@/data/flickeringBoarDeck';
@@ -4393,7 +4394,9 @@ const InitTracker = () => {
         // ✅ Controlar TIEMPO solo si no está procesado este turno
         if (!processedTiempoRef.current.has(currentRune.uuid)) {
           processedTiempoRef.current.add(currentRune.uuid);
-          const skippedData = checkTiempoSkip({ ...currentRune, type: step.type });
+          const skippedData = currentRune.timeGrowsOnTurn
+            ? null
+            : checkTiempoSkip({ ...currentRune, type: step.type });
     
           if (skippedData) {
             setPlacedRunes(prev => {
@@ -4421,6 +4424,22 @@ const InitTracker = () => {
             }
             notifyTimeReduction(runeName, skippedData);
             if (skippedData.skipped) return;
+          }
+
+          if (currentRune.timeGrowsOnTurn) {
+            setPlacedRunes((prev) => prev.map((entry) => {
+              if (entry.rune.uuid !== currentRune.uuid) return entry;
+              const states = [...(entry.rune.estadosAlterados || [])];
+              const index = states.findIndex((state) => state.id === 'TIEMPO');
+              if (index === -1) states.push({ id: 'TIEMPO', count: 1 });
+              else states[index] = { ...states[index], count: (states[index].count || 0) + 1 };
+              return { ...entry, rune: { ...entry.rune, estadosAlterados: states } };
+            }));
+            appendGameLog(
+              'event',
+              `🌊 ${translations.scenarioCard?.[currentRune.id] || currentRune.nombre || currentRune.id}: recibe 1 ficha de tiempo.`,
+              { round: roundRef.current, turn: turnIndex },
+            );
           }
           
          
@@ -4743,8 +4762,29 @@ const InitTracker = () => {
       ...(paleDeathEvent.active && paleDeathEvent.deck.length > 0 ? ['pale_death'] : []),
     ],
   });
+  const flipRuneAtTurnEnd = (runeCard) => {
+    if (!runeCard?.flipAtTurnEnd) return;
+    const source = [...RUNAS, ...RUNAS_DESPERTAR, ...RUNAS_APOCALIPSIS];
+    const nextFace = runeCard.cara === 'A' ? 'B' : 'A';
+    const nextCard = source.find((card) => card.id === runeCard.id && card.cara === nextFace);
+    if (!nextCard) return;
+    setPlacedRunes((prev) => prev.map((entry) => (
+      entry.rune.uuid === runeCard.uuid
+        ? { ...entry, rune: { ...entry.rune, ...nextCard, cara: nextFace } }
+        : entry
+    )));
+    appendGameLog(
+      'event',
+      `🔄 ${translations.scenarioCard?.[runeCard.id] || runeCard.nombre || runeCard.id}: se voltea a la cara ${nextFace}.`,
+      { round: roundRef.current, turn: turnIndex },
+    );
+  };
+
   const handleNextTurn = () => {
     if (pendingSiegeCard || siegeAlertQueue.length > 0 || paleDeathCardNumber !== null) return;
+    if (currentTurnEntity?.type === 'rune') {
+      flipRuneAtTurnEnd(currentTurnEntity);
+    }
     // Guardamos el cursor de turno para poder deshacer el último avance.
     if (currentTurnEntity?.bonusAtaqueTemporal) {
       setPlacedEnemies(prev =>

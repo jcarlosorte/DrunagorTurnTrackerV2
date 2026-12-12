@@ -15,6 +15,8 @@ import { RUNAS_DESPERTAR } from '@/data/runasDespertar';
 import { RUNAS_APOCALIPSIS } from '@/data/runasApocalipsis';
 import { INCURSION } from '@/data/incursion';
 import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
+import { ENEMIES } from '@/data/enemies';
+import { createId } from '@/utils/id';
 import runeRed from '@/assets/runes/card.png';
 import runeIndigo from '@/assets/runes/card-indigo.webp';
 import runeBlue from '@/assets/runes/card-blue.webp';
@@ -44,9 +46,16 @@ const TONES = {
 export default function RuneCard({ rune, onRemove, flipped = false }) {
   const { language, translations } = useLanguage();
   const { trackerData } = useTracker();
-  const { magicCannons, setMagicCannonLoaded } = useGame();
+  const {
+    magicCannons,
+    setMagicCannonLoaded,
+    nodosOscuridad,
+    addNewNodoOscuridad,
+    activarNodoOscuridad,
+    fillActiveNodesWithMissingColors,
+  } = useGame();
   const { toggleRuneEffect, setRuneEstadoCount, setRuneSkipTurn, setPlacedRunes } = useInitRunes();
-  const { placedEnemies, setPlacedEnemies } = useInitEnemies();
+  const { placedEnemies, setPlacedEnemies, placeEnemy } = useInitEnemies();
   const [expanded, setExpanded] = useState(false);
 
   const tipo = rune.tipo;
@@ -136,6 +145,53 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
         ? { ...item, rune: { ...item.rune, ...nueva, cara: caraDestino } }
         : item
     )));
+  };
+
+  const isEnglish = language === 'en';
+  const hungerBonus = rune.hungerDamageBonus || 0;
+  const activeNodes = nodosOscuridad.filter((nodo) => nodo.estado === 'activa').length;
+
+  const addHungerBonus = () => {
+    setPlacedRunes((prev) => prev.map((entry) => (
+      entry.rune.uuid === rune.uuid
+        ? { ...entry, rune: { ...entry.rune, hungerDamageBonus: (entry.rune.hungerDamageBonus || 0) + 1 } }
+        : entry
+    )));
+    appendGameLog(
+      'event',
+      `🏹 ${title}: +1 al daño de las cartas del Jinete del Hambre (bonificación total +${hungerBonus + 1}).`,
+    );
+  };
+
+  const createActivatedNode = () => {
+    const nodo = addNewNodoOscuridad();
+    if (!nodo) return;
+    activarNodoOscuridad(nodo.id);
+    appendGameLog('event', `🌑 ${title}: se crea un Nodo de Oscuridad activado.`);
+  };
+
+  const fillActiveNodes = () => {
+    fillActiveNodesWithMissingColors();
+    appendGameLog('event', `🌑 ${title}: se completan los colores faltantes de los nodos activos.`);
+  };
+
+  const summonEnemies = (enemyIds) => {
+    const occupied = new Set(placedEnemies.map((entry) => entry.position));
+    const freePositions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((position) => !occupied.has(position));
+    enemyIds.forEach((enemyId, index) => {
+      const position = freePositions[index];
+      const template = ENEMIES.find((enemy) => enemy.id === enemyId);
+      if (!template || position === undefined) return;
+      placeEnemy({
+        position,
+        enemy: {
+          ...template,
+          uuid: createId(),
+          position,
+          runePosition: template.runePosition || 'abajo',
+        },
+      });
+    });
   };
 
   const renderMechanics = () => {
@@ -253,7 +309,9 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
                 <div
                   className="rounded-lg border border-amber-700/60 bg-amber-950/25 px-2 py-1.5"
                   data-testid="rune-time-control"
-                  title={ti.tiempoCartaAyuda || 'Al llegar el turno de esta carta se retira 1 ficha de tiempo.'}
+                  title={rune.timeGrowsOnTurn
+                    ? (isEnglish ? 'On its turn this card gains 1 time token.' : 'Al llegar su turno, esta carta gana 1 ficha de tiempo.')
+                    : (ti.tiempoCartaAyuda || 'Al llegar el turno de esta carta se retira 1 ficha de tiempo.')}
                 >
                   <div className="flex items-center gap-1.5">
                     {tiempoConfig?.imagen && (
@@ -290,16 +348,18 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
                       ↺
                     </button>
                   </div>
-                  <label className="mt-1 flex cursor-pointer items-center justify-between gap-2 border-t border-amber-800/40 pt-1 text-[0.55rem] font-semibold text-amber-100/90">
-                    <span>{ti.saltarTurnoAlCero || 'Saltar turno al llegar a 0'}</span>
-                    <input
-                      type="checkbox"
-                      checked={skipTurnOnTimeZero}
-                      onChange={(event) => setRuneSkipTurn(rune.uuid, event.target.checked)}
-                      aria-label={ti.saltarTurnoAlCero || 'Saltar turno al llegar a 0'}
-                      className="h-3.5 w-3.5 accent-amber-500"
-                    />
-                  </label>
+                  {!rune.timeGrowsOnTurn && (
+                    <label className="mt-1 flex cursor-pointer items-center justify-between gap-2 border-t border-amber-800/40 pt-1 text-[0.55rem] font-semibold text-amber-100/90">
+                      <span>{ti.saltarTurnoAlCero || 'Saltar turno al llegar a 0'}</span>
+                      <input
+                        type="checkbox"
+                        checked={skipTurnOnTimeZero}
+                        onChange={(event) => setRuneSkipTurn(rune.uuid, event.target.checked)}
+                        aria-label={ti.saltarTurnoAlCero || 'Saltar turno al llegar a 0'}
+                        className="h-3.5 w-3.5 accent-amber-500"
+                      />
+                    </label>
+                  )}
                   {rune.id === 'runa_despertar_furia' && (
                     <button
                       type="button"
@@ -310,6 +370,81 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
                       {ti.runaFuriaTime || 'Retirar 1 Ficha de Tiempo de esta carta y del Cosechador'}
                     </button>
                   )}
+                </div>
+              )}
+
+              {rune.id === 'runa_apocalipsis_guarida_hambre' && (
+                <div className="rounded-lg border border-orange-700/50 bg-orange-950/25 p-2" data-testid="hunger-rune-actions">
+                  {rune.cara === 'A' ? (
+                    <div className="space-y-1.5">
+                      <p className="text-[0.6rem] font-bold uppercase tracking-wide text-orange-200">
+                        {isEnglish ? 'Gathering' : 'Reunión'} · {activeNodes} {isEnglish ? 'active nodes' : 'nodos activos'}
+                      </p>
+                      <div className="grid gap-1 sm:grid-cols-2">
+                        <button
+                          type="button"
+                          data-testid="hunger-create-node"
+                          onClick={createActivatedNode}
+                          className="min-h-8 rounded-md border border-orange-500/50 bg-orange-900/50 px-2 text-[0.65rem] font-bold text-orange-100 hover:bg-orange-800/60"
+                        >
+                          {isEnglish ? 'Create activated node' : 'Crear nodo activado'}
+                        </button>
+                        <button
+                          type="button"
+                          data-testid="hunger-fill-nodes"
+                          onClick={fillActiveNodes}
+                          disabled={activeNodes === 0}
+                          className="min-h-8 rounded-md border border-amber-500/50 bg-amber-900/40 px-2 text-[0.65rem] font-bold text-amber-100 hover:bg-amber-800/60 disabled:opacity-40"
+                        >
+                          {isEnglish ? 'Fill missing colors' : 'Rellenar colores faltantes'}
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <span className="text-[0.65rem] font-bold text-orange-100">
+                        {isEnglish ? 'Rider damage bonus' : 'Bonificación de daño del Jinete'}
+                      </span>
+                      <span data-testid="hunger-damage-bonus" className="rounded bg-slate-950/60 px-2 py-1 text-sm font-black text-amber-100">
+                        +{hungerBonus}
+                      </span>
+                      <button
+                        type="button"
+                        data-testid="hunger-add-damage"
+                        onClick={addHungerBonus}
+                        className="ml-auto min-h-8 rounded-md bg-orange-700 px-3 text-xs font-bold text-white hover:bg-orange-600"
+                      >
+                        +1
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {rune.id === 'runa_apocalipsis_guarida_guerrera' && (
+                <div className="rounded-lg border border-rose-700/50 bg-rose-950/25 p-2" data-testid="warrior-rune-actions">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[0.65rem] font-bold text-rose-100">
+                      {rune.cara === 'A'
+                        ? (isEnglish ? 'Summon Garoth Revenants' : 'Invocar Espectros de Garoth')
+                        : (isEnglish ? 'Summon Hellscar and Umbral' : 'Invocar Surcadora y Condotiero')}
+                    </span>
+                    <button
+                      type="button"
+                      data-testid="warrior-summon"
+                      onClick={() => {
+                        if (rune.cara === 'A') {
+                          const count = totalHeroes <= 2 ? 1 : totalHeroes <= 4 ? 2 : 3;
+                          summonEnemies(Array.from({ length: count }, () => 'garothian_revenant'));
+                        } else {
+                          summonEnemies(['hellscar_dunedancer', 'umbral_condottieri']);
+                        }
+                      }}
+                      className="min-h-8 rounded-md bg-rose-700 px-3 text-xs font-bold text-white hover:bg-rose-600"
+                    >
+                      {isEnglish ? 'Summon' : 'Invocar'}
+                    </button>
+                  </div>
                 </div>
               )}
 

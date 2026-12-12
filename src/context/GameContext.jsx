@@ -843,6 +843,34 @@ export const GameProvider = ({ children }) => {
     return nuevoNodo;
   };
 
+  const fillActiveNodesWithMissingColors = () => {
+    const colores = ['naranja', 'verde', 'azul', 'rojo', 'gris'];
+    const restantes = [...usedTiles];
+    const runasRestantes = { ...runes };
+    let added = 0;
+    const nodosActualizados = nodosOscuridad.map((nodo) => {
+      if (nodo.estado !== 'activa') return nodo;
+      const faltantes = colores.filter((color) => !nodo.tiles.some((tile) => tile.runa === color));
+      const nuevas = [];
+      faltantes.forEach((color) => {
+        if ((runasRestantes[color] || 0) <= 0) return;
+        const index = restantes.findIndex((tile) => tile.runa === color);
+        if (index === -1) return;
+        nuevas.push(restantes.splice(index, 1)[0]);
+        runasRestantes[color] -= 1;
+        added += 1;
+      });
+      return nuevas.length > 0 ? { ...nodo, tiles: [...nodo.tiles, ...nuevas] } : nodo;
+    });
+    if (added === 0) {
+      appNotify(ti.noRunasColocadas || 'No hay runas colocadas para formar la pila');
+      return;
+    }
+    setUsedTiles(restantes);
+    setRunes(runasRestantes);
+    setNodosOscuridad(nodosActualizados);
+  };
+
   // Preparación de escena: coloca runas desde la bolsa y, después, forma los
   // Nodos de Oscuridad activos consumiendo esas mismas runas del track.
   const placeSceneRunes = (perColor = 0, nodeCount = 0, options = {}) => {
@@ -1565,7 +1593,7 @@ export const GameProvider = ({ children }) => {
         removeTileFromPila, addRunesCascade, restoreRunesFromSequence, placeTilesFromPilaToTrack, addTileToPila, addTileToPilaConcentrada,
         removeSingleTileFromPila,
         pilasConcentrada, setPilasConcentrada, addNewPilaConcentrada, addActiveFogNode, removeTileFromPilaConcentrada, removeSingleTileFromPilaConcentrada, placeTilesFromPilaConcentradaToTrack,
-        nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, addTileToNodoOscuridad,
+        nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, addTileToNodoOscuridad, fillActiveNodesWithMissingColors,
         removeTileFromNodoOscuridad, removeSingleTileFromNodoOscuridad, placeTilesFromNodoOscuridadToTrack,
         placeSceneRunes,
         rompenodoNotice, notifyRompenodo, clearRompenodoNotice,

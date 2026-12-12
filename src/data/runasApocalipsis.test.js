@@ -12,10 +12,21 @@ describe('RUNAS_APOCALIPSIS', () => {
     }
   });
 
-  it('define los robos y la ficha de tiempo inicial de Corriente', () => {
+  it('define los robos y el crecimiento de tiempo de Corriente', () => {
     expect(RUNAS_APOCALIPSIS.find((card) => card.id === 'runa_apocalipsis_caida_dominio' && card.cara === 'A').numRunas).toBe(2);
     expect(RUNAS_APOCALIPSIS.find((card) => card.id === 'runa_apocalipsis_caida_dominio' && card.cara === 'B').numRunas).toBe(4);
-    expect(RUNAS_APOCALIPSIS.find((card) => card.id === 'runa_apocalipsis_corriente' && card.cara === 'B').timeTokens).toBe(1);
+    const currentB = RUNAS_APOCALIPSIS.find((card) => card.id === 'runa_apocalipsis_corriente' && card.cara === 'B');
+    expect(currentB.timeTokens).toBeUndefined();
+    expect(currentB.timeGrowsOnTurn).toBe(true);
+  });
+
+  it('marca las cartas que se voltean al terminar su turno', () => {
+    const flipIds = ['caida_dominio', 'guarida_hambre', 'guarida_guerrera'];
+    for (const id of flipIds) {
+      for (const cara of ['A', 'B']) {
+        expect(RUNAS_APOCALIPSIS.find((card) => card.id === `runa_apocalipsis_${id}` && card.cara === cara).flipAtTurnEnd).toBe(true);
+      }
+    }
   });
 
   it('no reutiliza identificadores de las runas de Despertar', () => {
