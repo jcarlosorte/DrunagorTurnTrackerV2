@@ -25,6 +25,13 @@ const runeState = (id, cara, extra = {}) => JSON.stringify({
   }],
 });
 
+async function advanceTurns(page, count) {
+  for (let i = 0; i < count; i += 1) {
+    await page.getByTestId('next-turn').click();
+    await page.waitForTimeout(35);
+  }
+}
+
 async function openWithRune(page, id, cara, extra = {}) {
   await seedStorage(page, buildSeed({
     mainBox: JSON.stringify('apocalypse'),
@@ -58,21 +65,22 @@ test.describe('Ajustes de las runas de Apocalipsis', () => {
 
   test('Caída se voltea al terminar su turno', async ({ page }) => {
     await openWithRune(page, CARD.caida, 'A', { flipAtTurnEnd: true });
-    for (let i = 0; i < 22; i += 1) {
-      await page.getByTestId('next-turn').click();
-    }
-    const state = await readStorage(page, 'initRunesState', {});
-    expect(state.placedRunes[0].rune.cara).toBe('B');
+    await advanceTurns(page, 22);
+    await expect.poll(async () => {
+      const state = await readStorage(page, 'initRunesState', {});
+      return state.placedRunes[0].rune.cara;
+    }).toBe('B');
   });
 
   test('Corriente B gana su primera ficha al llegar su turno y después la reduce', async ({ page }) => {
     await openWithRune(page, CARD.corriente, 'B', { timeStartsOnTurn: true, timeTokens: 0 });
-    for (let i = 0; i < 40; i += 1) {
-      await page.getByTestId('next-turn').click();
-    }
+    await advanceTurns(page, 40);
+    await expect.poll(async () => {
+      const state = await readStorage(page, 'initRunesState', {});
+      return state.placedRunes[0].rune.cara;
+    }).toBe('B');
     const state = await readStorage(page, 'initRunesState', {});
     const rune = state.placedRunes[0].rune;
-    expect(rune.cara).toBe('B');
     expect(rune.timeStarted).toBe(true);
     expect(rune.estadosAlterados.find((estado) => estado.id === 'TIEMPO').count).toBe(0);
   });
