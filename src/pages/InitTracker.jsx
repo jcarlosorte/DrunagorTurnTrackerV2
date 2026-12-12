@@ -5560,6 +5560,7 @@ const InitTracker = () => {
     onRemove,
     openEnemyModal,
     removeRuneByUUID,
+    onSummonEnemy: (enemyId) => handleManualEnemyAdd(enemyId, 'estandar', 'esbirro', 'NoShow'),
     setSelectedHeroId,
     companions: trackerData.companions || [],
     onOpenCompanion: setSelectedCompanionUid,

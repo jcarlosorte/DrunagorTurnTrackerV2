@@ -16,8 +16,7 @@ import { RUNAS_APOCALIPSIS } from '@/data/runasApocalipsis';
 import { INCURSION } from '@/data/incursion';
 import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
 import { INCURSION_APOCALIPSIS } from '@/data/incursionApocalipsis';
-import { ENEMIES } from '@/data/enemies';
-import { createId } from '@/utils/id';
+
 import runeRed from '@/assets/runes/card.png';
 import runeIndigo from '@/assets/runes/card-indigo.webp';
 import runeBlue from '@/assets/runes/card-blue.webp';
@@ -44,7 +43,7 @@ const TONES = {
  * Carta de runa del track: solo título y cara. El resto de mecánicas se
  * resuelven en la vista ampliada.
  */
-export default function RuneCard({ rune, onRemove, flipped = false }) {
+export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = false }) {
   const { language, translations } = useLanguage();
   const { trackerData } = useTracker();
   const {
@@ -56,7 +55,7 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
     fillActiveNodesWithMissingColors,
   } = useGame();
   const { toggleRuneEffect, setRuneEstadoCount, setRuneSkipTurn, setPlacedRunes } = useInitRunes();
-  const { placedEnemies, setPlacedEnemies, placeEnemy } = useInitEnemies();
+  const { placedEnemies, setPlacedEnemies } = useInitEnemies();
   const [expanded, setExpanded] = useState(false);
 
   const tipo = rune.tipo;
@@ -177,22 +176,7 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
   };
 
   const summonEnemies = (enemyIds) => {
-    const occupied = new Set(placedEnemies.map((entry) => entry.position));
-    const freePositions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((position) => !occupied.has(position));
-    enemyIds.forEach((enemyId, index) => {
-      const position = freePositions[index];
-      const template = ENEMIES.find((enemy) => enemy.id === enemyId);
-      if (!template || position === undefined) return;
-      placeEnemy({
-        position,
-        enemy: {
-          ...template,
-          uuid: createId(),
-          position,
-          runePosition: template.runePosition || 'abajo',
-        },
-      });
-    });
+    enemyIds.forEach((enemyId) => onSummonEnemy?.(enemyId));
   };
 
   const renderMechanics = () => {

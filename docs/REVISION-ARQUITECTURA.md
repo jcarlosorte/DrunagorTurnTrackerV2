@@ -7270,3 +7270,18 @@ E2E        235 tests
 Unit       326 tests
 E2E        235 tests
 ```
+
+## Iteración 429 — Invocaciones de Guarida de la Guerrera
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Invocación** | La carta delega cada enemigo en el mismo flujo manual que el resto de cartas | `RuneCard.jsx`, `TrackSlot.jsx`, `InitTracker.jsx` |
+| **Recuentos** | La cara A invoca 3 Espectros de Garoth con 5 héroes y los coloca en la runa roja | `RuneCard.jsx` |
+| **Pruebas** | Caso E2E con cinco héroes y verificación de los tres IDs | `runas-apocalipsis-ajustes.spec.js` |
+
+**Medición**
+
+```text
+Unit       326 tests
+E2E        236 tests
+```

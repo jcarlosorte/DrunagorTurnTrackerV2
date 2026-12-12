@@ -32,10 +32,11 @@ async function advanceTurns(page, count) {
   }
 }
 
-async function openWithRune(page, id, cara, extra = {}) {
+async function openWithRune(page, id, cara, extra = {}, trackerData = null) {
   await seedStorage(page, buildSeed({
     mainBox: JSON.stringify('apocalypse'),
     expansions: JSON.stringify(['base', 'apocalypse_adventures']),
+    ...(trackerData ? { trackerData: JSON.stringify(trackerData) } : {}),
   }));
   await openTracker(page);
   await page.evaluate((state) => localStorage.setItem('initRunesState', state), runeState(id, cara, extra));
@@ -61,6 +62,30 @@ test.describe('Ajustes de las runas de Apocalipsis', () => {
       'hellscar_dunedancer',
       'umbral_condottieri',
     ]);
+  });
+
+  test('Guerrera A invoca tres Espectros de Garoth con cinco héroes', async ({ page }) => {
+    const heroes = ['vorn', 'maya', 'lorelai', 'elros', 'jaheen'];
+    const roles = ['defensor', 'apoyo', 'lider', 'agresor', 'controlador'];
+    await openWithRune(page, CARD.guerrera, 'A', {}, {
+      heroes,
+      roles: Object.fromEntries(heroes.map((id, index) => [id, roles[index]])),
+      enemies: [],
+      behaviors: ['estandar'],
+      placedHeroes: heroes.map((id, index) => ({ id, role: roles[index], position: index * 2, image: '' })),
+    });
+    await page.getByRole('button', { name: /Guarida de la Guerrera/ }).click();
+    await page.getByTestId('warrior-summon').click();
+    await expect.poll(async () => {
+      const state = await readStorage(page, 'initEnemiesState', {});
+      return state.placedEnemies.map((entry) => entry.enemy.id);
+    }).toEqual([
+      'garothian_revenant',
+      'garothian_revenant',
+      'garothian_revenant',
+    ]);
+    const state = await readStorage(page, 'initEnemiesState', {});
+    expect(state.placedEnemies.every((entry) => entry.enemy.rune === 'rojo')).toBe(true);
   });
 
   test('Caída se voltea al terminar su turno', async ({ page }) => {
