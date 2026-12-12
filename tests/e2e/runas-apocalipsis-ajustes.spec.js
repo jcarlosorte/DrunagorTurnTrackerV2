@@ -65,14 +65,15 @@ test.describe('Ajustes de las runas de Apocalipsis', () => {
     expect(state.placedRunes[0].rune.cara).toBe('B');
   });
 
-  test('Corriente B gana una ficha de tiempo al llegar su turno y no se voltea', async ({ page }) => {
-    await openWithRune(page, CARD.corriente, 'B', { timeGrowsOnTurn: true, timeTokens: 0 });
-    for (let i = 0; i < 22; i += 1) {
+  test('Corriente B gana su primera ficha al llegar su turno y después la reduce', async ({ page }) => {
+    await openWithRune(page, CARD.corriente, 'B', { timeStartsOnTurn: true, timeTokens: 0 });
+    for (let i = 0; i < 40; i += 1) {
       await page.getByTestId('next-turn').click();
     }
     const state = await readStorage(page, 'initRunesState', {});
     const rune = state.placedRunes[0].rune;
     expect(rune.cara).toBe('B');
-    expect(rune.estadosAlterados.find((estado) => estado.id === 'TIEMPO').count).toBeGreaterThan(0);
+    expect(rune.timeStarted).toBe(true);
+    expect(rune.estadosAlterados.find((estado) => estado.id === 'TIEMPO').count).toBe(0);
   });
 });

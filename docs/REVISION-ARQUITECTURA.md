@@ -7226,7 +7226,7 @@ E2E        230 tests
 |---|---|---|
 | **Cartas** | Caida del Dominio, Guarida del Hambre, Guarida de la Guerrera, Ola Devoradora y Corriente con caras A/B | `runasApocalipsis.js` |
 | **Robo y volteo** | Se reutiliza el flujo generico de runas: robo, volteo y fichas de tiempo | `TopMenu.jsx`, `RuneCard.jsx` |
-| **Corriente B** | No empieza con ficha: la gana al llegar su turno y no pierde tiempo al inicio | `runasApocalipsis.js`, `InitTracker.jsx` |
+| **Corriente B** | No empieza con ficha: la gana al llegar su primer turno y después se reduce normalmente | `runasApocalipsis.js`, `InitTracker.jsx` |
 | **Textos** | Descripciones completas en espanol e ingles y subtitulos de cara | `es.json`, `en.json` |
 | **Pruebas** | 5 cartas visibles en Apocalipsis; 10 caras y valores de robo | `runas-apocalipsis.spec.js`, `runasApocalipsis.test.js` |
 
@@ -7241,7 +7241,7 @@ E2E        231 tests
 
 | Cambio | Detalle | Archivos |
 |---|---|---|
-| **Corriente** | La cara B no recibe ficha al aparecer: gana 1 ficha de tiempo al llegar su turno y no la pierde al inicio | `runasApocalipsis.js`, `InitTracker.jsx`, `RuneCard.jsx` |
+| **Corriente** | La cara B no recibe ficha al aparecer: gana su primera ficha al llegar su primer turno y después se reduce con el flujo normal | `runasApocalipsis.js`, `InitTracker.jsx`, `RuneCard.jsx` |
 | **Volteo** | Caída del Dominio, Guarida del Hambre y Guarida de la Guerrera se voltean al terminar su turno | `InitTracker.jsx`, `runasApocalipsis.js` |
 | **Hambre** | Cara A: crear un nodo de oscuridad activado o rellenar los colores faltantes; cara B: +1 acumulable al daño del mazo del Jinete | `RuneCard.jsx`, `GameContext.jsx` |
 | **Guerrera** | Cada cara invoca a sus enemigos correspondientes con posiciones libres del track | `RuneCard.jsx` |

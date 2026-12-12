@@ -309,8 +309,8 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
                 <div
                   className="rounded-lg border border-amber-700/60 bg-amber-950/25 px-2 py-1.5"
                   data-testid="rune-time-control"
-                  title={rune.timeGrowsOnTurn
-                    ? (isEnglish ? 'On its turn this card gains 1 time token.' : 'Al llegar su turno, esta carta gana 1 ficha de tiempo.')
+                  title={rune.timeStartsOnTurn
+                    ? (isEnglish ? 'It gains its first time token on its first turn, then loses 1 each turn.' : 'Gana su primera ficha al llegar su primer turno y después pierde 1 cada turno.')
                     : (ti.tiempoCartaAyuda || 'Al llegar el turno de esta carta se retira 1 ficha de tiempo.')}
                 >
                   <div className="flex items-center gap-1.5">
@@ -348,7 +348,7 @@ export default function RuneCard({ rune, onRemove, flipped = false }) {
                       ↺
                     </button>
                   </div>
-                  {!rune.timeGrowsOnTurn && (
+                  {!rune.timeStartsOnTurn && (
                     <label className="mt-1 flex cursor-pointer items-center justify-between gap-2 border-t border-amber-800/40 pt-1 text-[0.55rem] font-semibold text-amber-100/90">
                       <span>{ti.saltarTurnoAlCero || 'Saltar turno al llegar a 0'}</span>
                       <input

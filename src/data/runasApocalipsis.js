@@ -141,7 +141,7 @@ export const RUNAS_APOCALIPSIS = [
     subtituloEn: 'Unlocked Crank',
     numRunas: 0,
     accion: '',
-    timeGrowsOnTurn: true,
+    timeStartsOnTurn: true,
     skipTurnOnTimeZero: false,
     descripcionKey: 'runa_apocalipsis_corriente_B',
     descripcion: CORRIENTE_B,

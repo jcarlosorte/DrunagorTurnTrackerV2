@@ -4394,9 +4394,7 @@ const InitTracker = () => {
         // ✅ Controlar TIEMPO solo si no está procesado este turno
         if (!processedTiempoRef.current.has(currentRune.uuid)) {
           processedTiempoRef.current.add(currentRune.uuid);
-          const skippedData = currentRune.timeGrowsOnTurn
-            ? null
-            : checkTiempoSkip({ ...currentRune, type: step.type });
+          const skippedData = checkTiempoSkip({ ...currentRune, type: step.type });
     
           if (skippedData) {
             setPlacedRunes(prev => {
@@ -4426,18 +4424,21 @@ const InitTracker = () => {
             if (skippedData.skipped) return;
           }
 
-          if (currentRune.timeGrowsOnTurn) {
+          if (currentRune.timeStartsOnTurn && !currentRune.timeStarted) {
             setPlacedRunes((prev) => prev.map((entry) => {
               if (entry.rune.uuid !== currentRune.uuid) return entry;
               const states = [...(entry.rune.estadosAlterados || [])];
               const index = states.findIndex((state) => state.id === 'TIEMPO');
               if (index === -1) states.push({ id: 'TIEMPO', count: 1 });
-              else states[index] = { ...states[index], count: (states[index].count || 0) + 1 };
-              return { ...entry, rune: { ...entry.rune, estadosAlterados: states } };
+              else states[index] = { ...states[index], count: Math.max(1, states[index].count || 0) };
+              return {
+                ...entry,
+                rune: { ...entry.rune, estadosAlterados: states, timeStarted: true },
+              };
             }));
             appendGameLog(
               'event',
-              `🌊 ${translations.scenarioCard?.[currentRune.id] || currentRune.nombre || currentRune.id}: recibe 1 ficha de tiempo.`,
+              `🌊 ${translations.scenarioCard?.[currentRune.id] || currentRune.nombre || currentRune.id}: recibe su primera ficha de tiempo.`,
               { round: roundRef.current, turn: turnIndex },
             );
           }

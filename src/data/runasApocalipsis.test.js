@@ -17,7 +17,7 @@ describe('RUNAS_APOCALIPSIS', () => {
     expect(RUNAS_APOCALIPSIS.find((card) => card.id === 'runa_apocalipsis_caida_dominio' && card.cara === 'B').numRunas).toBe(4);
     const currentB = RUNAS_APOCALIPSIS.find((card) => card.id === 'runa_apocalipsis_corriente' && card.cara === 'B');
     expect(currentB.timeTokens).toBeUndefined();
-    expect(currentB.timeGrowsOnTurn).toBe(true);
+    expect(currentB.timeStartsOnTurn).toBe(true);
   });
 
   it('marca las cartas que se voltean al terminar su turno', () => {
