@@ -82,6 +82,7 @@ import variant26_320 from './enemies/corrupted_archerV2-320.avif';
 import variant26_640 from './enemies/corrupted_archerV2-640.avif';
 import original27 from './enemies/death_horsemen.avif';
 import variant27_320 from './enemies/death_horsemen-320.avif';
+import variant27_640 from './enemies/death_horsemen-640.avif';
 import original28 from './enemies/dream_titanV2.png';
 import variant28_320 from './enemies/dream_titanV2-320.avif';
 import variant28_640 from './enemies/dream_titanV2-640.avif';
@@ -93,6 +94,7 @@ import variant30_320 from './enemies/fallen_sisterV2-320.avif';
 import variant30_640 from './enemies/fallen_sisterV2-640.avif';
 import original31 from './enemies/famine_horsemen.avif';
 import variant31_320 from './enemies/famine_horsemen-320.avif';
+import variant31_640 from './enemies/famine_horsemen-640.avif';
 import original32 from './enemies/flickering_boarV2.png';
 import variant32_320 from './enemies/flickering_boarV2-320.avif';
 import variant32_640 from './enemies/flickering_boarV2-640.avif';
@@ -125,6 +127,7 @@ import variant41_320 from './enemies/night_stalkerV2-320.avif';
 import variant41_640 from './enemies/night_stalkerV2-640.avif';
 import original42 from './enemies/plague_horsemen.avif';
 import variant42_320 from './enemies/plague_horsemen-320.avif';
+import variant42_640 from './enemies/plague_horsemen-640.avif';
 import original43 from './enemies/shadow_witchV2.png';
 import variant43_320 from './enemies/shadow_witchV2-320.avif';
 import variant43_640 from './enemies/shadow_witchV2-640.avif';
@@ -139,6 +142,7 @@ import variant46_320 from './enemies/soul_harvester_bossV2-320.avif';
 import variant46_640 from './enemies/soul_harvester_bossV2-640.avif';
 import original47 from './enemies/war_horsemen.avif';
 import variant47_320 from './enemies/war_horsemen-320.avif';
+import variant47_640 from './enemies/war_horsemen-640.avif';
 import original48 from './heroes/Andreas.avif';
 import variant48_320 from './heroes/Andreas-320.avif';
 import original49 from './heroes/Arkhanos.avif';
@@ -243,11 +247,11 @@ export const IMAGE_SRCSET = {
   [original24]: `${variant24_320} 320w, ${variant24_640} 640w`,
   [original25]: `${variant25_320} 320w, ${variant25_640} 640w`,
   [original26]: `${variant26_320} 320w, ${variant26_640} 640w`,
-  [original27]: `${variant27_320} 320w`,
+  [original27]: `${variant27_320} 320w, ${variant27_640} 640w`,
   [original28]: `${variant28_320} 320w, ${variant28_640} 640w`,
   [original29]: `${variant29_320} 320w, ${variant29_640} 640w`,
   [original30]: `${variant30_320} 320w, ${variant30_640} 640w`,
-  [original31]: `${variant31_320} 320w`,
+  [original31]: `${variant31_320} 320w, ${variant31_640} 640w`,
   [original32]: `${variant32_320} 320w, ${variant32_640} 640w`,
   [original33]: `${variant33_320} 320w, ${variant33_640} 640w`,
   [original34]: `${variant34_320} 320w, ${variant34_640} 640w`,
@@ -258,12 +262,12 @@ export const IMAGE_SRCSET = {
   [original39]: `${variant39_320} 320w, ${variant39_640} 640w`,
   [original40]: `${variant40_320} 320w, ${variant40_640} 640w`,
   [original41]: `${variant41_320} 320w, ${variant41_640} 640w`,
-  [original42]: `${variant42_320} 320w`,
+  [original42]: `${variant42_320} 320w, ${variant42_640} 640w`,
   [original43]: `${variant43_320} 320w, ${variant43_640} 640w`,
   [original44]: `${variant44_320} 320w, ${variant44_640} 640w`,
   [original45]: `${variant45_320} 320w, ${variant45_640} 640w`,
   [original46]: `${variant46_320} 320w, ${variant46_640} 640w`,
-  [original47]: `${variant47_320} 320w`,
+  [original47]: `${variant47_320} 320w, ${variant47_640} 640w`,
   [original48]: `${variant48_320} 320w`,
   [original49]: `${variant49_320} 320w`,
   [original50]: `${variant50_320} 320w`,

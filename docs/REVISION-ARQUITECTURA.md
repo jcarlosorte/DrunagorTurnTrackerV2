@@ -7332,6 +7332,20 @@ Unit       327 tests
 E2E        239 tests
 ```
 
+## Iteración 434 — Arte de los Cuatro Jinetes
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Nuevo arte** | Los cuatro jinetes usan las nuevas ilustraciones horizontales | `assets/enemies/*_horsemen.avif` |
+| **Variantes** | Se regeneraron AVIF, WebP, 320 y 640 para las miniaturas responsive | `assets/enemies`, `imageVariants.js` |
+
+**Medición**
+
+```text
+Unit       327 tests
+E2E        239 tests
+```
+
 ## Iteración 430 — Menús de runas e incursiones
 
 | Cambio | Detalle | Archivos |
