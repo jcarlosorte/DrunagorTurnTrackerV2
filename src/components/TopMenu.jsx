@@ -2136,9 +2136,9 @@ const TopMenu = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25 }}
-            className="menu-panel layer-menu flex max-h-[70dvh] flex-col gap-3 overflow-y-auto px-3 pb-3 pt-2 text-white sm:px-4"
+            className="menu-panel layer-menu grid max-h-[70dvh] grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] content-start gap-3 overflow-y-auto px-3 pb-3 pt-2 text-white sm:px-4"
           >
-            <div className="flex items-center gap-2">
+            <div className="col-span-full flex items-center gap-2">
               <img src={mecanicaEspecialIcon} alt="" className="h-8 w-8 rounded-lg object-cover" />
               <h2 className="min-w-0 flex-1 truncate text-base font-bold">
                 {t.eventsTitle || 'Eventos y mecánicas especiales'}
@@ -2248,7 +2248,7 @@ const TopMenu = ({
             )}
 
             {showCoreContent && (
-              <div className="rounded-xl border border-fuchsia-800/60 bg-fuchsia-950/30 p-2">
+              <div data-testid="buried-surprise-event" className="rounded-xl border border-fuchsia-800/60 bg-fuchsia-950/30 p-2">
                 <p className="text-xs font-bold text-fuchsia-100">{t.buriedSurpriseTitle || 'Sorpresa Enterrada'}</p>
                 <p className="mt-1 line-clamp-2 text-[0.6rem] text-fuchsia-200/80">
                   {t.buriedSurpriseDescription || 'Baraja de 5 cartas de Sorpresa Enterrada del juego base.'}
@@ -2274,7 +2274,7 @@ const TopMenu = ({
             {showAwakeningsContent && (
             <div
               data-testid="awakenings-event-decks"
-              className="grid grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] gap-2"
+              className="contents"
             >
             <div className="rounded-xl border border-amber-800/60 bg-amber-950/30 p-2">
               <p className="text-xs font-bold text-amber-100">

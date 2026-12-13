@@ -7286,6 +7286,21 @@ Unit       326 tests
 E2E        236 tests
 ```
 
+## Iteración 431 — Eventos en fila
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Cuadrícula** | El menú de Eventos distribuye sus tarjetas en columnas responsive en lugar de apilarlas verticalmente | `TopMenu.jsx` |
+| **Mazos de Despertar** | Los cuatro mazos siguen compartiendo fila y ahora participan de la cuadrícula general | `TopMenu.jsx` |
+| **Prueba** | Los eventos base comparten fila en escritorio | `eventos-especiales.spec.js` |
+
+**Medición**
+
+```text
+Unit       326 tests
+E2E        237 tests
+```
+
 ## Iteración 430 — Menús de runas e incursiones
 
 | Cambio | Detalle | Archivos |

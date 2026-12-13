@@ -7,6 +7,22 @@ const awakeningsSeed = () => buildSeed({
 });
 
 test.describe('Sorpresa Enterrada', () => {
+  test('los eventos se apilan en fila cuando hay espacio', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 950 });
+    await seedStorage(page, buildSeed({
+      expansions: JSON.stringify(['base', 'dark_world', 'apocalypse_adventures']),
+    }));
+    await openTracker(page);
+    await page.getByRole('button', { name: 'Eventos', exact: true }).click();
+
+    const cards = page.locator(
+      '[data-testid="eternal-darkness-toggle"], [data-testid="host-monster-toggle"], [data-testid="buried-surprise-event"]',
+    );
+    await expect(cards).toHaveCount(3);
+    const rowTops = await cards.evaluateAll((elements) => elements.map((element) => element.offsetTop));
+    expect(new Set(rowTops).size).toBe(1);
+  });
+
   test('Nieblas Sofocantes deja un aviso activo sobre el track', async ({ page }) => {
     await seedStorage(page, buildSeed());
     await openTracker(page);

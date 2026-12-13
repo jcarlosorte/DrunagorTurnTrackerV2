@@ -227,7 +227,7 @@ Suite esperada antes de cada entrega:
 ```text
 lint      0 errores / 0 avisos
 unit      326 tests
-e2e       236 tests
+e2e       237 tests
 build     OK
 ```
 
@@ -287,4 +287,3 @@ Proyecto personal de **jcarlosorte** (DaRkFiDoDiDo).
 
 Chronicles of Drunagor es una marca de sus respectivos propietarios. Este proyecto
 es una herramienta no oficial para uso personal.
-
