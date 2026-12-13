@@ -7301,6 +7301,21 @@ Unit       326 tests
 E2E        237 tests
 ```
 
+## Iteración 432 — Reinicio total protegido
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Reiniciar TODO** | Botón rojo destacado que reinicia runas, héroes, enemigos, eventos y efectos | `RestartGameDialog.jsx` |
+| **Confirmación** | Pide una segunda confirmación y avisa de que no se puede deshacer | `RestartGameDialog.jsx` |
+| **Prueba** | Verifica el borrado de efectos, consecuencias compartidas y enemigos | `reinicio-todo.spec.js` |
+
+**Medición**
+
+```text
+Unit       326 tests
+E2E        238 tests
+```
+
 ## Iteración 430 — Menús de runas e incursiones
 
 | Cambio | Detalle | Archivos |
