@@ -2366,12 +2366,13 @@ const TopMenu = ({
             </div>
             </div>
             )}
-            <RiskZone
-              id="events-riesgo"
-              title={t.riskZone || 'Zona de riesgo'}
-              hint={t.riskZoneHint || 'Estas acciones no se pueden deshacer.'}
-            >
-              <div className="grid gap-2 sm:grid-cols-2">
+            <div className="col-span-full">
+              <RiskZone
+                id="events-riesgo"
+                title={t.riskZone || 'Zona de riesgo'}
+                hint={t.riskZoneHint || 'Estas acciones no se pueden deshacer.'}
+              >
+                <div className="grid gap-2 sm:grid-cols-2">
                 {sorpresaEvent.active && (
                   <div className="rounded-xl border border-red-900/60 bg-slate-950/50 p-2">
                     <p className="mb-1 text-xs font-semibold text-red-200">{t.buriedSurpriseTitle || 'Sorpresa Enterrada'}</p>
@@ -2426,8 +2427,9 @@ const TopMenu = ({
                     </div>
                   </div>
                 )}
-              </div>
-            </RiskZone>
+                </div>
+              </RiskZone>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -7346,6 +7346,20 @@ Unit       327 tests
 E2E        239 tests
 ```
 
+## Iteración 435 — Zona de riesgo de Eventos en su propia fila
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Cuadrícula** | Las mecánicas siguen en fila, pero la zona de riesgo ocupa una fila completa debajo | `TopMenu.jsx` |
+| **Prueba** | Comprueba que la zona de riesgo es más ancha que las tarjetas y empieza por debajo de ellas | `eventos-especiales.spec.js` |
+
+**Medición**
+
+```text
+Unit       327 tests
+E2E        239 tests
+```
+
 ## Iteración 430 — Menús de runas e incursiones
 
 | Cambio | Detalle | Archivos |

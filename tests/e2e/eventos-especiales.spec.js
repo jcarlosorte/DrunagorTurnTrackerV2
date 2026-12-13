@@ -21,6 +21,15 @@ test.describe('Sorpresa Enterrada', () => {
     await expect(cards).toHaveCount(3);
     const rowTops = await cards.evaluateAll((elements) => elements.map((element) => element.offsetTop));
     expect(new Set(rowTops).size).toBe(1);
+
+    const riskZone = page.locator('#track-menu-events section[aria-labelledby="events-riesgo"]');
+    const riskBox = await riskZone.boundingBox();
+    const cardBoxes = await cards.evaluateAll((elements) => elements.map((element) => {
+      const box = element.getBoundingClientRect();
+      return { top: box.top, bottom: box.bottom, width: box.width };
+    }));
+    expect(riskBox.width).toBeGreaterThan(Math.max(...cardBoxes.map((box) => box.width)));
+    expect(riskBox.y).toBeGreaterThan(Math.max(...cardBoxes.map((box) => box.bottom)));
   });
 
   test('Nieblas Sofocantes deja un aviso activo sobre el track', async ({ page }) => {
