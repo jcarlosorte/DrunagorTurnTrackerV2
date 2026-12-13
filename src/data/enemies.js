@@ -468,7 +468,7 @@ const BASE_ENEMIES = [
 
 { id: "ravenous_stalker", nombre: "Ravenous Stalker", scenario: "escenario", vida: 24, movimiento: 3, ataque: 5, color: "escenario", categoria: "escenario", tipo: "enemigo", expansionId: "apocalypse_adventures", imagen: dark_vampire, rune: "naranja", runePosition: "arriba", inmunidad: ["GRANDE", "SIGILO_I"], tipo_ataque: "cuerpo", capacidades: ["EVOLUCION", ";", "ASESINAR", ";", "DERRIBO"] },
 { id: "unstable_devourer", nombre: "Unstable Devourer", vida: 18, movimiento: 4, ataque: 6, color: "escenario", categoria: "escenario", tipo: "enemigo", expansionId: "apocalypse_adventures", imagen: rotten_flesh, rune: "gris", runePosition: "abajo", inmunidad: ["INTIMIDAR_I", "SIGILO_I"], tipo_ataque: "cuerpo", capacidades: ["DEVORAR", ";", "ATAQUE DOBLE"] },
-{ id: "ravenous_abomination", nombre: "Ravenous Abomination", vida: 30, movimiento: 2, ataque: 9, color: "escenario", categoria: "escenario", tipo: "enemigo", expansionId: "apocalypse_adventures", imagen: abomination, rune: "gris", runePosition: "abajo", inmunidad: ["GRANDE", "INTIMIDAR_I", "SIGILO_I"], tipo_ataque: "cuerpo", capacidades: ["EMBATE 1", ",", "DERRIBO", "Y", "ABSORBER SALUD 2"] },
+{ id: "ravenous_abomination", nombre: "Ravenous Abomination", vida: 18, movimiento: 2, ataque: 9, color: "escenario", categoria: "escenario", tipo: "enemigo", expansionId: "apocalypse_adventures", imagen: abomination, rune: "gris", runePosition: "abajo", inmunidad: ["GRANDE", "INTIMIDAR_I", "SIGILO_I"], tipo_ataque: "cuerpo", capacidades: ["EMBATE 1", ",", "DERRIBO", "Y", "ABSORBER SALUD 2"] },
 { id: "sower_cultist", nombre: "Sower Cultist", vida: 18, movimiento: 3, ataque: 6, color: "escenario", categoria: "escenario", tipo: "enemigo", expansionId: "apocalypse_adventures", imagen: shadow_cultist, rune: "azul", runePosition: "abajo", inmunidad: ["SIGILO_I", "ATURDIMIENTO_I"], tipo_ataque: "distancia", capacidades: ["ANDANADA 2", ",", "AURA_SOMBRIA"] },
 
 { id: "scavenger_com", nombre: "Scavenger", vida: 6, movimiento: 5, ataque: 4, color: "escenario", categoria: "comandante", tipo: "enemigo", expansionId: "apocalypse_adventures", imagen: carronero_cohort, rune: "gris", runePosition: "arriba", inmunidad: ["GRANDE", "INTIMIDAR_I", "SIGILO_I"], tipo_ataque: "cuerpo", capacidades: ["REGENERACION X", ";", "VENGATIVO", ";", "ATAQUE DOBLE", ",", "CEGUERA"] },
@@ -519,4 +519,3 @@ ENEMIES.forEach((enemy) => {
     enemy.inmunidad = [...enemy.inmunidad, 'POLIMORFISMO'];
   }
 });
-

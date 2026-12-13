@@ -7316,6 +7316,22 @@ Unit       326 tests
 E2E        238 tests
 ```
 
+## Iteración 433 — Evolución de la Abominación Voraz
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Vida heredada** | La Abominación Voraz usa 18 de vida, la misma que el Devorador Inestable | `enemies.js` |
+| **Aviso manual** | El selector explica que es una evolución y que debe cambiarse de fase desde el Devorador para conservar vida y estados | `InitTracker.jsx`, `es.json`, `en.json` |
+| **Aviso al añadir** | También se muestra un aviso temporal si se coloca manualmente | `InitTracker.jsx` |
+| **Pruebas** | Datos de vida y aviso visible solo para la Abominación | `enemiesNew.test.js`, `enemigos-nuevos.spec.js` |
+
+**Medición**
+
+```text
+Unit       327 tests
+E2E        239 tests
+```
+
 ## Iteración 430 — Menús de runas e incursiones
 
 | Cambio | Detalle | Archivos |

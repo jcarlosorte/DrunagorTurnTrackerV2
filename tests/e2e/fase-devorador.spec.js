@@ -31,7 +31,7 @@ test('el Devorador Inestable cambia a Abominación conservando vida y estados', 
   await modal.getByTestId('change-phase-button').click();
 
   await expect(modal.getByRole('heading', { name: 'Abominación Voraz' })).toBeVisible();
-  await expect(modal.getByText('8 / 30')).toBeVisible();
+  await expect(modal.getByText('8 / 18')).toBeVisible();
   await expect(modal.getByTestId('enemy-state-DERRIBO_I')).toHaveAttribute('data-count', '1');
   await expect(modal.getByTestId('enemy-immunity-GRANDE')).toBeVisible();
   await expect(modal.getByTestId('change-phase-button')).toHaveCount(0);
@@ -43,7 +43,7 @@ test('el Devorador Inestable cambia a Abominación conservando vida y estados', 
   expect(stored).toMatchObject({
     id: 'ravenous_abomination',
     vida: 8,
-    vidaMax: 30,
+    vidaMax: 18,
     estadosAlterados: [{ id: 'DERRIBO_I', count: 1 }],
   });
 });

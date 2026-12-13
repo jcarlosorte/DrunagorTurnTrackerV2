@@ -47,4 +47,19 @@ test.describe('Nuevos enemigos de Apocalipsis', () => {
       return (state.placedEnemies || []).some((entry) => entry.enemy.id === 'hero_lorennor');
     })).toBe(true);
   });
+
+  test('avisa de que la Abominación Voraz es la evolución del Devorador Inestable', async ({ page }) => {
+    await page.getByRole('button', { name: 'Enemigos', exact: true }).first().click();
+    await page.locator('#track-menu-enemies button', { hasText: 'Escenario' }).last().click();
+    const dialog = page.getByRole('dialog', { name: 'Seleccionar enemigo manualmente' });
+    const search = dialog.locator('#manual-enemy-search');
+
+    await search.fill('Abominación');
+    await expect(dialog.getByTestId('manual-ravenous-abomination-hint')).toBeVisible();
+    await expect(dialog.getByTestId('manual-ravenous-abomination-hint')).toContainText('Devorador Inestable');
+    await expect(dialog.getByTestId('manual-ravenous-abomination-hint')).toContainText('Cambiar fase');
+
+    await search.fill('Devorador Inestable');
+    await expect(dialog.getByTestId('manual-ravenous-abomination-hint')).toHaveCount(0);
+  });
 });

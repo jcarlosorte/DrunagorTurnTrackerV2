@@ -61,4 +61,11 @@ describe('nuevos enemigos de Apocalipsis', () => {
       expect(enemy?.scenario, id).toBeUndefined();
     }
   });
+
+  it('la Abominación Voraz hereda la vida del Devorador Inestable', () => {
+    const devourer = ENEMIES.find((enemy) => enemy.id === 'unstable_devourer');
+    const abomination = ENEMIES.find((enemy) => enemy.id === 'ravenous_abomination');
+    expect(devourer?.vida).toBe(18);
+    expect(abomination?.vida).toBe(18);
+  });
 });

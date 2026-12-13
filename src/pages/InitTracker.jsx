@@ -1291,6 +1291,9 @@ const InitTracker = () => {
       showScenarioToast(`${ti.noSePudoColocar || 'No se pudo colocar'}: ${tee?.[enemyId] || enemyId}`);
       return;
     }
+    if (selected.id === 'ravenous_abomination' && !silentSummon) {
+      showScenarioToast(ti.manualRavenousAbominationHint);
+    }
     const uuid = forcedUUID || createId();
     const isBig = selected.size === 'grande';
     const colorId = forcedColorId === 'noColor' ? undefined : assignColorToEnemy(uuid, isBig, forcedColorId);
@@ -6596,6 +6599,15 @@ const InitTracker = () => {
                               )}
                             </span>
                           </div>
+
+                          {enemyId === 'ravenous_abomination' && (
+                            <p
+                              data-testid="manual-ravenous-abomination-hint"
+                              className="rounded-lg border border-amber-500/60 bg-amber-950/40 px-2 py-1 text-[0.62rem] leading-snug text-amber-100"
+                            >
+                              {ti.manualRavenousAbominationHint}
+                            </p>
+                          )}
                     
                           {Object.entries(categories).map(([categoria, variants]) => (
                             <div key={categoria} className="w-full mb-2">
