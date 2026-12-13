@@ -11,7 +11,9 @@ test('añade una carta de runa y una de incursión de Despertar', async ({ page 
 
   await page.getByRole('button', { name: 'Runas', exact: true }).click();
   const runeCard = page.locator('[data-testid="despertar-rune-runa_despertar_influencia"]');
-  await runeCard.getByRole('button', { name: 'Añadir (A)' }).click();
+  await expect(runeCard.getByRole('button', { name: 'Cara B' })).toHaveCount(0);
+  await runeCard.getByRole('button', { name: 'Influencia Creciente' }).click();
+  await expect(runeCard.getByTestId('deactivate-rune-runa_despertar_influencia')).toBeVisible();
 
   let state = await page.evaluate(() => JSON.parse(localStorage.getItem('initRunesState') || '{}'));
   expect(state.placedRunes.filter((entry) => entry.rune.tipo === 'runa')).toHaveLength(1);
@@ -29,14 +31,15 @@ test('añade una carta de runa y una de incursión de Despertar', async ({ page 
   await dialog.getByRole('button', { name: 'Cerrar' }).click();
 
   await page.getByRole('button', { name: 'Runas', exact: true }).click();
-  // Las demás cartas de runa quedan bloqueadas mientras haya una en juego.
+  // Cada carta se activa y desactiva de forma independiente.
   await expect(page.locator('[data-testid="despertar-rune-runa_despertar_caza"]')
-    .getByRole('button', { name: 'Añadir (A)' })).toBeDisabled();
+    .getByRole('button', { name: 'Caza del Cosechador' })).toBeEnabled();
 
   await page.getByRole('button', { name: 'Escenario', exact: true }).click();
   await page.getByRole('button', { name: 'Artillero Infame' }).click();
   const incursionCard = page.locator('[data-testid="despertar-incursion-incursion_despertar_incansable"]');
   await incursionCard.getByRole('button', { name: 'Añadir (A)' }).click();
+  await expect(incursionCard.getByTestId('deactivate-incursion-incursion_despertar_incansable')).toBeVisible();
 
   state = await page.evaluate(() => JSON.parse(localStorage.getItem('initRunesState') || '{}'));
   expect(state.placedRunes.filter((entry) => entry.rune.tipo === 'incursion')).toHaveLength(1);

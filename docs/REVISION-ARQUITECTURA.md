@@ -7285,3 +7285,19 @@ E2E        235 tests
 Unit       326 tests
 E2E        236 tests
 ```
+
+## Iteración 430 — Menús de runas e incursiones
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Runas** | Cada carta muestra un único botón con su nombre, añade la cara A y desaparece el subtítulo | `TopMenu.jsx` |
+| **Desactivar** | Runas e incursiones activas muestran su botón de desactivar individual | `TopMenu.jsx` |
+| **Empírea** | Exige monstruo de escenario en ambas caras, aunque la A use un esbirro aleatorio | `TopMenu.jsx` |
+| **Pruebas** | Un botón sin cara B, desactivación visible y escenario obligatorio | `runas-despertar.spec.js`, `apocalipsis.spec.js` |
+
+**Medición**
+
+```text
+Unit       326 tests
+E2E        236 tests
+```

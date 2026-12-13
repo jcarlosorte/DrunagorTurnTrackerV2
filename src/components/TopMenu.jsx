@@ -379,6 +379,10 @@ const TopMenu = ({
     }
   }, [mainBox, activeMenu]);
 
+  const removePlacedRune = (runeId) => {
+    setPlacedRunes((prev) => prev.filter((entry) => entry.rune.id !== runeId));
+  };
+
   const handleSelectUniqueCard = (card, timeToken = false) => {
     const tipo = card.tipo;
     // ✅ Comprobar si ya existe una carta de este tipo
@@ -580,6 +584,7 @@ const TopMenu = ({
   })();
 
   const scenarioCards = placedRunes.filter((entry) => ['incursion', 'defensa'].includes(entry.rune?.tipo)).length;
+  const baseIncursionActive = placedRunes.some((entry) => entry.rune.id === 'incru1');
   const maxScenarioCards = mainBox === 'awakenings' || previewOtherBoxes ? 3 : 2;
   const activeNodes = spawnPoints.length + controlPoints.length + runeKeys.length + rescue.length + pilas.length + pilasConcentrada.length;
   
@@ -1101,42 +1106,41 @@ const TopMenu = ({
                   {(showAwakeningsContent || showBorrowedApocalypseCards) && (
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {visibleRuneCards.filter((card) => card.cara === 'A').map((cardA) => {
-                      const cardB = visibleRuneCards.find((card) => card.id === cardA.id && card.cara === 'B');
-                      const already = placedRunes.some((entry) => entry.rune.tipo === 'runa');
+                      const cardName = (language === 'en' ? cardA.nameEn : cardA.nombre)
+                        || translations.scenarioCard?.[cardA.id]
+                        || cardA.nombre;
+                      const active = placedRunes.some((entry) => entry.rune.id === cardA.id);
                       return (
                         <div
                           key={cardA.id}
                           data-testid={`despertar-rune-${cardA.id}`}
                           className="rounded-xl border border-slate-700 bg-slate-950/50 p-2"
                         >
-                          <h4 className="flex min-w-0 items-center gap-1.5 text-xs font-bold text-slate-100">
+                          <div className="flex min-w-0 items-center gap-2">
                             <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-950/70 text-indigo-300">
                               <GiRuneStone className="text-sm" />
                             </span>
-                            <span className="truncate">{translations.scenarioCard?.[cardA.id] || cardA.nombre}</span>
-                          </h4>
-                          {cardA.subtitulo && (
-                            <p className="mt-1 text-[0.6rem] font-semibold uppercase tracking-wide text-amber-200/80">
-                              {language === 'en' ? cardA.subtituloEn || cardA.subtitulo : cardA.subtitulo}
-                            </p>
-                          )}
-                          <div className="mt-2 flex flex-wrap gap-1.5">
-                            <button
-                              type="button"
-                              disabled={already}
-                              onClick={() => handleSelectUniqueCard(cardA)}
-                              className={`state-btn-add text-white text-xs px-2 py-1 rounded ${already ? 'opacity-50 cursor-not-allowed' : ''}`}
-                            >
-                              Añadir (A)
-                            </button>
-                            {cardB && (
+                            {active ? (
+                              <>
+                                <span className="min-w-0 flex-1 truncate text-xs font-bold text-slate-100">
+                                  {cardName}
+                                </span>
+                                <button
+                                  type="button"
+                                  data-testid={`deactivate-rune-${cardA.id}`}
+                                  onClick={() => removePlacedRune(cardA.id)}
+                                  className="bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded"
+                                >
+                                  {t.deactivateCard || 'Desactivar'}
+                                </button>
+                              </>
+                            ) : (
                               <button
                                 type="button"
-                                disabled={already}
-                                onClick={() => handleSelectUniqueCard(cardB)}
-                                className={`bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded ${already ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                onClick={() => handleSelectUniqueCard(cardA)}
+                                className="state-btn-add min-w-0 flex-1 truncate rounded px-2 py-1 text-left text-xs text-white"
                               >
-                                Cara B
+                                {cardName}
                               </button>
                             )}
                           </div>
@@ -1806,30 +1810,43 @@ const TopMenu = ({
                       <span>{t.incru1}</span>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      <button
-                        disabled={!scenarioMonster}
-                        onClick={() => {
-                          const carta = INCURSION.find(c => c.cara === 'A');
-                          if (carta) handleSelectUniqueCard(carta);
-                        }}
-                        className={`state-btn-add text-white text-xs px-2 py-1 rounded 
-                          ${!scenarioMonster ? 'opacity-50 cursor-not-allowed' : ''}
-                        `}
-                      >
-                        {t.addScenario} ({t.caraA})
-                      </button>
+                      {baseIncursionActive ? (
+                        <button
+                          type="button"
+                          data-testid="deactivate-incursion-incru1"
+                          onClick={() => removePlacedRune('incru1')}
+                          className="bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded"
+                        >
+                          {t.deactivateCard || 'Desactivar'}
+                        </button>
+                      ) : (
+                        <>
+                          <button
+                            disabled={!scenarioMonster}
+                            onClick={() => {
+                              const carta = INCURSION.find(c => c.cara === 'A');
+                              if (carta) handleSelectUniqueCard(carta);
+                            }}
+                            className={`state-btn-add text-white text-xs px-2 py-1 rounded 
+                              ${!scenarioMonster ? 'opacity-50 cursor-not-allowed' : ''}
+                            `}
+                          >
+                            {t.addScenario} ({t.caraA})
+                          </button>
 
-                      <button
-                        disabled={!scenarioMonster}
-                        onClick={() => setShowScenarioFaceOptions(prev => ({ ...prev, incursion: !prev.incursion }))}
-                        className={`bg-blue-700 hover:bg-blue-600 text-white text-xs px-2 py-1 rounded 
-                          ${!scenarioMonster ? 'opacity-50 cursor-not-allowed' : ''}
-                        `}
-                      >
-                        {t.addScenarioCara}
-                      </button>
+                          <button
+                            disabled={!scenarioMonster}
+                            onClick={() => setShowScenarioFaceOptions(prev => ({ ...prev, incursion: !prev.incursion }))}
+                            className={`bg-blue-700 hover:bg-blue-600 text-white text-xs px-2 py-1 rounded 
+                              ${!scenarioMonster ? 'opacity-50 cursor-not-allowed' : ''}
+                            `}
+                          >
+                            {t.addScenarioCara}
+                          </button>
+                        </>
+                      )}
                     </div>
-                    {showScenarioFaceOptions.incursion && (
+                    {!baseIncursionActive && showScenarioFaceOptions.incursion && (
                       <div className="flex gap-2 flex-wrap mt-2">
                         {INCURSION.map((card, index) => (
                           <button
@@ -1853,9 +1870,9 @@ const TopMenu = ({
                       ))
                       .map((cardA) => {
                         const cardB = INCURSION_DESPERTAR.find((card) => card.id === cardA.id && card.cara === 'B');
-                        const already = placedRunes.some((entry) => entry.rune.tipo === 'incursion');
+                        const active = placedRunes.some((entry) => entry.rune.id === cardA.id);
                         const needsScenario = !cardA.incursion?.fixedMonsterId;
-                        const disabled = already || (needsScenario && !scenarioMonster);
+                        const disabled = needsScenario && !scenarioMonster;
                         return (
                           <div
                             key={cardA.id}
@@ -1869,23 +1886,36 @@ const TopMenu = ({
                               <span className="truncate">{translations.scenarioCard?.[cardA.id] || cardA.nombre}</span>
                             </h4>
                             <div className="mt-2 flex flex-wrap gap-1.5">
-                              <button
-                                type="button"
-                                disabled={disabled}
-                                onClick={() => handleSelectUniqueCard(cardA)}
-                                className={`state-btn-add text-white text-xs px-2 py-1 rounded ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
-                              >
-                                Añadir (A)
-                              </button>
-                              {cardB && (
+                              {active ? (
                                 <button
                                   type="button"
-                                  disabled={disabled}
-                                  onClick={() => handleSelectUniqueCard(cardB)}
-                                  className={`bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                  data-testid={`deactivate-incursion-${cardA.id}`}
+                                  onClick={() => removePlacedRune(cardA.id)}
+                                  className="bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded"
                                 >
-                                  Cara B
+                                  {t.deactivateCard || 'Desactivar'}
                                 </button>
+                              ) : (
+                                <>
+                                  <button
+                                    type="button"
+                                    disabled={disabled}
+                                    onClick={() => handleSelectUniqueCard(cardA)}
+                                    className={`state-btn-add text-white text-xs px-2 py-1 rounded ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                  >
+                                    Añadir (A)
+                                  </button>
+                                  {cardB && (
+                                    <button
+                                      type="button"
+                                      disabled={disabled}
+                                      onClick={() => handleSelectUniqueCard(cardB)}
+                                      className={`bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                    >
+                                      Cara B
+                                    </button>
+                                  )}
+                                </>
                               )}
                             </div>
                           </div>
@@ -1900,11 +1930,11 @@ const TopMenu = ({
                       .filter((card) => card.cara === 'A')
                       .map((cardA) => {
                         const cardB = INCURSION_APOCALIPSIS.find((card) => card.id === cardA.id && card.cara === 'B');
-                        const already = placedRunes.some((entry) => entry.rune.tipo === 'incursion');
-                        const needsScenarioA = !cardA.incursion?.fixedMonsterId && !cardA.incursion?.randomMonsterFilter;
-                        const needsScenarioB = !cardB?.incursion?.fixedMonsterId && !cardB?.incursion?.randomMonsterFilter;
-                        const disabledA = already || (needsScenarioA && !scenarioMonster);
-                        const disabledB = already || (needsScenarioB && !scenarioMonster);
+                        const active = placedRunes.some((entry) => entry.rune.id === cardA.id);
+                        const needsScenarioA = !cardA.incursion?.fixedMonsterId;
+                        const needsScenarioB = !cardB?.incursion?.fixedMonsterId;
+                        const disabledA = needsScenarioA && !scenarioMonster;
+                        const disabledB = needsScenarioB && !scenarioMonster;
                         return (
                           <div
                             key={cardA.id}
@@ -1918,23 +1948,36 @@ const TopMenu = ({
                               <span className="truncate">{translations.scenarioCard?.[cardA.id] || cardA.nombre}</span>
                             </h4>
                             <div className="mt-2 flex flex-wrap gap-1.5">
-                              <button
-                                type="button"
-                                disabled={disabledA}
-                                onClick={() => handleSelectUniqueCard(cardA)}
-                                className={`state-btn-add text-white text-xs px-2 py-1 rounded ${disabledA ? 'opacity-50 cursor-not-allowed' : ''}`}
-                              >
-                                Añadir (A)
-                              </button>
-                              {cardB && (
+                              {active ? (
                                 <button
                                   type="button"
-                                  disabled={disabledB}
-                                  onClick={() => handleSelectUniqueCard(cardB)}
-                                  className={`bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded ${disabledB ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                  data-testid={`deactivate-incursion-${cardA.id}`}
+                                  onClick={() => removePlacedRune(cardA.id)}
+                                  className="bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded"
                                 >
-                                  Cara B
+                                  {t.deactivateCard || 'Desactivar'}
                                 </button>
+                              ) : (
+                                <>
+                                  <button
+                                    type="button"
+                                    disabled={disabledA}
+                                    onClick={() => handleSelectUniqueCard(cardA)}
+                                    className={`state-btn-add text-white text-xs px-2 py-1 rounded ${disabledA ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                  >
+                                    Añadir (A)
+                                  </button>
+                                  {cardB && (
+                                    <button
+                                      type="button"
+                                      disabled={disabledB}
+                                      onClick={() => handleSelectUniqueCard(cardB)}
+                                      className={`bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded ${disabledB ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                    >
+                                      Cara B
+                                    </button>
+                                  )}
+                                </>
                               )}
                             </div>
                           </div>

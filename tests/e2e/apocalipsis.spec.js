@@ -75,5 +75,7 @@ test('Apocalipsis reutiliza Oscuridad de Caza, Nodos de Oscuridad e Incursión A
   await expect(scenario.getByTestId('despertar-incursion-incursion_despertar_incansable')).toHaveCount(0);
   await expect(scenario.getByTestId('despertar-incursion-incursion_despertar_naval')).toHaveCount(0);
   await expect(scenario.getByTestId('apocalypse-incursion-incursion_apocalipsis_final')).toBeVisible();
-  await expect(scenario.getByTestId('apocalypse-incursion-incursion_apocalipsis_empirea')).toBeVisible();
+  const empirea = scenario.getByTestId('apocalypse-incursion-incursion_apocalipsis_empirea');
+  await expect(empirea).toBeVisible();
+  await expect(empirea.getByRole('button', { name: 'Añadir (A)' })).toBeDisabled();
 });
