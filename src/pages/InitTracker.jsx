@@ -1745,7 +1745,6 @@ const InitTracker = () => {
   const placeOverlordCards = (enemy, overlordUUID, isTurnActivation = false) => {
     const enemyId = enemy.id;
     const enemyColor = enemy.color;
-    const enemyCat = enemy.categoria;
     const shuffled = shuffleCards(getOverlordDeck(enemy.id));
     const selected = shuffled.slice(0, numHeroes);
     const remaining = shuffled.slice(numHeroes).map(card => card.id);
@@ -1835,13 +1834,9 @@ const InitTracker = () => {
   const placeBossCards = (enemy, bossUUID, isTurnActivation = false) => {
     const enemyId = enemy.id;
     const enemyColor = enemy.color;
-    const enemyCat = enemy.categoria;
   
     // 🔍 Filtrar cartas de este jefe según su id
     const cartasJefe = CARTAS_JEFE.filter(c => c.idJefe === enemyId && (!c.cara || c.cara === 'A'));
-  
-    // Estados iniciales
-    const initialStates = getEnemyStatusCatalog().map(estado => ({ id: estado.id, count: 0 }));
   
     const nombreBoss = getEnemyName(enemyId, enemyColor);
     const shuffled = shuffleCards(cartasJefe);
