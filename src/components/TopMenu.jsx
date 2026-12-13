@@ -12,6 +12,7 @@ import { RUNAS_APOCALIPSIS } from '@/data/runasApocalipsis';
 import { INCURSION } from '@/data/incursion';
 import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
 import { INCURSION_APOCALIPSIS } from '@/data/incursionApocalipsis';
+import { BARRED_DOOR_IMAGE } from '@/data/barredDoor';
 import { DEFENSA } from '@/data/defensa';
 import { getScenarioBaseEnemy, getScenarioBaseEnemyName, getScenarioMonsterName, getScenarioMonstersForCampaign } from '@/utils/scenarioCampaign';
 import { countPaleDeathDeathCards, getPaleDeathCardLabel, PALE_DEATH_DEATH_CARD_COUNT } from '@/data/paleDeath';
@@ -200,7 +201,7 @@ const TopMenu = ({
   const [showEmbrujoOptions, setShowEmbrujoOptions] = useState(false);
   const [showScenarioFaceOptions, setShowScenarioFaceOptions] = useState({ incursion: false, defensa: false });
   const [pendingRuneAction, setPendingRuneAction] = useState(null);
-  const { removeRune, availableTiles, usedTiles, showTileToast, drawTileByColor, addRunesCascade, resetTiles, resetNodeMechanics, deleteAvailableTileByColor, scenarioMonster, setScenarioMonster, manifestTile, pilas, pilasConcentrada, spawnPoints, generationPoints, addGenerationPoint, removeGenerationPoint, magicCannons, addMagicCannon, toggleMagicCannon, removeMagicCannon, controlPoints, runeKeys, rescue, erradenEvent, addErradenEvent, resetErradenEvent, sorpresaEvent, addSorpresaEvent, resetSorpresaEvent, corruptShipEvent, addCorruptShipEvent, resetCorruptShipEvent, swanShipEvent, addSwanShipEvent, resetSwanShipEvent, siegeEvent, addSiegeEvent, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, resetPaleDeathEvent, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive } = useGame();
+  const { removeRune, availableTiles, usedTiles, showTileToast, drawTileByColor, addRunesCascade, resetTiles, resetNodeMechanics, deleteAvailableTileByColor, scenarioMonster, setScenarioMonster, manifestTile, pilas, pilasConcentrada, spawnPoints, generationPoints, addGenerationPoint, removeGenerationPoint, magicCannons, addMagicCannon, toggleMagicCannon, removeMagicCannon, controlPoints, runeKeys, rescue, erradenEvent, addErradenEvent, resetErradenEvent, sorpresaEvent, addSorpresaEvent, resetSorpresaEvent, corruptShipEvent, addCorruptShipEvent, resetCorruptShipEvent, swanShipEvent, addSwanShipEvent, resetSwanShipEvent, siegeEvent, addSiegeEvent, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, resetPaleDeathEvent, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, addBarredDoor } = useGame();
   const { trackerData, setTrackerData } = useTracker();
   const { placedRunes, setPlacedRunes, resetPlacedRunes } = useInitRunes();
   const [gameMenuOpen, setGameMenuOpen] = useState(false);
@@ -990,6 +991,32 @@ const TopMenu = ({
                     </button>
                   ))}
                 </div>
+                {mainBox === 'awakenings'
+                  && selectedExpansions.includes('apocalypse_awakenings')
+                  && !barredDoor?.active && (
+                    <button
+                      type="button"
+                      data-testid="add-barred-door"
+                      onClick={addBarredDoor}
+                      className="mt-2 flex w-full items-center gap-2 rounded-lg border border-amber-700/60 bg-amber-950/30 p-1.5 text-left transition hover:border-amber-400 hover:bg-amber-900/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                    >
+                      <img
+                        src={BARRED_DOOR_IMAGE}
+                        alt=""
+                        className="h-12 w-16 shrink-0 rounded border border-amber-800/60 object-cover"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className="min-w-0">
+                        <span className="block truncate text-xs font-bold text-amber-100">
+                          + {t.barredDoorAdd || 'Añadir Puerta con Rejas'}
+                        </span>
+                        <span className="block text-[0.62rem] leading-tight text-amber-100/70">
+                          {t.barredDoorDescription || 'Enemigo especial inmune a estados alterados.'}
+                        </span>
+                      </span>
+                    </button>
+                  )}
               </div>
             </div>
 

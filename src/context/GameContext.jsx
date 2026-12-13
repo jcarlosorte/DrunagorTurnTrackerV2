@@ -12,6 +12,7 @@ import { ERRADEN_CARDS, CORRUPT_SHIP_CARDS, SWAN_SHIP_CARDS } from '@/data/event
 import { createFlickeringBoarDeck, drawFlickeringBoarCard, emptyFlickeringBoarDeck } from '@/utils/flickeringBoarDeck';
 import { SIEGE_CARD_IDS } from '@/data/siegeOfEveredge';
 import { PALE_DEATH_CARD_COUNT } from '@/data/paleDeath';
+import { barredDoorMaxHealth } from '@/data/barredDoor';
 
 const GameContext = createContext();
 const defaultRunes = { rojo: 0, azul: 0, verde: 0, naranja: 0, gris: 0 };
@@ -86,6 +87,11 @@ export const GameProvider = ({ children }) => {
   const [eternalDarknessActive, setEternalDarknessActive] = useState(Boolean(persisted.eternalDarknessActive));
   const [deathCloudActive, setDeathCloudActive] = useState(Boolean(persisted.deathCloudActive));
   const [bodyBlockActive, setBodyBlockActive] = useState(Boolean(persisted.bodyBlockActive));
+  const [barredDoor, setBarredDoor] = useState(() => (
+    persisted.barredDoor?.active
+      ? persisted.barredDoor
+      : { active: false, health: 0, maxHealth: 0 }
+  ));
   const [terribleCannons, setTerribleCannons] = useState(() => (
     persisted.terribleCannons || [
       { id: 'terrible_1', time: 0 },
@@ -137,6 +143,7 @@ export const GameProvider = ({ children }) => {
       eternalDarknessActive,
       deathCloudActive,
       bodyBlockActive,
+      barredDoor,
       terribleCannons,
     });
   }, [
@@ -146,7 +153,7 @@ export const GameProvider = ({ children }) => {
     aldeanos, aldeanosRescatados,
     aldeanoDeck, errantesDeck, codigosPilas, campamento, erradenEvent,
     sorpresaEvent,
-    corruptShipEvent, swanShipEvent, flickeringBoarDeck, siegeEvent, paleDeathEvent, visionClaraActive, eternalDarknessActive, deathCloudActive, bodyBlockActive, terribleCannons,
+    corruptShipEvent, swanShipEvent, flickeringBoarDeck, siegeEvent, paleDeathEvent, visionClaraActive, eternalDarknessActive, deathCloudActive, bodyBlockActive, barredDoor, terribleCannons,
   ]);
 
   const handleCodigoChange = (pilaId, nuevoCodigo) => {
@@ -315,6 +322,7 @@ export const GameProvider = ({ children }) => {
     setEternalDarknessActive(false);
     setDeathCloudActive(false);
     setBodyBlockActive(false);
+    setBarredDoor({ active: false, health: 0, maxHealth: 0 });
     setTerribleCannons([{ id: 'terrible_1', time: 0 }, { id: 'terrible_2', time: 0 }]);
     setCodigosPilas({});
     setTileToasts([]);
@@ -1215,6 +1223,21 @@ export const GameProvider = ({ children }) => {
   const activateVisionClara = () => setVisionClaraActive(true);
   const deactivateVisionClara = () => setVisionClaraActive(false);
 
+  const addBarredDoor = () => {
+    const maxHealth = barredDoorMaxHealth(numHeroes);
+    setBarredDoor({ active: true, health: maxHealth, maxHealth });
+  };
+
+  const changeBarredDoorHealth = (amount) => {
+    setBarredDoor((prev) => {
+      if (!prev.active) return prev;
+      const health = Math.max(0, Math.min(prev.maxHealth, prev.health + amount));
+      return { ...prev, health };
+    });
+  };
+
+  const removeBarredDoor = () => setBarredDoor({ active: false, health: 0, maxHealth: 0 });
+
   const addTerribleCannonTime = (id) => {
     setTerribleCannons((prev) => prev.map((cannon) => (
       cannon.id === id ? { ...cannon, time: cannon.time + 1 } : cannon
@@ -1611,6 +1634,7 @@ export const GameProvider = ({ children }) => {
         eternalDarknessActive, setEternalDarknessActive,
         deathCloudActive, setDeathCloudActive,
         bodyBlockActive, setBodyBlockActive,
+        barredDoor, addBarredDoor, changeBarredDoorHealth, removeBarredDoor,
         terribleCannons, addTerribleCannonTime, tickTerribleCannons,
         terribleCannonNotice, clearTerribleCannonNotice,
         resetTiles,

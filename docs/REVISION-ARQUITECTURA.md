@@ -7407,3 +7407,20 @@ E2E        239 tests
 Unit       326 tests
 E2E        236 tests
 ```
+
+## Iteración 438 — Puerta con Rejas
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Alta** | Botón en Enemigos manuales visible solo en Despertar con su expansión | `TopMenu.jsx` |
+| **Panel** | Panel lateral bajo la bolsa de runas con vida 6 × héroes, barra y botones ± | `BarredDoorPanel.jsx`, `GameContext.jsx` |
+| **Reglas** | Enemigo especial inmune a estados alterados; no ocupa el track ni cuenta para el límite de monstruos | `barredDoor.js`, `TopMenu.jsx` |
+| **Persistencia** | Estado guardado con la partida y eliminado desde el propio panel | `GameContext.jsx` |
+| **Pruebas** | Alta, vida, persistencia, eliminación y ausencia fuera de Despertar | `puerta-rejas.spec.js` |
+
+**Medición**
+
+```text
+Unit       327 tests
+E2E        243 tests
+```
