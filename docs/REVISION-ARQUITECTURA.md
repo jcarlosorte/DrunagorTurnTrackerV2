@@ -7346,6 +7346,22 @@ Unit       327 tests
 E2E        239 tests
 ```
 
+## Iteración 436 — Retratos nuevos de héroes
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Assets** | Los 40 retratos de `assets/hero` (150×150) sustituyen a las variantes antiguas; convertidos a AVIF para el bundle | `assets/hero` |
+| **Datos** | 36 héroes y 5 enemigos dejan de importar desde `assets/heroes`; las cuatro clases alternativas usan su retrato específico | `heroes.js`, `enemies.js` |
+| **Variantes** | El generador procesa `assets/hero`; el manifiesto queda con las 48 miniaturas de enemigos | `generate-image-variants.mjs`, `imageVariants.js` |
+| **Limpieza** | Eliminada la carpeta antigua tras comprobar que no tenía referencias | `assets/heroes` |
+
+**Medición**
+
+```text
+Unit       327 tests
+E2E        239 tests
+```
+
 ## Iteración 435 — Zona de riesgo de Eventos en su propia fila
 
 | Cambio | Detalle | Archivos |

@@ -12,7 +12,7 @@ import sharp from 'sharp';
 
 const DIRS = [
   { dir: 'src/assets/enemies', prefix: './enemies' },
-  { dir: 'src/assets/heroes', prefix: './heroes' },
+  { dir: 'src/assets/hero', prefix: './hero' },
 ];
 const SIZES = [320, 640];
 const QUALITY = 55;

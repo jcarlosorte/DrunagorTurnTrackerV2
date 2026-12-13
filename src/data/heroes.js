@@ -1,39 +1,43 @@
-import lorelai from "@/assets/heroes/Lorelai.avif";
-import elros from "@/assets/heroes/Elros.avif";
-import jaheen from "@/assets/heroes/Jaheen.avif";
-import maya from "@/assets/heroes/Maya.avif";
-import vorn from "@/assets/heroes/Vorn.avif";
-import drasek from "@/assets/heroes/Drasek.avif";
-import jade from "@/assets/heroes/Jade.avif";
-import katarina from "@/assets/heroes/Katarina.avif";
-import tork from "@/assets/heroes/Tork.avif";
-import handuriel from "@/assets/heroes/Handuriel.avif";
-import lord_of_wrath from "@/assets/heroes/Lordwrath.avif";
-import arkhanos from "@/assets/heroes/Arkhanos.avif";
-import barak from "@/assets/heroes/Barak.avif";
-import devron from "@/assets/heroes/Devron.avif";
-import duncan from "@/assets/heroes/Duncan.avif";
-import flavian from "@/assets/heroes/Flavian.avif";
-import kellam from "@/assets/heroes/Kellam.avif";
-import pietro from "@/assets/heroes/Pietro.avif";
-import savran from "@/assets/heroes/Savran.avif";
-import shadow from "@/assets/heroes/Shadow.avif";
-import sskar from "@/assets/heroes/Sskar.avif";
-import sun from "@/assets/heroes/Sun.avif";
-import willow from "@/assets/heroes/Willow.avif";
-import mordred from "@/assets/heroes/Mordred.avif";
-import siff from "@/assets/heroes/Siff.avif";
-import sahara from "@/assets/heroes/Sahara.avif";
-import garamond from "@/assets/heroes/Garamond.avif";
-import diana from "@/assets/heroes/Diana.avif";
-import azriel from "@/assets/heroes/Azriel.avif";
-import brigitte from "@/assets/heroes/Brigitte.avif";
-import drixx from "@/assets/heroes/Drixx.avif";
-import lorien from "@/assets/heroes/Lorien.avif";
-import vacrem from "@/assets/heroes/Vacrem.avif";
-import andreas from "@/assets/heroes/Andreas.avif";
-import nyx from "@/assets/heroes/Nyx.avif";
-import catharina from "@/assets/heroes/Catharina.avif";
+import lorelai from "@/assets/hero/hero-lorelai-mage.avif";
+import elros from "@/assets/hero/hero-elros-assasin.avif";
+import jaheen from "@/assets/hero/hero-jaheen-cleric.avif";
+import maya from "@/assets/hero/hero-maya-ranger.avif";
+import vorn from "@/assets/hero/hero-vorn-warrior.avif";
+import drasek from "@/assets/hero/hero-drasek-paladin.avif";
+import jade from "@/assets/hero/hero-jade-paladin.avif";
+import katarina from "@/assets/hero/hero-katarina-barbarian.avif";
+import tork from "@/assets/hero/hero-tork-barbarian.avif";
+import handuriel from "@/assets/hero/hero-handuriel-ranger.avif";
+import lord_of_wrath from "@/assets/hero/hero-lordwrath-shadowknight.avif";
+import arkhanos from "@/assets/hero/hero-arkhanos-mage.avif";
+import barak from "@/assets/hero/hero-barak-sorcerer.avif";
+import devron from "@/assets/hero/hero-devron-shadowknight.avif";
+import duncan from "@/assets/hero/hero-duncan-warrior.avif";
+import flavian from "@/assets/hero/hero-flavian-bard.avif";
+import kellam from "@/assets/hero/hero-kellam-bard.avif";
+import pietro from "@/assets/hero/hero-pietro-cleric.avif";
+import savran from "@/assets/hero/hero-savran-druid.avif";
+import shadow from "@/assets/hero/hero-shadow-assasin.avif";
+import sskar from "@/assets/hero/hero-sskar-sorcerer.avif";
+import sun from "@/assets/hero/hero-sun-monk.avif";
+import willow from "@/assets/hero/hero-willow-druid.avif";
+import mordred from "@/assets/hero/hero-mordred-necromancer.avif";
+import siff from "@/assets/hero/hero-siff-necromancer.avif";
+import sahara from "@/assets/hero/hero-sahara-shaman.avif";
+import garamond from "@/assets/hero/hero-gramosh-shaman.avif";
+import diana from "@/assets/hero/hero-diana-swordmage.avif";
+import azriel from "@/assets/hero/hero-azriel-swordmage.avif";
+import brigitte from "@/assets/hero/hero-brihitte-warlord.avif";
+import drixx from "@/assets/hero/hero-drixx-warlod.avif";
+import lorien from "@/assets/hero/hero-lorien-mage.avif";
+import vacrem from "@/assets/hero/hero-vacren-warlord.avif";
+import andreas from "@/assets/hero/hero-andreas-necromancer.avif";
+import nyx from "@/assets/hero/hero-nyx-swordmage.avif";
+import catharina from "@/assets/hero/hero-catharina-shaman.avif";
+import vacrem_guerrero from "@/assets/hero/hero-vacron-warrior.avif";
+import andreas_clerigo from "@/assets/hero/hero-andreas-cleric-1.avif";
+import nyx_asesino from "@/assets/hero/hero-nyx-assasin.avif";
+import catharina_maga from "@/assets/hero/hero-catharina-mage.avif";
 import { getHeroBaseCubes } from "@/data/heroCubes";
 
 export const HEROES = [
@@ -73,10 +77,10 @@ export const HEROES = [
   { id: "andreas", expansionId: "apocalypse_awakenings", baseLife: 8, baseMove: 2, type: "hero", profession: "Necromante", image: andreas },
   { id: "nyx", expansionId: "apocalypse_awakenings", baseLife: 10, baseMove: 2, type: "hero", profession: "Mago_Espadachin", image: nyx },
   { id: "catharina", expansionId: "apocalypse_awakenings", baseLife: 10, baseMove: 2, type: "hero", profession: "Chamana", image: catharina },
-  { id: "vacrem_guerrero", expansionId: "apocalypse_awakenings", baseLife: 12, baseMove: 2, type: "hero", profession: "Guerrero", image: vacrem },
-  { id: "andreas_clerigo", expansionId: "apocalypse_awakenings", baseLife: 10, baseMove: 2, type: "hero", profession: "Clérigo", image: andreas },
-  { id: "nyx_asesino", expansionId: "apocalypse_awakenings", baseLife: 10, baseMove: 2, type: "hero", profession: "Asesino", image: nyx },
-  { id: "catharina_maga", expansionId: "apocalypse_awakenings", baseLife: 8, baseMove: 2, type: "hero", profession: "Maga", image: catharina },
+  { id: "vacrem_guerrero", expansionId: "apocalypse_awakenings", baseLife: 12, baseMove: 2, type: "hero", profession: "Guerrero", image: vacrem_guerrero },
+  { id: "andreas_clerigo", expansionId: "apocalypse_awakenings", baseLife: 10, baseMove: 2, type: "hero", profession: "Clérigo", image: andreas_clerigo },
+  { id: "nyx_asesino", expansionId: "apocalypse_awakenings", baseLife: 10, baseMove: 2, type: "hero", profession: "Asesino", image: nyx_asesino },
+  { id: "catharina_maga", expansionId: "apocalypse_awakenings", baseLife: 8, baseMove: 2, type: "hero", profession: "Maga", image: catharina_maga },
 ];
 
 /**

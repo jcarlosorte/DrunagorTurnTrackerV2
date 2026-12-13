@@ -58,11 +58,11 @@ import minerva from '@/assets/followers/minerva_seguidor.webp';
 import fallen_sisters from "@/assets/enemies/fallen_sisterV2.png";
 
 //heroes caidos
-import lorelai from "@/assets/heroes/Lorelai.avif";
-import elros from "@/assets/heroes/Elros.avif";
-import jaheen from "@/assets/heroes/Jaheen.avif";
-import maya from "@/assets/heroes/Maya.avif";
-import vorn from "@/assets/heroes/Vorn.avif";
+import lorelai from "@/assets/hero/hero-lorelai-mage.avif";
+import elros from "@/assets/hero/hero-elros-assasin.avif";
+import jaheen from "@/assets/hero/hero-jaheen-cleric.avif";
+import maya from "@/assets/hero/hero-maya-ranger.avif";
+import vorn from "@/assets/hero/hero-vorn-warrior.avif";
 
 
 //Especiales
