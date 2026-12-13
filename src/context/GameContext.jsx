@@ -85,6 +85,7 @@ export const GameProvider = ({ children }) => {
   const [visionClaraActive, setVisionClaraActive] = useState(Boolean(persisted.visionClaraActive));
   const [eternalDarknessActive, setEternalDarknessActive] = useState(Boolean(persisted.eternalDarknessActive));
   const [deathCloudActive, setDeathCloudActive] = useState(Boolean(persisted.deathCloudActive));
+  const [bodyBlockActive, setBodyBlockActive] = useState(Boolean(persisted.bodyBlockActive));
   const [terribleCannons, setTerribleCannons] = useState(() => (
     persisted.terribleCannons || [
       { id: 'terrible_1', time: 0 },
@@ -135,6 +136,7 @@ export const GameProvider = ({ children }) => {
       visionClaraActive,
       eternalDarknessActive,
       deathCloudActive,
+      bodyBlockActive,
       terribleCannons,
     });
   }, [
@@ -144,7 +146,7 @@ export const GameProvider = ({ children }) => {
     aldeanos, aldeanosRescatados,
     aldeanoDeck, errantesDeck, codigosPilas, campamento, erradenEvent,
     sorpresaEvent,
-    corruptShipEvent, swanShipEvent, flickeringBoarDeck, siegeEvent, paleDeathEvent, visionClaraActive, eternalDarknessActive, deathCloudActive, terribleCannons,
+    corruptShipEvent, swanShipEvent, flickeringBoarDeck, siegeEvent, paleDeathEvent, visionClaraActive, eternalDarknessActive, deathCloudActive, bodyBlockActive, terribleCannons,
   ]);
 
   const handleCodigoChange = (pilaId, nuevoCodigo) => {
@@ -312,6 +314,7 @@ export const GameProvider = ({ children }) => {
     setVisionClaraActive(false);
     setEternalDarknessActive(false);
     setDeathCloudActive(false);
+    setBodyBlockActive(false);
     setTerribleCannons([{ id: 'terrible_1', time: 0 }, { id: 'terrible_2', time: 0 }]);
     setCodigosPilas({});
     setTileToasts([]);
@@ -1607,6 +1610,7 @@ export const GameProvider = ({ children }) => {
         visionClaraActive, activateVisionClara, deactivateVisionClara,
         eternalDarknessActive, setEternalDarknessActive,
         deathCloudActive, setDeathCloudActive,
+        bodyBlockActive, setBodyBlockActive,
         terribleCannons, addTerribleCannonTime, tickTerribleCannons,
         terribleCannonNotice, clearTerribleCannonNotice,
         resetTiles,

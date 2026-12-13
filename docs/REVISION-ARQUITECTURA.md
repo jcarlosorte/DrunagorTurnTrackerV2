@@ -7346,6 +7346,22 @@ Unit       327 tests
 E2E        239 tests
 ```
 
+## Iteración 437 — Bloqueo (Body Block)
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Estado** | odyBlockActive persistente, se apaga al reiniciar runas | GameContext.jsx |
+| **Escenario** | Guardia Esqueleto queda seleccionado como base y puede convivir con otro escenario | TopMenu.jsx, InitTracker.jsx |
+| **Bloqueo** | Arqueros Esqueleto desaparecen del selector manual y no se pueden invocar; tampoco entran en aleatorios | TopMenu.jsx, InitTracker.jsx |
+| **Pruebas** | Activación, convivencia con otro escenario, bloqueo manual y liberación al desactivar | loqueo.spec.js |
+
+**Medición**
+
+`	ext
+Unit       327 tests
+E2E        241 tests
+`
+
 ## Iteración 436 — Retratos nuevos de héroes
 
 | Cambio | Detalle | Archivos |

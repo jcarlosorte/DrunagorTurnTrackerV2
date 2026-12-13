@@ -338,7 +338,7 @@ const InitTracker = () => {
         ...pilasConcentrada.filter((pila) => pila.estado === 'activa'),
       ];
   };
-  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
+  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
   siegeActiveRef.current = siegeEvent.active;
   paleDeathActiveRef.current = paleDeathEvent.active;
 
@@ -346,6 +346,10 @@ const InitTracker = () => {
   const { executedRunes, setExecutedRunes } = useInitRunes();
   const scenarioLinkedEnemyIds = useMemo(() => {
     const ids = getScenarioLinkedEnemyIds(scenarioMonster, ENEMIES);
+    if (bodyBlockActive) {
+      const guard = ENEMIES.find((enemy) => enemy.id === 'skeleton_guard');
+      getScenarioLinkedEnemyIds(guard, ENEMIES).forEach((id) => ids.add(id));
+    }
     const navalIncursionInPlay = placedRunes.some((entry) => entry.rune.id === 'incursion_despertar_naval');
     if (navalIncursionInPlay) {
       getNavalExcludedEnemyIds(ENEMIES).forEach((id) => ids.add(id));
@@ -355,7 +359,7 @@ const InitTracker = () => {
       getRuneNavalExcludedEnemyIds(ENEMIES).forEach((id) => ids.add(id));
     }
     return ids;
-  }, [scenarioMonster, placedRunes]);
+  }, [scenarioMonster, placedRunes, bodyBlockActive]);
 
   useEffect(() => {
     const boar = placedEnemies.find((entry) => isFlickeringBoar(entry.enemy));
@@ -625,7 +629,10 @@ const InitTracker = () => {
       const scenario = ENEMIES.filter((enemy) => isScenarioEnemy(enemy) && (
         previewOtherBoxes || showAllScenario || scenarioExpansionIds.includes(enemy.expansionId)
       ));
-      return [...regular, ...scenario].filter((enemy) => !EnemiesNoShow.includes(enemy.id));
+      return [...regular, ...scenario].filter((enemy) => (
+        !EnemiesNoShow.includes(enemy.id)
+        && !(bodyBlockActive && enemy.id.startsWith('skeleton_archer'))
+      ));
     })()
     : [];
   const campaignOrder = [mainBox, ...Object.keys(CAMPAIGN_EXPANSIONS).filter((id) => id !== mainBox)];
@@ -1276,6 +1283,10 @@ const InitTracker = () => {
 
   const handleManualEnemyAdd = async (enemyId, behaviorType, category, ver = 'show', forcedColorId = null, forcedUUID = null, forcedPcValue = null, silentSummon = false) => {
     setManualSelector({ open: false, color: null });
+    if (bodyBlockActive && enemyId.startsWith('skeleton_archer')) {
+      showScenarioToast(ti.bodyBlockArcherBlocked || 'Bloqueo: no se puede invocar Arquero Esqueleto.');
+      return;
+    }
     // Reglas comunes en `findEnemyVariant`: tolera `comportamiento` ausente y
     // permite las apariciones de escenario aunque no estén en la lista.
     const selected = findEnemyVariant(ENEMIES, {
@@ -1951,6 +1962,7 @@ const InitTracker = () => {
       && entry.categoria === group.category
       && allowed.has(entry.id)
       && (group.allowScenarioMonster || entry.id !== scenarioMonster?.id)
+      && !(bodyBlockActive && entry.id.startsWith('skeleton_archer'))
       && (!group.enemyId || entry.id === group.enemyId)
     ));
   };
@@ -2023,6 +2035,7 @@ const InitTracker = () => {
     deactivateVisionClara();
     setEternalDarknessActive(false);
     setDeathCloudActive(false);
+    setBodyBlockActive(false);
     resetAldeanos();
     setMistsSofocantesActive(false);
     setScenarioMonster(null);

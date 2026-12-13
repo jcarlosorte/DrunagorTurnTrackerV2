@@ -200,7 +200,7 @@ const TopMenu = ({
   const [showEmbrujoOptions, setShowEmbrujoOptions] = useState(false);
   const [showScenarioFaceOptions, setShowScenarioFaceOptions] = useState({ incursion: false, defensa: false });
   const [pendingRuneAction, setPendingRuneAction] = useState(null);
-  const { removeRune, availableTiles, usedTiles, showTileToast, drawTileByColor, addRunesCascade, resetTiles, resetNodeMechanics, deleteAvailableTileByColor, scenarioMonster, setScenarioMonster, manifestTile, pilas, pilasConcentrada, spawnPoints, generationPoints, addGenerationPoint, removeGenerationPoint, magicCannons, addMagicCannon, toggleMagicCannon, removeMagicCannon, controlPoints, runeKeys, rescue, erradenEvent, addErradenEvent, resetErradenEvent, sorpresaEvent, addSorpresaEvent, resetSorpresaEvent, corruptShipEvent, addCorruptShipEvent, resetCorruptShipEvent, swanShipEvent, addSwanShipEvent, resetSwanShipEvent, siegeEvent, addSiegeEvent, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, resetPaleDeathEvent, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive } = useGame();
+  const { removeRune, availableTiles, usedTiles, showTileToast, drawTileByColor, addRunesCascade, resetTiles, resetNodeMechanics, deleteAvailableTileByColor, scenarioMonster, setScenarioMonster, manifestTile, pilas, pilasConcentrada, spawnPoints, generationPoints, addGenerationPoint, removeGenerationPoint, magicCannons, addMagicCannon, toggleMagicCannon, removeMagicCannon, controlPoints, runeKeys, rescue, erradenEvent, addErradenEvent, resetErradenEvent, sorpresaEvent, addSorpresaEvent, resetSorpresaEvent, corruptShipEvent, addCorruptShipEvent, resetCorruptShipEvent, swanShipEvent, addSwanShipEvent, resetSwanShipEvent, siegeEvent, addSiegeEvent, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, resetPaleDeathEvent, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive } = useGame();
   const { trackerData, setTrackerData } = useTracker();
   const { placedRunes, setPlacedRunes, resetPlacedRunes } = useInitRunes();
   const [gameMenuOpen, setGameMenuOpen] = useState(false);
@@ -271,6 +271,7 @@ const TopMenu = ({
       && !['comandante', 'jefe', 'overlord', 'hero', 'escenario'].includes(enemy.categoria)
       && !esEnemigoDeEscenario(enemy)
       && enemy.id !== scenarioBaseEnemy?.id
+      && !(bodyBlockActive && enemy.id.startsWith('skeleton_archer'))
     ))
     .map((enemy) => [enemy.id, enemy])).values());
   const showCoreContent = mainBox === 'core' || previewOtherBoxes;
@@ -361,6 +362,22 @@ const TopMenu = ({
         .map(m => [m.id, m])
     ).values()
   );
+  const bodyBlockGuard = bodyBlockActive
+    ? monstruosUnicos.find((monster) => monster.id === 'skeleton_guard')
+    : null;
+  const selectedScenarioCount = (scenarioMonster ? 1 : 0)
+    + (bodyBlockGuard && scenarioMonster?.id !== bodyBlockGuard.id ? 1 : 0);
+
+  const toggleBodyBlock = () => {
+    const next = !bodyBlockActive;
+    setBodyBlockActive(next);
+    if (next && !scenarioMonster) {
+      const guard = monstruosUnicos.find((monster) => monster.id === 'skeleton_guard');
+      if (guard) setScenarioMonster(guard);
+    } else if (!next && scenarioMonster?.id === 'skeleton_guard') {
+      setScenarioMonster(null);
+    }
+  };
 
   useEffect(() => {
     if (!scenarioMonster) return;
@@ -369,6 +386,12 @@ const TopMenu = ({
       .some((monster) => monster.id === scenarioMonster.id);
     if (!stillAvailable) setScenarioMonster(null);
   }, [mainBox, previewOtherBoxes, scenarioMonster, scenarioMonsterCampaigns, setScenarioMonster]);
+
+  useEffect(() => {
+    if (!bodyBlockActive || scenarioMonster) return;
+    const guard = monstruosUnicos.find((monster) => monster.id === 'skeleton_guard');
+    if (guard) setScenarioMonster(guard);
+  }, [bodyBlockActive, scenarioMonster, monstruosUnicos, setScenarioMonster]);
 
   useEffect(() => {
     if (!['awakenings', 'core', 'apocalypse'].includes(mainBox) && activeMenu === 'events') {
@@ -1705,7 +1728,7 @@ const TopMenu = ({
                 </span>
                 <h2 className="min-w-0 flex-1 truncate text-base font-bold">{t.scenarioMenu || 'Escenario'}</h2>
                 <span className="shrink-0 rounded-full border border-slate-600 bg-slate-800 px-2 py-0.5 text-xs font-semibold tabular-nums text-slate-200">
-                  {t.scenarioMonsterChip || 'Monstruo'} {scenarioMonster ? 1 : 0}/{monstruosUnicos.length}
+                  {t.scenarioMonsterChip || 'Monstruo'} {selectedScenarioCount}/{monstruosUnicos.length}
                 </span>
                 <span className="shrink-0 rounded-full border border-slate-600 bg-slate-800 px-2 py-0.5 text-xs font-semibold tabular-nums text-slate-200">
                   {t.scenarioCardsChip || 'Cartas'} {scenarioCards}/{maxScenarioCards}
@@ -1729,13 +1752,14 @@ const TopMenu = ({
                   </span>
                   <h3 id="scenario-monstruo" className="min-w-0 flex-1 text-sm font-semibold">{t.monstruoEscenario}</h3>
                   <span className="shrink-0 text-xs font-semibold tabular-nums text-slate-400">
-                    {scenarioMonster ? 1 : 0}/{monstruosUnicos.length}
+                    {selectedScenarioCount}/{monstruosUnicos.length}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 lg:grid-cols-6">
                   {monstruosUnicos.map(monstruo => {
-                    const selected = scenarioMonster?.id === monstruo.id;
+                    const selected = scenarioMonster?.id === monstruo.id
+                      || (bodyBlockActive && monstruo.id === 'skeleton_guard');
                     const nombre = getScenarioMonsterName(monstruo, translations);
                     return (
                       <button
@@ -1744,7 +1768,10 @@ const TopMenu = ({
                         type="button"
                         aria-pressed={selected}
                         aria-label={nombre}
-                        onClick={() => setScenarioMonster(prev => prev?.id === monstruo.id ? null : monstruo)}
+                        onClick={() => {
+                          if (bodyBlockActive && monstruo.id === 'skeleton_guard') return;
+                          setScenarioMonster(prev => prev?.id === monstruo.id ? null : monstruo);
+                        }}
                         className={`relative mx-auto aspect-[567/827] w-full max-w-[190px] overflow-hidden rounded-lg border-2 transition hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 ${
                           selected ? 'border-emerald-400 ring-2 ring-emerald-300' : 'border-slate-600'
                         }`}
@@ -1776,6 +1803,11 @@ const TopMenu = ({
                     <p className="text-slate-300">
                       ✅ {t.monstruoSeleccionado}: <strong>{getScenarioMonsterName(scenarioMonster, translations)}</strong>
                     </p>
+                    {bodyBlockActive && bodyBlockGuard && scenarioMonster.id !== bodyBlockGuard.id && (
+                      <p data-testid="body-block-guard-selected" className="text-amber-200">
+                        + {getScenarioMonsterName(bodyBlockGuard, translations)} ({t.bodyBlockTitle || 'Bloqueo'})
+                      </p>
+                    )}
                     {scenarioBaseEnemy && (
                       <p data-testid="scenario-base-monster" className="text-slate-400">
                         {t.baseMonster || 'Monstruo base'}:{' '}
@@ -2183,6 +2215,29 @@ const TopMenu = ({
                   {huespedActivo
                     ? (t.desactivaHuesped || 'Desactivar Monstruo Huésped')
                     : (t.activaHuesped || 'Activar Monstruo Huésped')}
+                </button>
+              </div>
+            )}
+
+            {mainBox === 'awakenings' && selectedExpansions.includes('apocalypse_awakenings') && (
+              <div data-testid="body-block-event" className="rounded-xl border border-amber-700/60 bg-amber-950/30 p-2">
+                <p className="text-xs font-bold text-amber-100">
+                  {t.bodyBlockTitle || 'Bloqueo'}
+                </p>
+                <p className="mt-1 text-[0.6rem] text-amber-200/80">
+                  {t.bodyBlockDescription || 'Algunos Monstruos intentan bloquear el camino y, aunque son inamovibles, te pueden golpear en cualquier parte. Mientras esté activo no se invocarán Arquero Esqueleto.'}
+                </p>
+                <button
+                  type="button"
+                  aria-pressed={bodyBlockActive}
+                  onClick={toggleBodyBlock}
+                  className={`mt-2 min-h-9 rounded-lg px-3 text-xs font-bold text-white ${
+                    bodyBlockActive ? 'bg-amber-600 hover:bg-amber-500' : 'bg-slate-700 hover:bg-slate-600'
+                  }`}
+                >
+                  {bodyBlockActive
+                    ? (t.bodyBlockDisable || 'Desactivar Bloqueo')
+                    : (t.bodyBlockEnable || 'Activar Bloqueo')}
                 </button>
               </div>
             )}
