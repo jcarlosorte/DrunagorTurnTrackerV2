@@ -7424,3 +7424,18 @@ E2E        236 tests
 Unit       327 tests
 E2E        243 tests
 ```
+
+## Iteración 439 — Botones de los Nodos de Oscuridad
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Orden** | `+ Runa`, `Rompenodo` y `Retirar Nodo` quedan en ese orden | `NodosOscuridadPanel.jsx` |
+| **Nombre** | El antiguo `❌ Nodo` pasa a `Retirar Nodo` en Nodos de Oscuridad y nodos base | `NodosOscuridadPanel.jsx`, `ScenarioPanels.jsx` |
+| **Pruebas** | Comprueba las tres etiquetas y su orden vertical | `nodos-oscuridad-botones.spec.js` |
+
+**Medición**
+
+```text
+Unit       327 tests
+E2E        244 tests
+```

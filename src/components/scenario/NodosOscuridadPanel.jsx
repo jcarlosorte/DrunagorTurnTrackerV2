@@ -90,7 +90,7 @@ export default function NodosOscuridadPanel() {
                       if (!tiles || tiles.length === 0) alert(t.emptyPila || 'Pila vacía');
                     }}
                   >
-                    {t.combateEstrecho || 'Combate estrecho'}
+                    {t.retirarNodo || 'Retirar Nodo'}
                   </button>
                 </div>
               </>

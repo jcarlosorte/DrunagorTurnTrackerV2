@@ -233,7 +233,7 @@ export default function ScenarioPanels() {
                                         }
                                       }}
                                     >
-                                      {t.combateEstrecho}
+                                      {t.retirarNodo || 'Retirar Nodo'}
                                       {/* Helper */}
                                       <span className="absolute left-1/2 -bottom-6 -translate-x-1/2 bg-black text-white text-[0.65rem] rounded px-2 py-1 opacity-0 group-hover:opacity-100 whitespace-nowrap">
                                         {t.helperCombateEstrecho || "Los Token sobrantes irán al medidor de iniciativa"}

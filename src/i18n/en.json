@@ -1259,6 +1259,7 @@
     "devolver": "❌ Rune",
     "devolverNodo": "Tie Braeker",
     "combateEstrecho": "❌ Node",
+    "retirarNodo": "Remove Node",
     "combateEstrecho_pila": "❌ Stack",
     "eliminarPorColor": "Remove Rune:",
     "helperCombateEstrecho": "Close Combat: Any remaining Rune Tokens will go to the Initiative Track",

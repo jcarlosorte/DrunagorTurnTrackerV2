@@ -1262,6 +1262,7 @@
     "devolver": "❌ Runa",
     "devolverNodo": "Rompe Nodo",
     "combateEstrecho": "❌ Nodo",
+    "retirarNodo": "Retirar Nodo",
     "combateEstrecho_pila": "❌ Pila",
     "eliminarPorColor": "Eliminar una runa:",
     "helperCombateEstrecho": "Combate Cercano: Las Fichas de Runa sobrantes irán al Medidor de Iniciativa",
