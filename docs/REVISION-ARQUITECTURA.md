@@ -7472,6 +7472,19 @@ Unit       329 tests
 E2E        245 tests
 ```
 
+## Iteración 445 — Botones de los nodos activos en el panel lateral
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Acciones del nodo lateral** | Cada Nodo de Oscuridad activo del panel lateral muestra tres botones apilados: ➕ Runa arriba, Rompenodo en el centro y Retirar Nodo abajo | `PilaStatusPanel.jsx` |
+| **Retirar Nodo** | Reutiliza `placeTilesFromNodoOscuridadToTrack`: devuelve las runas al medidor y elimina el nodo; avisa si está vacío | `PilaStatusPanel.jsx`, `GameContext.jsx` |
+| **Pruebas** | Nueva E2E del panel lateral que comprueba los tres botones, su orden vertical y la retirada del nodo | `tests/e2e/nodos-oscuridad-botones.spec.js` |
+
+```text
+Unit       332 tests
+E2E        248 tests
+```
+
 ## Iteración 444 — Aviso de auras del jefe entre jefe y track
 
 | Cambio | Detalle | Archivos |

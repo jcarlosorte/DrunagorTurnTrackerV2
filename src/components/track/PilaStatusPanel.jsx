@@ -28,6 +28,7 @@ export default function PilaStatusPanel() {
     removeSingleTileFromPila,
     removeSingleTileFromPilaConcentrada,
     removeSingleTileFromNodoOscuridad,
+    placeTilesFromNodoOscuridadToTrack,
     codigosPilas,
     handleCodigoChange,
     showTileToast,
@@ -92,9 +93,17 @@ export default function PilaStatusPanel() {
             if (removed) showTileToast(removed, 'retira');
           };
           const romper = () => openRompenodo(pila.kind, pila);
+          const retirarNodo = () => {
+            const removed = placeTilesFromNodoOscuridadToTrack(pila.id);
+            if (!removed || removed.length === 0) alert(t.emptyPila || 'Pila vacía');
+          };
 
           return (
-            <div key={`${pila.kind}-${pila.id}`} className="rounded-lg border border-slate-700 bg-slate-950/60 p-1.5">
+            <div
+              key={`${pila.kind}-${pila.id}`}
+              data-testid={`track-node-${pila.id}`}
+              className="rounded-lg border border-slate-700 bg-slate-950/60 p-1.5"
+            >
               {!isActive ? (
                 <button
                   type="button"
@@ -144,16 +153,14 @@ export default function PilaStatusPanel() {
                     ))}
                   </div>
 
-                  <div className="mt-1 flex flex-wrap gap-1">
-                    {pila.kind !== 'oscuridad' && (
-                      <button
-                        type="button"
-                        onClick={addTile}
-                        className="rounded bg-sky-700 px-1.5 py-0.5 text-[0.5rem] font-bold text-white"
-                      >
-                        + {t.addRunaToPila || 'Runa'}
-                      </button>
-                    )}
+                  <div className={`mt-1 gap-1 ${pila.kind === 'oscuridad' ? 'flex flex-col' : 'flex flex-wrap'}`}>
+                    <button
+                      type="button"
+                      onClick={addTile}
+                      className="rounded bg-sky-700 px-1.5 py-0.5 text-[0.5rem] font-bold text-white"
+                    >
+                      {t.addRunaToPila || '➕ Runa'}
+                    </button>
                     <button
                       type="button"
                       onClick={romper}
@@ -161,6 +168,15 @@ export default function PilaStatusPanel() {
                     >
                       {t.rompenodo || 'Rompenodo'}
                     </button>
+                    {pila.kind === 'oscuridad' && (
+                      <button
+                        type="button"
+                        onClick={retirarNodo}
+                        className="rounded bg-red-900 px-1.5 py-0.5 text-[0.5rem] font-bold text-white"
+                      >
+                        {t.retirarNodo || 'Retirar Nodo'}
+                      </button>
+                    )}
                   </div>
                 </>
               )}
