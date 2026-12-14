@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ENEMIES, isEnemyLarge } from '@/data/enemies';
+import { getEnemyAura, getEnemyAuraName, getEnemyAuraDescription } from '@/data/enemies/auras';
 import { EXPANSIONS } from '@/data/expansions';
 import es from '@/i18n/es.json';
 import en from '@/i18n/en.json';
@@ -56,8 +57,22 @@ describe('enemigos de Apocalipsis', () => {
     expect(final.vida).toBe(70);
     expect(final.cubo_T).toBe(20);
     expect(final.cubo_M).toBe(5);
+    expect(standard.auras).toEqual(['aura_enfermiza']);
+    expect(final.auras).toEqual(['aura_enfermiza']);
     expect(es.enemies.plague_horsemen).toBe('Jinete de la Peste');
     expect(es.enemies.plague_horsemen_final).toBe('Jinete de la Peste - Encuentro Final');
+  });
+
+  it('expone el catálogo de auras de enemigos', () => {
+    const aura = getEnemyAura('aura_enfermiza');
+    expect(aura).not.toBeNull();
+    expect(aura?.name.es).toBe('Aura Enfermiza');
+    expect(aura?.name.en).toBe('Sickly Aura');
+    expect(getEnemyAuraName('aura_enfermiza', 'es')).toBe('Aura Enfermiza');
+    expect(getEnemyAuraDescription('aura_enfermiza', 'es')).toContain('VENENO');
+    expect(getEnemyAuraDescription('aura_enfermiza', 'en')).toContain('Poison');
+    expect(getEnemyAurasForCampaign('apocalypse')).toHaveLength(1);
+    expect(getEnemyAurasForCampaign('core')).toHaveLength(0);
   });
 
   it('mantiene nombres alternativos distintos para cada tipo', () => {

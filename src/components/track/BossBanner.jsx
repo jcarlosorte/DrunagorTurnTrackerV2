@@ -3,6 +3,7 @@ import { FiMaximize2, FiMinimize2 } from 'react-icons/fi';
 import { INMUNIDADES, ESTADOS_ALTERADOS } from '@/data/estadosAlterados';
 import { useLanguage } from '@/context/LanguageContext';
 import { useInitEnemies } from '@/context/InitEnemiesContext';
+import { getEnemyAuraName, getEnemyAuraDescription } from '@/data/enemies/auras';
 import EnemyPortraitBackdrop from './EnemyPortraitBackdrop';
 import ResponsiveImage from './ResponsiveImage';
 import { applyBossRuneEffect } from '@/utils/bossRunes';
@@ -15,7 +16,7 @@ import BossRunesColumn from './BossRunesColumn';
  * para que no pase desapercibida.
  */
 export default function BossBanner({ enemies = [], getEnemyName, onOpen, labels = {} }) {
-  const { translations } = useLanguage();
+  const { translations, language } = useLanguage();
   const { setPlacedEnemies } = useInitEnemies();
   const [compact, setCompact] = useState(false);
   const immunityLabels = translations.condiciones_d || {};
@@ -142,6 +143,15 @@ export default function BossBanner({ enemies = [], getEnemyName, onOpen, labels 
                   {labels.boss || 'Jefe'}
                 </span>
                 <span className="truncate text-lg font-black text-white sm:text-2xl">{nombre}</span>
+                {(enemy.auras || []).map((auraId) => {
+                  const auraName = getEnemyAuraName(auraId, language);
+                  const auraDesc = getEnemyAuraDescription(auraId, language);
+                  return (
+                    <span key={auraId} className="mt-0.5 inline-flex items-center gap-1 rounded bg-amber-900/40 border border-amber-600/50 px-1.5 py-0.5 text-[0.55rem] font-bold text-amber-200 shadow" title={auraDesc || undefined}>
+                      ✦ {auraName}
+                    </span>
+                  );
+                })}
 
                 <span className="flex items-center gap-2">
                   <span className="h-2.5 w-32 overflow-hidden rounded-full bg-slate-800 sm:w-48">
