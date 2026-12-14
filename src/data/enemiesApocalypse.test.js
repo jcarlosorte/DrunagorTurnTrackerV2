@@ -48,6 +48,18 @@ describe('enemigos de Apocalipsis', () => {
     ));
   });
 
+  it('distingue el Jinete de la Peste del Encuentro Final', () => {
+    const standard = ENEMIES.find((enemy) => enemy.id === 'plague_horsemen');
+    const final = ENEMIES.find((enemy) => enemy.id === 'plague_horsemen_final');
+
+    expect(standard.vida).toBe(60);
+    expect(final.vida).toBe(70);
+    expect(final.cubo_T).toBe(20);
+    expect(final.cubo_M).toBe(5);
+    expect(es.enemies.plague_horsemen).toBe('Jinete de la Peste');
+    expect(es.enemies.plague_horsemen_final).toBe('Jinete de la Peste - Encuentro Final');
+  });
+
   it('mantiene nombres alternativos distintos para cada tipo', () => {
     for (const id of ['dream_titan', 'hellish_flayer', 'faceless_conjurer', 'shadow_witch', 'skeleton_knight']) {
       const variants = ENEMIES.filter((enemy) => enemy.id === id);

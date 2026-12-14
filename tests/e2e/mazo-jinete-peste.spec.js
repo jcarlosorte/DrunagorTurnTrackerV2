@@ -20,7 +20,7 @@ test.describe('Jinete de la Plaga', () => {
     await page.locator('#track-menu-enemies').getByRole('button', { name: 'Jefe', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Seleccionar enemigo manualmente' });
     await dialog.getByRole('searchbox').fill('Jinete');
-    const addButton = dialog.locator('.state-chip').filter({ hasText: 'Jinetes de la Plaga' })
+    const addButton = dialog.locator('.state-chip').filter({ hasText: 'Jinete de la Peste' }).filter({ hasNotText: 'Encuentro Final' })
       .getByRole('button', { name: /^Añadir$|^Add$/ })
       .first();
     await expect(addButton).toBeVisible();
@@ -75,4 +75,38 @@ test.describe('Jinete de la Plaga', () => {
     await page.getByTestId('plague-absorb-node').click();
     await expect(page.getByTestId('plague-node-select')).toHaveCount(0);
   });
+});
+
+test('el Jinete de la Peste del Encuentro Final pide trauma y maldiciÃ³n', async ({ page }) => {
+  await seedStorage(page, buildSeed({
+    expansions: JSON.stringify(['base', 'apocalypse_adventures']),
+  }));
+  await openTracker(page);
+
+  await page.getByRole('button', { name: 'Enemigos', exact: true }).first().click();
+  await page.locator('#track-menu-enemies').getByRole('button', { name: 'Jefe', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Seleccionar enemigo manualmente' });
+  await dialog.getByRole('searchbox').fill('Encuentro Final');
+  const finalCard = dialog.locator('.state-chip').filter({
+    hasText: 'Jinete de la Peste - Encuentro Final',
+  });
+  await finalCard.getByRole('button', { name: /^Añadir$|^Add$/ }).click();
+
+  for (const [label, value] of [['Cubos de trauma', '2'], ['Cubos de maldición', '3']]) {
+    const prompt = page.getByRole('dialog').filter({ hasText: label });
+    await expect(prompt).toBeVisible();
+    await prompt.locator('input').fill(value);
+    await prompt.getByRole('button', { name: /Aceptar|Accept/ }).click();
+  }
+
+  const consequencePrompt = page.getByRole('dialog').filter({ hasText: 'Romperreliquias' });
+  if (await consequencePrompt.isVisible()) {
+    await consequencePrompt.getByRole('button', { name: 'No', exact: true }).click();
+  }
+
+  await expect.poll(async () => {
+    const state = await page.evaluate(() => JSON.parse(localStorage.getItem('initEnemiesState')));
+    const boss = state.placedEnemies.find((entry) => entry.enemy.id === 'plague_horsemen_final');
+    return { vida: boss?.enemy.vida, vidaMax: boss?.enemy.vidaMax };
+  }).toEqual({ vida: 125, vidaMax: 125 });
 });
