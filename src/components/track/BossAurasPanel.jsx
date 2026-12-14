@@ -6,7 +6,7 @@ import { getEnemyAuraName, getEnemyAuraDescription } from '@/data/enemies/auras'
 /** Aviso de auras pasivas de los jefes colocados, encima del track. */
 export default function BossAurasPanel({ enemies = [], getEnemyName, labels = {} }) {
   const { language } = useLanguage();
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
 
   const auraMap = new Map();
   for (const entry of enemies) {
@@ -30,36 +30,44 @@ export default function BossAurasPanel({ enemies = [], getEnemyName, labels = {}
   }
   const entries = [...auraMap.values()];
   if (entries.length === 0) return null;
+  const summary = entries
+    .map((entry) => (entry.description ? `${entry.auraName}: ${entry.description}` : entry.auraName))
+    .join(' · ');
 
   return (
     <div
       data-testid="boss-auras-panel"
-      className="mb-2 rounded-xl border border-amber-700/60 bg-amber-950/40 p-2 text-amber-100"
+      className="mb-2 rounded-xl border border-amber-700/60 bg-amber-950/40 px-2 py-1.5 text-amber-100"
     >
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between gap-2 text-left"
+        className="flex w-full items-start gap-2 text-left"
       >
-        <span className="text-xs font-black uppercase tracking-wide">
+        <span className="shrink-0 text-xs font-black uppercase tracking-wide">
           ✦ {labels.title || 'Auras de jefes'} ({entries.length})
         </span>
-        <span aria-hidden="true">{open ? '▾' : '▸'}</span>
+        <span className="line-clamp-2 min-w-0 flex-1 text-[0.68rem] leading-snug text-amber-100/85">
+          {summary}
+        </span>
+        <span aria-hidden="true" className="shrink-0">{open ? '▾' : '▸'}</span>
       </button>
       {open && (
-        <ul className="mt-2 space-y-2">
+        <ul className="mt-1.5 space-y-1.5">
           {entries.map((entry) => (
             <li
               key={entry.auraId}
-              className="rounded-lg border border-amber-800/60 bg-slate-950/40 p-2"
+              className="rounded-lg border border-amber-800/60 bg-slate-950/40 px-2 py-1.5"
             >
-              <p className="text-xs font-bold">✦ {entry.auraName}</p>
-              <p className="mt-0.5 text-[0.6rem] uppercase tracking-wide text-amber-300/80">
-                {entry.bossNames.join(' · ')}
+              <p className="flex flex-wrap items-center gap-x-2 text-xs font-bold">
+                <span>✦ {entry.auraName}</span>
+                <span className="text-[0.6rem] uppercase tracking-wide text-amber-300/80">
+                  {entry.bossNames.join(' · ')}
+                </span>
               </p>
               {entry.description && (
-                <p className="mt-1 text-[0.7rem] leading-relaxed text-amber-100/90">
+                <p className="mt-0.5 text-[0.7rem] leading-snug text-amber-100/90">
                   {entry.description}
                 </p>
               )}

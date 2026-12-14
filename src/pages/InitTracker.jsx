@@ -6195,11 +6195,6 @@ const InitTracker = () => {
                     />
                   )}
                 </div>
-                <BossAurasPanel
-                  enemies={placedEnemies}
-                  getEnemyName={getEnemyName}
-                  labels={{ title: ti.bossAuras || 'Auras de jefes' }}
-                />
                 <PassiveCardsPanel
                   cards={passiveCards}
                   labels={{ title: ti.activePassives || 'Pasivas activas' }}
@@ -6251,20 +6246,27 @@ const InitTracker = () => {
                   carouselOpen={carouselOpen}
                   onToggleCarousel={() => setCarouselOpen((prev) => !prev)}
                   bossBanner={(
-                    <BossBanner
-                      enemies={placedEnemies}
-                      getEnemyName={getEnemyName}
-                      onOpen={(uuid) => openEnemyModal?.(uuid)}
-                      labels={{
-                        boss: ti.jefe || 'Jefe',
-                        open: ti.abrirFicha || 'Abrir ficha',
-                        compactBoss: ti.compactBoss || 'Compactar jefe',
-                        expandBoss: ti.expandBoss || 'Expandir jefe',
-                        kingInvulnerable: ti.kingInvulnerable || 'El Rey Avivado es inmune a estados y daño.',
-                        kingStateImmune: ti.kingStateImmune || 'El Rey Avivado es inmune a estados.',
-                        kingCriticalAttacks: ti.kingCriticalAttacks || 'Todos los Ataques con Arma, Hechizo y Purga son críticos si golpean.',
-                      }}
-                    />
+                    <>
+                      <BossBanner
+                        enemies={placedEnemies}
+                        getEnemyName={getEnemyName}
+                        onOpen={(uuid) => openEnemyModal?.(uuid)}
+                        labels={{
+                          boss: ti.jefe || 'Jefe',
+                          open: ti.abrirFicha || 'Abrir ficha',
+                          compactBoss: ti.compactBoss || 'Compactar jefe',
+                          expandBoss: ti.expandBoss || 'Expandir jefe',
+                          kingInvulnerable: ti.kingInvulnerable || 'El Rey Avivado es inmune a estados y daño.',
+                          kingStateImmune: ti.kingStateImmune || 'El Rey Avivado es inmune a estados.',
+                          kingCriticalAttacks: ti.kingCriticalAttacks || 'Todos los Ataques con Arma, Hechizo y Purga son críticos si golpean.',
+                        }}
+                      />
+                      <BossAurasPanel
+                        enemies={placedEnemies}
+                        getEnemyName={getEnemyName}
+                        labels={{ title: ti.bossAuras || 'Auras de jefes' }}
+                      />
+                    </>
                   )}
                   carousel={(
                     <TurnCarousel

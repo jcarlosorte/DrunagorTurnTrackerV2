@@ -7472,6 +7472,19 @@ Unit       329 tests
 E2E        245 tests
 ```
 
+## Iteración 444 — Aviso de auras del jefe entre jefe y track
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Posición** | El panel de auras de jefes se renderiza entre el banner del jefe y el tablero, no encima del banner | `InitTracker.jsx` |
+| **Estilo compacto** | Por defecto está plegado; la cabecera muestra título y resumen de aura/efecto en una o dos líneas (`line-clamp-2`), con el detalle completo desplegable | `BossAurasPanel.jsx` |
+| **Pruebas** | La E2E de `mazo-jinete-peste` valida orden vertical jefe → auras → track, altura compacta y despliegue | `tests/e2e/mazo-jinete-peste.spec.js` |
+
+```text
+Unit       332 tests
+E2E        247 tests
+```
+
 ## Iteración 443 — Nacimiento del Jinete y auras de jefes
 
 | Cambio | Detalle | Archivos |

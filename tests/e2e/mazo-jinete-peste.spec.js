@@ -40,9 +40,21 @@ test.describe('Jinete de la Plaga', () => {
       await prompt.getByRole('button', { name: /Aceptar|Accept/ }).click();
     }
     await page.getByRole('button', { name: 'Cerrar', exact: true }).last().click();
-    await expect(page.getByTestId('boss-auras-panel')).toBeVisible();
-    await expect(page.getByTestId('boss-auras-panel')).toContainText('Aura Enfermiza');
-    await expect(page.getByTestId('boss-auras-panel')).toContainText('Inmunidad a VENENO');
+    const auraPanel = page.getByTestId('boss-auras-panel');
+    const auraToggle = auraPanel.getByRole('button');
+    await expect(auraPanel).toBeVisible();
+    await expect(auraPanel).toContainText('Aura Enfermiza');
+    await expect(auraPanel).toContainText('Inmunidad a VENENO');
+    await expect(auraToggle).toHaveAttribute('aria-expanded', 'false');
+    const bossBox = await page.locator('.boss-banner').boundingBox();
+    const auraPanelBox = await auraPanel.boundingBox();
+    const trackBox = await page.locator('div[role="region"][aria-label="Orden de iniciativa"]').boundingBox();
+    expect(auraPanelBox.y).toBeGreaterThanOrEqual(bossBox.y + bossBox.height - 1);
+    expect(trackBox.y).toBeGreaterThanOrEqual(auraPanelBox.y + auraPanelBox.height - 1);
+    expect(auraPanelBox.height).toBeLessThanOrEqual(64);
+    await auraToggle.click();
+    await expect(auraToggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(auraPanel.getByText('Jinete de la Peste - Nacimiento').last()).toBeVisible();
     await page.locator('button.boss-banner__card').first().click();
 
     await expect(page.getByTestId('commander-deck-panel')).toBeVisible();
