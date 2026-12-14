@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { ENEMIES, isEnemyLarge } from '@/data/enemies';
-import { getEnemyAura, getEnemyAuraName, getEnemyAuraDescription } from '@/data/enemies/auras';
+import {
+  getEnemyAura,
+  getEnemyAuraName,
+  getEnemyAuraDescription,
+  getEnemyAurasForCampaign,
+} from '@/data/enemies/auras';
 import { EXPANSIONS } from '@/data/expansions';
 import es from '@/i18n/es.json';
 import en from '@/i18n/en.json';
@@ -71,7 +76,8 @@ describe('enemigos de Apocalipsis', () => {
     expect(getEnemyAuraName('aura_enfermiza', 'es')).toBe('Aura Enfermiza');
     expect(getEnemyAuraDescription('aura_enfermiza', 'es')).toContain('VENENO');
     expect(getEnemyAuraDescription('aura_enfermiza', 'en')).toContain('Poison');
-    expect(getEnemyAurasForCampaign('apocalypse')).toHaveLength(1);
+    expect(getEnemyAurasForCampaign('apocalypse', ['apocalypse_adventures'])).toHaveLength(1);
+    expect(getEnemyAurasForCampaign('apocalypse', [])).toHaveLength(0);
     expect(getEnemyAurasForCampaign('core')).toHaveLength(0);
   });
 
