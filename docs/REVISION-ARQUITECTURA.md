@@ -7126,6 +7126,23 @@ Unit       317 tests
 E2E        225 tests
 ```
 
+### 422.ª tanda — Auras pasivas de enemigos (Jinete de la Peste: Aura Enfermiza)
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Catálogo** | Nueva entrada `aura_enfermiza` (enfermedad del Jinete de la Peste): los demás personajes pierden la inmunidad a veneno sin importar el origen | `src/data/enemies/auras.js` |
+| **Datos** | `auras: ["aura_enfermiza"]` en `plague_horsemen` y `plague_horsemen_final` | `src/data/enemies.js` |
+| **Vista del track** | Chip ámbar "✦ <nombre>" debajo del nombre del jefe y encima de la barra de vida; `title` con la descripción | `src/components/track/BossBanner.jsx` |
+| **Traducciones** | ES/EN del nombre y descripción de la aura | `es.json`, `en.json` |
+| **Pruebas** | Catálogo, descripción (veneno/poison), filtro por campaña y aserciones `auras` en estándar/final | `enemiesApocalypse.test.js` |
+
+**Medición**
+
+```text
+Unit       330 tests
+E2E        246 tests
+```
+
 ## Iteración 420 — Nube Letal
 
 | Cambio | Detalle | Archivos |
