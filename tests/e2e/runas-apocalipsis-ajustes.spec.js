@@ -27,8 +27,13 @@ const runeState = (id, cara, extra = {}) => JSON.stringify({
 
 async function advanceTurns(page, count) {
   for (let i = 0; i < count; i += 1) {
+    const before = await readStorage(page, 'trackerSession', {});
     await page.getByTestId('next-turn').click();
-    await page.waitForTimeout(35);
+    await expect.poll(async () => {
+      const state = await readStorage(page, 'trackerSession', {});
+      return `${state.roundNumber}:${state.turnIndex}:${state.previousTurnIndex ?? ''}`;
+    }).not.toBe(`${before.roundNumber}:${before.turnIndex}:${before.previousTurnIndex ?? ''}`);
+    await page.waitForTimeout(120);
   }
 }
 
@@ -90,7 +95,7 @@ test.describe('Ajustes de las runas de Apocalipsis', () => {
 
   test('Caída se voltea al terminar su turno', async ({ page }) => {
     await openWithRune(page, CARD.caida, 'A', { flipAtTurnEnd: true });
-    await advanceTurns(page, 22);
+    await advanceTurns(page, 3);
     await expect.poll(async () => {
       const state = await readStorage(page, 'initRunesState', {});
       return state.placedRunes[0].rune.cara;
@@ -99,7 +104,7 @@ test.describe('Ajustes de las runas de Apocalipsis', () => {
 
   test('Corriente B gana su primera ficha al llegar su turno y después la reduce', async ({ page }) => {
     await openWithRune(page, CARD.corriente, 'B', { timeStartsOnTurn: true, timeTokens: 0 });
-    await advanceTurns(page, 40);
+    await advanceTurns(page, 4);
     await expect.poll(async () => {
       const state = await readStorage(page, 'initRunesState', {});
       return state.placedRunes[0].rune.cara;
