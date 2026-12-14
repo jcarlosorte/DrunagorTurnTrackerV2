@@ -10,6 +10,7 @@ import attackCardCommander from '@/assets/attack-cards/card-commander.webp';
 import attackCardOverlord from '@/assets/attack-cards/card-overlord.webp';
 import attackCardBoss from '@/assets/attack-cards/card-boss.webp';
 import attackCardFallenHero from '@/assets/attack-cards/card-fallen-hero.webp';
+import attackCardPlagueHorsemen from '@/assets/attack-cards/card-plague-horsemen.webp';
 
 const ATTACK_CARD_BACKGROUNDS = {
   comandante: attackCardCommander,
@@ -30,7 +31,10 @@ const CommanderCard = ({ carta }) => {
   const nombreEnemy = carta.nombreEnemy;
   const tiempoCount = (carta.estadosAlterados || []).find((estado) => estado.id === 'TIEMPO')?.count || 0;
   const tone = getEnemyTone(carta.color, carta.categoria);
-  const attackCardBackground = ATTACK_CARD_BACKGROUNDS[carta.categoria];
+  const isPlagueHorsemenCard = carta.idJefe === 'plague_horsemen';
+  const attackCardBackground = isPlagueHorsemenCard
+    ? attackCardPlagueHorsemen
+    : ATTACK_CARD_BACKGROUNDS[carta.categoria];
   // 🎨 Clases visuales condicionales por tipo
   const ringClass =
     carta.categoria === "overlord"
@@ -124,7 +128,7 @@ const CommanderCard = ({ carta }) => {
                   alt=""
                   data-testid="attack-card-background"
                   className="absolute inset-0 h-full w-full object-cover"
-                  style={{ objectPosition: 'center 32%' }}
+                  style={{ objectPosition: isPlagueHorsemenCard ? 'center 38%' : 'center 32%' }}
                   loading="lazy"
                   decoding="async"
                 />

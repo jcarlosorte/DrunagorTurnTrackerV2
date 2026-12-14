@@ -81,3 +81,29 @@ describe('cartas del Rey Avivado', () => {
     expect(en.cartas_ataque.capacidad.boss_29).not.toContain('condition affecting the Soul Harvester');
   });
 });
+
+describe('cartas del Jinete de la Plaga', () => {
+  it('incluye las cinco cartas con sus runas y posiciones', () => {
+    const deck = CARTAS_JEFE.filter((carta) => carta.idJefe === 'plague_horsemen');
+    expect(deck.map((carta) => carta.id)).toEqual([
+      'boss_31', 'boss_32', 'boss_33', 'boss_34', 'boss_35',
+    ]);
+    expect(deck.map((carta) => `${carta.rune}-${carta.runePosition}`)).toEqual([
+      'gris-abajo',
+      'naranja-abajo',
+      'rojo-arriba',
+      'azul-abajo',
+      'verde-arriba',
+    ]);
+  });
+
+  it('usa la carta de fondo propia y traduce sus cinco acciones', () => {
+    const deck = CARTAS_JEFE.filter((carta) => carta.idJefe === 'plague_horsemen');
+    for (const carta of deck) {
+      expect(es.cartas_ataque.capacidad[carta.id]).toBeTruthy();
+      expect(en.cartas_ataque.capacidad[carta.id]).toBeTruthy();
+    }
+    expect(es.cartas_ataque.capacidad.boss_35).toContain('{X}');
+    expect(en.cartas_ataque.capacidad.boss_35).toContain('{X}');
+  });
+});

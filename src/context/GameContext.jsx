@@ -819,7 +819,7 @@ export const GameProvider = ({ children }) => {
 
   // Nodos de Oscuridad: misma mecánica que las Nieblas del juego base, pero
   // con estado propio para la campaña Despertar.
-  const addNewNodoOscuridad = () => {
+  const addNewNodoOscuridad = ({ activate = false } = {}) => {
     const colores = shuffleArray(['naranja', 'verde', 'azul', 'rojo', 'gris']);
     const tilesSeleccionadas = [];
     let updatedRunes = { ...runes };
@@ -846,7 +846,7 @@ export const GameProvider = ({ children }) => {
     const nuevoNodo = {
       id: createId(),
       tiles: tilesSeleccionadas,
-      estado: 'reserva',
+      estado: activate ? 'activa' : 'reserva',
       numPila: contadorNodosOscuridad,
     };
     setNodosOscuridad((prev) => [...prev, nuevoNodo]);

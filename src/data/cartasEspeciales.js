@@ -558,6 +558,51 @@ export const CARTAS_JEFE = [
     lista_capacidad: []
   },
   {
+    id: 'boss_31',
+    nombre: 'boss_31',
+    rune: 'gris',
+    runePosition: 'abajo',
+    idJefe: 'plague_horsemen',
+    capacidades: 'boss_31',
+    lista_capacidad: ['DAÑO_X', 'VENENO_2']
+  },
+  {
+    id: 'boss_32',
+    nombre: 'boss_32',
+    rune: 'naranja',
+    runePosition: 'abajo',
+    idJefe: 'plague_horsemen',
+    capacidades: 'boss_32',
+    lista_capacidad: ['DAÑO_X', 'VENENO_2']
+  },
+  {
+    id: 'boss_33',
+    nombre: 'boss_33',
+    rune: 'rojo',
+    runePosition: 'arriba',
+    idJefe: 'plague_horsemen',
+    capacidades: 'boss_33',
+    lista_capacidad: ['DAÑO_X', 'VENENO_2']
+  },
+  {
+    id: 'boss_34',
+    nombre: 'boss_34',
+    rune: 'azul',
+    runePosition: 'abajo',
+    idJefe: 'plague_horsemen',
+    capacidades: 'boss_34',
+    lista_capacidad: ['ENLAZA', 'DESENLAZA', 'VENENO_2']
+  },
+  {
+    id: 'boss_35',
+    nombre: 'boss_35',
+    rune: 'verde',
+    runePosition: 'arriba',
+    idJefe: 'plague_horsemen',
+    capacidades: 'boss_35',
+    lista_capacidad: ['DAÑO_X']
+  },
+  {
     id: 'boss_21',
     nombre: 'boss_21',
     rune: 'naranja',

@@ -1,0 +1,102 @@
+import { useEffect, useState } from 'react';
+import { useGame } from '@/context/GameContext';
+import { useInitEnemies } from '@/context/InitEnemiesContext';
+import { useLanguage } from '@/context/LanguageContext';
+import { useTracker } from '@/context/TrackerContext';
+
+export default function PlagueNodeActions({ sourceEnemyUUID }) {
+  const { translations } = useLanguage();
+  const ta = translations.cartas_ataque || {};
+  const { nodosOscuridad, addNewNodoOscuridad, placeTilesFromNodoOscuridadToTrack } = useGame();
+  const { setPlacedEnemies } = useInitEnemies();
+  const { trackerData } = useTracker();
+  const activeNodes = nodosOscuridad.filter((node) => node.estado === 'activa');
+  const [selectedNodeId, setSelectedNodeId] = useState(activeNodes[0]?.id || '');
+  const numHeroes = Math.min(trackerData.heroes.length, 5);
+
+  useEffect(() => {
+    const active = nodosOscuridad.filter((node) => node.estado === 'activa');
+    if (!active.some((node) => node.id === selectedNodeId)) {
+      setSelectedNodeId(active[0]?.id || '');
+    }
+  }, [nodosOscuridad, selectedNodeId]);
+
+  const selectedNode = activeNodes.find((node) => node.id === selectedNodeId);
+  const healing = numHeroes * (selectedNode?.tiles.length || 0);
+
+  const linkNode = () => {
+    const node = addNewNodoOscuridad({ activate: true });
+    if (node) setSelectedNodeId(node.id);
+  };
+
+  const absorbNode = () => {
+    if (!selectedNodeId) return;
+    const tiles = placeTilesFromNodoOscuridadToTrack(selectedNodeId);
+    if (!tiles.length) return;
+    const amount = numHeroes * tiles.length;
+    setPlacedEnemies((prev) => prev.map((entry) => {
+      if (entry.enemy.uuid !== sourceEnemyUUID) return entry;
+      const max = entry.enemy.vidaMax ?? entry.enemy.vida ?? 0;
+      return {
+        ...entry,
+        enemy: {
+          ...entry.enemy,
+          vida: Math.min(max, (entry.enemy.vida || 0) + amount),
+        },
+      };
+    }));
+    setSelectedNodeId('');
+  };
+
+  return (
+    <div
+      data-testid="plague-node-actions"
+      className="mt-1.5 rounded-lg border border-emerald-700/60 bg-emerald-950/40 p-2 text-[0.66rem] text-emerald-100"
+    >
+      <p className="font-bold uppercase tracking-wide">
+        {ta.plagueNodeTitle || 'Enlazar / Absorber Nodo'}
+      </p>
+      {activeNodes.length > 0 ? (
+        <label className="mt-1 block">
+          <span className="opacity-80">{ta.plagueNodeSelect || 'Nodo activo'}</span>
+          <select
+            value={selectedNodeId}
+            onChange={(event) => setSelectedNodeId(event.target.value)}
+            className="mt-1 min-h-8 w-full rounded border border-emerald-700/60 bg-slate-950 px-2 text-[0.68rem] text-emerald-50"
+            data-testid="plague-node-select"
+          >
+            {activeNodes.map((node) => (
+              <option key={node.id} value={node.id}>
+                {node.nombre || node.id} ({node.tiles.length} {ta.plagueNodeRunes || 'runas'})
+              </option>
+            ))}
+          </select>
+          <span className="mt-1 block text-emerald-200/80">
+            {(ta.plagueNodeHeal || 'Recupera {heal} de vida').replace('{heal}', String(healing))}
+          </span>
+        </label>
+      ) : (
+        <p className="mt-1 opacity-80">{ta.plagueNoActiveNodes || 'No hay Nodos de Oscuridad activos.'}</p>
+      )}
+      <div className="mt-1.5 flex flex-wrap gap-1.5">
+        <button
+          type="button"
+          data-testid="plague-link-node"
+          onClick={linkNode}
+          className="rounded border border-emerald-500/60 bg-emerald-800/60 px-2 py-1 font-bold text-emerald-50 hover:bg-emerald-700/60"
+        >
+          + {ta.plagueLinkNode || 'Enlazar Nodo'}
+        </button>
+        <button
+          type="button"
+          data-testid="plague-absorb-node"
+          onClick={absorbNode}
+          disabled={!selectedNodeId}
+          className="rounded border border-amber-500/60 bg-amber-900/50 px-2 py-1 font-bold text-amber-50 hover:bg-amber-800/60 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          {ta.plagueAbsorbNode || 'Absorber Nodo'}
+        </button>
+      </div>
+    </div>
+  );
+}

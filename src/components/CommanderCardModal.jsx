@@ -41,6 +41,38 @@ const WAKENED_KEYWORD_PATTERN = new RegExp(
   'gi',
 );
 
+const PLAGUE_KEYWORDS = [
+  'héroe más débil',
+  'héroe más fuerte',
+  'héroe agarrado',
+  'nodo de oscuridad',
+  'daño',
+  'veneno',
+  'derribo',
+  'agarrado',
+  'enlaza',
+  'desenlaza',
+  'asalta',
+  'absorbe',
+  'weakest hero',
+  'strongest hero',
+  'grabbed hero',
+  'darkness node',
+  'damage',
+  'venom',
+  'knockdown',
+  'grabbed',
+  'link',
+  'unlink',
+  'charge',
+  'absorb',
+];
+
+const PLAGUE_KEYWORD_PATTERN = new RegExp(
+  `(${PLAGUE_KEYWORDS.sort((a, b) => b.length - a.length).join('|')})`,
+  'gi',
+);
+
 const pushWakenedKeywords = (target, text, keyPrefix) => {
   const parts = text.split(WAKENED_KEYWORD_PATTERN);
   parts.forEach((part, index) => {
@@ -48,6 +80,22 @@ const pushWakenedKeywords = (target, text, keyPrefix) => {
     if (index % 2 === 1) {
       target.push(
         <span key={`${keyPrefix}-kw-${index}`} className="font-bold text-sky-400">
+          {part.toUpperCase()}
+        </span>,
+      );
+    } else {
+      target.push(part);
+    }
+  });
+};
+
+const pushPlagueKeywords = (target, text, keyPrefix) => {
+  const parts = text.split(PLAGUE_KEYWORD_PATTERN);
+  parts.forEach((part, index) => {
+    if (!part) return;
+    if (index % 2 === 1) {
+      target.push(
+        <span key={`${keyPrefix}-plague-${index}`} className="font-bold text-amber-300">
           {part.toUpperCase()}
         </span>,
       );
@@ -88,6 +136,7 @@ const CommanderCardModal = ({ carta, onClose, onDelete }) => {
   const nombre = ta.nombre?.[carta.capacidades] || ta.nombre?.[`${carta.id}_${carta.cara}`] || ta.nombre?.[carta.id] || carta.nombre;
   const nombreEnemy = carta.nombreEnemy;
   const isWakenedCard = ['boss_26', 'boss_27', 'boss_28', 'boss_29', 'boss_30'].includes(carta.id);
+  const isPlagueHorsemenCard = carta.idJefe === 'plague_horsemen';
   const timeCount = (carta.estadosAlterados || []).find((estado) => estado.id === 'TIEMPO')?.count || 0;
   const setTime = (next) => {
     const count = Math.max(0, Math.min(4, next));
@@ -193,8 +242,13 @@ const CommanderCardModal = ({ carta, onClose, onDelete }) => {
             finalPartes.push(token); // Agregamos el punto original
             finalPartes.push(<br key={`br-${i}-${idx}`} />); // Luego el salto
           } else if (token.trim() !== "") {
-            if (isWakenedCard) pushWakenedKeywords(finalPartes, token, `${i}-${idx}`);
-            else finalPartes.push(token);
+            if (isPlagueHorsemenCard) {
+              pushPlagueKeywords(finalPartes, token, `${i}-${idx}`);
+            } else if (isWakenedCard) {
+              pushWakenedKeywords(finalPartes, token, `${i}-${idx}`);
+            } else {
+              finalPartes.push(token);
+            }
           }
         });
       } else {

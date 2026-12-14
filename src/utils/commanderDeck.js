@@ -80,6 +80,7 @@ export function buildCommanderAttackEntry(card, commander, uuid = createId()) {
       id: card.id,
       nombre: card.nombre,
       cara: card.cara,
+      idJefe: card.idJefe,
       expansionId: card.expansionId,
       capacidades: card.capacidades,
       lista_capacidad: card.lista_capacidad,

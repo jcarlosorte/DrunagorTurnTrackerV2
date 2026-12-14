@@ -7439,3 +7439,18 @@ E2E        243 tests
 Unit       327 tests
 E2E        244 tests
 ```
+
+## Iteración 439 · Jinete de la Plaga
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Mazo** | Cinco cartas propias con runas, posiciones, nombres y descripciones ES/EN | `cartasEspeciales.js`, `es.json`, `en.json` |
+| **Fondo** | Arte propio de la carta de ataque | `CommanderCard.jsx`, `card-plague-horsemen.webp` |
+| **Acciones** | El panel del jefe permite enlazar un Nodo de Oscuridad, absorber uno activado y curar 5 por héroe y runa | `PlagueNodeActions.jsx`, `ModalEnemyCard.jsx` |
+| **Palabras clave** | Resaltado ámbar de ENLAZA, DESENLAZA, VENENO, OSCURIDAD y Nodo de Oscuridad | `CommanderCard.jsx` |
+| **Pruebas** | Datos de las cinco cartas y flujo E2E de mazo/nodos | `cartasEspeciales.test.js`, `mazo-jinete-peste.spec.js` |
+
+```text
+Unit       329 tests
+E2E        245 tests
+```

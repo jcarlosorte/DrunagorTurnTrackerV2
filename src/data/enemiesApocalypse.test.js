@@ -37,6 +37,7 @@ describe('enemigos de Apocalipsis', () => {
       'sower_cultist', 'scavenger_com', 'commander_golem', 'lovers',
       'hero_lorennor', 'hero_uldannor', 'black_prince', 'fallen_maiden',
       'undead_king_com', 'radoslaw_radek', 'underworld_flayer', 'grand_betrayer',
+      'plague_horsemen_final',
     ]));
   });
 
