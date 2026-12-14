@@ -55,6 +55,7 @@ import FollowerModal from '@/components/track/FollowerModal';
 import DiceRoller from '@/components/track/DiceRoller';
 import TurnTrackBoard from '@/components/track/TurnTrackBoard';
 import PassiveCardsPanel from '@/components/track/PassiveCardsPanel';
+import BossAurasPanel from '@/components/track/BossAurasPanel';
 import TrackWarningBanner from '@/components/track/TrackWarningBanner';
 import AuraNoticeBanner from '@/components/track/AuraNoticeBanner';
 import StatusNoticePanel from '@/components/track/StatusNoticePanel';
@@ -6194,6 +6195,11 @@ const InitTracker = () => {
                     />
                   )}
                 </div>
+                <BossAurasPanel
+                  enemies={placedEnemies}
+                  getEnemyName={getEnemyName}
+                  labels={{ title: ti.bossAuras || 'Auras de jefes' }}
+                />
                 <PassiveCardsPanel
                   cards={passiveCards}
                   labels={{ title: ti.activePassives || 'Pasivas activas' }}
@@ -6622,7 +6628,7 @@ const InitTracker = () => {
                               />
                             </EnemyPortraitBackdrop>
                             <span className="flex min-w-0 flex-1 flex-col">
-                              <span className="truncate text-sm font-bold text-white" title={getEnemyName(enemyId, sampleEnemy.color)}>
+                              <span className="break-words text-sm font-bold leading-tight text-white" title={getEnemyName(enemyId, sampleEnemy.color)}>
                                 {getEnemyName(enemyId, sampleEnemy.color)}
                               </span>
                               {categoryBadgeCategories.includes(sampleEnemy.categoria) && (

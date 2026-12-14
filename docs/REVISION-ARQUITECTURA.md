@@ -7472,6 +7472,20 @@ Unit       329 tests
 E2E        245 tests
 ```
 
+## Iteración 443 — Nacimiento del Jinete y auras de jefes
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Nombre de la primera versión** | `plague_horsemen` pasa a mostrarse como **Jinete de la Peste - Nacimiento** / *Plague Horseman - Birth* | `es.json`, `en.json`, `enemies.js` |
+| **Panel de auras de jefes** | Las auras pasivas de los jefes colocados se muestran en un panel plegable propio encima del track, separado del banner del jefe | `BossAurasPanel.jsx`, `InitTracker.jsx` |
+| **Ficha ampliada** | El aura aparece en la columna derecha del jefe, debajo de Inmunidades | `ModalEnemyCard.jsx` |
+| **Nombres largos** | Los nombres del selector manual y de la selección de enemigos ocupan varias líneas en lugar de cortarse | `InitTracker.jsx`, `Tracker.jsx` |
+
+```text
+Unit       332 tests
+E2E        247 tests
+```
+
 ## Iteración 442 — Mazo del Jinete Final y auras de enemigos
 
 | Cambio | Detalle | Archivos |

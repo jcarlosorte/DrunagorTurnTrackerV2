@@ -20,7 +20,15 @@ test.describe('Jinete de la Plaga', () => {
     await page.locator('#track-menu-enemies').getByRole('button', { name: 'Jefe', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Seleccionar enemigo manualmente' });
     await dialog.getByRole('searchbox').fill('Jinete');
-    const addButton = dialog.locator('.state-chip').filter({ hasText: 'Jinete de la Peste' }).filter({ hasNotText: 'Encuentro Final' })
+    const nameLabel = dialog.getByText('Jinete de la Peste - Nacimiento', { exact: true });
+    await expect(nameLabel).toBeVisible();
+    const nameStyles = await nameLabel.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { whiteSpace: style.whiteSpace, textOverflow: style.textOverflow };
+    });
+    expect(nameStyles.whiteSpace).not.toBe('nowrap');
+    expect(nameStyles.textOverflow).not.toBe('ellipsis');
+    const addButton = dialog.locator('.state-chip').filter({ hasText: 'Jinete de la Peste - Nacimiento' })
       .getByRole('button', { name: /^Añadir$|^Add$/ })
       .first();
     await expect(addButton).toBeVisible();
@@ -32,11 +40,16 @@ test.describe('Jinete de la Plaga', () => {
       await prompt.getByRole('button', { name: /Aceptar|Accept/ }).click();
     }
     await page.getByRole('button', { name: 'Cerrar', exact: true }).last().click();
-    await expect(page.locator('button.boss-banner__card').first()).toContainText('Aura Enfermiza');
+    await expect(page.getByTestId('boss-auras-panel')).toBeVisible();
+    await expect(page.getByTestId('boss-auras-panel')).toContainText('Aura Enfermiza');
+    await expect(page.getByTestId('boss-auras-panel')).toContainText('Inmunidad a VENENO');
     await page.locator('button.boss-banner__card').first().click();
 
     await expect(page.getByTestId('commander-deck-panel')).toBeVisible();
     await expect(page.getByTestId('enemy-auras-panel')).toContainText('Aura Enfermiza');
+    const auraBox = await page.getByTestId('enemy-auras-panel').boundingBox();
+    const immunityBox = await page.locator('[data-testid^="enemy-immunity-"]').last().boundingBox();
+    expect(auraBox.y).toBeGreaterThan(immunityBox.y + immunityBox.height - 1);
     await expect(page.getByTestId('plague-node-actions')).toHaveCount(0);
 
     const prepareCard = async (cardId) => {
@@ -114,7 +127,7 @@ test('el Jinete de la Peste del Encuentro Final pide trauma y maldición', async
 
   await page.getByRole('button', { name: 'Cerrar', exact: true }).last().click();
   const finalBanner = page.locator('button.boss-banner__card').filter({ hasText: 'Encuentro Final' });
-  await expect(finalBanner).toContainText('Aura Enfermiza');
+  await expect(page.getByTestId('boss-auras-panel')).toContainText('Aura Enfermiza');
   await expect(page.getByTestId('commander-attack-card')).toHaveCount(1);
   await finalBanner.click();
   await expect(page.getByTestId('commander-deck-panel')).toBeVisible();

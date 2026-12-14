@@ -64,7 +64,7 @@ describe('enemigos de Apocalipsis', () => {
     expect(final.cubo_M).toBe(5);
     expect(standard.auras).toEqual(['aura_enfermiza']);
     expect(final.auras).toEqual(['aura_enfermiza']);
-    expect(es.enemies.plague_horsemen).toBe('Jinete de la Peste');
+    expect(es.enemies.plague_horsemen).toBe('Jinete de la Peste - Nacimiento');
     expect(es.enemies.plague_horsemen_final).toBe('Jinete de la Peste - Encuentro Final');
   });
 

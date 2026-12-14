@@ -491,6 +491,24 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
 
 
     
+  const enemyAuraPanel = enemyAuraIds.length > 0 ? (
+    <div
+      data-testid="enemy-auras-panel"
+      className="rounded-lg border border-amber-600/60 bg-amber-950/40 p-2 text-[0.65rem] text-amber-100"
+    >
+      {enemyAuraIds.map((auraId) => {
+        const auraName = getEnemyAuraName(auraId, language);
+        const auraDesc = getEnemyAuraDescription(auraId, language);
+        return (
+          <div key={auraId}>
+            <p className="font-bold uppercase tracking-wide">✦ {auraName}</p>
+            {auraDesc && <p className="mt-0.5 text-amber-100/85">{auraDesc}</p>}
+          </div>
+        );
+      })}
+    </div>
+  ) : null;
+
   return (
     <div className="layer-modal fixed inset-0 flex items-center justify-center bg-black/70 p-4" role="presentation">
       <div
@@ -577,24 +595,6 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
               </div>
             </EnemyPortraitBackdrop>
 
-            {enemyAuraIds.length > 0 && (
-              <div
-                data-testid="enemy-auras-panel"
-                className="rounded-lg border border-amber-600/60 bg-amber-950/40 p-2 text-[0.65rem] text-amber-100"
-              >
-                {enemyAuraIds.map((auraId) => {
-                  const auraName = getEnemyAuraName(auraId, language);
-                  const auraDesc = getEnemyAuraDescription(auraId, language);
-                  return (
-                    <div key={auraId}>
-                      <p className="font-bold uppercase tracking-wide">✦ {auraName}</p>
-                      {auraDesc && <p className="mt-0.5 text-amber-100/85">{auraDesc}</p>}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-
             {categoria === 'jefe' && hasCommanderDeck && (
               <CommanderDeckPanel
                 remaining={enemy.commanderDeck?.length || 0}
@@ -636,6 +636,8 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                     </div>
                   </div>
                 </div>
+
+                {enemyAuraPanel}
 
                 {mostrarAccionesCapacidad(capacidadesAjustadas, tt, tte, ti)}
 
@@ -784,6 +786,8 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                         : <span>{tt.none}</span>}
                     </div>
                   </div>
+
+                  {enemyAuraPanel}
 
                   <div className="min-h-0">
                     {mostrarAccionesCapacidad(capacidadesAjustadas, tt, tte, ti)}
