@@ -109,6 +109,57 @@ test.describe('Seguidores de Apocalipsis', () => {
     }).toBe(false);
   });
 
+  test('permite invocar varios Acompañantes iguales y les da turno propio', async ({ page }) => {
+    await seedStorage(page, apocalypseSeed());
+    await openTracker(page);
+
+    await page.getByRole('button', { name: 'Compañeros' }).click();
+    const picker = page.getByRole('dialog', { name: 'Compañeros y mascotas' });
+    const cohorts = picker.locator('section').filter({ hasText: 'Acompañantes (4)' });
+
+    const card = cohorts.getByTestId('follower-card-surcadora');
+    for (let index = 0; index < 2; index += 1) {
+      await expect(card).toBeVisible();
+      await card.getByRole('button').first().click();
+      await cohorts.getByRole('button', { name: /Añadir al track/ }).click();
+    }
+
+    await expect.poll(async () => {
+      const data = await readStorage(page, 'trackerData', {});
+      const copies = (data.followers || []).filter((entry) => entry.id === 'surcadora');
+      return {
+        count: copies.length,
+        uids: new Set(copies.map((entry) => entry.uid)).size,
+        cohort: copies.every((entry) => entry.cohort),
+      };
+    }).toEqual({ count: 2, uids: 2, cohort: true });
+
+    await expect(cohorts.getByTestId('follower-card-surcadora')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-follower-id="surcadora"]')).toHaveCount(2);
+
+    const panel = page.getByTestId('turn-control-panel');
+    await page.getByTestId('next-turn').click();
+    await expect(panel).toContainText('Vorn');
+
+    const currentFollowerUid = () => page
+      .locator('[data-current-turn="true"] [data-follower-id="surcadora"]')
+      .getAttribute('data-follower-uid');
+
+    await page.getByTestId('next-turn').click();
+    await expect(panel).toContainText('Surcadora Avernal');
+    await expect.poll(currentFollowerUid).toBeTruthy();
+    const firstUid = await currentFollowerUid();
+
+    await page.getByTestId('next-turn').click();
+    await expect(panel).toContainText('Surcadora Avernal');
+    await expect.poll(currentFollowerUid).not.toBe(firstUid);
+    const secondUid = await currentFollowerUid();
+
+    expect(secondUid).toBeTruthy();
+    expect(secondUid).not.toBe(firstUid);
+  });
+
   test('el grupo Cohort se traduce al inglés', async ({ page }) => {
     await seedStorage(page, { ...apocalypseSeed(), lang: JSON.stringify('en') });
     await openTracker(page);

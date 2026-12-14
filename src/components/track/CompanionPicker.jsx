@@ -101,8 +101,14 @@ export default function CompanionPicker({ open, onClose, onOpenCompanion, onOpen
   }));
   const visibleAvailable = availableGroups.flatMap((group) => group.list);
   const placedFollowers = trackerData.followers || [];
+  // Los Acompañantes (Cohort) pueden invocarse tantas veces como se quiera,
+  // siempre que no estén guardados en el campamento. Los seguidores normales
+  // siguen siendo únicos.
   const availableFollowers = getFollowersForCampaign({ mainBox, previewOtherBoxes, showAllBoxes })
-    .filter((follower) => !placedFollowers.some((entry) => entry.id === follower.id));
+    .filter((follower) => (
+      follower.cohort
+      || !placedFollowers.some((entry) => entry.id === follower.id)
+    ));
   const standardAvailableFollowers = availableFollowers.filter((follower) => !follower.cohort);
   const cohortAvailableFollowers = availableFollowers.filter((follower) => follower.cohort);
   const standardPlacedFollowers = placedFollowers.filter((entry) => !getFollower(entry.id)?.cohort);

@@ -88,7 +88,8 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Seguidores por campaÃ±a**: seis en Despertar y diez en Apocalipsis (seis seguidores
   y cuatro AcompaÃ±antes), con perfiles, nombres y capacidades localizados; Robin
   Rising tiene dos perfiles (Herido/Sano). Los AcompaÃ±antes no se guardan en el campamento ni
-  se restauran: se eliminan al reiniciar la partida.
+  se restauran: se eliminan al reiniciar la partida. Los AcompaÃ±antes pueden invocarse
+  repetidamente y cada copia tiene su propio turno.
 - **GenCon Exclusive**: expansiÃ³n con el rol **Asistente**, alternativa a Apoyo en el
   mismo hueco del track (no pueden convivir).
 - **Dice Tower Exclusive**: expansiÃ³n con el rol **Lanza Dados**, alternativa a LÃ­der en
@@ -227,8 +228,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      330 tests
-e2e       246 tests
+unit      332 tests
+e2e       247 tests
 build     OK
 ```
 

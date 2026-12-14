@@ -7472,6 +7472,19 @@ Unit       329 tests
 E2E        245 tests
 ```
 
+## Iteración 441 — Acompañantes repetibles
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Cohort ilimitados** | Los Acompañantes siguen disponibles aunque ya estén colocados; los seguidores normales siguen siendo únicos | `CompanionPicker.jsx` |
+| **Turno propio** | Cada copia conserva su `uid` y ocupa su propio paso en el orden de iniciativa | `turnOrder.test.js`, `seguidores-apocalipsis.spec.js` |
+| **Documentación** | Nota en tutorial ES/EN y README sobre invocación repetida | `TUTORIAL.md`, `TUTORIAL.en.md`, `README.md` |
+
+```text
+Unit       332 tests
+E2E        247 tests
+```
+
 ## Iteración 440 · Bloqueo visible y enemigos especiales
 
 | Cambio | Detalle | Archivos |

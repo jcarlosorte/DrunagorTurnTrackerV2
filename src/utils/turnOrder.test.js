@@ -100,4 +100,23 @@ describe('seguidores', () => {
     expect(entity).toMatchObject({ uid: 'f1', type: 'follower', name: 'Elros' });
     expect(indexOfEntityInOrder(order, { uid: 'f1', type: 'follower' })).toBe(2);
   });
+
+  it('da un turno propio a cada copia de un Acompañante', () => {
+    const liderHero = { id: 'vorn2', role: 'lider', position: 4 };
+    const copies = [
+      { uid: 'c1', id: 'condotierro', role: 'lider', position: 4 },
+      { uid: 'c2', id: 'condotierro', role: 'lider', position: 4 },
+    ];
+
+    const order = buildTurnOrder(ORDER, [], [hero, liderHero], copies);
+    const steps = order.filter((step) => step.type === 'follower');
+
+    expect(steps).toHaveLength(2);
+    expect(steps.map((step) => step.uid)).toEqual(['c1', 'c2']);
+
+    const first = findNextActiveEntity({ order, startIndex: 3, followers: copies });
+    const second = findNextActiveEntity({ order, startIndex: 4, followers: copies });
+    expect(first).toMatchObject({ uid: 'c1', type: 'follower' });
+    expect(second).toMatchObject({ uid: 'c2', type: 'follower' });
+  });
 });

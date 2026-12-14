@@ -743,7 +743,7 @@ Cubes are spent and recovered during play. The app lets you mark and review them
 - The menu and sheets are available in Spanish and English: types, aliases, states, notices and buttons are translated.
 - The roster is filtered by campaign: the base game shows no followers; **Awakenings** has six and **Apocalypse** has ten (six followers and four **Cohort**). Previewing other campaigns lets you browse all sixteen.
 - In Apocalypse, **Robin Rising** lets you choose between the **Wounded** and **Healthy** profiles; the rest have a single profile.
-- **Cohort** work like followers on the track and during the turn, but they are not kept between adventures: they are not added to the camp, are not restored with a save, and are removed when the game is restarted.
+- **Cohort** work like followers on the track and during the turn, but they are not kept between adventures: they are not added to the camp, are not restored with a save, and are removed when the game is restarted. They can be invoked repeatedly and each copy gets its own turn.
 - Names, epithets, profiles and abilities change with the interface language.
 - The sheet's altered states use icons, counters and ± buttons, just like heroes and enemies.
 
