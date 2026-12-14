@@ -28,6 +28,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   **Estados** sin scroll, imagen adaptable, inmunidades con icono y anillo desplegable.
 - **Mazos de ataque**: panel bajo la imagen del comandante o del JabalÃ­, a la izquierda de la vida, con cartas restantes y robar 1; los comandantes aÃ±aden barajar y robar segÃºn hÃ©roes. El estado se guarda con la partida y se puede deshacer; respeta la baraja manual o aleatoria elegida al invocar.
 - **La Muerte se Acerca**: mazo de 6 cartas de Apocalipsis que se revela en orden al final de la ronda, tras la Carta de Runa, con su texto completo en espaÃ±ol e inglÃ©s y panel lateral para consultar la carta actual.
+- **Mazo del Jinete de la Peste**: las cartas Enlazar/Desenlazar y Carga con Montura muestran el nodo activo como *Nodo 1, Nodo 2…*, curan al jefe al desenlazar o absorber y resuelven los estados alterados del jefe cuando llega su turno.
 - **Puerta con Rejas**: enemigo especial de Despertar con vida 6 × héroes, panel lateral bajo la bolsa de runas e inmune a todos los estados alterados.
 - **Runas**: cartas de runa (oscuridad, asalto, rey redivivo, huÃ©sped, invadidos),
   estado de la bolsa, manifestar, fichas, Oscuridad Inquieta (+1 a +6 por color) y zona
@@ -233,8 +234,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      332 tests
-e2e       248 tests
+unit      333 tests
+e2e       249 tests
 build     OK
 ```
 

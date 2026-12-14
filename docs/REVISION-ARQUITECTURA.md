@@ -7550,3 +7550,18 @@ E2E        247 tests
 Unit       329 tests
 E2E        245 tests
 ```
+
+
+## Iteración 446 — Ajustes de las cartas del Jinete de la Peste
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Selector de nodos** | El desplegable de Nodo de Oscuridad deja de estar dentro de un `<label>` (evita que al abrirlo se seleccione el primero) y muestra las opciones como **Nodo 1, Nodo 2…** en lugar del identificador largo | `PlagueNodeActions.jsx` |
+| **Curación al desenlazar** | Desenlazar Nodo ahora aumenta la vida del jefe con la misma fórmula que Absorber Nodo: héroes (máx. 5) × runas del nodo, sin superar la vida máxima | `PlagueNodeActions.jsx` |
+| **Estados del jefe** | La carta Enlazar/Desenlazar incluye `CONDICIONES`, por lo que al llegar su turno resuelve los estados alterados del jefe igual que otras cartas de ataque | `cartasEspeciales.js` |
+| **Pruebas** | E2E de numeración de nodos, selección persistente, curación al desenlazar/absorber y resolución de estados en el turno de la carta; prueba unitaria de `CONDICIONES` | `mazo-jinete-peste.spec.js`, `cartasEspeciales.test.js` |
+
+```text
+Unit       333 tests
+E2E        249 tests
+```

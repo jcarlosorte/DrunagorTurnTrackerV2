@@ -107,4 +107,9 @@ describe('cartas del Jinete de la Plaga', () => {
     expect(en.cartas_ataque.capacidad.boss_35).toContain('{X}');
     expect(en.cartas_ataque.nombre.boss_34).toBe('LAY / CLAIM');
   });
+
+  it('hace que Enlazar/Desenlazar resuelva los estados del jefe en su turno', () => {
+    const card = CARTAS_JEFE.find((carta) => carta.id === 'boss_34');
+    expect(card.lista_capacidad).toContain('CONDICIONES');
+  });
 });

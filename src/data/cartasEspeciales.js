@@ -591,7 +591,7 @@ export const CARTAS_JEFE = [
     runePosition: 'abajo',
     idJefe: 'plague_horsemen',
     capacidades: 'boss_34',
-    lista_capacidad: ['ENLAZA', 'DESENLAZA', 'VENENO_2']
+    lista_capacidad: ['CONDICIONES', 'ENLAZA', 'DESENLAZA', 'VENENO_2']
   },
   {
     id: 'boss_35',

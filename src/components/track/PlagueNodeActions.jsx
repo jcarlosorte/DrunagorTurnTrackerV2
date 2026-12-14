@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useGame } from '@/context/GameContext';
 import { useInitEnemies } from '@/context/InitEnemiesContext';
 import { useLanguage } from '@/context/LanguageContext';
@@ -7,6 +7,7 @@ import { useTracker } from '@/context/TrackerContext';
 export default function PlagueNodeActions({ sourceEnemyUUID, mode = 'both' }) {
   const { translations } = useLanguage();
   const ta = translations.cartas_ataque || {};
+  const ti = translations.trackerInit || {};
   const {
     nodosOscuridad,
     addNewNodoOscuridad,
@@ -18,6 +19,7 @@ export default function PlagueNodeActions({ sourceEnemyUUID, mode = 'both' }) {
   const activeNodes = nodosOscuridad.filter((node) => node.estado === 'activa');
   const [selectedNodeId, setSelectedNodeId] = useState(activeNodes[0]?.id || '');
   const numHeroes = Math.min(trackerData.heroes.length, 5);
+  const selectId = useId();
 
   useEffect(() => {
     const active = nodosOscuridad.filter((node) => node.estado === 'activa');
@@ -36,10 +38,7 @@ export default function PlagueNodeActions({ sourceEnemyUUID, mode = 'both' }) {
     if (node) setSelectedNodeId(node.id);
   };
 
-  const absorbNode = () => {
-    if (!selectedNodeId) return;
-    const tiles = placeTilesFromNodoOscuridadToTrack(selectedNodeId);
-    if (!tiles.length) return;
+  const healFromTiles = (tiles) => {
     const amount = numHeroes * tiles.length;
     setPlacedEnemies((prev) => prev.map((entry) => {
       if (entry.enemy.uuid !== sourceEnemyUUID) return entry;
@@ -52,6 +51,13 @@ export default function PlagueNodeActions({ sourceEnemyUUID, mode = 'both' }) {
         },
       };
     }));
+  };
+
+  const absorbNode = () => {
+    if (!selectedNodeId) return;
+    const tiles = placeTilesFromNodoOscuridadToTrack(selectedNodeId);
+    if (!tiles.length) return;
+    healFromTiles(tiles);
     setSelectedNodeId('');
   };
 
@@ -59,8 +65,13 @@ export default function PlagueNodeActions({ sourceEnemyUUID, mode = 'both' }) {
     if (!selectedNodeId) return;
     const tiles = unlinkNodoOscuridad(selectedNodeId);
     if (!tiles.length) return;
+    healFromTiles(tiles);
     setSelectedNodeId('');
   };
+
+  const nodeLabel = (node, index) => (
+    (ti.nodoNumero || 'Nodo {n}').replace('{n}', String(node.numPila ?? index + 1))
+  );
 
   return (
     <div
@@ -73,26 +84,27 @@ export default function PlagueNodeActions({ sourceEnemyUUID, mode = 'both' }) {
           : (ta.plagueNodeTitle || 'Enlazar / Desenlazar Nodo')}
       </p>
       {activeNodes.length > 0 ? (
-        <label className="mt-1 block">
-          <span className="opacity-80">{ta.plagueNodeSelect || 'Nodo activo'}</span>
+        <div className="mt-1">
+          <label htmlFor={selectId} className="opacity-80">
+            {ta.plagueNodeSelect || 'Nodo activo'}
+          </label>
           <select
+            id={selectId}
             value={selectedNodeId}
             onChange={(event) => setSelectedNodeId(event.target.value)}
             className="mt-1 min-h-8 w-full rounded border border-emerald-700/60 bg-slate-950 px-2 text-[0.68rem] text-emerald-50"
             data-testid="plague-node-select"
           >
-            {activeNodes.map((node) => (
+            {activeNodes.map((node, index) => (
               <option key={node.id} value={node.id}>
-                {node.nombre || node.id} ({node.tiles.length} {ta.plagueNodeRunes || 'runas'})
+                {nodeLabel(node, index)} ({node.tiles.length} {ta.plagueNodeRunes || 'runas'})
               </option>
             ))}
           </select>
-          {showAbsorb && (
-            <span className="mt-1 block text-emerald-200/80">
-              {(ta.plagueNodeHeal || 'Recupera {heal} de vida').replace('{heal}', String(healing))}
-            </span>
-          )}
-        </label>
+          <span className="mt-1 block text-emerald-200/80">
+            {(ta.plagueNodeHeal || 'Recupera {heal} de vida').replace('{heal}', String(healing))}
+          </span>
+        </div>
       ) : (
         <p className="mt-1 opacity-80">{ta.plagueNoActiveNodes || 'No hay Nodos de Oscuridad activos.'}</p>
       )}

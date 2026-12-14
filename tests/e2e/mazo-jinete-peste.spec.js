@@ -64,9 +64,9 @@ test.describe('Jinete de la Plaga', () => {
     expect(auraBox.y).toBeGreaterThan(immunityBox.y + immunityBox.height - 1);
     await expect(page.getByTestId('plague-node-actions')).toHaveCount(0);
 
-    const prepareCard = async (cardId) => {
+    const prepareCard = async (cardId, bossHealth) => {
       await page.keyboard.press('Escape');
-      await page.evaluate((id) => {
+      await page.evaluate(({ id, health }) => {
         const state = JSON.parse(localStorage.getItem('initEnemiesState'));
         const boss = state.placedEnemies.find((entry) => entry.enemy.id === 'plague_horsemen');
         state.placedEnemies = state.placedEnemies.filter(
@@ -75,8 +75,9 @@ test.describe('Jinete de la Plaga', () => {
         boss.enemy.commanderDeck = [id];
         boss.enemy.commanderDeckOrigin = [id];
         boss.enemy.commanderDiscard = [];
+        if (typeof health === 'number') boss.enemy.vida = health;
         localStorage.setItem('initEnemiesState', JSON.stringify(state));
-      }, cardId);
+      }, { id: cardId, health: bossHealth });
       await page.reload();
       await page.waitForSelector('.track-slot');
       await page.locator('button.boss-banner__card').first().click();
@@ -85,22 +86,110 @@ test.describe('Jinete de la Plaga', () => {
       await page.getByTestId('commander-attack-card').first().click({ force: true });
     };
 
-    await prepareCard('boss_34');
+    await prepareCard('boss_34', 20);
     await expect(page.getByTestId('plague-link-node')).toBeVisible();
     await expect(page.getByTestId('plague-absorb-node')).toHaveCount(0);
     await page.getByTestId('plague-link-node').click();
-    await expect(page.getByTestId('plague-node-select')).toBeVisible();
-    await page.getByTestId('plague-unlink-node').click();
-    await expect(page.getByTestId('plague-node-select')).toHaveCount(0);
+    const nodeSelect = page.getByTestId('plague-node-select');
+    await expect(nodeSelect).toBeVisible();
+    await expect(nodeSelect.locator('option')).toHaveText(['Nodo 1 (5 runas)']);
+    const selectStructure = await nodeSelect.evaluate((select) => {
+      const label = select.id ? document.querySelector(`label[for="${select.id}"]`) : null;
+      return {
+        insideLabel: Boolean(select.closest('label')),
+        labelText: label?.textContent?.trim(),
+      };
+    });
+    expect(selectStructure).toEqual({ insideLabel: false, labelText: 'Nodo de Oscuridad activo' });
     await page.getByTestId('plague-link-node').click();
-    await expect(page.getByTestId('plague-node-select')).toBeVisible();
+    await expect(nodeSelect.locator('option')).toHaveText([
+      'Nodo 1 (5 runas)',
+      'Nodo 2 (5 runas)',
+    ]);
+    const firstNodeValue = await nodeSelect.locator('option').first().getAttribute('value');
+    await nodeSelect.selectOption({ index: 1 });
+    const selectedNodeValue = await nodeSelect.inputValue();
+    expect(selectedNodeValue).not.toBe(firstNodeValue);
+    await expect(nodeSelect).toHaveValue(selectedNodeValue);
 
-    await prepareCard('boss_35');
+    const bossHealth = () => page.evaluate(() => {
+      const state = JSON.parse(localStorage.getItem('initEnemiesState'));
+      return state.placedEnemies.find((entry) => entry.enemy.id === 'plague_horsemen')?.enemy.vida;
+    });
+    await page.getByTestId('plague-unlink-node').click();
+    await expect.poll(bossHealth).toBe(25);
+    await expect(nodeSelect.locator('option')).toHaveText(['Nodo 1 (5 runas)']);
+    await page.getByTestId('plague-unlink-node').click();
+    await expect.poll(bossHealth).toBe(30);
+    await expect(nodeSelect).toHaveCount(0);
+    await page.getByTestId('plague-link-node').click();
+    await expect(nodeSelect).toBeVisible();
+
+    await prepareCard('boss_35', 40);
     await expect(page.getByTestId('plague-absorb-node')).toBeVisible();
     await expect(page.getByTestId('plague-link-node')).toHaveCount(0);
     await expect(page.getByTestId('plague-unlink-node')).toHaveCount(0);
     await page.getByTestId('plague-absorb-node').click();
+    await expect.poll(bossHealth).toBe(45);
     await expect(page.getByTestId('plague-node-select')).toHaveCount(0);
+  });
+
+  test('resuelve los estados del jefe en el turno de Enlazar/Desenlazar', async ({ page }) => {
+    const seed = buildSeed({
+      expansions: JSON.stringify(['base', 'apocalypse_adventures']),
+    });
+    seed.initEnemiesState = JSON.stringify({
+      placedEnemies: [{
+        enemy: {
+          uuid: 'e2e-plague-boss',
+          id: 'plague_horsemen',
+          nombre: 'Plague Horseman',
+          color: 'jefe',
+          categoria: 'jefe',
+          comportamiento: 'jefe',
+          rune: 'jefe',
+          runePosition: 'jefe',
+          vida: 50,
+          vidaMax: 60,
+          movimiento: 0,
+          ataque: 0,
+          tipo_ataque: '',
+          capacidades: [],
+          capacidadesOriginales: [],
+          inmunidad: ['GRANDE', 'INTIMIDAR_I', 'VENENO_I', 'SIGILO_I'],
+          aura: ['AURA_ENFERMIZA'],
+          estadosAlterados: [{ id: 'QUEMADURA_I', count: 1 }],
+          commanderDeck: ['boss_34'],
+          commanderDeckOrigin: ['boss_34'],
+          commanderDiscard: [],
+          imagen: '',
+        },
+      }],
+      usedColors: [],
+      usedColorsBig: [],
+      enemyColorMap: {},
+    });
+    await seedStorage(page, seed);
+    await openTracker(page);
+    await page.locator('button.boss-banner__card').first().click();
+    await page.getByTestId('commander-deck-draw').click();
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('commander-attack-card')).toHaveCount(1);
+
+    const readBoss = () => page.evaluate(() => {
+      const state = JSON.parse(localStorage.getItem('initEnemiesState'));
+      const boss = state.placedEnemies.find((entry) => entry.enemy.id === 'plague_horsemen');
+      return {
+        vida: boss?.enemy.vida,
+        estados: boss?.enemy.estadosAlterados?.map((entry) => entry.id) || [],
+      };
+    });
+    await expect.poll(readBoss).toEqual({ vida: 50, estados: ['QUEMADURA_I'] });
+    await page.getByTestId('next-turn').click();
+    await expect(page.getByTestId('turn-control-panel')).toContainText('Vorn');
+    await page.getByTestId('next-turn').click();
+    await expect(page.getByTestId('turn-control-panel')).toContainText(/Enlazar/i);
+    await expect.poll(readBoss).toEqual({ vida: 49, estados: [] });
   });
 });
 
