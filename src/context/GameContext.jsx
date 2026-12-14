@@ -1005,6 +1005,10 @@ export const GameProvider = ({ children }) => {
     return tilesRestantes;
   };
 
+  const unlinkNodoOscuridad = (nodoId) => (
+    placeTilesFromNodoOscuridadToTrack(nodoId)
+  );
+
   const activarNodoOscuridad = (id) => {
     setNodosOscuridad((prev) => prev.map((nodo) => (
       nodo.id === id ? { ...nodo, estado: 'activa' } : nodo
@@ -1619,7 +1623,7 @@ export const GameProvider = ({ children }) => {
         removeTileFromPila, addRunesCascade, restoreRunesFromSequence, placeTilesFromPilaToTrack, addTileToPila, addTileToPilaConcentrada,
         removeSingleTileFromPila,
         pilasConcentrada, setPilasConcentrada, addNewPilaConcentrada, addActiveFogNode, removeTileFromPilaConcentrada, removeSingleTileFromPilaConcentrada, placeTilesFromPilaConcentradaToTrack,
-        nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, addTileToNodoOscuridad, fillActiveNodesWithMissingColors,
+        nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, unlinkNodoOscuridad, addTileToNodoOscuridad, fillActiveNodesWithMissingColors,
         removeTileFromNodoOscuridad, removeSingleTileFromNodoOscuridad, placeTilesFromNodoOscuridadToTrack,
         placeSceneRunes,
         rompenodoNotice, notifyRompenodo, clearRompenodoNotice,

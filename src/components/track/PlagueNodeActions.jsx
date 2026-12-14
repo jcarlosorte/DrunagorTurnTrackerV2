@@ -4,10 +4,15 @@ import { useInitEnemies } from '@/context/InitEnemiesContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTracker } from '@/context/TrackerContext';
 
-export default function PlagueNodeActions({ sourceEnemyUUID }) {
+export default function PlagueNodeActions({ sourceEnemyUUID, mode = 'both' }) {
   const { translations } = useLanguage();
   const ta = translations.cartas_ataque || {};
-  const { nodosOscuridad, addNewNodoOscuridad, placeTilesFromNodoOscuridadToTrack } = useGame();
+  const {
+    nodosOscuridad,
+    addNewNodoOscuridad,
+    placeTilesFromNodoOscuridadToTrack,
+    unlinkNodoOscuridad,
+  } = useGame();
   const { setPlacedEnemies } = useInitEnemies();
   const { trackerData } = useTracker();
   const activeNodes = nodosOscuridad.filter((node) => node.estado === 'activa');
@@ -23,6 +28,8 @@ export default function PlagueNodeActions({ sourceEnemyUUID }) {
 
   const selectedNode = activeNodes.find((node) => node.id === selectedNodeId);
   const healing = numHeroes * (selectedNode?.tiles.length || 0);
+  const showLink = mode !== 'absorb';
+  const showAbsorb = mode !== 'link';
 
   const linkNode = () => {
     const node = addNewNodoOscuridad({ activate: true });
@@ -48,13 +55,22 @@ export default function PlagueNodeActions({ sourceEnemyUUID }) {
     setSelectedNodeId('');
   };
 
+  const unlinkNode = () => {
+    if (!selectedNodeId) return;
+    const tiles = unlinkNodoOscuridad(selectedNodeId);
+    if (!tiles.length) return;
+    setSelectedNodeId('');
+  };
+
   return (
     <div
       data-testid="plague-node-actions"
       className="mt-1.5 rounded-lg border border-emerald-700/60 bg-emerald-950/40 p-2 text-[0.66rem] text-emerald-100"
     >
       <p className="font-bold uppercase tracking-wide">
-        {ta.plagueNodeTitle || 'Enlazar / Absorber Nodo'}
+        {showAbsorb && !showLink
+          ? (ta.plagueAbsorbTitle || 'Absorber Nodo')
+          : (ta.plagueNodeTitle || 'Enlazar / Desenlazar Nodo')}
       </p>
       {activeNodes.length > 0 ? (
         <label className="mt-1 block">
@@ -71,31 +87,48 @@ export default function PlagueNodeActions({ sourceEnemyUUID }) {
               </option>
             ))}
           </select>
-          <span className="mt-1 block text-emerald-200/80">
-            {(ta.plagueNodeHeal || 'Recupera {heal} de vida').replace('{heal}', String(healing))}
-          </span>
+          {showAbsorb && (
+            <span className="mt-1 block text-emerald-200/80">
+              {(ta.plagueNodeHeal || 'Recupera {heal} de vida').replace('{heal}', String(healing))}
+            </span>
+          )}
         </label>
       ) : (
         <p className="mt-1 opacity-80">{ta.plagueNoActiveNodes || 'No hay Nodos de Oscuridad activos.'}</p>
       )}
       <div className="mt-1.5 flex flex-wrap gap-1.5">
-        <button
-          type="button"
-          data-testid="plague-link-node"
-          onClick={linkNode}
-          className="rounded border border-emerald-500/60 bg-emerald-800/60 px-2 py-1 font-bold text-emerald-50 hover:bg-emerald-700/60"
-        >
-          + {ta.plagueLinkNode || 'Enlazar Nodo'}
-        </button>
-        <button
-          type="button"
-          data-testid="plague-absorb-node"
-          onClick={absorbNode}
-          disabled={!selectedNodeId}
-          className="rounded border border-amber-500/60 bg-amber-900/50 px-2 py-1 font-bold text-amber-50 hover:bg-amber-800/60 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          {ta.plagueAbsorbNode || 'Absorber Nodo'}
-        </button>
+        {showLink && (
+          <button
+            type="button"
+            data-testid="plague-link-node"
+            onClick={linkNode}
+            className="rounded border border-emerald-500/60 bg-emerald-800/60 px-2 py-1 font-bold text-emerald-50 hover:bg-emerald-700/60"
+          >
+            + {ta.plagueLinkNode || 'Enlazar Nodo'}
+          </button>
+        )}
+        {showLink && (
+          <button
+            type="button"
+            data-testid="plague-unlink-node"
+            onClick={unlinkNode}
+            disabled={!selectedNodeId}
+            className="rounded border border-sky-500/60 bg-sky-900/50 px-2 py-1 font-bold text-sky-50 hover:bg-sky-800/60 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {ta.plagueUnlinkNode || 'Desenlazar Nodo'}
+          </button>
+        )}
+        {showAbsorb && (
+          <button
+            type="button"
+            data-testid="plague-absorb-node"
+            onClick={absorbNode}
+            disabled={!selectedNodeId}
+            className="rounded border border-amber-500/60 bg-amber-900/50 px-2 py-1 font-bold text-amber-50 hover:bg-amber-800/60 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {ta.plagueAbsorbNode || 'Absorber Nodo'}
+          </button>
+        )}
       </div>
     </div>
   );

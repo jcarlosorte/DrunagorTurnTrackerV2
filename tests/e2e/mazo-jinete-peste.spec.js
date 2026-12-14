@@ -35,9 +35,43 @@ test.describe('Jinete de la Plaga', () => {
     await page.locator('button.boss-banner__card').first().click();
 
     await expect(page.getByTestId('commander-deck-panel')).toBeVisible();
-    await expect(page.getByTestId('plague-node-actions')).toBeVisible();
+    await expect(page.getByTestId('plague-node-actions')).toHaveCount(0);
+
+    const prepareCard = async (cardId) => {
+      await page.keyboard.press('Escape');
+      await page.evaluate((id) => {
+        const state = JSON.parse(localStorage.getItem('initEnemiesState'));
+        const boss = state.placedEnemies.find((entry) => entry.enemy.id === 'plague_horsemen');
+        state.placedEnemies = state.placedEnemies.filter(
+          (entry) => !String(entry.enemy.id).startsWith('boss_'),
+        );
+        boss.enemy.commanderDeck = [id];
+        boss.enemy.commanderDeckOrigin = [id];
+        boss.enemy.commanderDiscard = [];
+        localStorage.setItem('initEnemiesState', JSON.stringify(state));
+      }, cardId);
+      await page.reload();
+      await page.waitForSelector('.track-slot');
+      await page.locator('button.boss-banner__card').first().click();
+      await page.getByTestId('commander-deck-draw').click();
+      await page.keyboard.press('Escape');
+      await page.getByTestId('commander-attack-card').first().click({ force: true });
+    };
+
+    await prepareCard('boss_34');
+    await expect(page.getByTestId('plague-link-node')).toBeVisible();
+    await expect(page.getByTestId('plague-absorb-node')).toHaveCount(0);
     await page.getByTestId('plague-link-node').click();
     await expect(page.getByTestId('plague-node-select')).toBeVisible();
+    await page.getByTestId('plague-unlink-node').click();
+    await expect(page.getByTestId('plague-node-select')).toHaveCount(0);
+    await page.getByTestId('plague-link-node').click();
+    await expect(page.getByTestId('plague-node-select')).toBeVisible();
+
+    await prepareCard('boss_35');
+    await expect(page.getByTestId('plague-absorb-node')).toBeVisible();
+    await expect(page.getByTestId('plague-link-node')).toHaveCount(0);
+    await expect(page.getByTestId('plague-unlink-node')).toHaveCount(0);
     await page.getByTestId('plague-absorb-node').click();
     await expect(page.getByTestId('plague-node-select')).toHaveCount(0);
   });

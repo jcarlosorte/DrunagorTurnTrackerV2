@@ -8,6 +8,7 @@ import { useInitEnemies } from '@/context/InitEnemiesContext';
 import { CARTAS_COMANDANTE, CARTAS_JEFE } from '@/data/cartasEspeciales';
 import { formatCardText } from '@/utils/cardText';
 import { getAralAllAttackValues, isAralAllAttacksCard } from '@/utils/aralAttacks';
+import PlagueNodeActions from '@/components/track/PlagueNodeActions';
 
 const WAKENED_KEYWORDS = [
   'héroe menos corrompido',
@@ -137,6 +138,11 @@ const CommanderCardModal = ({ carta, onClose, onDelete }) => {
   const nombreEnemy = carta.nombreEnemy;
   const isWakenedCard = ['boss_26', 'boss_27', 'boss_28', 'boss_29', 'boss_30'].includes(carta.id);
   const isPlagueHorsemenCard = carta.idJefe === 'plague_horsemen';
+  const plagueNodeMode = carta.id === 'boss_34'
+    ? 'link'
+    : carta.id === 'boss_35'
+      ? 'absorb'
+      : null;
   const timeCount = (carta.estadosAlterados || []).find((estado) => estado.id === 'TIEMPO')?.count || 0;
   const setTime = (next) => {
     const count = Math.max(0, Math.min(4, next));
@@ -352,6 +358,12 @@ const CommanderCardModal = ({ carta, onClose, onDelete }) => {
             <p className="mt-3 rounded-lg border border-amber-700/50 bg-amber-950/30 p-3 text-xs text-amber-100">
               {ta.nota[carta.id]}
             </p>
+          )}
+          {plagueNodeMode && (
+            <PlagueNodeActions
+              mode={plagueNodeMode}
+              sourceEnemyUUID={carta.sourceEnemyUUID}
+            />
           )}
           {carta.id === 'cmd_12' && (
             <div className="mt-3 rounded-lg border border-sky-700/50 bg-sky-950/30 p-3 text-xs text-sky-100">

@@ -21,7 +21,6 @@ import { appendGameLog } from '@/utils/gameLog';
 import { ENEMIES } from '@/data/enemies';
 import BossRunesColumn from '@/components/track/BossRunesColumn';
 import CommanderDeckPanel from '@/components/track/CommanderDeckPanel';
-import PlagueNodeActions from '@/components/track/PlagueNodeActions';
 import boarBackground from '@/assets/interactions/runic.avif';
 import { GiHealthPotion, GiRunningNinja, GiSwordClash, GiShieldReflect, GiSteeltoeBoots, GiBloodySword, GiArcheryTarget, GiMoebiusTrefoil } from "react-icons/gi";
 import { MdLooksOne,  MdLooksTwo,  MdLooks3,  MdLooks4,  MdLooks5,  MdLooks6,} from 'react-icons/md';
@@ -585,9 +584,6 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                 onDraw={() => onDrawCommanderCard?.(uuid)}
                 onShuffle={() => onShuffleCommanderDeck?.(uuid)}
               />
-            )}
-            {enemy.id === 'plague_horsemen' && (
-              <PlagueNodeActions sourceEnemyUUID={uuid} />
             )}
             </div>
 
