@@ -499,6 +499,11 @@ export const ENEMIES = BASE_ENEMIES.map((enemy) => ({
   imagen: getEnemyArt(enemy.id, enemy.imagen),
 }));
 
+/** Auras pasivas definidas en el catálogo para un enemigo. */
+export function getEnemyAuraIds(enemyId) {
+  return ENEMIES.find((enemy) => enemy.id === enemyId)?.auras || [];
+}
+
 const LARGE_ENEMY_IDS = new Set(
   BASE_ENEMIES
     .filter((enemy) => enemy.size === 'grande')

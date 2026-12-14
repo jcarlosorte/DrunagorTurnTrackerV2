@@ -1264,6 +1264,7 @@ const InitTracker = () => {
         tipo_ataque: selected.tipo_ataque,
         capacidades: adjustedCaps,
         capacidadesOriginales: selected.capacidades,
+        auras: selected.auras,
         size: selected.size,
         ringColor: colorId,
         cara: selected.cara,
@@ -1341,6 +1342,7 @@ const InitTracker = () => {
           tipo_ataque: selected.tipo_ataque,
           capacidades: adjustedCaps,
           capacidadesOriginales: selected.capacidades,
+          auras: selected.auras,
           size: selected.size,
           ringColor: colorId,
           cara: selected.cara,
@@ -1395,6 +1397,7 @@ const InitTracker = () => {
           tipo_ataque: selected.tipo_ataque,
           capacidades: adjustedCaps,
           capacidadesOriginales: selected.capacidades,
+          auras: selected.auras,
           size: selected.size,
           ringColor: colorId,
           cara: selected.cara,
@@ -1430,6 +1433,7 @@ const InitTracker = () => {
           tipo_ataque: selected.tipo_ataque,
           capacidades: adjustedCaps,
           capacidadesOriginales: selected.capacidades,
+          auras: selected.auras,
           size: selected.size,
           ringColor: colorId,
           cara: selected.cara,
@@ -1466,6 +1470,7 @@ const InitTracker = () => {
             tipo_ataque: null,
             capacidades: adjustedCaps,
             capacidadesOriginales: selected.capacidades,
+            auras: selected.auras,
             size: selected.size,
             ringColor: null,
             cara: null,
@@ -1514,6 +1519,7 @@ const InitTracker = () => {
             tipo_ataque: null,
             capacidades: adjustedCaps,
             capacidadesOriginales: selected.capacidades,
+            auras: selected.auras,
             size: selected.size,
             ringColor: null,
             cara: null,
@@ -1634,6 +1640,7 @@ const InitTracker = () => {
         tipo_ataque: selected.tipo_ataque,
         capacidades: adjustedCaps,
         capacidadesOriginales: selected.capacidades,
+        auras: selected.auras,
         size: selected.size,
         ringColor: colorId,
         cara: selected.cara,
@@ -1691,6 +1698,7 @@ const InitTracker = () => {
         tipo_ataque: selected.tipo_ataque,
         capacidades: adjustedCaps,
         capacidadesOriginales: selected.capacidades,
+        auras: selected.auras,
         size: selected.size,
         ringColor: colorId,
         cara: selected.cara,
@@ -1850,9 +1858,11 @@ const InitTracker = () => {
   const placeBossCards = (enemy, bossUUID, isTurnActivation = false) => {
     const enemyId = enemy.id;
     const enemyColor = enemy.color;
+    // El Encuentro Final del Jinete comparte el mazo de su versión estándar.
+    const deckEnemyId = enemyId === 'plague_horsemen_final' ? 'plague_horsemen' : enemyId;
   
     // 🔍 Filtrar cartas de este jefe según su id
-    const cartasJefe = CARTAS_JEFE.filter(c => c.idJefe === enemyId && (!c.cara || c.cara === 'A'));
+    const cartasJefe = CARTAS_JEFE.filter(c => c.idJefe === deckEnemyId && (!c.cara || c.cara === 'A'));
   
     const nombreBoss = getEnemyName(enemyId, enemyColor);
     const shuffled = shuffleCards(cartasJefe);

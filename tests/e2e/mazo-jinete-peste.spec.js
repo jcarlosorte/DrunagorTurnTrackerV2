@@ -32,9 +32,11 @@ test.describe('Jinete de la Plaga', () => {
       await prompt.getByRole('button', { name: /Aceptar|Accept/ }).click();
     }
     await page.getByRole('button', { name: 'Cerrar', exact: true }).last().click();
+    await expect(page.locator('button.boss-banner__card').first()).toContainText('Aura Enfermiza');
     await page.locator('button.boss-banner__card').first().click();
 
     await expect(page.getByTestId('commander-deck-panel')).toBeVisible();
+    await expect(page.getByTestId('enemy-auras-panel')).toContainText('Aura Enfermiza');
     await expect(page.getByTestId('plague-node-actions')).toHaveCount(0);
 
     const prepareCard = async (cardId) => {
@@ -77,7 +79,7 @@ test.describe('Jinete de la Plaga', () => {
   });
 });
 
-test('el Jinete de la Peste del Encuentro Final pide trauma y maldiciÃ³n', async ({ page }) => {
+test('el Jinete de la Peste del Encuentro Final pide trauma y maldición', async ({ page }) => {
   await seedStorage(page, buildSeed({
     expansions: JSON.stringify(['base', 'apocalypse_adventures']),
   }));
@@ -109,4 +111,14 @@ test('el Jinete de la Peste del Encuentro Final pide trauma y maldiciÃ³n', asy
     const boss = state.placedEnemies.find((entry) => entry.enemy.id === 'plague_horsemen_final');
     return { vida: boss?.enemy.vida, vidaMax: boss?.enemy.vidaMax };
   }).toEqual({ vida: 125, vidaMax: 125 });
+
+  await page.getByRole('button', { name: 'Cerrar', exact: true }).last().click();
+  const finalBanner = page.locator('button.boss-banner__card').filter({ hasText: 'Encuentro Final' });
+  await expect(finalBanner).toContainText('Aura Enfermiza');
+  await expect(page.getByTestId('commander-attack-card')).toHaveCount(1);
+  await finalBanner.click();
+  await expect(page.getByTestId('commander-deck-panel')).toBeVisible();
+  await expect(page.getByTestId('commander-deck-remaining')).toHaveText('4');
+  await expect(page.getByTestId('enemy-auras-panel')).toContainText('Aura Enfermiza');
+  await expect(page.getByTestId('enemy-auras-panel')).toContainText('Inmunidad a VENENO');
 });

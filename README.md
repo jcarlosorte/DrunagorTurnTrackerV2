@@ -57,6 +57,9 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   pueden ser privadas o visibles para todo el grupo, y el track muestra el aura y su
   capacidad durante el turno correspondiente. El selector separa las auras base, las de cada
   expansiÃ³n y las de la campaÃ±a activa.
+- **Auras pasivas de enemigos**: los jefes con aura, como el Jinete de la Peste
+  (**Aura Enfermiza**), la muestran con su descripción encima del track y bajo la imagen
+  en su ficha ampliada.
 - **Avisos en la carta del track**: la carta del hÃ©roe muestra iconos flotantes para
   auras, consecuencias compartidas y estados. Al pasar el cursor o enfocar el aviso se
   despliega la lista de nombres de cada categorÃ­a, con un color propio. Al pasar el ratÃ³n

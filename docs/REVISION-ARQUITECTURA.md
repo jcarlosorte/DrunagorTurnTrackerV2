@@ -7472,6 +7472,19 @@ Unit       329 tests
 E2E        245 tests
 ```
 
+## Iteración 442 — Mazo del Jinete Final y auras de enemigos
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Mazo del Encuentro Final** | `plague_horsemen_final` usa el mazo de `plague_horsemen`, por lo que aparecen sus cartas de ataque y el panel de mazo | `InitTracker.jsx` |
+| **Auras pasivas de enemigos** | Las auras del catálogo se copian al colocar la ficha y se conservan al guardar; se muestran con su descripción encima del track y bajo la imagen del jefe en la ficha ampliada | `enemies.js`, `enemySanitize.js`, `BossBanner.jsx`, `ModalEnemyCard.jsx` |
+| **Pruebas** | Se comprueban aura en banner y ficha, y mazo/cartas del Encuentro Final | `mazo-jinete-peste.spec.js` |
+
+```text
+Unit       332 tests
+E2E        247 tests
+```
+
 ## Iteración 441 — Acompañantes repetibles
 
 | Cambio | Detalle | Archivos |

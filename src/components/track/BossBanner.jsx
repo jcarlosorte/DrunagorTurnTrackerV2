@@ -4,6 +4,7 @@ import { INMUNIDADES, ESTADOS_ALTERADOS } from '@/data/estadosAlterados';
 import { useLanguage } from '@/context/LanguageContext';
 import { useInitEnemies } from '@/context/InitEnemiesContext';
 import { getEnemyAuraName, getEnemyAuraDescription } from '@/data/enemies/auras';
+import { getEnemyAuraIds } from '@/data/enemies';
 import EnemyPortraitBackdrop from './EnemyPortraitBackdrop';
 import ResponsiveImage from './ResponsiveImage';
 import { applyBossRuneEffect } from '@/utils/bossRunes';
@@ -47,6 +48,7 @@ export default function BossBanner({ enemies = [], getEnemyName, onOpen, labels 
           const vidaMax = Math.max(1, Number(enemy.vidaMax) || 1);
           const ratio = Math.max(0, Math.min(1, vida / vidaMax));
           const nombre = getEnemyName?.(enemy.id, enemy.color) || enemy.nombre || enemy.id;
+          const auraIds = [...new Set([...(enemy.auras || []), ...getEnemyAuraIds(enemy.id)])];
           const isSoulHarvester = enemy.id === 'soul_harvester_boss';
           const activeBossRune = enemy.bossRune || 'gris';
           const visibleStatuses = (enemy.estadosAlterados || []).filter(
@@ -143,12 +145,13 @@ export default function BossBanner({ enemies = [], getEnemyName, onOpen, labels 
                   {labels.boss || 'Jefe'}
                 </span>
                 <span className="truncate text-lg font-black text-white sm:text-2xl">{nombre}</span>
-                {(enemy.auras || []).map((auraId) => {
+                {auraIds.map((auraId) => {
                   const auraName = getEnemyAuraName(auraId, language);
                   const auraDesc = getEnemyAuraDescription(auraId, language);
                   return (
-                    <span key={auraId} className="mt-0.5 inline-flex items-center gap-1 rounded bg-amber-900/40 border border-amber-600/50 px-1.5 py-0.5 text-[0.55rem] font-bold text-amber-200 shadow" title={auraDesc || undefined}>
-                      ✦ {auraName}
+                    <span key={auraId} className="mt-0.5 inline-flex max-w-full flex-wrap items-center gap-1 rounded border border-amber-600/50 bg-amber-900/40 px-1.5 py-0.5 text-[0.55rem] text-amber-200 shadow" title={auraDesc || undefined}>
+                      <span className="font-bold">✦ {auraName}</span>
+                      {auraDesc && <span className="font-normal text-amber-100/90">{auraDesc}</span>}
                     </span>
                   );
                 })}

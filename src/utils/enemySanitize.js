@@ -24,6 +24,7 @@ const CAMPOS = [
   'color',
   'imagen',
   'inmunidad',
+  'auras',
   'capacidades',
   'capacidadesOriginales',
   'ringColor',
