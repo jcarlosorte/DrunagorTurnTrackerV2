@@ -7454,3 +7454,16 @@ E2E        244 tests
 Unit       329 tests
 E2E        245 tests
 ```
+
+## Iteración 440 · Bloqueo visible y enemigos especiales
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Aviso de Bloqueo** | Se muestra sobre el track mientras la mecánica está activa | `InitTracker.jsx`, `es.json`, `en.json` |
+| **Lay / Claim** | Título, descripción y controles en inglés del Jinete de la Plaga | `en.json`, `CommanderCardModal.jsx` |
+| **Enemigos especiales** | La Puerta con Rejas pasa a una sección propia, con estado y vida cuando está activa | `TopMenu.jsx`, `es.json`, `en.json` |
+
+```text
+Unit       329 tests
+E2E        245 tests
+```

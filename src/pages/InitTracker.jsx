@@ -6166,6 +6166,14 @@ const InitTracker = () => {
                       />
                     </div>
                   )}
+                  {bodyBlockActive && (
+                    <div data-testid="body-block-notice">
+                      <TrackWarningBanner
+                        title={ti.bodyBlockTitle || 'Bloqueo'}
+                        summary={ti.bodyBlockNoticeSummary || 'No se pueden invocar Arqueros Esqueleto.'}
+                      />
+                    </div>
+                  )}
                   {showCoreContent && mistsSofocantesActive && (
                     <TrackWarningBanner
                       title={translations.cartas_sorpresa?.nombre?.sorpresa_3 || ti.buriedSurpriseMists || 'Nieblas Sofocantes'}

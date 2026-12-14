@@ -16,6 +16,8 @@ test.describe('Bloqueo (Body Block)', () => {
     await expect(event).toBeVisible();
     await event.getByRole('button', { name: 'Activar Bloqueo' }).click();
     await expect(event.getByRole('button', { name: 'Desactivar Bloqueo' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('body-block-notice')).toBeVisible();
+    await expect(page.getByTestId('body-block-notice')).toContainText('Bloqueo');
 
     await page.getByRole('button', { name: 'Escenario', exact: true }).click();
     const guard = page.getByTestId('scenario-monster-skeleton_guard');

@@ -62,8 +62,8 @@ const PLAGUE_KEYWORDS = [
   'venom',
   'knockdown',
   'grabbed',
-  'link',
-  'unlink',
+  'lay',
+  'claim',
   'charge',
   'absorb',
 ];

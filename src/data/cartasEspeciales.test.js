@@ -105,5 +105,6 @@ describe('cartas del Jinete de la Plaga', () => {
     }
     expect(es.cartas_ataque.capacidad.boss_35).toContain('{X}');
     expect(en.cartas_ataque.capacidad.boss_35).toContain('{X}');
+    expect(en.cartas_ataque.nombre.boss_34).toBe('LAY / CLAIM');
   });
 });

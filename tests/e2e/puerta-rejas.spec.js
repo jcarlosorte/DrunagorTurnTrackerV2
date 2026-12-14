@@ -14,6 +14,7 @@ test.describe('Puerta con Rejas', () => {
     await openTracker(page);
     await openEnemyMenu(page);
 
+    await expect(page.getByTestId('special-enemies')).toBeVisible();
     await page.getByTestId('add-barred-door').click();
     const panel = page.getByTestId('barred-door-panel');
     await expect(panel).toBeVisible();
