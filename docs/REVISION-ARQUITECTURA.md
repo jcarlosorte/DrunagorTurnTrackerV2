@@ -7594,3 +7594,16 @@ E2E        254 tests
 Unit       337 tests
 E2E        257 tests
 ```
+
+## Iteración 449 — Control de volteo de Incursión Atroz y acciones de la ficha
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Evitar volteo automático** | Nuevo interruptor en la parte inferior de la vista ampliada de Incursión Atroz (“No voltear al llegar su turno”). El estado `preventTurnFlip` persiste con la carta e impide el volteo automático al activarse su turno; el botón Voltear manual sigue disponible. | `RuneCard.jsx`, `initRunesContext.jsx`, `InitTracker.jsx`, i18n |
+| **Acciones compactas** | La barra inferior de la ficha se reorganizó en dos filas: Voltear y Aplicar efecto como botones de estado a dos columnas, la casilla de Atroz a ancho completo y Eliminar/Cerrar en la fila final. Todas las funciones actuales se mantienen. | `RuneCard.jsx` |
+| **Pruebas y documentación** | Nueva prueba E2E de activación, persistencia tras recargar y volteo manual; README y tutorial ES/EN actualizados. | `incursion-atroz-volteo.spec.js` |
+
+```text
+Unit       337 tests
+E2E        258 tests
+```

@@ -836,6 +836,7 @@ La app distingue tres zonas:
 - Al inicio del turno de una carta con Fichas de Tiempo se retira una ficha y se avisa.
 - En héroes, enemigos y runas la mecánica se resuelve con normalidad.
 - En las runas e incursiones puedes activar **Saltar turno al llegar a 0** desde su panel de Fichas de Tiempo.
+- En **Incursión Atroz**, la vista ampliada ofrece **No voltear al llegar su turno** para mantener la cara actual cuando le toque actuar; el botón Voltear sigue funcionando manualmente.
 - Por defecto la opción está desactivada y el turno no se salta.
 
 ### Pilas y nodos

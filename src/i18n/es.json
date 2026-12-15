@@ -1333,6 +1333,7 @@
     "invasionDamage": "INVADIDOS provoca 4 de daño a cada héroe porque se ha excedido el número de Vampiros Sombríos",
     "applyEffect": "Aplicar efecto",
     "voltearCarta": "Voltear",
+    "atrozPreventTurnFlip": "No voltear al llegar su turno",
     "resetRunes": "Resetear Runas",
     "RuneRepeat": "Ya existe una Carta de Runa.",
     "yaExiste": "Ya hay una carta de este tipo en juego. Solo puede haber una.",

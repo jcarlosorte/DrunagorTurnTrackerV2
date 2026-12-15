@@ -54,7 +54,13 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
     activarNodoOscuridad,
     fillActiveNodesWithMissingColors,
   } = useGame();
-  const { toggleRuneEffect, setRuneEstadoCount, setRuneSkipTurn, setPlacedRunes } = useInitRunes();
+  const {
+    toggleRuneEffect,
+    setRuneEstadoCount,
+    setRuneSkipTurn,
+    setRunePreventTurnFlip,
+    setPlacedRunes,
+  } = useInitRunes();
   const { placedEnemies, setPlacedEnemies } = useInitEnemies();
   const [expanded, setExpanded] = useState(false);
 
@@ -83,6 +89,8 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
   const tiempoEstado = estados.find((estado) => estado.id === 'TIEMPO');
   const tiempoCount = tiempoEstado?.count || 0;
   const skipTurnOnTimeZero = rune.skipTurnOnTimeZero === true;
+  const isAtroz = rune.id === 'incursion_despertar_atroz';
+  const preventTurnFlip = rune.preventTurnFlip === true;
   const setTiempo = (next) => {
     const max = tiempoConfig?.max || 4;
     const clamped = Math.max(0, Math.min(max, next));
@@ -449,38 +457,62 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
               )}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-700/80 px-5 py-3">
-              <button
-                type="button"
-                onClick={() => {
-                  onRemove(rune.uuid);
-                  setExpanded(false);
-                }}
-                className="justify-self-start min-h-9 rounded-lg border border-red-500/40 bg-red-950/40 px-3 text-xs font-bold text-red-200 transition hover:bg-red-900/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
-              >
-                {ti.eliminarRuna || 'Eliminar'}
-              </button>
-              <div className="flex flex-wrap items-center justify-end gap-2">
+            <div
+              className="space-y-2 border-t border-slate-700/80 bg-slate-950/60 px-4 py-3"
+              data-testid="rune-card-actions"
+            >
+              <div className="grid grid-cols-2 gap-2">
                 {canFlip && (
                   <button
                     type="button"
                     onClick={flipCard}
-                    className="min-h-9 rounded-lg border border-purple-500/60 bg-purple-950/50 px-3 text-xs font-bold text-purple-100 transition hover:bg-purple-900/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-300"
+                    className="flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-purple-500/50 bg-purple-950/40 px-2.5 text-xs font-bold text-purple-100 transition hover:border-purple-400/70 hover:bg-purple-900/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-300"
                   >
-                    🔄 {ti.voltearCarta || 'Voltear'}
+                    <span aria-hidden="true">🔄</span>
+                    {ti.voltearCarta || 'Voltear'}
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => toggleRuneEffect(rune.uuid)}
-                  className={`justify-self-center min-h-9 rounded-lg border border-slate-600 bg-slate-800 px-3 text-xs font-bold transition hover:bg-slate-700 ${tone.text}`}
+                  aria-pressed={applyEffect}
+                  className={`flex min-h-9 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 ${canFlip ? '' : 'col-span-2'} ${
+                    applyEffect
+                      ? 'border-emerald-500/50 bg-emerald-950/40 text-emerald-100 hover:bg-emerald-900/50'
+                      : 'border-slate-600 bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  }`}
                 >
+                  <span aria-hidden="true">{applyEffect ? '●' : '○'}</span>
                   {ti.applyEffect || 'Aplicar efecto'}: {applyEffect ? 'Sí' : 'No'}
+                </button>
+                {isAtroz && (
+                  <label className="col-span-2 flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-red-800/60 bg-red-950/20 px-2.5 py-2 text-[0.65rem] font-semibold text-red-100">
+                    <span>{ti.atrozPreventTurnFlip || 'No voltear al llegar su turno'}</span>
+                    <input
+                      type="checkbox"
+                      checked={preventTurnFlip}
+                      onChange={(event) => setRunePreventTurnFlip(rune.uuid, event.target.checked)}
+                      aria-label={ti.atrozPreventTurnFlip || 'No voltear al llegar su turno'}
+                      className="h-3.5 w-3.5 accent-red-500"
+                    />
+                  </label>
+                )}
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onRemove(rune.uuid);
+                    setExpanded(false);
+                  }}
+                  className="min-h-9 flex-1 rounded-lg border border-red-500/40 bg-red-950/40 px-3 text-xs font-bold text-red-200 transition hover:bg-red-900/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
+                >
+                  {ti.eliminarRuna || 'Eliminar'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setExpanded(false)}
-                  className="justify-self-end min-h-9 rounded-lg bg-emerald-600 px-4 text-xs font-bold text-white transition hover:bg-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200"
+                  className="min-h-9 flex-1 rounded-lg bg-emerald-600 px-4 text-xs font-bold text-white transition hover:bg-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200"
                 >
                   Cerrar
                 </button>

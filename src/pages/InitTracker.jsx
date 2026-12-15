@@ -4847,6 +4847,7 @@ const InitTracker = () => {
   });
   const flipRuneAtTurnEnd = (runeCard) => {
     if (!runeCard?.flipAtTurnEnd) return;
+    if (runeCard?.preventTurnFlip) return;
     const source = [...RUNAS, ...RUNAS_DESPERTAR, ...RUNAS_APOCALIPSIS];
     const nextFace = runeCard.cara === 'A' ? 'B' : 'A';
     const nextCard = source.find((card) => card.id === runeCard.id && card.cara === nextFace);
@@ -5084,21 +5085,24 @@ const InitTracker = () => {
         if (currentTurnEntity.tipo === 'asalto') dataSource = ASALTO;
         // La cara actual se toma del tablero para no repetir siempre la misma.
         const runaEnTablero = placedRunes.find(r => r.rune.uuid === currentTurnEntity.uuid)?.rune;
-        const caraRuna = runaEnTablero?.cara || currentTurnEntity.cara;
-        const caraDestinoRuna = caraRuna === 'A' ? 'B' : 'A';
-        // Buscar la misma carta pero en la cara opuesta
-        const nueva = dataSource.find(r => r.id === currentTurnEntity.id && r.cara === caraDestinoRuna);
+        // La carta puede bloquear el volteo automático al llegar su turno.
+        if (!runaEnTablero?.preventTurnFlip) {
+          const caraRuna = runaEnTablero?.cara || currentTurnEntity.cara;
+          const caraDestinoRuna = caraRuna === 'A' ? 'B' : 'A';
+          // Buscar la misma carta pero en la cara opuesta
+          const nueva = dataSource.find(r => r.id === currentTurnEntity.id && r.cara === caraDestinoRuna);
 
-        if (nueva) {
-          setPlacedRunes(prev => prev.map(item =>
-            item.rune.uuid === currentTurnEntity.uuid
-              ? { rune: { ...item.rune, ...nueva, cara: caraDestinoRuna } }
-              : item
-          ));
-          setFlippedCards(prev => (prev.includes(currentTurnEntity.uuid) ? prev : [...prev, currentTurnEntity.uuid]));
-          setTimeout(() => {
-            setFlippedCards(prev => prev.filter(id => id !== currentTurnEntity.uuid));
-          }, 650);
+          if (nueva) {
+            setPlacedRunes(prev => prev.map(item =>
+              item.rune.uuid === currentTurnEntity.uuid
+                ? { rune: { ...item.rune, ...nueva, cara: caraDestinoRuna } }
+                : item
+            ));
+            setFlippedCards(prev => (prev.includes(currentTurnEntity.uuid) ? prev : [...prev, currentTurnEntity.uuid]));
+            setTimeout(() => {
+              setFlippedCards(prev => prev.filter(id => id !== currentTurnEntity.uuid));
+            }, 650);
+          }
         }
       }
     }

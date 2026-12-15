@@ -832,6 +832,7 @@ The app distinguishes three areas:
 - At the start of a card's turn with Time Tokens, one token is removed and a notice is shown.
 - Heroes, enemies and runes still resolve their mechanics normally.
 - On rune and incursion cards you can enable **Skip turn at 0** from their Time Token panel.
+- On **Incursion Atroz**, the expanded view offers **Do not flip when its turn starts** to keep the current face when it activates; the Flip button still works manually.
 - The option is off by default, so the turn is not skipped.
 
 ### Stacks and nodes
