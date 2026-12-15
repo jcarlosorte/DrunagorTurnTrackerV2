@@ -12,12 +12,14 @@ import { ERRADEN_CARDS, CORRUPT_SHIP_CARDS, SWAN_SHIP_CARDS } from '@/data/event
 import { createFlickeringBoarDeck, drawFlickeringBoarCard, emptyFlickeringBoarDeck } from '@/utils/flickeringBoarDeck';
 import { SIEGE_CARD_IDS } from '@/data/siegeOfEveredge';
 import { PALE_DEATH_CARD_COUNT } from '@/data/paleDeath';
+import { GIL_GAROTH_CARD_COUNT } from '@/data/gilGaroth';
 import { barredDoorMaxHealth } from '@/data/barredDoor';
 
 const GameContext = createContext();
 const defaultRunes = { rojo: 0, azul: 0, verde: 0, naranja: 0, gris: 0 };
 const defaultDiscardedTiles = { rojo: [], azul: [], verde: [], naranja: [], gris: [] };
 const createInitialTiles = () => FICHAS.map((f) => ({ ...f, uuid: createId() }));
+const createEmptyGilGaroth = () => ({ active: false, deck: [], current: null, pnjs: [] });
 const CAMP_LIMIT = 30;
 
 const normalizeCamp = (raw) => (
@@ -83,6 +85,24 @@ export const GameProvider = ({ children }) => {
   ));
   const paleDeathEventRef = useRef(paleDeathEvent);
   paleDeathEventRef.current = paleDeathEvent;
+  const [gilGaroth, setGilGaroth] = useState(() => {
+    const saved = persisted.gilGaroth;
+    if (!saved?.active) return createEmptyGilGaroth();
+    return {
+      active: true,
+      deck: Array.isArray(saved.deck)
+        ? saved.deck.filter((number) => Number.isInteger(number) && number >= 1 && number <= GIL_GAROTH_CARD_COUNT)
+        : [],
+      current: Number.isInteger(saved.current) ? saved.current : null,
+      pnjs: Array.isArray(saved.pnjs)
+        ? saved.pnjs
+          .filter((pnj) => pnj && ['surcadora', 'condotiero'].includes(pnj.kind) && typeof pnj.color === 'string')
+          .map((pnj) => ({ id: pnj.id || createId(), kind: pnj.kind, color: pnj.color }))
+        : [],
+    };
+  });
+  const gilGarothRef = useRef(gilGaroth);
+  gilGarothRef.current = gilGaroth;
   const [visionClaraActive, setVisionClaraActive] = useState(Boolean(persisted.visionClaraActive));
   const [eternalDarknessActive, setEternalDarknessActive] = useState(Boolean(persisted.eternalDarknessActive));
   const [deathCloudActive, setDeathCloudActive] = useState(Boolean(persisted.deathCloudActive));
@@ -139,6 +159,7 @@ export const GameProvider = ({ children }) => {
       flickeringBoarDeck,
       siegeEvent,
       paleDeathEvent,
+      gilGaroth,
       visionClaraActive,
       eternalDarknessActive,
       deathCloudActive,
@@ -153,7 +174,7 @@ export const GameProvider = ({ children }) => {
     aldeanos, aldeanosRescatados,
     aldeanoDeck, errantesDeck, codigosPilas, campamento, erradenEvent,
     sorpresaEvent,
-    corruptShipEvent, swanShipEvent, flickeringBoarDeck, siegeEvent, paleDeathEvent, visionClaraActive, eternalDarknessActive, deathCloudActive, bodyBlockActive, barredDoor, terribleCannons,
+    corruptShipEvent, swanShipEvent, flickeringBoarDeck, siegeEvent, paleDeathEvent, gilGaroth, visionClaraActive, eternalDarknessActive, deathCloudActive, bodyBlockActive, barredDoor, terribleCannons,
   ]);
 
   const handleCodigoChange = (pilaId, nuevoCodigo) => {
@@ -318,6 +339,7 @@ export const GameProvider = ({ children }) => {
     setFlickeringBoarDeck(emptyFlickeringBoarDeck());
     setSiegeEvent({ active: false, deck: [], discarded: [], current: null });
     setPaleDeathEvent({ active: false, deck: [], current: null });
+    setGilGaroth(createEmptyGilGaroth());
     setVisionClaraActive(false);
     setEternalDarknessActive(false);
     setDeathCloudActive(false);
@@ -1224,6 +1246,53 @@ export const GameProvider = ({ children }) => {
     setPaleDeathEvent(next);
   };
 
+  const addGilGaroth = () => {
+    const next = {
+      active: true,
+      deck: Array.from({ length: GIL_GAROTH_CARD_COUNT }, (_, index) => index + 1),
+      current: null,
+      pnjs: [],
+    };
+    gilGarothRef.current = next;
+    setGilGaroth(next);
+  };
+
+  const advanceGilGarothCard = () => {
+    const currentState = gilGarothRef.current;
+    if (!currentState?.active) return null;
+    if (currentState.current === GIL_GAROTH_CARD_COUNT) return currentState.current;
+    if (!currentState.deck.length) return currentState.current;
+    const [current, ...deck] = currentState.deck;
+    const next = { ...currentState, current, deck };
+    gilGarothRef.current = next;
+    setGilGaroth(next);
+    return current;
+  };
+
+  const resetGilGaroth = () => {
+    const next = createEmptyGilGaroth();
+    gilGarothRef.current = next;
+    setGilGaroth(next);
+  };
+
+  const addGilGarothPnj = (kind, color) => {
+    const pnj = { id: createId(), kind, color };
+    setGilGaroth((previous) => {
+      const next = { ...previous, pnjs: [...(previous.pnjs || []), pnj] };
+      gilGarothRef.current = next;
+      return next;
+    });
+    return pnj;
+  };
+
+  const removeGilGarothPnj = (id) => {
+    setGilGaroth((previous) => {
+      const next = { ...previous, pnjs: (previous.pnjs || []).filter((pnj) => pnj.id !== id) };
+      gilGarothRef.current = next;
+      return next;
+    });
+  };
+
   const activateVisionClara = () => setVisionClaraActive(true);
   const deactivateVisionClara = () => setVisionClaraActive(false);
 
@@ -1634,6 +1703,7 @@ export const GameProvider = ({ children }) => {
         flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck,
         siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent,
         paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent,
+        gilGaroth, addGilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj,
         visionClaraActive, activateVisionClara, deactivateVisionClara,
         eternalDarknessActive, setEternalDarknessActive,
         deathCloudActive, setDeathCloudActive,

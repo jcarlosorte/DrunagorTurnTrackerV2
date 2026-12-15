@@ -36,7 +36,7 @@ describe('enemigos de Apocalipsis', () => {
       .map((enemy) => enemy.id));
     expect(ids).toEqual(new Set([
       'dream_titan', 'hellish_flayer', 'faceless_conjurer', 'shadow_witch', 'skeleton_knight',
-      'war_horsemen', 'death_horsemen', 'plague_horsemen', 'famine_horsemen',
+      'war_horsemen', 'death_horsemen', 'death_horsemen_final', 'plague_horsemen', 'famine_horsemen',
       'hellscar_dunedancer', 'umbral_condottieri', 'mindless_reaver',
       'garothian_marksman', 'garothian_revenant', 'plague_carrier',
       'ravenous_stalker', 'unstable_devourer', 'ravenous_abomination',

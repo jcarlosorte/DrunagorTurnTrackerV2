@@ -82,6 +82,16 @@ import SiegeDeckModal from '@/components/track/SiegeDeckModal';
 import PaleDeathBar from '@/components/track/PaleDeathBar';
 import PaleDeathCardModal from '@/components/track/PaleDeathCardModal';
 import { getPaleDeathCardLabel } from '@/data/paleDeath';
+import GilGarothBar from '@/components/track/GilGarothBar';
+import GilGarothCardModal from '@/components/track/GilGarothCardModal';
+import GilGarothGenerationChoice from '@/components/track/GilGarothGenerationChoice';
+import {
+  GIL_GAROTH_SCENARIO_ENEMY_IDS,
+  getGilGarothBattalion,
+  getGilGarothCardLabel,
+  getGilGarothMinionGroupSize,
+  getGilGarothPnj,
+} from '@/data/gilGaroth';
 import AppAlertDialog from '@/components/AppAlertDialog';
 import TerribleCannonDialog from '@/components/track/TerribleCannonDialog';
 import EventCardModal from '@/components/track/EventCardModal';
@@ -106,11 +116,11 @@ import { isHeroManagementEnabled } from '@/utils/heroSettings';
 import { addHeroTurnTime, resetHeroForNewGame, stepHeroEstadoAlterado } from '@/utils/heroExtras';
 import { formatClock } from '@/utils/turnTimer';
 import { findNextActiveEntity, buildTurnOrder, indexOfEntityInOrder } from '@/utils/turnOrder';
-import { getCompanion, getCompanionName, getCompanionBackground, createCompanionEntry, getCompanionGroup, getCompanionsForExpansions } from '@/data/companions';
-import { getFollower, getFollowerState, isCohortFollower } from '@/data/followers';
+import { getCompanion, getCompanionName, getCompanionBackground, createCompanionEntry, getCompanionGroup, getCompanionsForExpansions, getInteractionBackgroundAt } from '@/data/companions';
+import { FOLLOWERS, getFollower, getFollowerState, isCohortFollower } from '@/data/followers';
 import { ROLE_POSITIONS, ROLES_ON_TOP as rolesOnTop, ROLES_ON_BOTTOM as rolesOnBottom, getRoleSide } from '@/data/roles';
 import { readCampFollowers } from '@/utils/campFollowers';
-import { normalizeCampRecord } from '@/utils/campRecord';
+import { normalizeCampRecord, withConsecuencia } from '@/utils/campRecord';
 import { applyCompanionTurnEffects } from '@/utils/companionAbilities';
 import { findEnemyVariant } from '@/utils/enemyVariant';
 import { resolveEntityLabel } from '@/utils/entityLabel';
@@ -292,6 +302,8 @@ const InitTracker = () => {
   const [siegeDeckOpen, setSiegeDeckOpen] = useState(false);
   const [siegeAlertQueue, setSiegeAlertQueue] = useState([]);
   const [paleDeathCardNumber, setPaleDeathCardNumber] = useState(null);
+  const [gilGarothCardNumber, setGilGarothCardNumber] = useState(null);
+  const [gilGarothGenerationChoice, setGilGarothGenerationChoice] = useState(null);
   const wakenedCommanderRef = useRef(false);
   const wakenedDefeatHandledRef = useRef(null);
   const siegeActiveRef = useRef(false);
@@ -340,7 +352,7 @@ const InitTracker = () => {
         ...pilasConcentrada.filter((pila) => pila.estado === 'activa'),
       ];
   };
-  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
+  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
   siegeActiveRef.current = siegeEvent.active;
   paleDeathActiveRef.current = paleDeathEvent.active;
 
@@ -360,8 +372,23 @@ const InitTracker = () => {
     if (navalRuneInPlay) {
       getRuneNavalExcludedEnemyIds(ENEMIES).forEach((id) => ids.add(id));
     }
+    if (gilGaroth?.active) {
+      GIL_GAROTH_SCENARIO_ENEMY_IDS.forEach((enemyId) => {
+        const monster = ENEMIES.find((enemy) => enemy.id === enemyId);
+        getScenarioLinkedEnemyIds(monster, ENEMIES).forEach((id) => ids.add(id));
+      });
+    }
     return ids;
-  }, [scenarioMonster, placedRunes, bodyBlockActive]);
+  }, [scenarioMonster, placedRunes, bodyBlockActive, gilGaroth?.active]);
+
+  useEffect(() => {
+    if (gilGaroth?.active && placedRunes.length === 0) {
+      resetGilGaroth();
+      setGilGarothCardNumber(null);
+    }
+    // Las funciones del contexto se recrean en cada render; el estado evita bucles.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gilGaroth?.active, placedRunes.length]);
 
   useEffect(() => {
     const boar = placedEnemies.find((entry) => isFlickeringBoar(entry.enemy));
@@ -2041,6 +2068,8 @@ const InitTracker = () => {
     resetSwanShipEvent();
     resetSiegeEvent();
     resetPaleDeathEvent();
+    resetGilGaroth();
+    setGilGarothCardNumber(null);
     resetFlickeringBoarDeck();
     resetGenerationPoints();
     resetMagicCannons();
@@ -4488,6 +4517,7 @@ const InitTracker = () => {
               if (currentRune.id === 'runa_despertar_caza') {
                 const draws = currentRune.cara === 'B' ? 2 : 1;
                 const drawnByColor = {};
+                const drawnTilesForGilGaroth = [];
                 for (let i = 0; i < draws; i += 1) {
                   const drawnTiles = drawMultipleTiles(1);
                   const tile = drawnTiles?.[0];
@@ -4496,11 +4526,13 @@ const InitTracker = () => {
                     break;
                   }
                   handleTileDraw(tile);
+                  drawnTilesForGilGaroth.push(tile);
                   drawnByColor[tile.runa] = (drawnByColor[tile.runa] || 0) + 1;
                   const x = getRuneCount(tile.runa) + drawnByColor[tile.runa];
                   const message = `🩸 Caza del Cosechador (${currentRune.cara}, ${i + 1}/${draws}): ${ti.colores?.[tile.runa] || tile.runa} → X = ${x}`;
                   showScenarioToast(message);
                 }
+                void handleGilGarothRuneDraw(drawnTilesForGilGaroth);
               } else if (currentRune.numRunas) {
                 // 🔹 Lógica clásica de runa: roba fichas de runa
                 const isCaraB = currentRune.cara === 'B';
@@ -4553,6 +4585,7 @@ const InitTracker = () => {
                     setNavalCannonQueue(plan.pending);
                   }
                 }
+                void handleGilGarothRuneDraw(tiles);
               }
       
             } else if (currentRune.tipo === 'asalto') {
@@ -4582,6 +4615,7 @@ const InitTracker = () => {
                   
                 }
                 handleAcechoEffect(tiles);
+                void handleGilGarothRuneDraw(tiles);
               }
             } else if (currentRune.tipo === 'defensa') {
               // 🔹 Defensa → roba cartas de aldeano o errantes
@@ -5882,6 +5916,201 @@ const InitTracker = () => {
     choice.resolve(companion || null);
   };
 
+  const resolveGilGarothGenerationColor = async (runeColor) => {
+    if (runeColor !== 'azul') {
+      if (!runeColor) return null;
+      if (generationPoints.some((point) => point.color === runeColor)) return runeColor;
+      appNotify(ti.gilGarothNoGeneration || 'No hay ficha de generación disponible del color de la runa.');
+      return null;
+    }
+    const colors = [...new Set(generationPoints.map((point) => point.color).filter(Boolean))];
+    if (colors.length === 0) {
+      appNotify(ti.gilGarothNoGeneration || 'No hay ficha de generación disponible del color de la runa.');
+      return null;
+    }
+    if (colors.length === 1) return colors[0];
+    return new Promise((resolve) => {
+      setGilGarothGenerationChoice({
+        title: ti.gilGarothChooseGeneration || 'Elige la ficha de generación',
+        options: colors.map((color) => ({ id: color, color })),
+        resolve,
+      });
+    });
+  };
+
+  const resolveGilGarothGenerationChoice = (option) => {
+    const choice = gilGarothGenerationChoice;
+    if (!choice) return;
+    setGilGarothGenerationChoice(null);
+    choice.resolve(option?.color || null);
+  };
+
+  const pickGilGarothChampion = (color) => {
+    const seen = new Set();
+    const pool = enemiesInSelectedExpansions.filter((enemy) => {
+      if (enemy.tipo !== 'enemigo' || enemy.cara === 'B') return false;
+      if (enemy.scenario === 'escenario') return false;
+      if (enemy.color !== color || enemy.categoria !== 'campeon') return false;
+      const key = `${enemy.id}|${enemy.comportamiento || 'estandar'}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    if (pool.length === 0) return null;
+    return pool[Math.floor(Math.random() * pool.length)];
+  };
+
+  const summonGilGarothMinionGroup = async (enemyId, requested, colorSim, extraMonsters = 0) => {
+    const target = ENEMIES.find((enemy) => enemy.id === enemyId && enemy.cara !== 'B');
+    if (!target || requested <= 0) return 0;
+    const existing = placedEnemies.filter((entry) => entry.enemy.id === enemyId).length;
+    const totalMonsters = placedEnemies.filter((entry) => entry.enemy.tipo !== 'especial').length + extraMonsters;
+    const capacity = Math.max(0, Math.min(4 - existing, 12 - totalMonsters));
+    const toPlace = Math.min(requested, capacity);
+    if (toPlace < requested) showIncursionFailure(requested - toPlace);
+    const isBig = target.size === 'grande';
+    let warnedNoColors = false;
+    for (let i = 0; i < toPlace; i += 1) {
+      let ringColor = getNextAvailableColorSimulated(isBig, colorSim.small, colorSim.big);
+      if (!ringColor) {
+        if (!warnedNoColors) {
+          appNotify(ti.noColorsAvailable);
+          warnedNoColors = true;
+        }
+        ringColor = 'noColor';
+      } else if (isBig) {
+        colorSim.big.push(ringColor);
+      } else {
+        colorSim.small.push(ringColor);
+      }
+      await handleManualEnemyAdd(target.id, target.comportamiento, target.categoria, 'NoShow', ringColor);
+    }
+    return toPlace;
+  };
+
+  const handleGilGarothRuneDraw = async (tiles = []) => {
+    if (!gilGaroth?.active) return;
+    const drawnTiles = Array.isArray(tiles) ? tiles.filter(Boolean) : [];
+    if (drawnTiles.length === 0) return;
+    const cardNumber = advanceGilGarothCard();
+    if (!cardNumber) return;
+    setGilGarothCardNumber(cardNumber);
+    appendGameLog(
+      'event',
+      `🎴 ${ti.gilGarothTitle || 'Batalla por Gil Garoth'}: ${getGilGarothCardLabel(cardNumber, ti)}`,
+      { round: roundRef.current, turn: turnIndex },
+    );
+    if (cardNumber === 1) return;
+    if ([2, 4, 6, 8].includes(cardNumber)) {
+      for (let i = 0; i < Math.min(2, drawnTiles.length); i += 1) {
+        const color = await resolveGilGarothGenerationColor(drawnTiles[i]?.runa);
+        if (!color) continue;
+        addGilGarothPnj(i === 0 ? 'surcadora' : 'condotiero', color);
+      }
+      return;
+    }
+    if ([3, 5, 7].includes(cardNumber)) {
+      const generationColor = await resolveGilGarothGenerationColor(drawnTiles[0]?.runa);
+      if (!generationColor) return;
+      const heroCount = Math.max(1, Math.min(5, selectedHeroes.length || numHeroes || 1));
+      const battalion = getGilGarothBattalion(cardNumber, heroCount);
+      const colorSim = { small: [...usedColors], big: [...usedColorsBig] };
+      for (const member of battalion) {
+        let enemy = member;
+        if (member.randomColor) {
+          enemy = pickGilGarothChampion(member.randomColor);
+          if (!enemy) {
+            const colorLabel = ti.colores?.[member.randomColor] || member.randomColor;
+            showIncursionFailure(1, (ti.gilGarothNoChampion || 'No hay Campeón de color {color} disponible en las expansiones seleccionadas.').replace('{color}', colorLabel));
+            continue;
+          }
+        }
+        const isBig = enemy.size === 'grande';
+        let ringColor = getNextAvailableColorSimulated(isBig, colorSim.small, colorSim.big);
+        if (!ringColor) {
+          appNotify(ti.noColorsAvailable);
+          ringColor = 'noColor';
+        } else if (isBig) {
+          colorSim.big.push(ringColor);
+        } else {
+          colorSim.small.push(ringColor);
+        }
+        await handleManualEnemyAdd(enemy.id, enemy.comportamiento, enemy.categoria, 'NoShow', ringColor);
+      }
+      return;
+    }
+    if (cardNumber === 9) {
+      const heroCount = Math.max(1, Math.min(5, selectedHeroes.length || numHeroes || 1));
+      const groupSize = getGilGarothMinionGroupSize(heroCount);
+      const colorSim = { small: [...usedColors], big: [...usedColorsBig] };
+      let extraMonsters = 0;
+      const firstColor = await resolveGilGarothGenerationColor(drawnTiles[0]?.runa);
+      if (firstColor) {
+        extraMonsters += await summonGilGarothMinionGroup('garothian_marksman', groupSize, colorSim, extraMonsters);
+      }
+      if (drawnTiles.length >= 2) {
+        const secondColor = await resolveGilGarothGenerationColor(drawnTiles[1]?.runa);
+        if (secondColor) {
+          await summonGilGarothMinionGroup('garothian_revenant', groupSize, colorSim, extraMonsters);
+        }
+      }
+    }
+  };
+
+  const handleRescueGilGarothPnj = async (pnj) => {
+    if (!pnj) return;
+    const pnjData = getGilGarothPnj(pnj.kind);
+    if (!pnjData) return;
+    const record = normalizeCampRecord(trackerData.campRecord);
+    const hasConsequence = record.consecuencias.includes(pnjData.consequenceId);
+    let canRescue = hasConsequence;
+    if (!hasConsequence) {
+      const consequenceName = getConsecuenciaLabel(pnjData.consequenceId, language);
+      const confirmed = await appConfirm(
+        (ti.gilGarothRescueQuestion || '¿El grupo tiene la Consecuencia «{name}»?').replace('{name}', consequenceName),
+        { title: ti.gilGarothRescueTitle || 'Rescatar PNJ' },
+      );
+      if (confirmed) {
+        canRescue = true;
+        setTrackerData((prev) => ({
+          ...prev,
+          campRecord: withConsecuencia(
+            normalizeCampRecord(prev.campRecord),
+            pnjData.consequenceId,
+            true,
+          ),
+        }));
+      }
+    }
+    removeGilGarothPnj(pnj.id);
+    if (!canRescue) return;
+    const follower = getFollower(pnjData.followerId);
+    if (!follower) return;
+    const state = getFollowerState(follower.id) || follower.states[0];
+    const name = language === 'en' ? (follower.nameEn || follower.name) : follower.name;
+    const epithet = language === 'en' ? (follower.epithetEn || follower.epithet) : follower.epithet;
+    const entry = {
+      uid: createId(),
+      id: follower.id,
+      name,
+      epithet,
+      role: follower.role,
+      cohort: Boolean(follower.cohort),
+      position: ROLE_POSITIONS[follower.role] ?? 0,
+      stateId: state.id,
+      vida: state.vida,
+      vidaMax: state.vida,
+      estadosAlterados: [],
+      background: getInteractionBackgroundAt((trackerData.followers || []).length),
+      image: null,
+    };
+    setTrackerData((prev) => ({
+      ...prev,
+      followers: [...(prev.followers || []), entry],
+    }));
+    showScenarioToast(`${ti.gilGarothRescue || 'Rescatar'}: ${name}`);
+  };
+
   const advanceSceneToNextHero = () => {
     const order = effectiveTurnOrder || [];
     if (order.length === 0) return;
@@ -5970,6 +6199,8 @@ const InitTracker = () => {
       resetSorpresaEvent();
       resetCorruptShipEvent();
       resetSwanShipEvent();
+      resetGilGaroth();
+      setGilGarothCardNumber(null);
       resetTerribleCannons();
       setEternalDarknessActive(false);
       setDeathCloudActive(false);
@@ -6330,7 +6561,8 @@ const InitTracker = () => {
                 || generationPoints.length > 0 || magicCannons.length > 0
                 || spawnPoints.length > 0 || controlPoints.length > 0 || runeKeys.length > 0 || rescue.length > 0
                 || aldeanos.length > 0 || aldeanosRescatados > 0
-                || corruptShipEvent?.active || swanShipEvent.active || erradenEvent?.active || sorpresaEvent?.active) && (
+                || corruptShipEvent?.active || swanShipEvent.active || erradenEvent?.active || sorpresaEvent?.active
+                || gilGaroth?.active) && (
                 <aside className={panelsBelow
                   ? 'grid w-full grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3'
                   : 'flex min-h-0 w-full max-h-[70dvh] flex-col gap-3 overflow-y-auto lg:max-h-none lg:w-64 lg:shrink-0'}>
@@ -6383,12 +6615,18 @@ const InitTracker = () => {
                     />
                   )}
 
+                  <GilGarothBar
+                    event={gilGaroth}
+                    labels={ti}
+                    onOpen={() => setGilGarothCardNumber(gilGaroth?.current ?? null)}
+                  />
+
                   <BarredDoorPanel />
 
                   <AreaControlPanels />
                   <VillagersPanel />
 
-                  <GenerationPointsBar />
+                  <GenerationPointsBar onRescuePnj={handleRescueGilGarothPnj} />
                   <MagicCannonsBar />
                   <TerribleCannonsBar />
 
@@ -7039,6 +7277,17 @@ const InitTracker = () => {
           cardNumber={paleDeathCardNumber}
           labels={ti}
           onClose={() => setPaleDeathCardNumber(null)}
+        />
+        <GilGarothCardModal
+          cardNumber={gilGarothCardNumber}
+          labels={ti}
+          onClose={() => setGilGarothCardNumber(null)}
+        />
+        <GilGarothGenerationChoice
+          choice={gilGarothGenerationChoice}
+          labels={ti}
+          onSelect={resolveGilGarothGenerationChoice}
+          onCancel={() => resolveGilGarothGenerationChoice(null)}
         />
         <EventCardModal
           card={drawnSorpresaCard}

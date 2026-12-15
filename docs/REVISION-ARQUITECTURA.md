@@ -7565,3 +7565,18 @@ E2E        245 tests
 Unit       333 tests
 E2E        249 tests
 ```
+
+## Iteración 447 — Batalla por Gil Garoth
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Mazo de 9 cartas** | Nueva mecánica de Apocalipsis activable desde Eventos solo con cartas de runa activas; se retira automáticamente si no quedan runas. Revela cartas en orden al resolver cartas de runa. | `gilGaroth.js`, `GameContext.jsx`, `InitTracker.jsx`, `TopMenu.jsx` |
+| **PNJ y rescate** | Las cartas 2/4/6/8 colocan Surcadora de dunas herida y Condotiero herido bajo su ficha de generación; el botón Rescatar comprueba Aliada Avernal / Aliado Umbraliano e invoca el seguidor o retira el PNJ. | `GenerationPointsBar.jsx`, `InitTracker.jsx`, `followers.js` |
+| **Batallones y carta 9** | Las cartas 3/5/7 invocan batallones de Campeones según héroes; la carta 9 permanece activa e invoca Tiradores/Espectros de Garoth con sus límites de invocación. | `InitTracker.jsx`, `gilGaroth.js` |
+| **Escenario y lateral** | Los dos esbirros de escenario excluyen sus monstruos base del aleatorio mientras la mecánica esté activa. El panel lateral muestra la última carta bajo la bolsa de runas. | `TopMenu.jsx`, `GilGarothBar.jsx`, `GilGarothCardModal.jsx`, `GilGarothGenerationChoice.jsx` |
+| **Pruebas y documentación** | Pruebas unitarias del catálogo y E2E de activación, cartas 1–3, 9, PNJ y rescate; manuales ES/EN y README actualizados. | `gilGaroth.test.js`, `batalla-gil-garoth.spec.js`, `README.md`, `TUTORIAL*.md` |
+
+```text
+Unit       337 tests
+E2E        254 tests
+```

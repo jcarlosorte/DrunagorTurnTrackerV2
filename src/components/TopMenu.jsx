@@ -16,6 +16,8 @@ import { BARRED_DOOR_IMAGE } from '@/data/barredDoor';
 import { DEFENSA } from '@/data/defensa';
 import { getScenarioBaseEnemy, getScenarioBaseEnemyName, getScenarioMonsterName, getScenarioMonstersForCampaign } from '@/utils/scenarioCampaign';
 import { countPaleDeathDeathCards, getPaleDeathCardLabel, PALE_DEATH_DEATH_CARD_COUNT } from '@/data/paleDeath';
+import { GIL_GAROTH_CARD_COUNT, GIL_GAROTH_SCENARIO_ENEMY_IDS, getGilGarothCardLabel } from '@/data/gilGaroth';
+import { getScenarioLinkedEnemyIds } from '@/utils/scenarioEnemyRandom';
 import { GENERATION_COLORS, GENERATION_IMAGES } from '@/components/track/GenerationPointsBar';
 import { MAGIC_CANNON_COLORS, MAGIC_CANNON_IMAGES } from '@/components/track/MagicCannonsBar';
 import { } from '@/data/estadosAlterados';
@@ -201,7 +203,7 @@ const TopMenu = ({
   const [showEmbrujoOptions, setShowEmbrujoOptions] = useState(false);
   const [showScenarioFaceOptions, setShowScenarioFaceOptions] = useState({ incursion: false, defensa: false });
   const [pendingRuneAction, setPendingRuneAction] = useState(null);
-  const { removeRune, availableTiles, usedTiles, showTileToast, drawTileByColor, addRunesCascade, resetTiles, resetNodeMechanics, deleteAvailableTileByColor, scenarioMonster, setScenarioMonster, manifestTile, pilas, pilasConcentrada, spawnPoints, generationPoints, addGenerationPoint, removeGenerationPoint, magicCannons, addMagicCannon, toggleMagicCannon, removeMagicCannon, controlPoints, runeKeys, rescue, erradenEvent, addErradenEvent, resetErradenEvent, sorpresaEvent, addSorpresaEvent, resetSorpresaEvent, corruptShipEvent, addCorruptShipEvent, resetCorruptShipEvent, swanShipEvent, addSwanShipEvent, resetSwanShipEvent, siegeEvent, addSiegeEvent, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, resetPaleDeathEvent, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, addBarredDoor } = useGame();
+  const { removeRune, availableTiles, usedTiles, showTileToast, drawTileByColor, addRunesCascade, resetTiles, resetNodeMechanics, deleteAvailableTileByColor, scenarioMonster, setScenarioMonster, manifestTile, pilas, pilasConcentrada, spawnPoints, generationPoints, addGenerationPoint, removeGenerationPoint, magicCannons, addMagicCannon, toggleMagicCannon, removeMagicCannon, controlPoints, runeKeys, rescue, erradenEvent, addErradenEvent, resetErradenEvent, sorpresaEvent, addSorpresaEvent, resetSorpresaEvent, corruptShipEvent, addCorruptShipEvent, resetCorruptShipEvent, swanShipEvent, addSwanShipEvent, resetSwanShipEvent, siegeEvent, addSiegeEvent, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, resetPaleDeathEvent, gilGaroth, addGilGaroth, resetGilGaroth, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, addBarredDoor } = useGame();
   const { trackerData, setTrackerData } = useTracker();
   const { placedRunes, setPlacedRunes, resetPlacedRunes } = useInitRunes();
   const [gameMenuOpen, setGameMenuOpen] = useState(false);
@@ -264,6 +266,16 @@ const TopMenu = ({
     });
   }, [activeEnemyExpansionKey]);
   const scenarioBaseEnemy = scenarioMonster ? getScenarioBaseEnemy(scenarioMonster.id) : null;
+  const gilGarothLinkedIds = useMemo(() => {
+    if (!gilGaroth?.active) return new Set();
+    const linked = new Set();
+    GIL_GAROTH_SCENARIO_ENEMY_IDS.forEach((monsterId) => {
+      const monster = ENEMIES.find((enemy) => enemy.id === monsterId && enemy.cara !== 'B');
+      if (!monster) return;
+      getScenarioLinkedEnemyIds(monster, ENEMIES).forEach((id) => linked.add(id));
+    });
+    return linked;
+  }, [gilGaroth?.active]);
   const randomPool = Array.from(new Map(ENEMIES
     .filter((enemy) => (
       randomExpansionIds.includes(enemy.expansionId)
@@ -272,6 +284,7 @@ const TopMenu = ({
       && !['comandante', 'jefe', 'overlord', 'hero', 'escenario'].includes(enemy.categoria)
       && !esEnemigoDeEscenario(enemy)
       && enemy.id !== scenarioBaseEnemy?.id
+      && !gilGarothLinkedIds.has(enemy.id)
       && !(bodyBlockActive && enemy.id.startsWith('skeleton_archer'))
     ))
     .map((enemy) => [enemy.id, enemy])).values());
@@ -2350,6 +2363,43 @@ const TopMenu = ({
               </div>
             )}
 
+            {mainBox === 'apocalypse' && (
+              <div
+                data-testid="gil-garoth-event"
+                className="rounded-xl border border-amber-700/60 bg-amber-950/30 p-2"
+              >
+                <p className="text-xs font-bold text-amber-100">
+                  {t.gilGarothTitle || 'Batalla por Gil Garoth'}
+                </p>
+                <p className="mt-1 line-clamp-2 text-[0.6rem] text-amber-200/80">
+                  {t.gilGarothDescription || 'Mazo de 9 cartas que se activa al robar runas. Incluye PNJ heridos y campeones de Apocalipsis.'}
+                </p>
+                {!gilGaroth?.active ? (
+                  <button
+                    type="button"
+                    data-testid="gil-garoth-add"
+                    disabled={placedRunes.length === 0}
+                    title={placedRunes.length === 0 ? (t.gilGarothNoRunes || 'Añade una carta de runa antes de activar esta mecánica.') : undefined}
+                    onClick={addGilGaroth}
+                    className="mt-3 min-h-9 rounded-lg bg-amber-700 px-3 text-xs font-bold text-white hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    ➕ {t.gilGarothAdd || 'Añadir Batalla por Gil Garoth'}
+                  </button>
+                ) : (
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-full border border-amber-700 bg-slate-950/50 px-2 py-1 text-[0.65rem] text-amber-100">
+                      {t.gilGarothRemaining || 'Cartas restantes'}: {gilGaroth.deck.length}/{GIL_GAROTH_CARD_COUNT}
+                    </span>
+                    {gilGaroth.current !== null && (
+                      <span className="rounded-full border border-amber-700 bg-slate-950/50 px-2 py-1 text-[0.65rem] text-amber-100">
+                        {t.gilGarothCurrent || 'Carta actual'}: {getGilGarothCardLabel(gilGaroth.current, t)}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
             {showCoreContent && (
               <div data-testid="buried-surprise-event" className="rounded-xl border border-fuchsia-800/60 bg-fuchsia-950/30 p-2">
                 <p className="text-xs font-bold text-fuchsia-100">{t.buriedSurpriseTitle || 'Sorpresa Enterrada'}</p>
@@ -2518,6 +2568,18 @@ const TopMenu = ({
                     <div className="flex flex-wrap gap-1.5">
                       <button type="button" onClick={addPaleDeathEvent} className="min-h-8 rounded bg-slate-700 px-2 text-[0.65rem] font-bold text-white hover:bg-slate-600">{t.resetDeck || 'Reiniciar mazo'}</button>
                       <button type="button" onClick={resetPaleDeathEvent} className="min-h-8 rounded bg-red-900 px-2 text-[0.65rem] font-bold text-white hover:bg-red-800">{t.removeDeck || 'Quitar'}</button>
+                    </div>
+                  </div>
+                )}
+                {gilGaroth?.active && (
+                  <div
+                    data-testid="gil-garoth-risk"
+                    className="rounded-xl border border-red-900/60 bg-slate-950/50 p-2"
+                  >
+                    <p className="mb-1 text-xs font-semibold text-red-200">{t.gilGarothTitle || 'Batalla por Gil Garoth'}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button type="button" onClick={addGilGaroth} className="min-h-8 rounded bg-slate-700 px-2 text-[0.65rem] font-bold text-white hover:bg-slate-600">{t.resetDeck || 'Reiniciar mazo'}</button>
+                      <button type="button" onClick={resetGilGaroth} className="min-h-8 rounded bg-red-900 px-2 text-[0.65rem] font-bold text-white hover:bg-red-800">{t.removeDeck || 'Quitar'}</button>
                     </div>
                   </div>
                 )}
