@@ -2733,14 +2733,13 @@ const TopMenu = ({
                     </button>
                     {!collapsed && (
                       <div id={`scene-group-content-${group.key}`} className="mt-1 grid grid-cols-1 gap-1 pl-2 sm:grid-cols-2 xl:grid-cols-3">
-                        {group.scenes.map((scene, sceneIndex) => {
+                        {group.scenes.map((scene) => {
                           const rawTitle = t[scene.titleKey] || scene.titleEn;
                           const sceneTitle = group.key === 'base' || group.key === 'awakenings'
                             ? rawTitle
                             : rawTitle.includes('·')
                               ? rawTitle.split('·').slice(1).join('·').trim()
                               : rawTitle;
-                          const badge = getSceneBadge(scene, sceneIndex);
                           return (
                             <div
                               key={scene.id}
@@ -2754,9 +2753,6 @@ const TopMenu = ({
                                 onClick={() => activateScene(scene)}
                                 className="absolute inset-0 z-10 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                               />
-                              <span className={`relative z-0 mt-0.5 inline-flex h-5 min-w-7 shrink-0 items-center justify-center rounded-md bg-white/10 px-1 text-[0.52rem] font-black tabular-nums ${theme.title}`}>
-                                {badge}
-                              </span>
                               <span className={`relative z-0 min-w-0 flex-1 whitespace-normal break-words text-[0.68rem] font-semibold leading-snug ${theme.title}`}>
                                 {sceneTitle}
                               </span>

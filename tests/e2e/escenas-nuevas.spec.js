@@ -302,6 +302,7 @@ test.describe('Escenas de Despertar', () => {
 
     await page.getByRole('button', { name: 'Escenas', exact: true }).click();
     await expandAllSceneGroups(page);
+    await expect(page.getByTestId('scene-chapter8b')).toHaveText('Escena: Enfrentamiento Final');
     await page.getByTestId('scene-chapter8b').getByRole('button', { name: /Activar capítulo/ }).click();
 
     await expect.poll(async () => page.evaluate(() => {

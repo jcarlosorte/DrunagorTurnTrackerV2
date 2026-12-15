@@ -7739,6 +7739,21 @@ Unit       345 tests
 E2E        271 tests
 ```
 
+## Iteración 461 — Nombres de escenas especiales y menú sin número de capítulo
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Escenas del juego base** | El Capítulo 2b pasa a llamarse «Escena: Una Audiencia con su Majestad» / *Scene: An Audience With Your Majesty*. | `src/i18n/es.json`, `src/i18n/en.json`, `src/data/scenes.js` |
+| **Escenas de Despertar** | El Capítulo 8b pasa a llamarse «Escena: Enfrentamiento Final» / *Scene: Final Showdown*. | `src/i18n/es.json`, `src/i18n/en.json`, `src/data/scenes.js` |
+| **Eventos especiales** | Todas las escenas con nombre «Evento Especial:» pasan a «Escena:» en español y «Scene:» en inglés, incluidos sus `titleEn` de respaldo. | `src/i18n/es.json`, `src/i18n/en.json`, `src/data/scenes.js` |
+| **Menú de escenas** | Se elimina la insignia numérica de capítulo que aparecía delante del nombre de cada escena. | `src/components/TopMenu.jsx` |
+| **Pruebas** | Nueva E2E para el renombrado base y ausencia del número; comprobación del rótulo de la escena 8b. | `tests/e2e/escenas.spec.js`, `tests/e2e/escenas-nuevas.spec.js` |
+
+```text
+Unit       345 tests
+E2E        272 tests
+```
+
 ## Iteración 460 — Fondo de carta en el panel de La Muerte se Acerca
 
 | Cambio | Detalle | Archivos |

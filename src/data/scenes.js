@@ -224,7 +224,7 @@ export const SCENES = [
   {
     id: 'chapter8b',
     titleKey: 'sceneChapter8b',
-    titleEn: 'Chapter 08b – Final Showdown',
+    titleEn: 'Scene: Final Showdown',
     descriptionKey: 'sceneChapter8bDescription',
     runeId: 'runa_despertar_furia',
     incursionId: 'incursion_despertar_atroz',
@@ -586,7 +586,7 @@ export const SCENES = [
     id: 'base_chapter2b',
     campaign: 'core',
     titleKey: 'sceneCoreChapter2b',
-    titleEn: 'Chapter 02b – An Audience With Your Majesty',
+    titleEn: 'Scene: An Audience With Your Majesty',
     descriptionKey: 'sceneCoreChapter2bDescription',
     clearRunes: true,
     runeCard: {
@@ -793,7 +793,7 @@ export const SCENES = [
     expansionId: 'luccanor',
     order: 3.2,
     titleKey: 'sceneLuccanorChapter1b',
-    titleEn: 'Special Event – The Welcoming',
+    titleEn: 'Scene: The Welcoming',
     descriptionKey: 'sceneLuccanorChapter1bDescription',
     enemiesByHeroes: {
       1: [
@@ -834,7 +834,7 @@ export const SCENES = [
     expansionId: 'luccanor',
     order: 3.4,
     titleKey: 'sceneLuccanorChapter2b',
-    titleEn: 'Special Event – Broken Floor',
+    titleEn: 'Scene: Broken Floor',
     descriptionKey: 'sceneLuccanorChapter2bDescription',
     enemiesByHeroes: {
       1: [
@@ -853,7 +853,7 @@ export const SCENES = [
     expansionId: 'luccanor',
     order: 3.5,
     titleKey: 'sceneLuccanorChapter2c',
-    titleEn: 'Special Event – Back On The Deck',
+    titleEn: 'Scene: Back On The Deck',
     descriptionKey: 'sceneLuccanorChapter2cDescription',
     commanderWithPc: { id: 'luccanor_com', pc: 1 },
     askRuidoForCommander: true,
@@ -892,7 +892,7 @@ export const SCENES = [
     expansionId: 'dark_world',
     order: 9.2,
     titleKey: 'sceneDarkWorldChapter1b',
-    titleEn: 'Special Event – A Big Step For Mankind',
+    titleEn: 'Scene: A Big Step For Mankind',
     descriptionKey: 'sceneDarkWorldChapter1bDescription',
     forceSceneReset: true,
     enemiesByHeroes: {
@@ -966,7 +966,7 @@ export const SCENES = [
     expansionId: 'infernal_desert',
     order: 19.3,
     titleKey: 'sceneInfernalChapter2b',
-    titleEn: 'Special Event – North Path (A)',
+    titleEn: 'Scene: North Path (A)',
     descriptionKey: 'sceneInfernalChapter2bDescription',
     enemiesByHeroes: {
       1: [
@@ -991,7 +991,7 @@ export const SCENES = [
     expansionId: 'infernal_desert',
     order: 19.4,
     titleKey: 'sceneInfernalChapter2c',
-    titleEn: 'Special Event – South Path (B)',
+    titleEn: 'Scene: South Path (B)',
     descriptionKey: 'sceneInfernalChapter2cDescription',
     enemiesByHeroes: {
       1: [
@@ -1020,7 +1020,7 @@ export const SCENES = [
     expansionId: 'infernal_desert',
     order: 19.5,
     titleKey: 'sceneInfernalChapter2d',
-    titleEn: 'Special Event – South Path (C)',
+    titleEn: 'Scene: South Path (C)',
     descriptionKey: 'sceneInfernalChapter2dDescription',
     enemiesByHeroes: {
       1: [
@@ -1097,7 +1097,7 @@ export const SCENES = [
     expansionId: 'undead_dragon',
     order: 20.2,
     titleKey: 'sceneUndeadChapter1b',
-    titleEn: 'Special Event – Blazing Fields',
+    titleEn: 'Scene: Blazing Fields',
     descriptionKey: 'sceneUndeadChapter1bDescription',
     enemiesByHeroes: {
       1: [

@@ -49,6 +49,15 @@ test.describe('Escenas', () => {
     await expect(page.getByRole('button', { name: 'Escenas', exact: true })).toBeVisible();
   });
 
+  test('renombra la escena especial base y oculta el número de capítulo', async ({ page }) => {
+    await seedStorage(page, buildSeed());
+    await openTracker(page);
+    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await expandAllSceneGroups(page);
+    await expect(page.getByTestId('scene-base_chapter2b')).toHaveText('Escena: Una Audiencia con su Majestad');
+    await expect(page.getByTestId('scene-base_chapter2b')).not.toContainText('02b');
+  });
+
   test('Visión Clara se retira al atravesar Gris Abajo aunque esté vacío', async ({ page }) => {
     await seedStorage(page, {
       ...awakeningsSeed(),
