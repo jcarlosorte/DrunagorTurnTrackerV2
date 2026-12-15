@@ -69,6 +69,39 @@ test.describe('Escenas de Apocalipsis — Acto 1 (Peste)', () => {
     });
   });
 
+  test('Capítulo 1 acumula solo las líneas nuevas al subir el número de héroes', async ({ page }) => {
+    await seedStorage(page, buildSeed({
+      mainBox: JSON.stringify('apocalypse'),
+      expansions: JSON.stringify(['base', 'apocalypse_adventures']),
+      trackerData: JSON.stringify({
+        heroes: ['vorn', 'maya'],
+        roles: { vorn: 'defensor', maya: 'lider' },
+        enemies: ['skeleton_archer'],
+        behaviors: ['estandar'],
+        placedHeroes: [
+          { id: 'vorn', role: 'defensor', position: 0, image: '' },
+          { id: 'maya', role: 'lider', position: 4, image: '' },
+        ],
+      }),
+    }));
+    await openTracker(page);
+    await activateScene(page, 'apocalypse_act1_chapter1');
+
+    await expect.poll(async () => {
+      const enemies = await readStorage(page, 'initEnemiesState', {});
+      return (enemies.placedEnemies || [])
+        .map((entry) => (['sower_cultist', 'shadow_witch'].includes(entry.enemy.id)
+          ? entry.enemy.id
+          : `${entry.enemy.color}:${entry.enemy.categoria}`))
+        .sort();
+    }).toEqual([
+      'gris:campeon',
+      'shadow_witch',
+      'shadow_witch',
+      'sower_cultist',
+    ]);
+  });
+
   test('Capítulo 2 añade 2 Nodos activos, Incursión Atroz con Portador de Peste y La Muerte se Acerca', async ({ page }) => {
     await seedStorage(page, apocalypseSeed());
     await openTracker(page);

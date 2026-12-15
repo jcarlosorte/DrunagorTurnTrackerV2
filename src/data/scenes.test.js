@@ -31,10 +31,12 @@ describe('escenas de Apocalipsis — Acto 1', () => {
 
   const countForHeroes = (scene, heroes) => {
     const counts = {};
-    (scene.enemiesByHeroes?.[heroes] || []).forEach((group) => {
-      const key = group.enemyId || `${group.color}:${group.category}`;
-      counts[key] = (counts[key] || 0) + (group.quantity || 1);
-    });
+    for (let current = 1; current <= heroes; current += 1) {
+      (scene.enemiesByHeroes?.[current] || []).forEach((group) => {
+        const key = group.enemyId || `${group.color}:${group.category}`;
+        counts[key] = (counts[key] || 0) + (group.quantity || 1);
+      });
+    }
     return counts;
   };
 
@@ -117,6 +119,13 @@ describe('escenas de Apocalipsis — Acto 1', () => {
       'negro:campeon': 2,
       shadow_witch: 1,
       'gris:campeon': 1,
+    });
+
+    const chapter2 = byId('apocalypse_act1_chapter2');
+    expect(countForHeroes(chapter2, 5)).toEqual({
+      sower_cultist: 3,
+      shadow_witch: 3,
+      'gris:campeon': 2,
     });
   });
 

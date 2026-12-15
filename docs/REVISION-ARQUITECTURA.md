@@ -7675,6 +7675,18 @@ Unit       341 tests
 E2E        265 tests
 ```
 
+## Iteración 458 — Enemigos acumulativos por héroes en las escenas de Apocalipsis
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Líneas incrementales** | Las escenas del Acto 1 de Apocalipsis guardan en `enemiesByHeroes` solo las invocaciones añadidas en cada tramo; el motor suma las líneas 1..N al activar la escena, por lo que ya no se duplican enemigos. | `src/data/scenes.js` |
+| **Pruebas** | La prueba unitaria acumula las líneas 1..héroes y comprueba capítulos 1, 2 y 3; el E2E añade un caso con 2 héroes que verifica 4 enemigos (3 tipos distintos). | `src/data/scenes.test.js`, `tests/e2e/escenas-apocalipsis.spec.js` |
+
+```text
+Unit       345 tests
+E2E        270 tests
+```
+
 ## Iteración 457 — Escenas del Acto 1 de Apocalipsis
 
 | Cambio | Detalle | Archivos |
