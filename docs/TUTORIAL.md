@@ -560,7 +560,7 @@ El menú **Escenario** contiene:
 
 La selección del monstruo condiciona algunas cartas de incursión. Si una carta necesita un monstruo y no hay ninguno seleccionado, el botón queda deshabilitado.
 
-En Apocalipsis pueden estar activas varias cartas de incursión distintas (hasta 3 cartas de escenario). Cada carta que necesita un monstruo de escenario guarda el suyo, y puede cambiarse a otro de los permitidos desde la vista ampliada de la carta, bajo el panel de Fichas de Tiempo. El menú **Escenario** muestra la lista de monstruos seleccionados, las cartas de incursión asociadas y los enemigos base que quedan excluidos del sorteo aleatorio.
+En Apocalipsis pueden estar activas varias cartas de incursión distintas (hasta 3 cartas de escenario). Cada carta que necesita un monstruo de escenario guarda el suyo, y puede cambiarse a otro de los permitidos desde la vista ampliada de la carta, bajo el panel de Fichas de Tiempo; al cambiarlo se libera el monstruo anterior si ya no lo usa otra carta. El menú **Escenario** muestra la lista de monstruos seleccionados, las cartas de incursión asociadas y los enemigos base que quedan excluidos del sorteo aleatorio.
 
 Debajo de **Seleccionado** se muestra también su **monstruo base** y la indicación de que no se invocará. Mientras ese escenario siga activo, el monstruo base queda excluido del sorteo aleatorio; al quitarlo, vuelve a la bolsa.
 

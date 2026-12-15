@@ -89,7 +89,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   activo muestra ➕ Runa, Rompenodo y Retirar Nodo apilados en ese orden.
 - **Varias incursiones en Apocalipsis**: pueden convivir cartas de incursión distintas
   (hasta 3 cartas de escenario), cada una con su monstruo de escenario asignado y editable
-  desde el panel de la carta. El menú Escenario lista los monstruos seleccionados, sus
+  desde el panel de la carta; al cambiarlo se libera el monstruo anterior. El menú Escenario lista los monstruos seleccionados, sus
   enemigos base y las cartas asociadas; todos los enemigos base vinculados quedan excluidos
   del sorteo aleatorio mientras sigan asignados (pero pueden invocarse manualmente).
 - **Enemigos de Apocalipsis**: 21 nuevas variantes (10 de escenario y 11 comandantes),

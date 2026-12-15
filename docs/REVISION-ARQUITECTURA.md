@@ -7674,3 +7674,15 @@ E2E        264 tests
 Unit       341 tests
 E2E        265 tests
 ```
+
+## Iteración 455 — Liberar el monstruo de escenario anterior al cambiarlo
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Cambio de monstruo** | Al cambiar el monstruo asignado desde la vista ampliada de una incursión, si el monstruo global seleccionado era el anterior, se actualiza al nuevo; el anterior deja de aparecer como seleccionado cuando ninguna otra carta lo usa. | `RuneCard.jsx` |
+| **Pruebas** | Prueba E2E ampliada: tras cambiar el monstruo de Atroz, el menú Escenario muestra solo el nuevo; al cambiarlo de nuevo se libera el intermedio y persiste tras recargar. | `incursiones-multiples.spec.js` |
+
+```text
+Unit       341 tests
+E2E        265 tests
+```

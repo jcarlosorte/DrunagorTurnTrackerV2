@@ -77,9 +77,33 @@ test.describe('Varias cartas de incursión en Apocalipsis', () => {
     }).toBe('hellscar_dunedancer');
 
     await dialog.getByRole('button', { name: 'Cerrar' }).click();
+    await page.getByRole('button', { name: 'Escenario', exact: true }).click();
+    const scenarioAfterChange = page.locator('#track-menu-scenario');
+    await expect(scenarioAfterChange.getByTestId('scenario-selected-monster')).toHaveCount(1);
+    await expect(scenarioAfterChange.getByTestId('scenario-selected-monster')).toContainText('Surcadora Avernal');
+    await expect(scenarioAfterChange.getByTestId('scenario-selected-monster')).not.toContainText('Tirador de Garoth');
+    await expect(scenarioAfterChange.getByTestId('scenario-monster-garothian_marksman')).toHaveAttribute('aria-pressed', 'false');
+    await expect(scenarioAfterChange.getByTestId('scenario-monster-hellscar_dunedancer')).toHaveAttribute('aria-pressed', 'true');
+    await page.getByTestId('close-menu').click();
+
+    await page.getByRole('button', { name: /Incursión Atroz · Cara A/ }).click();
+    const dialogAgain = page.getByRole('dialog');
+    await dialogAgain.getByTestId('incursion-scenario-select').selectOption('ravenous_stalker');
+    await expect.poll(async () => {
+      const runes = await readPlacedRunes(page);
+      return runes.find((entry) => entry.id === 'incursion_despertar_atroz')?.scenarioMonsterId;
+    }).toBe('ravenous_stalker');
+    await dialogAgain.getByRole('button', { name: 'Cerrar' }).click();
+
+    await page.getByRole('button', { name: 'Escenario', exact: true }).click();
+    await expect(page.locator('#track-menu-scenario').getByTestId('scenario-selected-monster')).toHaveCount(1);
+    await expect(page.locator('#track-menu-scenario').getByTestId('scenario-selected-monster')).toContainText('Acechador Voraz');
+    await expect(page.locator('#track-menu-scenario').getByTestId('scenario-monster-hellscar_dunedancer')).toHaveAttribute('aria-pressed', 'false');
+    await page.getByTestId('close-menu').click();
+
     await page.reload();
     await openTracker(page);
     await page.getByRole('button', { name: /Incursión Atroz · Cara A/ }).click();
-    await expect(page.getByTestId('incursion-scenario-select')).toHaveValue('hellscar_dunedancer');
+    await expect(page.getByTestId('incursion-scenario-select')).toHaveValue('ravenous_stalker');
   });
 });

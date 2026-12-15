@@ -57,6 +57,7 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
     activarNodoOscuridad,
     fillActiveNodesWithMissingColors,
     scenarioMonster,
+    setScenarioMonster,
   } = useGame();
   const { mainBox, previewOtherBoxes } = useExpansions();
   const {
@@ -112,6 +113,18 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
     && !allowedScenarioMonsters.some((monster) => monster.id === assignedScenarioMonster.id)
     ? [...allowedScenarioMonsters, assignedScenarioMonster]
     : allowedScenarioMonsters;
+  const handleScenarioMonsterChange = (nextId) => {
+    const previousId = assignedScenarioId || null;
+    const nextMonster = nextId
+      ? scenarioOptions.find((monster) => monster.id === nextId)
+        || ENEMIES.find((monster) => monster.id === nextId && monster.cara !== 'B')
+        || null
+      : null;
+    setRuneScenarioMonster(rune.uuid, nextId || null);
+    if (previousId && scenarioMonster?.id === previousId) {
+      setScenarioMonster(nextMonster);
+    }
+  };
   const setTiempo = (next) => {
     const max = tiempoConfig?.max || 4;
     const clamped = Math.max(0, Math.min(max, next));
@@ -407,7 +420,7 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
                       data-testid="incursion-scenario-select"
                       aria-label={ti.incursionScenarioMonster || 'Monstruo de escenario de esta incursión'}
                       value={assignedScenarioMonster?.id || ''}
-                      onChange={(event) => setRuneScenarioMonster(rune.uuid, event.target.value || null)}
+                      onChange={(event) => handleScenarioMonsterChange(event.target.value)}
                       className="min-h-8 min-w-0 flex-1 rounded-md border border-slate-600 bg-slate-900 px-1.5 text-xs text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
                     >
                       {!assignedScenarioMonster && (
