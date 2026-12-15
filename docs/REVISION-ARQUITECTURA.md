@@ -7580,3 +7580,17 @@ E2E        249 tests
 Unit       337 tests
 E2E        254 tests
 ```
+
+## Iteración 448 — Jinetes de la Guerra y consecuencias del Encuentro Final
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Renombres** | `plague_horsemen` pasa a “Jinete de la Peste - Encuentro Inicial”; `death_horsemen` a “Jinete de la Guerra - Encuentro Inicial”; nuevo `death_horsemen_final` como “Jinete de la Guerra - Encuentro Final”, con traducciones ES/EN. | `enemies.js`, `es.json`, `en.json` |
+| **Consecuencias finales** | Al invocar al Jinete de la Guerra - Encuentro Final comprueba Ojo Herido y Pata Herida (pregunta si faltan). Si se confirman, ofrece devolver runas azul/verde o naranja/rojo del medidor y eliminar la consecuencia, de forma opcional e independiente. | `InitTracker.jsx`, `GameContext.jsx` |
+| **Runas al medidor** | Nueva acción `returnRunesToBag(colors)` que mueve las fichas usadas del medidor a la bolsa y ajusta los contadores de runas. | `GameContext.jsx` |
+| **Pruebas y documentación** | 3 pruebas E2E de pregunta/confirmación, devolución de runas y rechazo; README, tutorial ES/EN y esta revisión actualizados. | `jinete-guerra-final.spec.js`, `enemiesApocalypse.test.js` |
+
+```text
+Unit       337 tests
+E2E        257 tests
+```

@@ -20,7 +20,7 @@ test.describe('Jinete de la Plaga', () => {
     await page.locator('#track-menu-enemies').getByRole('button', { name: 'Jefe', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Seleccionar enemigo manualmente' });
     await dialog.getByRole('searchbox').fill('Jinete');
-    const nameLabel = dialog.getByText('Jinete de la Peste - Nacimiento', { exact: true });
+    const nameLabel = dialog.getByText('Jinete de la Peste - Encuentro Inicial', { exact: true });
     await expect(nameLabel).toBeVisible();
     const nameStyles = await nameLabel.evaluate((el) => {
       const style = getComputedStyle(el);
@@ -28,7 +28,7 @@ test.describe('Jinete de la Plaga', () => {
     });
     expect(nameStyles.whiteSpace).not.toBe('nowrap');
     expect(nameStyles.textOverflow).not.toBe('ellipsis');
-    const addButton = dialog.locator('.state-chip').filter({ hasText: 'Jinete de la Peste - Nacimiento' })
+    const addButton = dialog.locator('.state-chip').filter({ hasText: 'Jinete de la Peste - Encuentro Inicial' })
       .getByRole('button', { name: /^Añadir$|^Add$/ })
       .first();
     await expect(addButton).toBeVisible();
@@ -54,7 +54,7 @@ test.describe('Jinete de la Plaga', () => {
     expect(auraPanelBox.height).toBeLessThanOrEqual(64);
     await auraToggle.click();
     await expect(auraToggle).toHaveAttribute('aria-expanded', 'true');
-    await expect(auraPanel.getByText('Jinete de la Peste - Nacimiento').last()).toBeVisible();
+    await expect(auraPanel.getByText('Jinete de la Peste - Encuentro Inicial').last()).toBeVisible();
     await page.locator('button.boss-banner__card').first().click();
 
     await expect(page.getByTestId('commander-deck-panel')).toBeVisible();

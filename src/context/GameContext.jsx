@@ -213,6 +213,25 @@ export const GameProvider = ({ children }) => {
 
   const getRuneCount = (color) => runes[color] || 0;
 
+  const returnRunesToBag = (colors = []) => {
+    const selectedColors = new Set(colors);
+    if (selectedColors.size === 0) return 0;
+    const returned = usedTiles.filter((tile) => selectedColors.has(tile.runa));
+    if (returned.length === 0) return 0;
+    setUsedTiles((prev) => prev.filter((tile) => !selectedColors.has(tile.runa)));
+    setAvailableTiles((prev) => [...prev, ...returned]);
+    setRunes((prev) => {
+      const next = { ...prev };
+      selectedColors.forEach((color) => {
+        const remaining = usedTiles.filter((tile) => tile.runa === color).length
+          - returned.filter((tile) => tile.runa === color).length;
+        next[color] = Math.max(0, remaining);
+      });
+      return next;
+    });
+    return returned.length;
+  };
+
   const clearRunes = () => {
     setRunes({ rojo: 0, azul: 0, verde: 0, naranja: 0, gris: 0 });
   };
@@ -1678,6 +1697,7 @@ export const GameProvider = ({ children }) => {
         addRune,
         removeRune,
         getRuneCount,
+        returnRunesToBag,
         clearRunes,
         availableTiles,
         usedTiles,

@@ -1,0 +1,126 @@
+import { expect, test } from '@playwright/test';
+import { buildSeed, openTracker, readStorage, seedStorage } from './helpers';
+
+const GAME_STATE = {
+  runes: { rojo: 1, azul: 2, verde: 1, naranja: 2, gris: 0 },
+  usedTiles: [
+    { id: 't-azul-1', runa: 'azul', dibujo: 'S', uuid: 'u-azul-1' },
+    { id: 't-azul-2', runa: 'azul', dibujo: 'J', uuid: 'u-azul-2' },
+    { id: 't-verde-1', runa: 'verde', dibujo: 'I', uuid: 'u-verde-1' },
+    { id: 't-naranja-1', runa: 'naranja', dibujo: 'T', uuid: 'u-naranja-1' },
+    { id: 't-naranja-2', runa: 'naranja', dibujo: 'J', uuid: 'u-naranja-2' },
+    { id: 't-rojo-1', runa: 'rojo', dibujo: 'I', uuid: 'u-rojo-1' },
+  ],
+  availableTiles: [],
+};
+
+const BASE_TRACKER_DATA = {
+  heroes: ['vorn'],
+  roles: { vorn: 'defensor' },
+  enemies: ['skeleton_archer'],
+  behaviors: ['estandar'],
+  placedHeroes: [{ id: 'vorn', role: 'defensor', position: 0, image: '' }],
+};
+
+async function openFinalWarHorseman(page, trackerData, { answerPrompts = [] } = {}) {
+  await seedStorage(page, buildSeed({
+    expansions: JSON.stringify(['base', 'apocalypse_adventures']),
+    trackerData: JSON.stringify(trackerData),
+    gameState: JSON.stringify(GAME_STATE),
+  }), { keepGameState: true });
+  await openTracker(page);
+
+  await page.getByRole('button', { name: 'Enemigos', exact: true }).first().click();
+  await page.locator('#track-menu-enemies').getByRole('button', { name: 'Jefe', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Seleccionar enemigo manualmente' });
+  await dialog.getByRole('searchbox').fill('Jinete de la Guerra');
+  const finalCard = dialog.locator('.state-chip').filter({
+    hasText: 'Jinete de la Guerra - Encuentro Final',
+  });
+  await finalCard.getByRole('button', { name: /^Añadir$|^Add$/ }).click();
+
+  for (const label of ['Cubos de trauma', 'Cubos de maldición']) {
+    const prompt = page.getByRole('dialog').filter({ hasText: label });
+    await expect(prompt).toBeVisible();
+    await prompt.locator('input').fill('0');
+    await prompt.getByRole('button', { name: /Aceptar|Accept/ }).click();
+  }
+
+  for (const answer of answerPrompts) {
+    const prompt = page.getByRole('dialog').filter({ hasText: answer.question });
+    await expect(prompt).toBeVisible();
+    await prompt.getByRole('button', { name: answer.button, exact: true }).click();
+  }
+}
+
+test('pregunta por las consecuencias ausentes y devuelve solo las runas elegidas', async ({ page }) => {
+  await openFinalWarHorseman(page, BASE_TRACKER_DATA, {
+    answerPrompts: [
+      { question: '¿El grupo tiene la Consecuencia «Ojo Herido»?', button: 'Sí' },
+      { question: /devolver a la bolsa.*Azul o Verde/i, button: 'Devolver y eliminar' },
+      { question: '¿El grupo tiene la Consecuencia «Pata Herida»?', button: 'Sí' },
+      { question: /devolver a la bolsa.*Naranja o Rojo/i, button: 'No hacerlo' },
+    ],
+  });
+
+  await expect.poll(async () => {
+    const state = await readStorage(page, 'gameState', {});
+    const tracker = await readStorage(page, 'trackerData', {});
+    return {
+      usedColors: (state.usedTiles || []).map((tile) => tile.runa).sort(),
+      runes: state.runes,
+      consecuencias: tracker.campRecord?.consecuencias || [],
+    };
+  }).toEqual({
+    usedColors: ['naranja', 'naranja', 'rojo'],
+    runes: { rojo: 1, azul: 0, verde: 0, naranja: 2, gris: 0 },
+    consecuencias: ['pata_herida'],
+  });
+});
+
+test('con las consecuencias ya anotadas no pregunta si el grupo las tiene', async ({ page }) => {
+  await openFinalWarHorseman(page, {
+    ...BASE_TRACKER_DATA,
+    campRecord: { consecuencias: ['ojo_herido', 'pata_herida'] },
+  }, {
+    answerPrompts: [
+      { question: /devolver a la bolsa.*Azul o Verde/i, button: 'Devolver y eliminar' },
+      { question: /devolver a la bolsa.*Naranja o Rojo/i, button: 'Devolver y eliminar' },
+    ],
+  });
+
+  await expect.poll(async () => {
+    const state = await readStorage(page, 'gameState', {});
+    const tracker = await readStorage(page, 'trackerData', {});
+    return {
+      used: (state.usedTiles || []).length,
+      available: (state.availableTiles || []).length,
+      runes: state.runes,
+      consecuencias: tracker.campRecord?.consecuencias || [],
+    };
+  }).toEqual({
+    used: 0,
+    available: 6,
+    runes: { rojo: 0, azul: 0, verde: 0, naranja: 0, gris: 0 },
+    consecuencias: [],
+  });
+});
+
+test('si el grupo niega la consecuencia no se ofrece devolver runas', async ({ page }) => {
+  await openFinalWarHorseman(page, BASE_TRACKER_DATA, {
+    answerPrompts: [
+      { question: '¿El grupo tiene la Consecuencia «Ojo Herido»?', button: 'No' },
+      { question: '¿El grupo tiene la Consecuencia «Pata Herida»?', button: 'No' },
+    ],
+  });
+
+  await expect.poll(async () => {
+    const state = await readStorage(page, 'gameState', {});
+    const tracker = await readStorage(page, 'trackerData', {});
+    return {
+      used: (state.usedTiles || []).length,
+      consecuencias: tracker.campRecord?.consecuencias || [],
+    };
+  }).toEqual({ used: 6, consecuencias: [] });
+  await expect(page.getByRole('dialog').filter({ hasText: 'devolver a la bolsa' })).toHaveCount(0);
+});

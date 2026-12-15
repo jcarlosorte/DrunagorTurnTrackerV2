@@ -352,7 +352,7 @@ const InitTracker = () => {
         ...pilasConcentrada.filter((pila) => pila.estado === 'activa'),
       ];
   };
-  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
+  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
   siegeActiveRef.current = siegeEvent.active;
   paleDeathActiveRef.current = paleDeathEvent.active;
 
@@ -1513,7 +1513,7 @@ const InitTracker = () => {
           // Los jefes del juego base usan cubos de trauma/maldición; los de
           // campañas posteriores (Despertar) no pasan por esas preguntas.
           const useCubes = selected.expansionId === 'base'
-            || ['wermunggdir', 'aralhezec', 'plague_horsemen_final'].includes(selected.id);
+            || ['wermunggdir', 'aralhezec', 'plague_horsemen_final', 'death_horsemen_final'].includes(selected.id);
           const cubosTrauma = useCubes
             ? (parseInt(await appPrompt(`${ti.cubosTrauma}`, '0', { title: ti.cubosTrauma || 'Cubos de trauma' }), 10) || 0)
             : 0;
@@ -1634,6 +1634,9 @@ const InitTracker = () => {
               //enemy.vidaMax = Math.max(0, enemy.vidaMax - vidaReducida);
               showScenarioToast(`⚡ ${ti.consecuencias}: ${getEnemyName(selected.id)} ${ti.pierde} ${vidaReducida} ${ti.pH}`);
             }
+          }
+          if (selected.id === 'death_horsemen_final') {
+            await handleDeathHorsemanFinalConsequences();
           }
           // 7- Iniciar turno
           restartTurnOrder();
@@ -6109,6 +6112,67 @@ const InitTracker = () => {
       followers: [...(prev.followers || []), entry],
     }));
     showScenarioToast(`${ti.gilGarothRescue || 'Rescatar'}: ${name}`);
+  };
+
+  const handleDeathHorsemanFinalConsequences = async () => {
+    const groups = [
+      { id: 'ojo_herido', colors: ['azul', 'verde'] },
+      { id: 'pata_herida', colors: ['naranja', 'rojo'] },
+    ];
+
+    for (const group of groups) {
+      const consequenceName = getConsecuenciaLabel(group.id, language);
+      const currentRecord = normalizeCampRecord(trackerData?.campRecord);
+      const hasConsequence = currentRecord.consecuencias.includes(group.id);
+      let confirmed = hasConsequence;
+
+      if (!hasConsequence) {
+        confirmed = await appConfirm(
+          `${ti.horsemanFinalConsequenceQuestion || '¿El grupo tiene la Consecuencia «{name}»?'}`
+            .replace('{name}', consequenceName),
+          {
+            title: ti.horsemanFinalConsequencesTitle || 'Jinete de la Guerra - Encuentro Final',
+            confirmLabel: ti.si || 'Sí',
+            cancelLabel: ti.no || 'No',
+          },
+        );
+        if (!confirmed) continue;
+        setTrackerData((prev) => ({
+          ...prev,
+          campRecord: withConsecuencia(normalizeCampRecord(prev.campRecord), group.id, true),
+        }));
+      }
+
+      const colorsLabel = group.colors
+        .map((color) => ti.colores?.[color] || color)
+        .join(language === 'en' ? ' or ' : ' o ');
+      const shouldReturn = await appConfirm(
+        `${ti.horsemanFinalReturnRunes || '«{name}»: ¿Devolver a la bolsa todas las runas {colors} del medidor y eliminar la Consecuencia?'}`
+          .replace('{name}', consequenceName)
+          .replace('{colors}', colorsLabel),
+        {
+          title: ti.horsemanFinalConsequencesTitle || 'Jinete de la Guerra - Encuentro Final',
+          confirmLabel: ti.horsemanFinalReturnConfirm || 'Devolver y eliminar',
+          cancelLabel: ti.horsemanFinalReturnCancel || 'No hacerlo',
+        },
+      );
+      if (!shouldReturn) continue;
+
+      const returned = returnRunesToBag(group.colors);
+      setTrackerData((prev) => ({
+        ...prev,
+        campRecord: withConsecuencia(normalizeCampRecord(prev.campRecord), group.id, false),
+      }));
+      const message = returned > 0
+        ? `${ti.horsemanFinalReturned || 'Se devolvieron {count} runas {colors} a la bolsa y se eliminó «{name}».'}`
+          .replace('{count}', String(returned))
+          .replace('{colors}', colorsLabel)
+          .replace('{name}', consequenceName)
+        : `${ti.horsemanFinalNoRunes || 'No había runas {colors} en el medidor; se eliminó «{name}».'}`
+          .replace('{colors}', colorsLabel)
+          .replace('{name}', consequenceName);
+      appNotify(message);
+    }
   };
 
   const advanceSceneToNextHero = () => {
