@@ -7725,3 +7725,16 @@ E2E        265 tests
 Unit       341 tests
 E2E        265 tests
 ```
+
+## Iteración 459 — La Incursión Atroz cuenta los Nodos de Oscuridad
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Pilas de runas** | `getActiveRunePilesForCard` devuelve la unión de las pilas de Oscuridad activas y los Nodos de Oscuridad activos, por lo que la Incursión Atroz encuentra la runa manifestada en un Nodo de Oscuridad. | `src/pages/InitTracker.jsx` |
+| **Cartas de Despertar** | Incansable y Atroz declaran `spawnSource: 'pile'` para que resuelvan la comprobación de pilas de runas. | `src/data/incursionDespertar.js` |
+| **Pruebas** | Nueva E2E de Incursión Atroz con un Nodo de Oscuridad activo; prueba unitaria de `spawnSource`; documentación actualizada. | `incursiones-multiples.spec.js`, `incursionDespertar.test.js`, `README.md`, `TUTORIAL*.md` |
+
+```text
+Unit       345 tests
+E2E        271 tests
+```

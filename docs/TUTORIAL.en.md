@@ -562,6 +562,8 @@ Under **Selected**, the app also shows the equivalent **base monster** with a no
 
 In **Apocalypse**, the **Final Incursion** and **Empyrean Incursion** cards are also available. Final requires an active **Generation token** of the manifested color; Empyrean requires a **rune pile** and lets you choose which one. Empyrean face A summons a random white Minion. If no token or pile is available, nothing is summoned, but the card still flips.
 
+Valid **rune piles** include both Darkness piles and active **Darkness Nodes**. Cards such as **Incursion Atroz** therefore count an active Darkness Node containing the manifested rune.
+
 The final **risk zone** removes:
 
 - The scenario monster.

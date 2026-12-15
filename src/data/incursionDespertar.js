@@ -19,7 +19,7 @@ export const INCURSION_DESPERTAR = [
     nombre: 'Incursión Incansable',
     descripcionKey: 'incursion_despertar_incansable_A',
     descripcion: 'Manifiesta 1 runa. Luego, invoca el siguiente número de esbirros adyacente a una Pila de Runas, a elección del líder del grupo, que contenga 1 Runa que coincida con el color de la ficha revelada: 1-2 Héroes: 1 esbirro; 3-4 Héroes: 2 esbirros; 5 Héroes: 3 esbirros. Por último, voltea esta carta.',
-    incursion: { counts: { A: [1, 2, 3], B: [0, 1, 2] } },
+    incursion: { counts: { A: [1, 2, 3], B: [0, 1, 2] }, spawnSource: 'pile' },
   },
   {
     ...base,
@@ -28,7 +28,7 @@ export const INCURSION_DESPERTAR = [
     nombre: 'Incursión Incansable',
     descripcionKey: 'incursion_despertar_incansable_B',
     descripcion: 'Manifiesta 1 runa. Luego, invoca el siguiente número de esbirros adyacente a una Pila de Runas, a elección del líder del grupo, que contenga 1 Runa que coincida con el color de la ficha revelada: 1-2 Héroes: 0 esbirros; 3-4 Héroes: 1 esbirro; 5 Héroes: 2 esbirros. Por último, voltea esta carta.',
-    incursion: { counts: { A: [1, 2, 3], B: [0, 1, 2] } },
+    incursion: { counts: { A: [1, 2, 3], B: [0, 1, 2] }, spawnSource: 'pile' },
   },
   {
     ...base,
@@ -37,7 +37,7 @@ export const INCURSION_DESPERTAR = [
     nombre: 'Incursión Atroz',
     descripcionKey: 'incursion_despertar_atroz_A',
     descripcion: 'Chequeo Previo: Si hay Monstruos en el tablero, esta carta no tiene efecto durante este turno. Voltéala. Si lo anterior no se cumple: Manifiesta 1 runa. Luego, invoca un Grupo de Esbirros Incursores adyacente a una Pila de Runas en el tablero, a elección del líder del grupo, que contenga 1 Runa que coincida con el color de la ficha revelada: 1-2 Héroes: 1 esbirro; 3-4 Héroes: 2 esbirros; 5 Héroes: 3 esbirros. Por último, voltea esta carta.',
-    incursion: { counts, requiresNoMonsters: true },
+    incursion: { counts, requiresNoMonsters: true, spawnSource: 'pile' },
   },
   {
     ...base,
@@ -46,7 +46,7 @@ export const INCURSION_DESPERTAR = [
     nombre: 'Incursión Atroz',
     descripcionKey: 'incursion_despertar_atroz_B',
     descripcion: 'Manifiesta 1 runa. Luego, invoca un Grupo de Esbirros Incursores adyacente a una Pila de Runas en el tablero, a elección del líder del grupo, que contenga 1 Runa que coincida con el color de la ficha revelada: 1-2 Héroes: 1 esbirro; 3-4 Héroes: 2 esbirros; 5 Héroes: 3 esbirros. Por último, voltea esta carta.',
-    incursion: { counts },
+    incursion: { counts, spawnSource: 'pile' },
   },
   {
     ...base,
@@ -119,4 +119,3 @@ INCURSION_DESPERTAR.forEach((card) => {
       .replace(/^./, (char) => char.toUpperCase())
   ));
 });
-

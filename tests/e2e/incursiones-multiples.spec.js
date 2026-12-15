@@ -106,4 +106,59 @@ test.describe('Varias cartas de incursión en Apocalipsis', () => {
     await page.getByRole('button', { name: /Incursión Atroz · Cara A/ }).click();
     await expect(page.getByTestId('incursion-scenario-select')).toHaveValue('ravenous_stalker');
   });
+
+  test('Incursión Atroz cuenta un Nodo de Oscuridad activo como pila de runas', async ({ page }) => {
+    const seed = buildSeed({
+      mainBox: JSON.stringify('apocalypse'),
+      expansions: JSON.stringify(['base', 'apocalypse_adventures']),
+    });
+    await seedStorage(page, {
+      ...seed,
+      gameState: JSON.stringify({
+        nodosOscuridad: [{
+          id: 'nodo-atroz',
+          estado: 'activa',
+          numPila: 1,
+          tiles: [{ uuid: 'nodo-tile', runa: 'naranja', dibujo: 'T' }],
+        }],
+        contadorNodosOscuridad: 2,
+        availableTiles: [{ uuid: 'tile-naranja', runa: 'naranja', dibujo: 'T' }],
+      }),
+    }, { keepGameState: true });
+    await openTracker(page);
+    await page.evaluate(() => localStorage.setItem('initRunesState', JSON.stringify({
+      placedRunes: [{
+        rune: {
+          uuid: 'atroz-test',
+          id: 'incursion_despertar_atroz',
+          nombre: 'Incursión Atroz',
+          cara: 'A',
+          tipo: 'incursion',
+          posicion: 'arriba',
+          accion: 'Manifiesta',
+          numRunas: 1,
+          incursion: { counts: { A: [1, 2, 3], B: [0, 1, 2] }, requiresNoMonsters: true, spawnSource: 'pile' },
+          scenarioMonsterId: 'plague_carrier',
+          colorIndex: 10,
+          estadosAlterados: [],
+        },
+      }],
+    })));
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForSelector('.track-slot');
+
+    const placement = page.getByRole('dialog').filter({ hasText: 'Invocar monstruo' });
+    for (let turn = 0; turn < 12; turn += 1) {
+      if (await placement.count() > 0) break;
+      await page.getByTestId('next-turn').evaluate((button) => button.click());
+      await page.waitForTimeout(250);
+    }
+    await expect(placement).toBeVisible();
+    await expect(placement).toContainText('Portador de Peste');
+    await placement.getByRole('button', { name: 'Colocar', exact: true }).click();
+    await expect.poll(async () => {
+      const enemies = await page.evaluate(() => JSON.parse(localStorage.getItem('initEnemiesState') || '{}'));
+      return (enemies.placedEnemies || []).map((entry) => entry.enemy.id);
+    }).toContain('plague_carrier');
+  });
 });

@@ -346,16 +346,11 @@ const InitTracker = () => {
     enemy?.specialBehavior === 'flickering_boar' || enemy?.id === 'flickering_boar'
   );
 
-  const getActiveRunePilesForCard = (card) => {
-    const cardId = String(card?.id || '');
-    const usesDarkNodes = cardId.includes('_despertar_') || cardId.includes('_apocalipsis_');
-    return usesDarkNodes
-      ? nodosOscuridad.filter((nodo) => nodo.estado === 'activa')
-      : [
-        ...pilas.filter((pila) => pila.estado === 'activa'),
-        ...pilasConcentrada.filter((pila) => pila.estado === 'activa'),
-      ];
-  };
+  const getActiveRunePilesForCard = () => [
+    ...pilas.filter((pila) => pila.estado === 'activa'),
+    ...pilasConcentrada.filter((pila) => pila.estado === 'activa'),
+    ...nodosOscuridad.filter((nodo) => nodo.estado === 'activa'),
+  ];
   const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
   siegeActiveRef.current = siegeEvent.active;
   paleDeathActiveRef.current = paleDeathEvent.active;
@@ -4799,7 +4794,7 @@ const InitTracker = () => {
                         ? generationPoints
                         : generationPoints.filter((point) => point.color === tile.runa))
                       : [];
-                    const pileOptions = usesPiles ? getActiveRunePilesForCard(currentRune) : [];
+                    const pileOptions = usesPiles ? getActiveRunePilesForCard() : [];
                     let canSpawn = false;
                     if (usesCannons) {
                       canSpawn = cannonOptions.length > 0;
@@ -4864,7 +4859,7 @@ const InitTracker = () => {
                   const spawnExists = tieneEvento || spawnPoints.some(sp => sp.runa === tile.runa);
                   
                   // ✅ Buscar pilas activas con esa loseta
-                  const pilasActivas = getActiveRunePilesForCard(currentRune);
+                  const pilasActivas = getActiveRunePilesForCard();
                   
                   const pilasQueContienen = pilasActivas.filter(pila =>
                     pila.tiles.some(t => t.runa === tile.runa)

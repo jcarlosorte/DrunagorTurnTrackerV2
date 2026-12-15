@@ -25,5 +25,8 @@ describe('incursiones de Despertar', () => {
     expect(
       INCURSION_DESPERTAR.some((card) => card.incursion?.spawnSource === 'generation'),
     ).toBe(true);
+    INCURSION_DESPERTAR.forEach((card) => {
+      expect(card.incursion?.spawnSource).toBeTruthy();
+    });
   });
 });

@@ -566,6 +566,8 @@ Debajo de **Seleccionado** se muestra también su **monstruo base** y la indicac
 
 En **Apocalipsis** aparecen además **Incursión Final** e **Incursión de Empírea**. Final necesita una **Ficha de Generación** activa del color manifestado; Empírea necesita una **pila de runas** y deja elegir cuál. La cara A de Empírea invoca un blanco Bisoño al azar. Si no hay ficha o pila disponible, no se invoca nada, pero la carta se voltea igualmente.
 
+Las **pilas de runas** válidas incluyen tanto las pilas de Oscuridad como los **Nodos de Oscuridad activos**. Por eso cartas como **Incursión Atroz** cuentan un Nodo de Oscuridad activo que contenga la runa manifestada.
+
 Al final hay una **zona de riesgo** para quitar:
 
 - El monstruo de escenario.
