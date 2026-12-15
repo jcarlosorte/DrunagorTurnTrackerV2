@@ -39,7 +39,7 @@ const TERM_OVERRIDES = {
   ENERGETICO: { es: 'Enérgico', en: 'Energetic' },
   ENTROPIA: { es: 'Entropía', en: 'Entropy' },
   EOT: { es: 'EOT (final del turno)', en: 'EOT (end of turn)' },
-  FRAGMENTO_DE_ALMA: { es: 'Fragmento de alma', en: 'Soul Fragment' },
+  FRAGMENTO_DE_ALMA: { es: 'Fragmento de alma', en: 'Soul Shard' },
   GASTADO: { es: 'Gastado', en: 'Spent' },
   GOLPE_DE_GRACIA: { es: 'Golpe de gracia', en: 'Coup de Grace' },
   GUARDIAN: { es: 'Guardián', en: 'Guardian' },

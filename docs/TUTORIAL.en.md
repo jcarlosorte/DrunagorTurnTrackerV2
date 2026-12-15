@@ -974,7 +974,7 @@ Sequential Adventure:
 - Saves state.
 - Lets you continue to the next chapter.
 
-In Apocalypse, the state cleanup removes all altered states except **Soul Fragment** (a single-use hero state, maximum 1). In other campaigns, Shield, Ki, Concentration, Life Fruit, Fury and Entropy are preserved.
+In Apocalypse, the state cleanup removes all altered states except **Soul Shard** (a single-use hero state, maximum 1). In other campaigns, Shield, Ki, Concentration, Life Fruit, Fury and Entropy are preserved.
 
 Use it between chapters when you want to keep progression without starting over.
 

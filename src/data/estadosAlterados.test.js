@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import en from '@/i18n/en.json';
 import {
   ADVENTURE_PRESERVED_STATE_IDS,
   APOCALYPSE_PRESERVED_STATE_IDS,
@@ -85,6 +86,7 @@ describe('estados de la versión 2.0', () => {
     const fragmento = ESTADOS_ALTERADOS.find((estado) => estado.id === 'FRAGMENTO_DE_ALMA');
     expect(fragmento?.max).toBe(1);
     expect(fragmento?.soloHeroes).toBe(true);
+    expect(en.estadosAlterados.fragmento_de_alma).toBe('SOUL SHARD');
     expect(ids(getHeroStatusCatalog('sun'))).toContain('FRAGMENTO_DE_ALMA');
     expect(ids(getEnemyStatusCatalog())).not.toContain('FRAGMENTO_DE_ALMA');
     expect(ids(getAllyStatusCatalog())).not.toContain('FRAGMENTO_DE_ALMA');

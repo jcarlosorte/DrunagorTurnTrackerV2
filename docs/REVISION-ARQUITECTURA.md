@@ -7686,3 +7686,15 @@ E2E        265 tests
 Unit       341 tests
 E2E        265 tests
 ```
+
+## Iteración 456 — Traducción inglesa de Fragmento de Alma
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Nombre inglés** | «Fragmento de Alma» pasa a mostrarse como **Soul Shard** en inglés, manteniendo «Fragmento de Alma» en español. | `en.json`, `compendium.js`, `TUTORIAL.en.md` |
+| **Prueba** | Añadida comprobación unitaria del nombre inglés `SOUL SHARD`. | `estadosAlterados.test.js` |
+
+```text
+Unit       341 tests
+E2E        265 tests
+```
