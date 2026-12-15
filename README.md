@@ -87,6 +87,11 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   el panel de Nodos de Oscuridad de Despertar y la incursión atroz, sin abrir el resto
   del contenido de otras campañas. En el panel lateral del track, cada Nodo de Oscuridad
   activo muestra ➕ Runa, Rompenodo y Retirar Nodo apilados en ese orden.
+- **Varias incursiones en Apocalipsis**: pueden convivir cartas de incursión distintas
+  (hasta 3 cartas de escenario), cada una con su monstruo de escenario asignado y editable
+  desde el panel de la carta. El menú Escenario lista los monstruos seleccionados, sus
+  enemigos base y las cartas asociadas; todos los enemigos base vinculados quedan excluidos
+  del sorteo aleatorio mientras sigan asignados (pero pueden invocarse manualmente).
 - **Enemigos de Apocalipsis**: 21 nuevas variantes (10 de escenario y 11 comandantes),
   con retratos propios para las ocho incorporaciones y nombres/capacidades en ES/EN.
 - **CompaÃ±eros y mascotas**: 23 criaturas que se aÃ±aden desde el menÃº **CompaÃ±eros** de
@@ -236,8 +241,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      339 tests
-e2e       259 tests
+unit      341 tests
+e2e       261 tests
 build     OK
 ```
 

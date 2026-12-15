@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   getNavalExcludedEnemyIds,
   getRuneNavalExcludedEnemyIds,
+  getScenarioExcludedEnemyIds,
   getScenarioLinkedEnemyIds,
   isEnemyAllowedInRandom,
 } from './scenarioEnemyRandom';
@@ -41,6 +42,32 @@ describe('scenarioEnemyRandom', () => {
     expect(linked.size).toBe(0);
     expect(isEnemyAllowedInRandom(enemies[0], linked)).toBe(false);
     expect(isEnemyAllowedInRandom(enemies[1], linked)).toBe(true);
+  });
+
+  it('combina varios monstruos de escenario y sus enemigos base', () => {
+    const withSecondScenario = [
+      ...enemies,
+      { id: 'scenario_b', nombre: 'Scenario B', imagen: IMAGE_B, scenario: 'escenario' },
+    ];
+    const excluded = getScenarioExcludedEnemyIds(
+      [withSecondScenario[0], withSecondScenario[4]],
+      withSecondScenario,
+    );
+    expect([...excluded].sort()).toEqual(['normal_a', 'normal_a_com', 'normal_b']);
+    expect(excluded.has('scenario_a')).toBe(false);
+    expect(excluded.has('scenario_b')).toBe(false);
+  });
+
+  it('excluye la versión base declarada y las versiones con su imagen', () => {
+    const garothEnemies = [
+      { id: 'garothian_marksman', nombre: 'Marksman', imagen: 'skeleton_archer', scenario: 'escenario' },
+      { id: 'skeleton_archer', nombre: 'Skeleton Archer', imagen: 'skeleton_archer' },
+      { id: 'skeleton_archer_esbirro1', nombre: 'Skeleton Archer 1', imagen: 'skeleton_archer' },
+    ];
+    const excluded = getScenarioExcludedEnemyIds([garothEnemies[0]], garothEnemies);
+    expect(excluded.has('skeleton_archer')).toBe(true);
+    expect(excluded.has('skeleton_archer_esbirro1')).toBe(true);
+    expect(excluded.has('garothian_marksman')).toBe(false);
   });
 
   it('Incursión Naval excluye Cazamareas y Executioner', () => {

@@ -14,10 +14,10 @@ import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
 import { INCURSION_APOCALIPSIS } from '@/data/incursionApocalipsis';
 import { BARRED_DOOR_IMAGE } from '@/data/barredDoor';
 import { DEFENSA } from '@/data/defensa';
-import { getScenarioBaseEnemy, getScenarioBaseEnemyName, getScenarioMonsterName, getScenarioMonstersForCampaign } from '@/utils/scenarioCampaign';
+import { getScenarioBaseEnemyName, getScenarioMonsterName, getScenarioMonstersForCampaign } from '@/utils/scenarioCampaign';
 import { countPaleDeathDeathCards, getPaleDeathCardLabel, PALE_DEATH_DEATH_CARD_COUNT } from '@/data/paleDeath';
 import { GIL_GAROTH_CARD_COUNT, GIL_GAROTH_SCENARIO_ENEMY_IDS, getGilGarothCardLabel } from '@/data/gilGaroth';
-import { getScenarioLinkedEnemyIds } from '@/utils/scenarioEnemyRandom';
+import { getScenarioExcludedEnemyIds, getScenarioLinkedEnemyIds } from '@/utils/scenarioEnemyRandom';
 import { GENERATION_COLORS, GENERATION_IMAGES } from '@/components/track/GenerationPointsBar';
 import { MAGIC_CANNON_COLORS, MAGIC_CANNON_IMAGES } from '@/components/track/MagicCannonsBar';
 import { } from '@/data/estadosAlterados';
@@ -265,7 +265,6 @@ const TopMenu = ({
       return stillActive.length > 0 ? stillActive : active;
     });
   }, [activeEnemyExpansionKey]);
-  const scenarioBaseEnemy = scenarioMonster ? getScenarioBaseEnemy(scenarioMonster.id) : null;
   const gilGarothLinkedIds = useMemo(() => {
     if (!gilGaroth?.active) return new Set();
     const linked = new Set();
@@ -276,6 +275,21 @@ const TopMenu = ({
     });
     return linked;
   }, [gilGaroth?.active]);
+  const assignedScenarioMonsters = (() => {
+    const byId = new Map();
+    placedRunes.forEach((entry) => {
+      const rune = entry.rune;
+      if (rune?.tipo !== 'incursion' || rune.incursion?.fixedMonsterId || !rune.scenarioMonsterId) return;
+      const monster = ENEMIES.find((enemy) => enemy.id === rune.scenarioMonsterId && enemy.cara !== 'B');
+      if (monster) byId.set(monster.id, monster);
+    });
+    return [...byId.values()];
+  })();
+  const assignedScenarioMonsterIds = new Set(assignedScenarioMonsters.map((monster) => monster.id));
+  const scenarioExcludedIds = getScenarioExcludedEnemyIds(
+    [scenarioMonster, ...assignedScenarioMonsters].filter(Boolean),
+    ENEMIES,
+  );
   const randomPool = Array.from(new Map(ENEMIES
     .filter((enemy) => (
       randomExpansionIds.includes(enemy.expansionId)
@@ -283,7 +297,7 @@ const TopMenu = ({
       && randomBehaviors.includes(enemy.comportamiento || 'estandar')
       && !['comandante', 'jefe', 'overlord', 'hero', 'escenario'].includes(enemy.categoria)
       && !esEnemigoDeEscenario(enemy)
-      && enemy.id !== scenarioBaseEnemy?.id
+      && !scenarioExcludedIds.has(enemy.id)
       && !gilGarothLinkedIds.has(enemy.id)
       && !(bodyBlockActive && enemy.id.startsWith('skeleton_archer'))
     ))
@@ -379,8 +393,12 @@ const TopMenu = ({
   const bodyBlockGuard = bodyBlockActive
     ? monstruosUnicos.find((monster) => monster.id === 'skeleton_guard')
     : null;
-  const selectedScenarioCount = (scenarioMonster ? 1 : 0)
-    + (bodyBlockGuard && scenarioMonster?.id !== bodyBlockGuard.id ? 1 : 0);
+  const selectedScenarioMonsters = Array.from(new Map(
+    [scenarioMonster, ...assignedScenarioMonsters, bodyBlockGuard]
+      .filter(Boolean)
+      .map((monster) => [monster.id, monster]),
+  ).values());
+  const selectedScenarioCount = selectedScenarioMonsters.length;
 
   const toggleBodyBlock = () => {
     const next = !bodyBlockActive;
@@ -423,7 +441,7 @@ const TopMenu = ({
   const handleSelectUniqueCard = (card, timeToken = false) => {
     const tipo = card.tipo;
     // ✅ Comprobar si ya existe una carta de este tipo
-    const yaEx = card.unique === 'id'
+    const yaEx = card.unique === 'id' || tipo === 'incursion'
       ? placedRunes.some(r => r.rune.id === card.id)
       : placedRunes.some(r => r.rune.tipo === tipo);
   
@@ -622,7 +640,7 @@ const TopMenu = ({
 
   const scenarioCards = placedRunes.filter((entry) => ['incursion', 'defensa'].includes(entry.rune?.tipo)).length;
   const baseIncursionActive = placedRunes.some((entry) => entry.rune.id === 'incru1');
-  const maxScenarioCards = mainBox === 'awakenings' || previewOtherBoxes ? 3 : 2;
+  const maxScenarioCards = mainBox === 'apocalypse' || mainBox === 'awakenings' || previewOtherBoxes ? 3 : 2;
   const activeNodes = spawnPoints.length + controlPoints.length + runeKeys.length + rescue.length + pilas.length + pilasConcentrada.length;
   
   return (
@@ -1820,6 +1838,7 @@ const TopMenu = ({
                 <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 lg:grid-cols-6">
                   {monstruosUnicos.map(monstruo => {
                     const selected = scenarioMonster?.id === monstruo.id
+                      || assignedScenarioMonsterIds.has(monstruo.id)
                       || (bodyBlockActive && monstruo.id === 'skeleton_guard');
                     const nombre = getScenarioMonsterName(monstruo, translations);
                     return (
@@ -1859,25 +1878,44 @@ const TopMenu = ({
                   })}
                 </div>
 
-                {scenarioMonster ? (
+                {selectedScenarioMonsters.length > 0 ? (
                   <div className="mt-2 space-y-1 text-xs">
                     <p className="text-slate-300">
-                      ✅ {t.monstruoSeleccionado}: <strong>{getScenarioMonsterName(scenarioMonster, translations)}</strong>
+                      ✅ {t.monstruosSeleccionados || 'Monstruos seleccionados'}:
                     </p>
-                    {bodyBlockActive && bodyBlockGuard && scenarioMonster.id !== bodyBlockGuard.id && (
-                      <p data-testid="body-block-guard-selected" className="text-amber-200">
-                        + {getScenarioMonsterName(bodyBlockGuard, translations)} ({t.bodyBlockTitle || 'Bloqueo'})
-                      </p>
-                    )}
-                    {scenarioBaseEnemy && (
-                      <p data-testid="scenario-base-monster" className="text-slate-400">
-                        {t.baseMonster || 'Monstruo base'}:{' '}
-                        <strong className="text-slate-200">
-                          {getScenarioBaseEnemyName(scenarioMonster.id, translations)}
-                        </strong>{' '}
-                        <span>({t.baseMonsterNotSummoned || 'no se invocará'})</span>
-                      </p>
-                    )}
+                    {selectedScenarioMonsters.map((monster) => {
+                      const baseName = getScenarioBaseEnemyName(monster.id, translations);
+                      const linkedCards = placedRunes
+                        .filter((entry) => (
+                          entry.rune?.tipo === 'incursion'
+                          && entry.rune?.scenarioMonsterId === monster.id
+                          && !entry.rune?.incursion?.fixedMonsterId
+                        ))
+                        .map((entry) => translations.scenarioCard?.[entry.rune.id] || entry.rune.nombre || entry.rune.id);
+                      const isBodyBlockGuard = bodyBlockActive && monster.id === 'skeleton_guard';
+                      return (
+                        <div key={monster.id} className="space-y-0.5" data-testid="scenario-selected-monster">
+                          <p className="text-slate-200">
+                            <strong>{getScenarioMonsterName(monster, translations)}</strong>
+                            {linkedCards.length > 0 && (
+                              <span className="text-slate-400"> · {linkedCards.join(', ')}</span>
+                            )}
+                            {isBodyBlockGuard && scenarioMonster?.id !== monster.id && (
+                              <span data-testid="body-block-guard-selected" className="text-amber-200">
+                                {' '}+ {getScenarioMonsterName(monster, translations)} ({t.bodyBlockTitle || 'Bloqueo'})
+                              </span>
+                            )}
+                          </p>
+                          {baseName && (
+                            <p data-testid="scenario-base-monster" className="text-slate-400">
+                              {t.baseMonster || 'Monstruo base'}:{' '}
+                              <strong className="text-slate-200">{baseName}</strong>{' '}
+                              <span>({t.baseMonsterNotSummoned || 'no se invocará'})</span>
+                            </p>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 ) : (
                   <p className="mt-2 text-xs text-slate-400">{t.noMonster || 'Sin monstruo seleccionado'}</p>

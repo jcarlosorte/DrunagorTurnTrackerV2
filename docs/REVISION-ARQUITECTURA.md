@@ -7620,3 +7620,18 @@ E2E        258 tests
 Unit       339 tests
 E2E        259 tests
 ```
+
+## Iteración 451 — Varias incursiones y monstruo de escenario por carta
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Varias cartas de incursión** | En Apocalipsis pueden añadirse varias cartas de incursión distintas (hasta 3 cartas de escenario), cada una con su propio `scenarioMonsterId`. | `TopMenu.jsx`, `InitTracker.jsx` |
+| **Monstruo por carta** | La vista ampliada de una incursión que necesita monstruo de escenario muestra un panel bajo las Fichas de Tiempo con imagen y selector para cambiar el monstruo asignado; persiste en `initRunesState`. | `RuneCard.jsx`, `initRunesContext.jsx` |
+| **Exclusiones aleatorias** | El menú Escenario lista los monstruos seleccionados (global, asignados a cartas y guardia de Bloqueo), sus bases y cartas asociadas. Sus enemigos base y versiones con la misma imagen quedan excluidos del sorteo aleatorio; el selector manual sigue permitiendo invocarlos. | `scenarioEnemyRandom.js`, `TopMenu.jsx`, `InitTracker.jsx` |
+| **Resolución** | Las incursiones usan el monstruo asignado a la carta (con respaldo en el monstruo global) al resolver/esbirros. | `InitTracker.jsx` |
+| **Pruebas y textos** | 2 pruebas unitarias de exclusiones combinadas y 2 E2E de varias incursiones y cambio de monstruo; tutoriales ES/EN y README actualizados. | `scenarioEnemyRandom.test.js`, `incursiones-multiples.spec.js`, `es.json`, `en.json` |
+
+```text
+Unit       341 tests
+E2E        261 tests
+```

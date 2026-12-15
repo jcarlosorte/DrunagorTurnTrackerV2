@@ -129,7 +129,7 @@ import { applyCompanionTurnEffects } from '@/utils/companionAbilities';
 import { findEnemyVariant } from '@/utils/enemyVariant';
 import { resolveEntityLabel } from '@/utils/entityLabel';
 import { filterManualEnemies } from '@/utils/manualEnemyFilter';
-import { getScenarioLinkedEnemyIds, getNavalExcludedEnemyIds, getRuneNavalExcludedEnemyIds, isEnemyAllowedInRandom } from '@/utils/scenarioEnemyRandom';
+import { getScenarioExcludedEnemyIds, getScenarioLinkedEnemyIds, getNavalExcludedEnemyIds, getRuneNavalExcludedEnemyIds, isEnemyAllowedInRandom } from '@/utils/scenarioEnemyRandom';
 import { useHeroExtras } from '@/context/HeroExtrasContext';
 import useStatusEffects from '@/hooks/useStatusEffects';
 import useTurnCursor from '@/hooks/useTurnCursor';
@@ -363,11 +363,21 @@ const InitTracker = () => {
   const { placedRunes, placeRune, removeRuneByUUID, resetPlacedRunes, setPlacedRunes } = useInitRunes();
   const { executedRunes, setExecutedRunes } = useInitRunes();
   const scenarioLinkedEnemyIds = useMemo(() => {
-    const ids = getScenarioLinkedEnemyIds(scenarioMonster, ENEMIES);
-    if (bodyBlockActive) {
-      const guard = ENEMIES.find((enemy) => enemy.id === 'skeleton_guard');
-      getScenarioLinkedEnemyIds(guard, ENEMIES).forEach((id) => ids.add(id));
-    }
+    const guard = bodyBlockActive ? ENEMIES.find((enemy) => enemy.id === 'skeleton_guard') : null;
+    const assignedMonsters = placedRunes
+      .filter((entry) => (
+        entry.rune?.tipo === 'incursion'
+        && !entry.rune?.incursion?.fixedMonsterId
+        && entry.rune?.scenarioMonsterId
+      ))
+      .map((entry) => ENEMIES.find((enemy) => (
+        enemy.id === entry.rune.scenarioMonsterId && enemy.cara !== 'B'
+      )))
+      .filter(Boolean);
+    const ids = getScenarioExcludedEnemyIds(
+      [scenarioMonster, ...assignedMonsters, guard].filter(Boolean),
+      ENEMIES,
+    );
     const navalIncursionInPlay = placedRunes.some((entry) => entry.rune.id === 'incursion_despertar_naval');
     if (navalIncursionInPlay) {
       getNavalExcludedEnemyIds(ENEMIES).forEach((id) => ids.add(id));
@@ -1940,7 +1950,7 @@ const InitTracker = () => {
   };
 
 
-  const handleAddRuneCard = (runeCard, timeToken, timeTokens = 0) => {
+  const handleAddRuneCard = (runeCard, timeToken, timeTokens = 0, scenarioMonsterOverride = scenarioMonster) => {
     const initialStates = getEnemyStatusCatalog().map(estado => ({ id: estado.id, count: 0 }));
     const tiempoInicial = timeTokens || (timeToken ? 2 : 0);
     if (tiempoInicial > 0) {
@@ -1964,6 +1974,10 @@ const InitTracker = () => {
       colorIndex: 10,
       estadosAlterados: initialStates
     };
+    const needsScenarioMonster = runeCard.tipo === 'incursion' && !runeCard.incursion?.fixedMonsterId;
+    if (needsScenarioMonster && scenarioMonsterOverride?.id) {
+      newRune.scenarioMonsterId = scenarioMonsterOverride.id;
+    }
 
     // 👉 Solo añadimos accion2 si existe
     if (runeCard.accion2) {
@@ -2162,7 +2176,19 @@ const InitTracker = () => {
 
       if (scene.incursionId || scene.incursionCard) {
         const incursion = scene.incursionCard || [...INCURSION_DESPERTAR, ...INCURSION_APOCALIPSIS].find((card) => card.id === scene.incursionId && card.cara === 'A');
-        if (incursion) handleAddRuneCard(incursion);
+        if (incursion) {
+          const sceneMonster = scene.scenarioMonsterId
+            ? ENEMIES.find((entry) => entry.id === scene.scenarioMonsterId && entry.cara !== 'B')
+            : null;
+          const incursionMonster = incursion.monsterId
+            ? ENEMIES.find((entry) => (
+              entry.id === incursion.monsterId
+              && entry.cara !== 'B'
+              && (entry.scenario === 'escenario' || entry.color === 'escenario')
+            ))
+            : null;
+          handleAddRuneCard(incursion, false, 0, incursionMonster || sceneMonster || scenarioMonster);
+        }
       }
       if (scene.scenarioMonsterId) {
         const monster = ENEMIES.find((entry) => entry.id === scene.scenarioMonsterId && entry.cara !== 'B');
@@ -2324,7 +2350,17 @@ const InitTracker = () => {
     if (scene.incursionId || scene.incursionCard) {
       const incursion = scene.incursionCard || [...INCURSION_DESPERTAR, ...INCURSION_APOCALIPSIS].find((card) => card.id === scene.incursionId && card.cara === 'A');
       if (incursion && (needsSceneReset || !placedRunes.some((entry) => entry.rune.id === incursion.id))) {
-        handleAddRuneCard(incursion);
+        const sceneMonster = scene.scenarioMonsterId
+          ? ENEMIES.find((entry) => entry.id === scene.scenarioMonsterId && entry.cara !== 'B')
+          : null;
+        const incursionMonster = incursion.monsterId
+          ? ENEMIES.find((entry) => (
+            entry.id === incursion.monsterId
+            && entry.cara !== 'B'
+            && (entry.scenario === 'escenario' || entry.color === 'escenario')
+          ))
+          : null;
+        handleAddRuneCard(incursion, false, 0, incursionMonster || sceneMonster || scenarioMonster);
         if (incursion.monsterId) {
           const monster = ENEMIES.find((entry) => (
             entry.id === incursion.monsterId
@@ -4650,9 +4686,14 @@ const InitTracker = () => {
                   const totalHeroes = trackerData.placedHeroes?.length || 0;
                   const counts = config.counts?.[currentRune.cara] || config.counts?.A || [1, 1, 1];
                   const requested = totalHeroes <= 2 ? counts[0] : totalHeroes <= 4 ? counts[1] : counts[2];
+                  const assignedScenarioMonster = currentRune.scenarioMonsterId
+                    ? ENEMIES.find((enemy) => (
+                      enemy.id === currentRune.scenarioMonsterId && enemy.cara !== 'B'
+                    )) || null
+                    : scenarioMonster;
                   let target = config.fixedMonsterId
                     ? ENEMIES.find((enemy) => enemy.id === config.fixedMonsterId)
-                    : scenarioMonster;
+                    : assignedScenarioMonster;
                   if (config.randomMonsterFilter) {
                     const pool = enemiesInSelectedExpansions.filter((enemy) => (
                       enemy.color === config.randomMonsterFilter.color
@@ -4730,7 +4771,12 @@ const InitTracker = () => {
               const noEnemies = placedEnemies.length === 0;
               const totalHeroes = trackerData.placedHeroes?.length || 0;
               const maxMonstruos = totalHeroes <= 2 ? 2 : totalHeroes <= 4 ? 3 : 4;
-              const placedScenarioMonsters = placedEnemies.filter(e => e.enemy.id === scenarioMonster?.id);
+              const cardScenarioMonster = currentRune.scenarioMonsterId
+                ? ENEMIES.find((enemy) => (
+                  enemy.id === currentRune.scenarioMonsterId && enemy.cara !== 'B'
+                )) || null
+                : scenarioMonster;
+              const placedScenarioMonsters = placedEnemies.filter(e => e.enemy.id === cardScenarioMonster?.id);
               const alreadyPlaced = placedScenarioMonsters.length;
               const faltan = Math.max(0, maxMonstruos - alreadyPlaced);
               const totalFinal = alreadyPlaced + maxMonstruos;
@@ -4765,8 +4811,8 @@ const InitTracker = () => {
                      showScenarioToast(`${ti.encontradaEn} -> ${ti.colores[tile.runa]}. ${ti.enPilas}: ${nombresPilas}`);
                   }
                   
-                  if (faltan > 0 && scenarioMonster) {
-                    spawnBatchEnemies(faltan, scenarioMonster);
+                  if (faltan > 0 && cardScenarioMonster) {
+                    spawnBatchEnemies(faltan, cardScenarioMonster);
                     if (tieneEvento) {
                       showScenarioToast(`${ti.added} ${faltan} ${ti.Enemies} ${ti.invocaran}: ${ti.enFichaEvento}`);
                     } else {

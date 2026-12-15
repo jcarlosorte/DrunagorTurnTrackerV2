@@ -556,6 +556,8 @@ The **Scenario** menu contains:
 
 The monster selection affects some incursion cards. If a card needs a monster and none is selected, the button is disabled.
 
+In Apocalypse, several different incursion cards can be active at once (up to 3 scenario cards). Each card that needs a scenario monster stores its own, and it can be changed to another allowed monster from the card's expanded view, under the Time Token panel. The **Scenario** menu lists the selected monsters, their linked incursion cards and the base enemies excluded from the random draw.
+
 Under **Selected**, the app also shows the equivalent **base monster** with a note that it will not be summoned. While that scenario is active, the base monster is excluded from the random draw; removing the scenario makes it available again.
 
 In **Apocalypse**, the **Final Incursion** and **Empyrean Incursion** cards are also available. Final requires an active **Generation token** of the manifested color; Empyrean requires a **rune pile** and lets you choose which one. Empyrean face A summons a random white Minion. If no token or pile is available, nothing is summoned, but the card still flips.

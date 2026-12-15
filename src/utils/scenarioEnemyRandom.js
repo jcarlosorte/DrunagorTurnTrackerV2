@@ -1,3 +1,5 @@
+import { getScenarioBaseEnemyId } from './scenarioCampaign';
+
 /**
  * Los enemigos de escenario son versiones de monstruos normales y comparten
  * la misma ilustración. Al seleccionar uno, excluimos de las tiradas
@@ -19,6 +21,17 @@ export function isEnemyAllowedInRandom(enemy, linkedIds = new Set()) {
   if (!enemy) return false;
   if (enemy.scenario === 'escenario') return false;
   return !linkedIds.has(enemy.id);
+}
+
+/** Versiones base/normales que quedan excluidas por uno o varios monstruos de escenario. */
+export function getScenarioExcludedEnemyIds(scenarioMonsters = [], enemies = []) {
+  const excluded = new Set();
+  scenarioMonsters.filter(Boolean).forEach((monster) => {
+    const baseId = getScenarioBaseEnemyId(monster.id);
+    if (baseId) excluded.add(baseId);
+    getScenarioLinkedEnemyIds(monster, enemies).forEach((id) => excluded.add(id));
+  });
+  return excluded;
 }
 
 /** Imágenes vinculadas a Incursión Naval: Cazamareas y Executioner. */

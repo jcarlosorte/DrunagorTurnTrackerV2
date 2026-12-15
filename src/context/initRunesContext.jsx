@@ -71,6 +71,14 @@ export const InitRunesProvider = ({ children }) => {
     )));
   };
 
+  const setRuneScenarioMonster = (uuid, scenarioMonsterId) => {
+    setPlacedRunes(prev => prev.map(item => (
+      item.rune.uuid === uuid
+        ? { ...item, rune: { ...item.rune, scenarioMonsterId } }
+        : item
+    )));
+  };
+
   const setRuneEstadoCount = (uuid, estadoId, count) => {
     setPlacedRunes(prev => prev.map(item => {
       if (item.rune.uuid !== uuid) return item;
@@ -86,7 +94,7 @@ export const InitRunesProvider = ({ children }) => {
   };
                                                     
 
-  return ( <InitRunesContext.Provider value={{ placedRunes, placeRune, removeRuneByUUID, resetPlacedRunes, setPlacedRunes, toggleRuneEffect, setRuneEstadoCount, setRuneSkipTurn, setRunePreventTurnFlip, executedRunes, setExecutedRunes }}> {children} </InitRunesContext.Provider> );
+  return ( <InitRunesContext.Provider value={{ placedRunes, placeRune, removeRuneByUUID, resetPlacedRunes, setPlacedRunes, toggleRuneEffect, setRuneEstadoCount, setRuneSkipTurn, setRunePreventTurnFlip, setRuneScenarioMonster, executedRunes, setExecutedRunes }}> {children} </InitRunesContext.Provider> );
 
 };
 

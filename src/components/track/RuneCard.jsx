@@ -7,9 +7,12 @@ import { useTracker } from '@/context/TrackerContext';
 import { useGame } from '@/context/GameContext';
 import { useInitRunes } from '@/context/initRunesContext';
 import { useInitEnemies } from '@/context/InitEnemiesContext';
+import { useExpansions } from '@/context/ExpansionContext';
 import { appendGameLog } from '@/utils/gameLog';
 import { resolveSoulHarvesterTimeZero, getSoulHarvesterTime, formatEstadoAlterado } from '@/utils/soulHarvester';
 import { ESTADOS_ALTERADOS } from '@/data/estadosAlterados';
+import { ENEMIES } from '@/data/enemies';
+import { getScenarioMonsterName, getScenarioMonstersForCampaign } from '@/utils/scenarioCampaign';
 import { RUNAS } from '@/data/runas';
 import { RUNAS_DESPERTAR } from '@/data/runasDespertar';
 import { RUNAS_APOCALIPSIS } from '@/data/runasApocalipsis';
@@ -53,12 +56,15 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
     addNewNodoOscuridad,
     activarNodoOscuridad,
     fillActiveNodesWithMissingColors,
+    scenarioMonster,
   } = useGame();
+  const { mainBox, previewOtherBoxes } = useExpansions();
   const {
     toggleRuneEffect,
     setRuneEstadoCount,
     setRuneSkipTurn,
     setRunePreventTurnFlip,
+    setRuneScenarioMonster,
     setPlacedRunes,
   } = useInitRunes();
   const { placedEnemies, setPlacedEnemies } = useInitEnemies();
@@ -91,6 +97,21 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
   const skipTurnOnTimeZero = rune.skipTurnOnTimeZero === true;
   const isAtroz = rune.id === 'incursion_despertar_atroz';
   const preventTurnFlip = rune.preventTurnFlip === true;
+  const needsScenarioMonster = tipo === 'incursion' && !rune.incursion?.fixedMonsterId;
+  const scenarioCampaigns = previewOtherBoxes ? ['core', 'awakenings'] : [mainBox || 'core'];
+  const allowedScenarioMonsters = Array.from(new Map(
+    scenarioCampaigns
+      .flatMap((campaign) => getScenarioMonstersForCampaign(campaign))
+      .map((monster) => [monster.id, monster]),
+  ).values());
+  const assignedScenarioId = rune.scenarioMonsterId || (needsScenarioMonster ? scenarioMonster?.id : null);
+  const assignedScenarioMonster = allowedScenarioMonsters.find((monster) => monster.id === assignedScenarioId)
+    || ENEMIES.find((monster) => monster.id === assignedScenarioId && monster.cara !== 'B')
+    || null;
+  const scenarioOptions = assignedScenarioMonster
+    && !allowedScenarioMonsters.some((monster) => monster.id === assignedScenarioMonster.id)
+    ? [...allowedScenarioMonsters, assignedScenarioMonster]
+    : allowedScenarioMonsters;
   const setTiempo = (next) => {
     const max = tiempoConfig?.max || 4;
     const clamped = Math.max(0, Math.min(max, next));
@@ -363,6 +384,42 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
                       {ti.runaFuriaTime || 'Retirar 1 Ficha de Tiempo de esta carta y del Cosechador'}
                     </button>
                   )}
+                </div>
+              )}
+
+              {needsScenarioMonster && (
+                <div
+                  data-testid="incursion-scenario-panel"
+                  className="space-y-1.5 rounded-lg border border-red-700/50 bg-red-950/20 p-2"
+                >
+                  <p className="text-[0.6rem] font-bold uppercase tracking-wide text-red-200">
+                    {ti.incursionScenarioMonster || 'Monstruo de escenario de esta incursión'}
+                  </p>
+                  <div className="flex items-center gap-2">
+                    {assignedScenarioMonster?.imagen && (
+                      <img
+                        src={assignedScenarioMonster.imagen}
+                        alt=""
+                        className="h-9 w-9 shrink-0 object-contain"
+                      />
+                    )}
+                    <select
+                      data-testid="incursion-scenario-select"
+                      aria-label={ti.incursionScenarioMonster || 'Monstruo de escenario de esta incursión'}
+                      value={assignedScenarioMonster?.id || ''}
+                      onChange={(event) => setRuneScenarioMonster(rune.uuid, event.target.value || null)}
+                      className="min-h-8 min-w-0 flex-1 rounded-md border border-slate-600 bg-slate-900 px-1.5 text-xs text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
+                    >
+                      {!assignedScenarioMonster && (
+                        <option value="">{ti.incursionScenarioNone || 'Sin monstruo asignado'}</option>
+                      )}
+                      {scenarioOptions.map((monster) => (
+                        <option key={monster.id} value={monster.id}>
+                          {getScenarioMonsterName(monster, translations)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
               )}
 
