@@ -34,7 +34,11 @@ test.describe('La Muerte se Acerca', () => {
     await expect(trackCard).toContainText('Muerte Pálida');
     await expect(trackCard).not.toContainText('6/6');
     await expect(trackCard).not.toHaveAttribute('data-current-turn', 'true');
-    await expect(page.getByTestId('pale-death-bar')).toContainText('Cartas restantes: 5/5');
+    const paleDeathBar = page.getByTestId('pale-death-bar');
+    await expect(paleDeathBar).toContainText('Cartas restantes: 5/5');
+    const backgroundImage = await paleDeathBar.evaluate((element) => element.style.backgroundImage);
+    expect(backgroundImage).toContain('url(');
+    expect(backgroundImage).toContain('pale-death');
 
     await advanceUntilCard(page, 'Evento');
     await expect(trackCard).toHaveAttribute('data-current-turn', 'true');

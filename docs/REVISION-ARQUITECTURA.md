@@ -7738,3 +7738,15 @@ E2E        265 tests
 Unit       345 tests
 E2E        271 tests
 ```
+
+## Iteración 460 — Fondo de carta en el panel de La Muerte se Acerca
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Estilo del panel** | El panel lateral de La Muerte se Acerca usa el arte de la carta (`PALE_DEATH_ARTWORK`) como fondo con degradado oscuro, icono y controles con contraste adaptado. | `PaleDeathBar.jsx` |
+| **Prueba** | La E2E existente comprueba que el panel aplica la imagen de fondo de la carta. | `muerte-se-acerca.spec.js` |
+
+```text
+Unit       345 tests
+E2E        271 tests
+```
