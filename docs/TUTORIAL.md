@@ -628,6 +628,7 @@ Las escenas están agrupadas por **juego o expansión**:
 - Desierto Avernal.
 - El Ascenso del Dragón No Muerto.
 - Futuras expansiones.
+- Apocalipsis, agrupado por **actos** (Acto 1: Peste, etc.) y con la bandera de cada Jinete como icono del grupo.
 
 Cada grupo:
 
@@ -659,6 +660,8 @@ Algunas escenas están pensadas para jugarse seguidas:
 - Reinician enemigos u otros elementos.
 
 La app muestra un aviso/resumen cuando aplica la escena.
+
+En **Apocalipsis**, los capítulos secuenciales aplican las reglas de aventura secuencial: retiran nodos y pilas, recuperan cubos de acción y vida, conservan solo **Inspiración** y **Fragmento de Alma** entre los estados alterados, descartan mascotas y Acompañantes (Cohort), curan seguidores y compañeros que quedan, retiran cartas y mecánicas especiales, reinician el turno y permiten recolocar las runas del medidor. Las escenas de Apocalipsis solo aparecen al jugar esa campaña con la expansión activa.
 
 #### Escenas con letra
 

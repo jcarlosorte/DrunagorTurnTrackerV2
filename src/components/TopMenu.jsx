@@ -18,6 +18,7 @@ import { getScenarioBaseEnemyName, getScenarioMonsterName, getScenarioMonstersFo
 import { countPaleDeathDeathCards, getPaleDeathCardLabel, PALE_DEATH_DEATH_CARD_COUNT } from '@/data/paleDeath';
 import { GIL_GAROTH_CARD_COUNT, GIL_GAROTH_SCENARIO_ENEMY_IDS, getGilGarothCardLabel } from '@/data/gilGaroth';
 import { getScenarioExcludedEnemyIds, getScenarioLinkedEnemyIds } from '@/utils/scenarioEnemyRandom';
+import { getApocalypseActThemeByGroupKey } from '@/data/apocalypseActs';
 import { GENERATION_COLORS, GENERATION_IMAGES } from '@/components/track/GenerationPointsBar';
 import { MAGIC_CANNON_COLORS, MAGIC_CANNON_IMAGES } from '@/components/track/MagicCannonsBar';
 import { } from '@/data/estadosAlterados';
@@ -224,17 +225,24 @@ const TopMenu = ({
 
   const sceneGroups = useMemo(() => {
     const grouped = new Map();
+    const previewCampaigns = ['core', 'awakenings', 'apocalypse'];
     SCENES
       .filter((scene) => {
         const campaign = scene.campaign || 'awakenings';
         const campaignMatches = previewOtherBoxes
-          ? ['core', 'awakenings'].includes(campaign)
+          ? previewCampaigns.includes(campaign)
           : campaign === mainBox;
         return campaignMatches
           && (!scene.expansionId || selectedExpansions.includes(scene.expansionId));
       })
       .forEach((scene) => {
-        const key = scene.expansionId || (scene.campaign === 'core' ? 'base' : 'awakenings');
+        const campaign = scene.campaign || 'awakenings';
+        const actTheme = campaign === 'apocalypse'
+          ? getApocalypseActThemeByGroupKey(`apocalypse_act_${scene.act || 1}`)
+          : null;
+        const key = actTheme
+          ? actTheme.groupKey
+          : (scene.expansionId || (campaign === 'core' ? 'base' : 'awakenings'));
         if (!grouped.has(key)) grouped.set(key, []);
         grouped.get(key).push(scene);
       });
@@ -429,7 +437,7 @@ const TopMenu = ({
     if (!['awakenings', 'core', 'apocalypse'].includes(mainBox) && activeMenu === 'events') {
       setActiveMenu(null);
     }
-    if (!['awakenings', 'core'].includes(mainBox) && activeMenu === 'scenes') {
+    if (!['awakenings', 'core', 'apocalypse'].includes(mainBox) && activeMenu === 'scenes') {
       setActiveMenu(null);
     }
   }, [mainBox, activeMenu]);
@@ -666,7 +674,7 @@ const TopMenu = ({
               ...(['awakenings', 'core', 'apocalypse'].includes(mainBox) ? [
                 { id: 'events', icon: SpecialEventIcon, label: t.eventsMenu || 'Eventos', tone: 'amber' },
               ] : []),
-              ...(['awakenings', 'core'].includes(mainBox) ? [
+              ...(['awakenings', 'core', 'apocalypse'].includes(mainBox) ? [
                 { id: 'scenes', icon: GiStoneTower, label: t.scenesMenu || 'Escenas', tone: 'amber' },
               ] : []),
               { id: 'effects', icon: GiAura, label: effectsLabel, tone: 'teal' },
@@ -2677,16 +2685,21 @@ const TopMenu = ({
             </div>
             <div className="space-y-2">
               {sceneGroups.map((group) => {
-                const theme = getSceneGroupTheme(group.key);
+                const apocAct = getApocalypseActThemeByGroupKey(group.key);
+                const theme = apocAct?.sceneTheme || getSceneGroupTheme(group.key);
                 const collapsed = !expandedSceneGroups[group.key];
-                const groupLabel = group.key === 'base'
-                  ? (t.sceneGroupBase || 'Juego base')
+                const groupLabel = apocAct
+                  ? (t[apocAct.nameKey] || apocAct.nameEn)
+                  : group.key === 'base'
+                    ? (t.sceneGroupBase || 'Juego base')
+                    : group.key === 'awakenings'
+                      ? (t.sceneGroupAwakenings || 'Despertar')
+                      : (translations.expansions?.[group.key] || group.key);
+                const groupImage = apocAct
+                  ? apocAct.flag
                   : group.key === 'awakenings'
-                    ? (t.sceneGroupAwakenings || 'Despertar')
-                    : (translations.expansions?.[group.key] || group.key);
-                const groupImage = group.key === 'awakenings'
-                  ? EXPANSIONS.find((expansion) => expansion.id === 'apocalypse_awakenings')?.imagen
-                  : EXPANSIONS.find((expansion) => expansion.id === group.key)?.imagen;
+                    ? EXPANSIONS.find((expansion) => expansion.id === 'apocalypse_awakenings')?.imagen
+                    : EXPANSIONS.find((expansion) => expansion.id === group.key)?.imagen;
                 const firstBadge = getSceneBadge(group.scenes[0], 0);
                 const lastBadge = getSceneBadge(group.scenes[group.scenes.length - 1], group.scenes.length - 1);
                 const groupRange = firstBadge === lastBadge ? firstBadge : `${firstBadge}–${lastBadge}`;
@@ -2695,6 +2708,7 @@ const TopMenu = ({
                     key={group.key}
                     data-testid={`scene-group-${group.key}`}
                     data-scene-group={group.key}
+                    data-act-theme={apocAct?.id || undefined}
                     className={`rounded-xl border p-1.5 ${theme.header}`}
                   >
                     <button

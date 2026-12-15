@@ -92,7 +92,7 @@ describe('estados de la versión 2.0', () => {
     expect(ids(getAllyStatusCatalog())).not.toContain('FRAGMENTO_DE_ALMA');
   });
 
-  it('la limpieza de aventura conserva todos los recursos en base y solo Fragmento de Alma en Apocalipsis', () => {
+  it('la limpieza de aventura conserva todos los recursos en base e Inspiración y Fragmento de Alma en Apocalipsis', () => {
     expect(getAdventurePreservedStateIds('core')).toEqual(ADVENTURE_PRESERVED_STATE_IDS);
     expect(getAdventurePreservedStateIds('apocalypse')).toEqual(APOCALYPSE_PRESERVED_STATE_IDS);
     expect(ADVENTURE_PRESERVED_STATE_IDS).toEqual([
@@ -103,7 +103,7 @@ describe('estados de la versión 2.0', () => {
       'FURIA',
       'ENTROPIA',
     ]);
-    expect(APOCALYPSE_PRESERVED_STATE_IDS).toEqual(['FRAGMENTO_DE_ALMA']);
+    expect(APOCALYPSE_PRESERVED_STATE_IDS).toEqual(['INSPIRACION', 'FRAGMENTO_DE_ALMA']);
   });
 
   it('Frágil, Polimorfismo y Restricción están entre Lentitud y Hemorragia', () => {

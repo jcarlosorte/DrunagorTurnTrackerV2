@@ -7,6 +7,7 @@ import EnemyPortraitBackdrop from './EnemyPortraitBackdrop';
 import ResponsiveImage from './ResponsiveImage';
 import { applyBossRuneEffect } from '@/utils/bossRunes';
 import BossRunesColumn from './BossRunesColumn';
+import { getApocalypseBossTheme } from '@/data/apocalypseActs';
 
 /**
  * Ficha destacada del jefe, encima del tablero.
@@ -46,6 +47,14 @@ export default function BossBanner({ enemies = [], getEnemyName, onOpen, labels 
           const vidaMax = Math.max(1, Number(enemy.vidaMax) || 1);
           const ratio = Math.max(0, Math.min(1, vida / vidaMax));
           const nombre = getEnemyName?.(enemy.id, enemy.color) || enemy.nombre || enemy.id;
+          const bossTheme = getApocalypseBossTheme(enemy.id);
+          const bossThemeStyle = bossTheme ? {
+            backgroundImage: `linear-gradient(90deg, rgba(2, 6, 23, 0.86), rgba(2, 6, 23, 0.62)), url(${bossTheme.flag})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            borderColor: bossTheme.accent,
+            boxShadow: `0 0 14px ${bossTheme.glow}`,
+          } : undefined;
           const isSoulHarvester = enemy.id === 'soul_harvester_boss';
           const activeBossRune = enemy.bossRune || 'gris';
           const visibleStatuses = (enemy.estadosAlterados || []).filter(
@@ -60,6 +69,8 @@ export default function BossBanner({ enemies = [], getEnemyName, onOpen, labels 
                 onClick={() => onOpen?.(enemy.uuid)}
                 title={nombre}
                 aria-label={`${labels.open || 'Abrir'} ${nombre}`}
+                data-act-theme={bossTheme?.id || undefined}
+                style={bossThemeStyle}
                 className="boss-banner__card flex items-center gap-2 rounded-lg border border-red-400/40 bg-slate-950/70 p-1 text-left transition hover:border-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
               >
                 <EnemyPortraitBackdrop
@@ -93,6 +104,8 @@ export default function BossBanner({ enemies = [], getEnemyName, onOpen, labels 
               onClick={() => onOpen?.(enemy.uuid)}
               className="boss-banner__card group flex flex-wrap items-center gap-3 rounded-xl border border-red-400/40 bg-slate-950/70 p-2 text-left transition hover:border-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
               aria-label={`${labels.open || 'Abrir'} ${nombre}`}
+              data-act-theme={bossTheme?.id || undefined}
+              style={bossThemeStyle}
             >
               <EnemyPortraitBackdrop
                 color={enemy.color}

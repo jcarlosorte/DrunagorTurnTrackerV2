@@ -7675,6 +7675,21 @@ Unit       341 tests
 E2E        265 tests
 ```
 
+## Iteración 457 — Escenas del Acto 1 de Apocalipsis
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Actos y banderas** | Las escenas de Apocalipsis se agrupan por acto; las cuatro banderas (Peste, Guerra, Hambre, Muerte) son iconos de grupo y tema de fondo de los jefes correspondientes. | `apocalypseActs.js`, `TopMenu.jsx`, `BossBanner.jsx`, `ModalEnemyCard.jsx`, `assets/scenes/apocalypse-act-1..4.webp` |
+| **Acto 1: Peste** | Capítulos 1, 2, 3, 4A, 4B y 5 con runas de Caza/Influencia Creciente, 5 runas de cada color, Nodos de Oscuridad activos, Incursión Atroz + Portador de Peste en escenario, La Muerte se Acerca, Nube Letal y enemigos acumulativos por héroes. | `scenes.js`, `es.json`, `en.json` |
+| **Secuenciales de Apocalipsis** | `sequential` aplica la limpieza de aventura secuencial al activar la escena y conserva `INSPIRACION` + `FRAGMENTO_DE_ALMA`. | `InitTracker.jsx`, `estadosAlterados.js` |
+| **Selector de enemigos** | Las escenas pueden fijar comportamiento (p. ej. Bruja Sombría Campeón estándar) y los enemigos por héroes son acumulativos. | `InitTracker.jsx`, `scenes.js` |
+| **Pruebas** | 4 pruebas unitarias de escenas y 4 E2E del Acto 1, además de 4 E2E secuenciales actualizadas. | `scenes.test.js`, `escenas-apocalipsis.spec.js`, `aventura-secuencial-apocalipsis.spec.js` |
+
+```text
+Unit       345 tests
+E2E        269 tests
+```
+
 ## Iteración 455 — Liberar el monstruo de escenario anterior al cambiarlo
 
 | Cambio | Detalle | Archivos |

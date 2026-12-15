@@ -624,6 +624,7 @@ Scenes are grouped by **game or expansion**:
 - Desert of Hellscar.
 - Rise of the Undead Dragon.
 - Future expansions.
+- Apocalypse, grouped by **acts** (Act 1: Pestilence, etc.) with each Horseman's banner as the group icon.
 
 Each group:
 
@@ -655,6 +656,8 @@ Some scenes are designed to be played in sequence:
 - They reset enemies or other elements.
 
 The app shows a summary after applying the scene.
+
+In **Apocalypse**, sequential chapters apply the sequential adventure rules: they remove nodes and piles, recover action cubes and health, keep only **Inspired** and **Soul Shard** among altered states, discard pets and Cohort companions, heal followers and remaining companions, remove cards and special mechanics, reset the turn and let you redeal the rune meter. Apocalypse scenes only appear when playing that campaign with the expansion enabled.
 
 #### Lettered scenes
 

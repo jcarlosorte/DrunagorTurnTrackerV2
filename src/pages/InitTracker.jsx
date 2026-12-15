@@ -356,7 +356,7 @@ const InitTracker = () => {
         ...pilasConcentrada.filter((pila) => pila.estado === 'activa'),
       ];
   };
-  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
+  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
   siegeActiveRef.current = siegeEvent.active;
   paleDeathActiveRef.current = paleDeathEvent.active;
 
@@ -2025,6 +2025,7 @@ const InitTracker = () => {
       && (group.allowScenarioMonster || entry.id !== scenarioMonster?.id)
       && !(bodyBlockActive && entry.id.startsWith('skeleton_archer'))
       && (!group.enemyId || entry.id === group.enemyId)
+      && (!group.behavior || (entry.comportamiento || 'estandar') === group.behavior)
     ));
   };
 
@@ -2106,10 +2107,69 @@ const InitTracker = () => {
     sceneEternalDarknessRef.current = false;
   };
 
+  const runSequentialCleanup = () => {
+    const runeSequence = usedTiles.map((tile) => tile.runa);
+    resetEnemySession();
+    resetPlacedRunes();
+    resetGameState();
+    resetNodeMechanics();
+    resetSpecialMechanics();
+
+    const keptStates = new Set(getAdventurePreservedStateIds(mainBox || 'core'));
+    (trackerData.heroes || []).forEach((heroId) => {
+      const extras = getHeroExtras(heroId);
+      if (!extras) return;
+      updateHeroExtras(heroId, {
+        vida: extras.vidaMax ?? extras.vida,
+        estados: (extras.estados || []).filter((estado) => keptStates.has(estado?.id || estado)),
+        estadosAlterados: (extras.estadosAlterados || []).filter((estado) => keptStates.has(estado?.id)),
+        cubos: { ...(extras.cubosMax || {}) },
+      });
+    });
+    setTrackerData((prev) => ({
+      ...prev,
+      companions: (prev.companions || [])
+        .filter((companion) => companion.type !== 'mascota')
+        .map((companion) => ({
+          ...companion,
+          vida: companion.vidaMax ?? companion.vida,
+          estadosAlterados: [],
+          estados: [],
+        })),
+      followers: (prev.followers || [])
+        .filter((follower) => !isCohortFollower(follower.id))
+        .map((follower) => ({
+          ...follower,
+          vida: follower.vidaMax ?? follower.vida,
+          estadosAlterados: [],
+          estados: [],
+        })),
+    }));
+    refreshHeroExtras();
+    return runeSequence;
+  };
+
   const activateScene = async (scene) => {
-    const needsSceneReset = scene.forceSceneReset
-      || (!scene.preserveBoard && !scene.preserveRunesOnly && shouldResetSceneBoard(scene.id));
-    if (needsSceneReset) {
+    const sequentialHandled = Boolean(scene.sequential);
+    const needsSceneReset = !sequentialHandled && (
+      scene.forceSceneReset
+      || (!scene.preserveBoard && !scene.preserveRunesOnly && shouldResetSceneBoard(scene.id))
+    );
+    const forceSceneCards = needsSceneReset || sequentialHandled;
+    if (sequentialHandled) {
+      const runeSequence = runSequentialCleanup();
+      resetTurnAndHistory();
+      const randomize = await appConfirm(
+        ti.sequentialAdventureRuneQuestion || '¿Cómo quieres colocar las runas contadas?',
+        {
+          title: ti.sequentialAdventureTitle || 'Aventura Secuencial',
+          confirmLabel: ti.sequentialAdventureRandom || 'Aleatorio',
+          cancelLabel: ti.sequentialAdventureSame || 'Misma distribución',
+        },
+      );
+      restoreRunesFromSequence(runeSequence, randomize);
+      await new Promise((resolve) => { window.setTimeout(resolve, 250); });
+    } else if (needsSceneReset) {
       resetEnemySession();
       resetPlacedRunes();
       resetGameState();
@@ -2171,7 +2231,7 @@ const InitTracker = () => {
         : null);
       if (runeCard) handleAddRuneCard(runeCard, false, scene.timeTokens || 0);
 
-      const prepared = placeSceneRunes(scene.runesPerColor || 0, scene.nodes || 0, { fresh: needsSceneReset });
+      const prepared = placeSceneRunes(scene.runesPerColor || 0, scene.nodes || 0, { fresh: forceSceneCards });
       if (scene.controlAreas) initializeControlPoints(needsSceneReset);
 
       if (scene.incursionId || scene.incursionCard) {
@@ -2216,13 +2276,15 @@ const InitTracker = () => {
     const runeCard = scene.runeCard || (scene.runeId
       ? RUNAS_DESPERTAR.find((card) => card.id === scene.runeId && card.cara === 'A')
       : null);
-    if (runeCard && (needsSceneReset || !placedRunes.some((entry) => entry.rune.id === runeCard.id))) {
+    if (runeCard && (forceSceneCards || !placedRunes.some((entry) => entry.rune.id === runeCard.id))) {
       handleAddRuneCard(runeCard, false, scene.timeTokens || 0);
     }
 
     // Las runas se colocan primero y los Nodos se forman después con las runas
     // que ya están en el track.
-    const prepared = placeSceneRunes(scene.runesPerColor || 0, scene.nodes || 0, { fresh: needsSceneReset });
+    const prepared = sequentialHandled
+      ? { placed: [], nodes: [], remaining: [] }
+      : placeSceneRunes(scene.runesPerColor || 0, scene.nodes || 0, { fresh: needsSceneReset });
     if (scene.controlAreas) initializeControlPoints(needsSceneReset);
     if (scene.controlAreaSpawn) initializeSpawnPoints('runa', needsSceneReset, prepared.remaining);
     if (scene.controlAreaKeys) initializeRuneKeys(needsSceneReset);
@@ -2349,7 +2411,7 @@ const InitTracker = () => {
 
     if (scene.incursionId || scene.incursionCard) {
       const incursion = scene.incursionCard || [...INCURSION_DESPERTAR, ...INCURSION_APOCALIPSIS].find((card) => card.id === scene.incursionId && card.cara === 'A');
-      if (incursion && (needsSceneReset || !placedRunes.some((entry) => entry.rune.id === incursion.id))) {
+      if (incursion && (forceSceneCards || !placedRunes.some((entry) => entry.rune.id === incursion.id))) {
         const sceneMonster = scene.scenarioMonsterId
           ? ENEMIES.find((entry) => entry.id === scene.scenarioMonsterId && entry.cara !== 'B')
           : null;
@@ -2377,6 +2439,8 @@ const InitTracker = () => {
     }
     if (scene.erraden) addErradenEvent();
     if (scene.siege) addSiegeEvent();
+    if (scene.paleDeath) addPaleDeathEvent();
+    if (scene.deathCloud) setDeathCloudActive(true);
     if (scene.boar) {
       await handleManualEnemyAdd(
         'flickering_boar',
@@ -2436,10 +2500,21 @@ const InitTracker = () => {
     if (scene.bagRunesPerColor) reduceRuneBagTo(scene.bagRunesPerColor);
     if (scene.advanceToNextHero) advanceSceneToNextHero();
 
-    // El jefe del juego base limpia las cartas al colocarse; la escena debe
-    // conservar su carta de Runa de apoyo.
-    if (scene.runeCard) {
-      handleAddRuneCard(scene.runeCard, false, scene.timeTokens || 0);
+    // Los jefes limpian las cartas al colocarse; la escena conserva su carta
+    // de Runa de apoyo (incluida la que se resuelve desde runeId).
+    const finalRuneCard = scene.runeCard || (scene.runeId
+      ? RUNAS_DESPERTAR.find((card) => card.id === scene.runeId && card.cara === 'A')
+      : null);
+    if (finalRuneCard) {
+      const finalScenarioMonster = scene.scenarioMonsterId
+        ? ENEMIES.find((entry) => entry.id === scene.scenarioMonsterId && entry.cara !== 'B')
+        : null;
+      handleAddRuneCard(
+        finalRuneCard,
+        false,
+        scene.timeTokens || 0,
+        finalScenarioMonster || scenarioMonster,
+      );
     }
 
     if (scene.resetInitiative) {
@@ -5880,45 +5955,7 @@ const InitTracker = () => {
   };
 
   const handleSequentialAdventure = async () => {
-    const runeSequence = usedTiles.map((tile) => tile.runa);
-
-    resetEnemySession();
-    resetPlacedRunes();
-    resetGameState();
-    resetNodeMechanics();
-    resetSpecialMechanics();
-
-    const keptStates = new Set(getAdventurePreservedStateIds(mainBox || 'core'));
-    (trackerData.heroes || []).forEach((heroId) => {
-      const extras = getHeroExtras(heroId);
-      if (!extras) return;
-      updateHeroExtras(heroId, {
-        vida: extras.vidaMax ?? extras.vida,
-        estados: (extras.estados || []).filter((estado) => keptStates.has(estado?.id || estado)),
-        estadosAlterados: (extras.estadosAlterados || []).filter((estado) => keptStates.has(estado?.id)),
-        cubos: { ...(extras.cubosMax || {}) },
-      });
-    });
-    setTrackerData((prev) => ({
-      ...prev,
-      companions: (prev.companions || [])
-        .filter((companion) => companion.type !== 'mascota')
-        .map((companion) => ({
-          ...companion,
-          vida: companion.vidaMax ?? companion.vida,
-          estadosAlterados: [],
-          estados: [],
-        })),
-      followers: (prev.followers || [])
-        .filter((follower) => !isCohortFollower(follower.id))
-        .map((follower) => ({
-          ...follower,
-          vida: follower.vidaMax ?? follower.vida,
-          estadosAlterados: [],
-          estados: [],
-        })),
-    }));
-    refreshHeroExtras();
+    const runeSequence = runSequentialCleanup();
     setIsSequentialAdventureOpen(false);
     resetTurnAndHistory();
 

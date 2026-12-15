@@ -31,6 +31,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Batalla por Gil Garoth** (Apocalipsis): mazo de 9 cartas propio de una carta de runa activa. Se activa desde **Eventos** solo si hay runas activas y se desactiva automáticamente al retirarlas. Cada carta de runa resuelve la siguiente carta del mazo; las cartas 2/4/6/8 colocan PNJ heridos en columna bajo su ficha de generación (con acción **Rescatar** ligada a las consecuencias Aliada Avernal / Aliado Umbraliano), las cartas 3/5/7 invocan batallones de Campeones y la carta 9 permanece activa invocando Tiradores y Espectros de Garoth. Todas las invocaciones del mazo respetan los límites de 4 por enemigo y 12 en total. Sus dos esbirros de escenario excluyen del aleatorio a los Arqueros y Caballeros Esqueleto base, aviso que también se muestra en el menú **Escenario**.
 - **Mazo del Jinete de la Peste**: las cartas Enlazar/Desenlazar y Carga con Montura muestran el nodo activo como *Nodo 1, Nodo 2…*, curan al jefe al desenlazar o absorber y resuelven los estados alterados del jefe cuando llega su turno.
 - **Jinete de la Guerra - Encuentro Final** (Apocalipsis): al invocarlo comprueba las consecuencias compartidas **Ojo Herido** y **Pata Herida** (preguntando si no constan). Si se confirman, deja elegir un color para devolver a la bolsa sus runas del medidor: azul o verde por Ojo Herido, o naranja o rojo por Pata Herida. Solo se retiran las runas del color elegido y se elimina la consecuencia; cada opción es independiente y se puede rechazar.
+- **Escenas de Apocalipsis**: las escenas de la campaña Apocalipsis se agrupan por **actos** con la bandera de cada Jinete como icono y tema del jefe correspondiente. Incluye el **Acto 1: Peste** completo (capítulos 1, 2, 3, 4A, 4B y 5), con runas de Oscuridad de Caza, 5 runas de cada color, Nodos de Oscuridad activos, Incursión Atroz con Portador de Peste, La Muerte se Acerca, Nube Letal, enemigos acumulativos por número de héroes y capítulos secuenciales.
 - **Puerta con Rejas**: enemigo especial de Despertar con vida 6 × héroes, panel lateral bajo la bolsa de runas e inmune a todos los estados alterados.
 - **Runas**: cartas de runa (oscuridad, asalto, rey redivivo, huÃ©sped, invadidos),
   estado de la bolsa, manifestar, fichas, Oscuridad Inquieta (+1 a +6 por color) y zona
@@ -241,8 +242,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      341 tests
-e2e       265 tests
+unit      345 tests
+e2e       269 tests
 build     OK
 ```
 

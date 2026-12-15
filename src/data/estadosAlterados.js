@@ -140,7 +140,7 @@ export const ADVENTURE_PRESERVED_STATE_IDS = [
   'ENTROPIA',
 ];
 
-export const APOCALYPSE_PRESERVED_STATE_IDS = ['FRAGMENTO_DE_ALMA'];
+export const APOCALYPSE_PRESERVED_STATE_IDS = ['INSPIRACION', 'FRAGMENTO_DE_ALMA'];
 
 /** Estados que sobreviven a una limpieza de aventura/scene según la campaña. */
 export function getAdventurePreservedStateIds(campaign = 'core') {

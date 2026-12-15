@@ -20,6 +20,7 @@ import { resolveSoulHarvesterTimeZero, formatEstadoAlterado } from '@/utils/soul
 import { appendGameLog } from '@/utils/gameLog';
 import { ENEMIES, getEnemyAuraIds } from '@/data/enemies';
 import { getEnemyAuraName, getEnemyAuraDescription } from '@/data/enemies/auras';
+import { getApocalypseBossTheme } from '@/data/apocalypseActs';
 import BossRunesColumn from '@/components/track/BossRunesColumn';
 import CommanderDeckPanel from '@/components/track/CommanderDeckPanel';
 import boarBackground from '@/assets/interactions/runic.avif';
@@ -89,6 +90,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
   const hasDeckPanel = hasCommanderDeck || hasBoarDeck;
   const boarCardSide = isBoar && enemy.cara === 'B';
   const enemyAuraIds = [...new Set([...(enemy.auras || []), ...getEnemyAuraIds(enemy.id)])];
+  const apocalypseBossTheme = getApocalypseBossTheme(id);
 
   const flipBoar = () => {
     setBoarFlipping(true);
@@ -516,6 +518,15 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
         ref={dialogRef}
         aria-modal="true"
         aria-labelledby={titleId}
+        data-act-theme={apocalypseBossTheme?.id || undefined}
+        style={apocalypseBossTheme ? {
+          backgroundColor: '#020617',
+          backgroundImage: `linear-gradient(180deg, rgba(2, 6, 23, 0.52), rgba(2, 6, 23, 0.9)), url(${apocalypseBossTheme.flag})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          borderColor: apocalypseBossTheme.accent,
+          boxShadow: `0 0 28px ${apocalypseBossTheme.glow}`,
+        } : undefined}
         className={`${bgColorMap[color] || ''} modal-enter relative flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border-4 shadow-2xl ${borderColorMap[color] || ''} ${boarFlipping ? 'card-flip' : ''}`}
       >
         
