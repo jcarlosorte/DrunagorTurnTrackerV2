@@ -191,6 +191,70 @@ test.describe('Jinete de la Plaga', () => {
     await expect(page.getByTestId('turn-control-panel')).toContainText(/Enlazar/i);
     await expect.poll(readBoss).toEqual({ vida: 49, estados: [] });
   });
+
+  test('mantiene el foco en el selector de nodos mientras corre el turno', async ({ page }) => {
+    const seed = buildSeed({
+      expansions: JSON.stringify(['base', 'apocalypse_adventures']),
+    });
+    seed.gameState = JSON.stringify({
+      nodosOscuridad: [
+        { id: 'node-focus-1', estado: 'activa', numPila: 1, tiles: [{ uuid: 't1', runa: 'azul' }] },
+        { id: 'node-focus-2', estado: 'activa', numPila: 2, tiles: [{ uuid: 't2', runa: 'rojo' }] },
+      ],
+    });
+    seed.initEnemiesState = JSON.stringify({
+      placedEnemies: [{
+        enemy: {
+          uuid: 'e2e-plague-focus',
+          id: 'plague_horsemen',
+          nombre: 'Plague Horseman',
+          color: 'jefe',
+          categoria: 'jefe',
+          comportamiento: 'jefe',
+          rune: 'jefe',
+          runePosition: 'jefe',
+          vida: 50,
+          vidaMax: 60,
+          movimiento: 0,
+          ataque: 0,
+          tipo_ataque: '',
+          capacidades: [],
+          capacidadesOriginales: [],
+          inmunidad: ['GRANDE', 'INTIMIDAR_I', 'VENENO_I', 'SIGILO_I'],
+          aura: ['AURA_ENFERMIZA'],
+          estadosAlterados: [],
+          commanderDeck: ['boss_34'],
+          commanderDeckOrigin: ['boss_34'],
+          commanderDiscard: [],
+          imagen: '',
+        },
+      }],
+      usedColors: [],
+      usedColorsBig: [],
+      enemyColorMap: {},
+    });
+    await seedStorage(page, seed, { keepGameState: true });
+    await openTracker(page);
+    await page.getByTestId('next-turn').click();
+    await expect(page.getByTestId('turn-control-panel')).toContainText('Vorn');
+    await page.locator('button.boss-banner__card').first().click();
+    await page.getByTestId('commander-deck-draw').click();
+    await page.keyboard.press('Escape');
+    await page.getByTestId('commander-attack-card').first().click({ force: true });
+
+    const nodeSelect = page.getByTestId('plague-node-select');
+    await expect(nodeSelect).toBeVisible();
+    await expect(nodeSelect.locator('option')).toHaveText([
+      'Nodo 1 (1 runas)',
+      'Nodo 2 (1 runas)',
+    ]);
+    await nodeSelect.focus();
+    await page.waitForTimeout(1500);
+    await expect(nodeSelect).toBeFocused();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await nodeSelect.selectOption({ index: 1 });
+    await expect(nodeSelect).toHaveValue('node-focus-2');
+  });
 });
 
 test('el Jinete de la Peste del Encuentro Final pide trauma y maldición', async ({ page }) => {

@@ -117,6 +117,9 @@ const CommanderCardModal = ({ carta, onClose, onDelete }) => {
 
   useEffect(() => {
     closeRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') onClose?.();
     };

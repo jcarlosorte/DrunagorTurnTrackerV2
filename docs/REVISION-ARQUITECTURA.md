@@ -7635,3 +7635,15 @@ E2E        259 tests
 Unit       341 tests
 E2E        261 tests
 ```
+
+## Iteración 452 — Foco estable en las cartas del Jinete de la Peste
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Foco del modal** | Al abrirse la carta ampliada el foco solo se coloca una vez en el botón Cerrar; los re-renders del temporizador ya no lo roban al selector de nodos, por lo que el desplegable puede permanecer abierto y permite elegir otro nodo. | `CommanderCardModal.jsx` |
+| **Prueba de regresión** | E2E que activa un turno, abre la carta `boss_34`, enfoca el selector de nodos, espera 1,5 s y comprueba que mantiene el foco, el modal sigue abierto y la selección cambia. | `mazo-jinete-peste.spec.js` |
+
+```text
+Unit       341 tests
+E2E        262 tests
+```
