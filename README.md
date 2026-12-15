@@ -30,7 +30,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **La Muerte se Acerca**: mazo de 6 cartas de Apocalipsis que se revela en orden al final de la ronda, tras la Carta de Runa, con su texto completo en espaÃ±ol e inglÃ©s y panel lateral para consultar la carta actual.
 - **Batalla por Gil Garoth** (Apocalipsis): mazo de 9 cartas propio de una carta de runa activa. Se activa desde **Eventos** solo si hay runas activas y se desactiva automáticamente al retirarlas. Cada carta de runa resuelve la siguiente carta del mazo; las cartas 2/4/6/8 colocan PNJ heridos en columna bajo su ficha de generación (con acción **Rescatar** ligada a las consecuencias Aliada Avernal / Aliado Umbraliano), las cartas 3/5/7 invocan batallones de Campeones y la carta 9 permanece activa invocando Tiradores y Espectros de Garoth. Todas las invocaciones del mazo respetan los límites de 4 por enemigo y 12 en total. Sus dos esbirros de escenario excluyen del aleatorio a los Arqueros y Caballeros Esqueleto base, aviso que también se muestra en el menú **Escenario**.
 - **Mazo del Jinete de la Peste**: las cartas Enlazar/Desenlazar y Carga con Montura muestran el nodo activo como *Nodo 1, Nodo 2…*, curan al jefe al desenlazar o absorber y resuelven los estados alterados del jefe cuando llega su turno.
-- **Jinete de la Guerra - Encuentro Final** (Apocalipsis): al invocarlo comprueba las consecuencias compartidas **Ojo Herido** y **Pata Herida** (preguntando si no constan). Si se confirman, ofrece devolver a la bolsa todas las runas azules o verdes del medidor por Ojo Herido, o naranjas o rojas por Pata Herida, eliminando la consecuencia; cada opción es independiente y se puede rechazar.
+- **Jinete de la Guerra - Encuentro Final** (Apocalipsis): al invocarlo comprueba las consecuencias compartidas **Ojo Herido** y **Pata Herida** (preguntando si no constan). Si se confirman, deja elegir un color para devolver a la bolsa sus runas del medidor: azul o verde por Ojo Herido, o naranja o rojo por Pata Herida. Solo se retiran las runas del color elegido y se elimina la consecuencia; cada opción es independiente y se puede rechazar.
 - **Puerta con Rejas**: enemigo especial de Despertar con vida 6 × héroes, panel lateral bajo la bolsa de runas e inmune a todos los estados alterados.
 - **Runas**: cartas de runa (oscuridad, asalto, rey redivivo, huÃ©sped, invadidos),
   estado de la bolsa, manifestar, fichas, Oscuridad Inquieta (+1 a +6 por color) y zona
@@ -242,7 +242,7 @@ Suite esperada antes de cada entrega:
 ```text
 lint      0 errores / 0 avisos
 unit      341 tests
-e2e       264 tests
+e2e       265 tests
 build     OK
 ```
 

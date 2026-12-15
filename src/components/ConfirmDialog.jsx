@@ -11,7 +11,9 @@ export default function ConfirmDialog({
   cancelLabel = 'Cancelar',
   tone = 'danger',
   onConfirm,
+  onChoose,
   onCancel,
+  choices = null,
   children,
 }) {
   const dialogRef = useRef(null);
@@ -63,6 +65,14 @@ export default function ConfirmDialog({
   const confirmClasses = tone === 'danger'
     ? 'bg-red-600 hover:bg-red-500 focus-visible:ring-red-200'
     : 'bg-emerald-600 hover:bg-emerald-500 focus-visible:ring-emerald-200';
+  const choiceClasses = {
+    danger: 'bg-red-600 hover:bg-red-500',
+    blue: 'bg-blue-600 hover:bg-blue-500',
+    green: 'bg-emerald-600 hover:bg-emerald-500',
+    orange: 'bg-orange-600 hover:bg-orange-500',
+    red: 'bg-red-600 hover:bg-red-500',
+    slate: 'border border-slate-500 bg-slate-700 hover:bg-slate-600',
+  };
 
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" role="presentation">
@@ -78,22 +88,37 @@ export default function ConfirmDialog({
         <h2 id={titleId} className="text-lg font-bold">{title}</h2>
         {description && <p id={descriptionId} className="mt-2 text-sm leading-6 text-slate-300">{description}</p>}
         {children && <div className="mt-3">{children}</div>}
-        <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          <button
-            type="button"
-            onClick={onCancel}
-            className="min-h-11 rounded-xl border border-slate-600 bg-slate-800 px-4 py-2 font-semibold text-slate-100 hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
-          >
-            {cancelLabel}
-          </button>
-          <button
-            type="button"
-            onClick={onConfirm}
-            className={`min-h-11 rounded-xl px-4 py-2 font-bold text-white focus-visible:outline-none focus-visible:ring-2 ${confirmClasses}`}
-          >
-            {confirmLabel}
-          </button>
-        </div>
+        {Array.isArray(choices) && choices.length > 0 ? (
+          <div className="mt-5 flex flex-col gap-2">
+            {choices.map((choice) => (
+              <button
+                key={String(choice.value)}
+                type="button"
+                onClick={() => onChoose?.(choice.value)}
+                className={`min-h-11 rounded-xl px-4 py-2 font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-200 ${choiceClasses[choice.tone] || 'bg-slate-600 hover:bg-slate-500'}`}
+              >
+                {choice.label}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <button
+              type="button"
+              onClick={onCancel}
+              className="min-h-11 rounded-xl border border-slate-600 bg-slate-800 px-4 py-2 font-semibold text-slate-100 hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
+            >
+              {cancelLabel}
+            </button>
+            <button
+              type="button"
+              onClick={onConfirm}
+              className={`min-h-11 rounded-xl px-4 py-2 font-bold text-white focus-visible:outline-none focus-visible:ring-2 ${confirmClasses}`}
+            >
+              {confirmLabel}
+            </button>
+          </div>
+        )}
       </div>
     </div>,
     document.body,

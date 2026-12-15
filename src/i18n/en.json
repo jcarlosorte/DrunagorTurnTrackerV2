@@ -990,6 +990,7 @@
     "horsemanFinalConsequencesTitle": "War Horseman - Final Encounter",
     "horsemanFinalConsequenceQuestion": "Does the party have the Outcome “{name}”?",
     "horsemanFinalReturnRunes": "“{name}”: Return all {colors} runes from the track meter to the bag and remove the Outcome?",
+    "horsemanFinalChooseColor": "“{name}”: Which rune color do you want to return from the track meter to the bag? Only that color will be removed, and the Outcome will be removed.",
     "horsemanFinalReturnConfirm": "Return and remove",
     "horsemanFinalReturnCancel": "Do nothing",
     "horsemanFinalReturned": "Returned {count} {colors} runes to the bag and removed “{name}”.",

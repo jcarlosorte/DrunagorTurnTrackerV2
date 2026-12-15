@@ -992,6 +992,7 @@
     "horsemanFinalConsequencesTitle": "Jinete de la Guerra - Encuentro Final",
     "horsemanFinalConsequenceQuestion": "¿El grupo tiene la Consecuencia «{name}»?",
     "horsemanFinalReturnRunes": "«{name}»: ¿Devolver a la bolsa todas las runas {colors} del medidor y eliminar la Consecuencia?",
+    "horsemanFinalChooseColor": "«{name}»: ¿De qué color quieres devolver las runas del medidor a la bolsa? Solo se retirarán las de ese color y se eliminará la Consecuencia.",
     "horsemanFinalReturnConfirm": "Devolver y eliminar",
     "horsemanFinalReturnCancel": "No hacerlo",
     "horsemanFinalReturned": "Se devolvieron {count} runas {colors} a la bolsa y se eliminó «{name}».",

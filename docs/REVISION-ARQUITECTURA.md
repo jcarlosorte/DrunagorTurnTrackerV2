@@ -7661,3 +7661,16 @@ E2E        262 tests
 Unit       341 tests
 E2E        264 tests
 ```
+
+## Iteración 454 — Elección de color de runas para el Jinete de la Guerra
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Diálogo de opciones** | `appConfirm` acepta `choices`; `ConfirmDialog` muestra botones de opción y resuelve el valor elegido. | `appDialogs.js`, `AppDialogHost.jsx`, `ConfirmDialog.jsx` |
+| **Runas del Encuentro Final** | Para Ojo Herido se elige entre azul y verde; para Pata Herida entre naranja y rojo. Solo se devuelve al medidor el color elegido; **No hacerlo** conserva la consecuencia y las runas. | `InitTracker.jsx`, `es.json`, `en.json` |
+| **Pruebas** | E2E actualizadas con elección de color y prueba de cancelación. | `jinete-guerra-final.spec.js` |
+
+```text
+Unit       341 tests
+E2E        265 tests
+```

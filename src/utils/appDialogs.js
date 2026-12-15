@@ -15,6 +15,7 @@ export function appConfirm(message, options = {}) {
       title: options.title || 'Confirmar',
       confirmLabel: options.confirmLabel,
       cancelLabel: options.cancelLabel,
+      choices: options.choices,
       resolve,
     });
   });

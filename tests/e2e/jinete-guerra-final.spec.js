@@ -57,9 +57,9 @@ test('pregunta por las consecuencias ausentes y devuelve solo las runas elegidas
   await openFinalWarHorseman(page, BASE_TRACKER_DATA, {
     answerPrompts: [
       { question: '¿El grupo tiene la Consecuencia «Ojo Herido»?', button: 'Sí' },
-      { question: /devolver a la bolsa.*Azul o Verde/i, button: 'Devolver y eliminar' },
+      { question: /«Ojo Herido».*De qué color/i, button: 'Azul' },
       { question: '¿El grupo tiene la Consecuencia «Pata Herida»?', button: 'Sí' },
-      { question: /devolver a la bolsa.*Naranja o Rojo/i, button: 'No hacerlo' },
+      { question: /«Pata Herida».*De qué color/i, button: 'Naranja' },
     ],
   });
 
@@ -72,9 +72,9 @@ test('pregunta por las consecuencias ausentes y devuelve solo las runas elegidas
       consecuencias: tracker.campRecord?.consecuencias || [],
     };
   }).toEqual({
-    usedColors: ['naranja', 'naranja', 'rojo'],
-    runes: { rojo: 1, azul: 0, verde: 0, naranja: 2, gris: 0 },
-    consecuencias: ['pata_herida'],
+    usedColors: ['rojo', 'verde'],
+    runes: { rojo: 1, azul: 0, verde: 1, naranja: 0, gris: 0 },
+    consecuencias: [],
   });
 });
 
@@ -84,8 +84,8 @@ test('con las consecuencias ya anotadas no pregunta si el grupo las tiene', asyn
     campRecord: { consecuencias: ['ojo_herido', 'pata_herida'] },
   }, {
     answerPrompts: [
-      { question: /devolver a la bolsa.*Azul o Verde/i, button: 'Devolver y eliminar' },
-      { question: /devolver a la bolsa.*Naranja o Rojo/i, button: 'Devolver y eliminar' },
+      { question: /«Ojo Herido».*De qué color/i, button: 'Verde' },
+      { question: /«Pata Herida».*De qué color/i, button: 'Rojo' },
     ],
   });
 
@@ -99,9 +99,9 @@ test('con las consecuencias ya anotadas no pregunta si el grupo las tiene', asyn
       consecuencias: tracker.campRecord?.consecuencias || [],
     };
   }).toEqual({
-    used: 0,
-    available: 6,
-    runes: { rojo: 0, azul: 0, verde: 0, naranja: 0, gris: 0 },
+    used: 4,
+    available: 2,
+    runes: { rojo: 0, azul: 2, verde: 0, naranja: 2, gris: 0 },
     consecuencias: [],
   });
 });
@@ -122,5 +122,31 @@ test('si el grupo niega la consecuencia no se ofrece devolver runas', async ({ p
       consecuencias: tracker.campRecord?.consecuencias || [],
     };
   }).toEqual({ used: 6, consecuencias: [] });
-  await expect(page.getByRole('dialog').filter({ hasText: 'devolver a la bolsa' })).toHaveCount(0);
+  await expect(page.getByRole('dialog').filter({ hasText: /devolver.*bolsa/ })).toHaveCount(0);
+});
+
+test('elegir No hacerlo conserva la consecuencia y las runas', async ({ page }) => {
+  await openFinalWarHorseman(page, {
+    ...BASE_TRACKER_DATA,
+    campRecord: { consecuencias: ['ojo_herido', 'pata_herida'] },
+  }, {
+    answerPrompts: [
+      { question: /«Ojo Herido».*De qué color/i, button: 'No hacerlo' },
+      { question: /«Pata Herida».*De qué color/i, button: 'No hacerlo' },
+    ],
+  });
+
+  await expect.poll(async () => {
+    const state = await readStorage(page, 'gameState', {});
+    const tracker = await readStorage(page, 'trackerData', {});
+    return {
+      used: (state.usedTiles || []).length,
+      runes: state.runes,
+      consecuencias: tracker.campRecord?.consecuencias || [],
+    };
+  }).toEqual({
+    used: 6,
+    runes: { rojo: 1, azul: 2, verde: 1, naranja: 2, gris: 0 },
+    consecuencias: ['ojo_herido', 'pata_herida'],
+  });
 });

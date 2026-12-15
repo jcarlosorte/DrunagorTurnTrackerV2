@@ -14,6 +14,7 @@ export default function AppDialogHost({ onNotify }) {
         title: event.detail?.title || 'Confirmar',
         confirmLabel: event.detail?.confirmLabel,
         cancelLabel: event.detail?.cancelLabel,
+        choices: event.detail?.choices,
         resolve: event.detail?.resolve,
       }]);
     };
@@ -76,8 +77,10 @@ export default function AppDialogHost({ onNotify }) {
       description={current.message}
       confirmLabel={current.confirmLabel || 'Aceptar'}
       cancelLabel={current.cancelLabel || 'Cancelar'}
+      choices={current.choices}
       onConfirm={() => finish(true)}
-      onCancel={() => finish(false)}
+      onChoose={(value) => finish(value)}
+      onCancel={() => finish(current.choices ? null : false)}
     />
   );
 }

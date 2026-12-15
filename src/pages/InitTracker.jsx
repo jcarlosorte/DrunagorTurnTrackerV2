@@ -6206,22 +6206,28 @@ const InitTracker = () => {
         }));
       }
 
-      const colorsLabel = group.colors
-        .map((color) => ti.colores?.[color] || color)
-        .join(language === 'en' ? ' or ' : ' o ');
-      const shouldReturn = await appConfirm(
-        `${ti.horsemanFinalReturnRunes || '«{name}»: ¿Devolver a la bolsa todas las runas {colors} del medidor y eliminar la Consecuencia?'}`
-          .replace('{name}', consequenceName)
-          .replace('{colors}', colorsLabel),
+      const colorChoices = group.colors.map((color) => ({
+        value: color,
+        label: ti.colores?.[color] || color,
+        tone: color === 'verde' ? 'green' : color === 'azul' ? 'blue' : color,
+      }));
+      colorChoices.push({
+        value: null,
+        label: ti.horsemanFinalReturnCancel || 'No hacerlo',
+        tone: 'slate',
+      });
+      const chosenColor = await appConfirm(
+        `${ti.horsemanFinalChooseColor || '«{name}»: ¿De qué color quieres devolver las runas del medidor a la bolsa? Solo se retirarán las de ese color y se eliminará la Consecuencia.'}`
+          .replace('{name}', consequenceName),
         {
           title: ti.horsemanFinalConsequencesTitle || 'Jinete de la Guerra - Encuentro Final',
-          confirmLabel: ti.horsemanFinalReturnConfirm || 'Devolver y eliminar',
-          cancelLabel: ti.horsemanFinalReturnCancel || 'No hacerlo',
+          choices: colorChoices,
         },
       );
-      if (!shouldReturn) continue;
+      if (!chosenColor) continue;
 
-      const returned = returnRunesToBag(group.colors);
+      const colorsLabel = ti.colores?.[chosenColor] || chosenColor;
+      const returned = returnRunesToBag([chosenColor]);
       setTrackerData((prev) => ({
         ...prev,
         campRecord: withConsecuencia(normalizeCampRecord(prev.campRecord), group.id, false),
