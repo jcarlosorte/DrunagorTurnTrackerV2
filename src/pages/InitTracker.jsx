@@ -6017,15 +6017,26 @@ const InitTracker = () => {
     return pool[Math.floor(Math.random() * pool.length)];
   };
 
-  const summonGilGarothMinionGroup = async (enemyId, requested, colorSim, extraMonsters = 0) => {
-    const target = ENEMIES.find((enemy) => enemy.id === enemyId && enemy.cara !== 'B');
-    if (!target || requested <= 0) return 0;
-    const existing = placedEnemies.filter((entry) => entry.enemy.id === enemyId).length;
-    const totalMonsters = placedEnemies.filter((entry) => entry.enemy.tipo !== 'especial').length + extraMonsters;
-    const capacity = Math.max(0, Math.min(4 - existing, 12 - totalMonsters));
+  const createGilGarothSummonLimits = () => {
+    const byId = {};
+    placedEnemies.forEach((entry) => {
+      const id = entry.enemy?.id;
+      if (!id) return;
+      byId[id] = (byId[id] || 0) + 1;
+    });
+    return {
+      byId,
+      total: placedEnemies.filter((entry) => entry.enemy.tipo !== 'especial').length,
+    };
+  };
+
+  const summonGilGarothEnemy = async (enemy, requested, colorSim, limits) => {
+    if (!enemy || requested <= 0) return 0;
+    const existing = limits.byId[enemy.id] || 0;
+    const capacity = Math.max(0, Math.min(4 - existing, 12 - limits.total));
     const toPlace = Math.min(requested, capacity);
     if (toPlace < requested) showIncursionFailure(requested - toPlace);
-    const isBig = target.size === 'grande';
+    const isBig = enemy.size === 'grande';
     let warnedNoColors = false;
     for (let i = 0; i < toPlace; i += 1) {
       let ringColor = getNextAvailableColorSimulated(isBig, colorSim.small, colorSim.big);
@@ -6040,9 +6051,16 @@ const InitTracker = () => {
       } else {
         colorSim.small.push(ringColor);
       }
-      await handleManualEnemyAdd(target.id, target.comportamiento, target.categoria, 'NoShow', ringColor);
+      await handleManualEnemyAdd(enemy.id, enemy.comportamiento, enemy.categoria, 'NoShow', ringColor);
+      limits.byId[enemy.id] = (limits.byId[enemy.id] || 0) + 1;
+      limits.total += 1;
     }
     return toPlace;
+  };
+
+  const summonGilGarothMinionGroup = async (enemyId, requested, colorSim, limits) => {
+    const target = ENEMIES.find((enemy) => enemy.id === enemyId && enemy.cara !== 'B');
+    return summonGilGarothEnemy(target, requested, colorSim, limits);
   };
 
   const handleGilGarothRuneDraw = async (tiles = []) => {
@@ -6072,6 +6090,7 @@ const InitTracker = () => {
       const heroCount = Math.max(1, Math.min(5, selectedHeroes.length || numHeroes || 1));
       const battalion = getGilGarothBattalion(cardNumber, heroCount);
       const colorSim = { small: [...usedColors], big: [...usedColorsBig] };
+      const limits = createGilGarothSummonLimits();
       for (const member of battalion) {
         let enemy = member;
         if (member.randomColor) {
@@ -6082,17 +6101,7 @@ const InitTracker = () => {
             continue;
           }
         }
-        const isBig = enemy.size === 'grande';
-        let ringColor = getNextAvailableColorSimulated(isBig, colorSim.small, colorSim.big);
-        if (!ringColor) {
-          appNotify(ti.noColorsAvailable);
-          ringColor = 'noColor';
-        } else if (isBig) {
-          colorSim.big.push(ringColor);
-        } else {
-          colorSim.small.push(ringColor);
-        }
-        await handleManualEnemyAdd(enemy.id, enemy.comportamiento, enemy.categoria, 'NoShow', ringColor);
+        await summonGilGarothEnemy(enemy, 1, colorSim, limits);
       }
       return;
     }
@@ -6100,15 +6109,15 @@ const InitTracker = () => {
       const heroCount = Math.max(1, Math.min(5, selectedHeroes.length || numHeroes || 1));
       const groupSize = getGilGarothMinionGroupSize(heroCount);
       const colorSim = { small: [...usedColors], big: [...usedColorsBig] };
-      let extraMonsters = 0;
+      const limits = createGilGarothSummonLimits();
       const firstColor = await resolveGilGarothGenerationColor(drawnTiles[0]?.runa);
       if (firstColor) {
-        extraMonsters += await summonGilGarothMinionGroup('garothian_marksman', groupSize, colorSim, extraMonsters);
+        await summonGilGarothMinionGroup('garothian_marksman', groupSize, colorSim, limits);
       }
       if (drawnTiles.length >= 2) {
         const secondColor = await resolveGilGarothGenerationColor(drawnTiles[1]?.runa);
         if (secondColor) {
-          await summonGilGarothMinionGroup('garothian_revenant', groupSize, colorSim, extraMonsters);
+          await summonGilGarothMinionGroup('garothian_revenant', groupSize, colorSim, limits);
         }
       }
     }

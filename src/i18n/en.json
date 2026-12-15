@@ -986,6 +986,7 @@
     "gilGarothNoGeneration": "There is no generation token available matching the rune color.",
     "gilGarothNoChampion": "No {color} Champion available in the selected expansions.",
     "gilGarothPnjs": "Wounded NPCs",
+    "gilGarothScenarioExclusions": "Excluded from random by Battle for Gil Garoth",
     "horsemanFinalConsequencesTitle": "War Horseman - Final Encounter",
     "horsemanFinalConsequenceQuestion": "Does the party have the Outcome “{name}”?",
     "horsemanFinalReturnRunes": "“{name}”: Return all {colors} runes from the track meter to the bag and remove the Outcome?",

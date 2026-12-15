@@ -7647,3 +7647,17 @@ E2E        261 tests
 Unit       341 tests
 E2E        262 tests
 ```
+
+## Iteración 453 — Límites de Gil Garoth, PNJ en columna y aviso de escenario
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Panel de generación** | Las fichas de generación y las fichas PNJ de Gil Garoth quedan centradas; los PNJ se apilan en columna bajo su ficha de generación. | `GenerationPointsBar.jsx` |
+| **Límites de invocación** | `createGilGarothSummonLimits` y `summonGilGarothEnemy` aplican 4 por enemigo y 12 en total a todas las cartas 3/5/7/9 del mazo, actualizando el recuento tras cada colocación. | `InitTracker.jsx` |
+| **Aviso en Escenario** | Con Gil Garoth activo, el menú Escenario muestra los esbirros excluidos y sus monstruos base; nuevas claves `gilGarothScenarioExclusions` en ES/EN. | `TopMenu.jsx`, `es.json`, `en.json` |
+| **Pruebas** | E2E ampliadas: geometría centrada y PNJ en columna, límites de las cartas 3/5/7 y aviso de esbirros excluidos en Escenario. | `batalla-gil-garoth.spec.js` |
+
+```text
+Unit       341 tests
+E2E        264 tests
+```

@@ -988,6 +988,7 @@
     "gilGarothNoGeneration": "No hay ficha de generación disponible del color de la runa.",
     "gilGarothNoChampion": "No hay Campeón de color {color} disponible en las expansiones seleccionadas.",
     "gilGarothPnjs": "PNJ heridos",
+    "gilGarothScenarioExclusions": "Excluidos del aleatorio por Batalla por Gil Garoth",
     "horsemanFinalConsequencesTitle": "Jinete de la Guerra - Encuentro Final",
     "horsemanFinalConsequenceQuestion": "¿El grupo tiene la Consecuencia «{name}»?",
     "horsemanFinalReturnRunes": "«{name}»: ¿Devolver a la bolsa todas las runas {colors} del medidor y eliminar la Consecuencia?",

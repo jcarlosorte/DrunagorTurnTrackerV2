@@ -25,12 +25,13 @@ const apocalypseSeed = (overrides = {}) => buildSeed({
   ...overrides,
 });
 
-async function openWithGilRune(page, { trackerData, gameState } = {}) {
+async function openWithGilRune(page, { trackerData, gameState, initEnemiesState } = {}) {
   await seedStorage(
     page,
     apocalypseSeed({
       ...(trackerData ? { trackerData: JSON.stringify(trackerData) } : {}),
       ...(gameState ? { gameState: JSON.stringify(gameState) } : {}),
+      ...(initEnemiesState ? { initEnemiesState: JSON.stringify(initEnemiesState) } : {}),
     }),
     { keepGameState: true },
   );
@@ -58,11 +59,11 @@ async function addGilGaroth(page) {
   await expect(page.getByTestId('gil-garoth-bar')).toBeVisible();
 }
 
-async function revealNextGilGarothCard(page, expectedNumber) {
+async function revealNextGilGarothCard(page, expectedNumber, maxTurns = 14) {
   const modal = page.getByTestId('gil-garoth-card-modal');
-  for (let i = 0; i < 14; i += 1) {
+  for (let i = 0; i < maxTurns; i += 1) {
     if (await modal.count() > 0) break;
-    await page.getByTestId('next-turn').click();
+    await page.getByTestId('next-turn').evaluate((button) => button.click());
     await page.waitForSelector('[data-testid="gil-garoth-card-modal"]', { state: 'visible', timeout: 500 }).catch(() => {});
   }
   await expect(modal).toBeVisible();
@@ -124,6 +125,22 @@ test.describe('Batalla por Gil Garoth', () => {
 
     const group = page.getByTestId('generation-group-gris');
     await expect(group.getByTestId('gil-garoth-pnj')).toHaveCount(2);
+    const panelLayout = await page.getByTestId('generation-points-panel').evaluate((panel) => {
+      const groups = panel.querySelector('[data-testid="generation-points-groups"]');
+      return {
+        textAlign: getComputedStyle(panel).textAlign,
+        justifyContent: groups ? getComputedStyle(groups).justifyContent : '',
+      };
+    });
+    expect(panelLayout).toEqual({ textAlign: 'center', justifyContent: 'center' });
+    const pnjBoxes = await group.getByTestId('gil-garoth-pnj').evaluateAll((elements) => (
+      elements.map((element) => {
+        const rect = element.getBoundingClientRect();
+        return { x: rect.x, y: rect.y };
+      })
+    ));
+    expect(Math.abs(pnjBoxes[0].x - pnjBoxes[1].x)).toBeLessThan(2);
+    expect(pnjBoxes[1].y).toBeGreaterThan(pnjBoxes[0].y);
     await group.getByRole('button', { name: 'Rescatar Surcadora de dunas herida' }).click();
 
     const firstPrompt = page.getByRole('dialog').filter({ hasText: 'Aliada Avernal' });
@@ -231,5 +248,103 @@ test.describe('Batalla por Gil Garoth', () => {
       'garothian_revenant',
     ]);
     await closeGilGarothModal(page);
+  });
+
+  test('aplica los límites de invocación a las cartas 3, 5 y 7', async ({ page }) => {
+    const placedEnemies = [
+      ...Array.from({ length: 4 }, (_, index) => ({
+        enemy: {
+          uuid: `shadow-witch-${index}`,
+          id: 'shadow_witch',
+          color: 'blanco',
+          categoria: 'campeon',
+          comportamiento: 'alternativo',
+          rune: 'none',
+          runePosition: 'none',
+          position: 99,
+          vida: 10,
+          vidaMax: 10,
+          movimiento: 3,
+          ataque: 2,
+          tipo_ataque: 'cuerpo',
+          capacidades: [],
+          capacidadesOriginales: [],
+          inmunidad: [],
+          estadosAlterados: [],
+          imagen: '',
+        },
+      })),
+      ...Array.from({ length: 7 }, (_, index) => ({
+        enemy: {
+          uuid: `skeleton-archer-${index}`,
+          id: 'skeleton_archer',
+          color: 'blanco',
+          categoria: 'soldado',
+          comportamiento: 'estandar',
+          rune: 'none',
+          runePosition: 'none',
+          position: 99,
+          vida: 6,
+          vidaMax: 6,
+          movimiento: 3,
+          ataque: 2,
+          tipo_ataque: 'distancia',
+          capacidades: [],
+          capacidadesOriginales: [],
+          inmunidad: [],
+          estadosAlterados: [],
+          imagen: '',
+        },
+      })),
+    ];
+    await openWithGilRune(page, {
+      gameState: {
+        generationPoints: [
+          { id: 'gp-gris', color: 'gris' },
+          { id: 'gp-rojo', color: 'rojo' },
+        ],
+        gilGaroth: { active: true, deck: [1, 2, 3, 4, 5, 6, 7], current: 0, pnjs: [] },
+      },
+      initEnemiesState: {
+        placedEnemies,
+        usedColors: [],
+        usedColorsBig: [],
+        enemyColorMap: {},
+      },
+    });
+
+    for (const cardNumber of [1, 2, 3, 4, 5, 6, 7]) {
+      await revealNextGilGarothCard(page, cardNumber, 60);
+      await closeGilGarothModal(page);
+    }
+
+    await expect.poll(async () => {
+      const state = await readStorage(page, 'initEnemiesState', {});
+      const counts = {};
+      (state.placedEnemies || []).forEach((entry) => {
+        counts[entry.enemy.id] = (counts[entry.enemy.id] || 0) + 1;
+      });
+      return { total: state.placedEnemies?.length || 0, counts };
+    }).toEqual({
+      total: 12,
+      counts: {
+        shadow_witch: 4,
+        skeleton_archer: 7,
+        hellish_flayer: 1,
+      },
+    });
+  });
+
+  test('muestra en Escenario los esbirros excluidos por Gil Garoth', async ({ page }) => {
+    await openWithGilRune(page);
+    await addGilGaroth(page);
+    await page.getByRole('button', { name: 'Escenario', exact: true }).first().click();
+    const notice = page.getByTestId('gil-garoth-excluded-monsters');
+    await expect(notice).toBeVisible();
+    await expect(notice).toContainText('Tirador de Garoth');
+    await expect(notice).toContainText('Arquero Esqueleto');
+    await expect(notice).toContainText('Espectro de Garoth');
+    await expect(notice).toContainText('Caballero Esqueleto');
+    await expect(notice).toContainText('no se invocará');
   });
 });

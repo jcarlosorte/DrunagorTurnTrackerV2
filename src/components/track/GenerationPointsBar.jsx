@@ -34,11 +34,11 @@ export default function GenerationPointsBar({ onRescuePnj }) {
   });
 
   return (
-    <div className="mb-2 rounded-xl border border-cyan-700/60 bg-cyan-950/30 px-2 py-1.5 text-cyan-100">
-      <span className="block text-[0.65rem] font-black uppercase tracking-wide">
+    <div data-testid="generation-points-panel" className="mb-2 rounded-xl border border-cyan-700/60 bg-cyan-950/30 px-2 py-1.5 text-center text-cyan-100">
+      <span className="block text-center text-[0.65rem] font-black uppercase tracking-wide">
         {t.generationPoints || 'Fichas de Generación'}
       </span>
-      <div className="mt-1 flex flex-wrap items-start gap-2">
+      <div data-testid="generation-points-groups" className="mt-1 flex flex-wrap items-start justify-center gap-2">
         {[...pointsByColor.entries()].map(([color, points]) => {
           const colorPnjs = pnjs.filter((pnj) => pnj.color === color);
           return (
@@ -67,7 +67,7 @@ export default function GenerationPointsBar({ onRescuePnj }) {
                 )}
               </div>
               {colorPnjs.length > 0 && (
-                <div className="flex flex-wrap justify-center gap-1">
+                <div className="flex flex-col items-center gap-1">
                   {colorPnjs.map((pnj) => {
                     const pnjData = getGilGarothPnj(pnj.kind);
                     if (!pnjData) return null;

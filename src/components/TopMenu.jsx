@@ -1920,6 +1920,26 @@ const TopMenu = ({
                 ) : (
                   <p className="mt-2 text-xs text-slate-400">{t.noMonster || 'Sin monstruo seleccionado'}</p>
                 )}
+                {gilGaroth?.active && (
+                  <div data-testid="gil-garoth-excluded-monsters" className="mt-2 space-y-0.5 text-xs">
+                    <p className="text-slate-300">
+                      ⚠️ {t.gilGarothScenarioExclusions || 'Excluidos del aleatorio por Batalla por Gil Garoth'}:
+                    </p>
+                    {GIL_GAROTH_SCENARIO_ENEMY_IDS.map((monsterId) => {
+                      const monster = ENEMIES.find((enemy) => enemy.id === monsterId && enemy.cara !== 'B');
+                      const baseName = getScenarioBaseEnemyName(monsterId, translations);
+                      if (!monster || !baseName) return null;
+                      return (
+                        <p key={monsterId} className="text-slate-400">
+                          <strong className="text-slate-200">{getScenarioMonsterName(monster, translations)}</strong>
+                          {' → '}
+                          {t.baseMonster || 'Monstruo base'}: <strong className="text-slate-200">{baseName}</strong>{' '}
+                          <span>({t.baseMonsterNotSummoned || 'no se invocará'})</span>
+                        </p>
+                      );
+                    })}
+                  </div>
+                )}
               </section>
 
               {/* Cartas de escenario */}
