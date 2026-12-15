@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ADVENTURE_PRESERVED_STATE_IDS,
+  APOCALYPSE_PRESERVED_STATE_IDS,
   ESTADOS_ALTERADOS,
   INMUNIDADES,
+  getAdventurePreservedStateIds,
   getAllyStatusCatalog,
   getEnemyStatusCatalog,
   getHeroStatusCatalog,
@@ -76,6 +79,29 @@ describe('estados de la versión 2.0', () => {
     expect(heroe[0]).toBe('INSPIRACION');
     expect(ESTADOS_ALTERADOS.find((estado) => estado.id === 'INSPIRACION')?.max).toBe(1);
     expect(ids(getEnemyStatusCatalog('2.0'))).not.toContain('INSPIRACION');
+  });
+
+  it('Fragmento de Alma es un estado de héroe de uso único', () => {
+    const fragmento = ESTADOS_ALTERADOS.find((estado) => estado.id === 'FRAGMENTO_DE_ALMA');
+    expect(fragmento?.max).toBe(1);
+    expect(fragmento?.soloHeroes).toBe(true);
+    expect(ids(getHeroStatusCatalog('sun'))).toContain('FRAGMENTO_DE_ALMA');
+    expect(ids(getEnemyStatusCatalog())).not.toContain('FRAGMENTO_DE_ALMA');
+    expect(ids(getAllyStatusCatalog())).not.toContain('FRAGMENTO_DE_ALMA');
+  });
+
+  it('la limpieza de aventura conserva todos los recursos en base y solo Fragmento de Alma en Apocalipsis', () => {
+    expect(getAdventurePreservedStateIds('core')).toEqual(ADVENTURE_PRESERVED_STATE_IDS);
+    expect(getAdventurePreservedStateIds('apocalypse')).toEqual(APOCALYPSE_PRESERVED_STATE_IDS);
+    expect(ADVENTURE_PRESERVED_STATE_IDS).toEqual([
+      'ESCUDO',
+      'KI',
+      'CONCENTRACION',
+      'FRUTO_DE_VIDA',
+      'FURIA',
+      'ENTROPIA',
+    ]);
+    expect(APOCALYPSE_PRESERVED_STATE_IDS).toEqual(['FRAGMENTO_DE_ALMA']);
   });
 
   it('Frágil, Polimorfismo y Restricción están entre Lentitud y Hemorragia', () => {

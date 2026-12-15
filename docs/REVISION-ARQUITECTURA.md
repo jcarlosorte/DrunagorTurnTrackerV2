@@ -7607,3 +7607,16 @@ E2E        257 tests
 Unit       337 tests
 E2E        258 tests
 ```
+
+## Iteración 450 — Fragmento de Alma y limpieza de estados en Apocalipsis
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Nuevo estado** | Añadido `FRAGMENTO_DE_ALMA` a los estados alterados, junto a Inspiración, con máximo 1, solo para héroes y el icono `fragmento_de_alma.png`. | `estadosAlterados.js`, i18n |
+| **Limpieza por campaña** | La limpieza de aventura secuencial y los pasos de escena que conservan recursos ahora dependen de la campaña: en Apocalipsis solo conservan Fragmento de Alma; en el resto, Escudo, Ki, Concentración, Fruto de Vida, Furia y Entropía. | `InitTracker.jsx`, `estadosAlterados.js` |
+| **Textos y pruebas** | Texto del diálogo de Aventura Secuencial actualizado para Apocalipsis; pruebas unitarias del catálogo/limpieza y prueba E2E de Aventura Secuencial en Apocalipsis. | `es.json`, `en.json`, `estadosAlterados.test.js`, `aventura-secuencial-apocalipsis.spec.js`, tutoriales ES/EN |
+
+```text
+Unit       339 tests
+E2E        259 tests
+```

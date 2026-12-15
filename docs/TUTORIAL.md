@@ -976,6 +976,8 @@ La aventura secuencial:
 - Guarda el estado.
 - Permite continuar con el siguiente capítulo.
 
+En Apocalipsis, la limpieza de estados elimina todos los estados alterados salvo **Fragmento de Alma** (estado de héroe de uso único, máximo 1). En el resto de campañas se conservan Escudo, Ki, Concentración, Fruto de Vida, Furia y Entropía.
+
 Usa esta opción entre capítulos cuando quieras mantener la progresión sin empezar de cero.
 
 ---

@@ -18,7 +18,11 @@ import { INCURSION_APOCALIPSIS } from '@/data/incursionApocalipsis';
 import { FLICKERING_BOAR_CARDS } from '@/data/flickeringBoarDeck';
 import { SIEGE_CARDS } from '@/data/siegeOfEveredge';
 import { DEFENSA } from '@/data/defensa';
-import { ESTADOS_ALTERADOS, getEnemyStatusCatalog } from '@/data/estadosAlterados';
+import {
+  ESTADOS_ALTERADOS,
+  getAdventurePreservedStateIds,
+  getEnemyStatusCatalog,
+} from '@/data/estadosAlterados';
 import { CARTAS_COMANDANTE, CARTAS_JEFE, CARTAS_HEROE_CAIDO, ASALTO_GUSANO, ACECHO, IRA, getOverlordDeck } from '@/data/cartasEspeciales';
 import { TURN_ORDER } from '@/data/turnOrder';
 import { ENEMY_RING_COLORS } from '@/data/enemyRings';
@@ -2109,7 +2113,7 @@ const InitTracker = () => {
     if (scene.prepareWermunggdir || scene.prepareFinalBoss) {
       resetEnemySession();
       resetPlacedRunes();
-      const keptStates = new Set(['ESCUDO', 'KI', 'CONCENTRACION', 'FRUTO_DE_VIDA', 'FURIA', 'ENTROPIA']);
+      const keptStates = new Set(getAdventurePreservedStateIds(mainBox || 'core'));
       (trackerData.heroes || []).forEach((heroId) => {
         const extras = getHeroExtras(heroId);
         if (!extras) return;
@@ -2204,7 +2208,7 @@ const InitTracker = () => {
     }
 
     if (scene.clearHeroStatesPreserving) {
-      const keptStates = new Set(['ESCUDO', 'KI', 'CONCENTRACION', 'FRUTO_DE_VIDA', 'FURIA', 'ENTROPIA']);
+      const keptStates = new Set(getAdventurePreservedStateIds(mainBox || 'core'));
       (trackerData.heroes || []).forEach((heroId) => {
         const extras = getHeroExtras(heroId);
         if (!extras) return;
@@ -2366,7 +2370,7 @@ const InitTracker = () => {
     if (scene.swanShip) addSwanShipEvent();
 
     if (scene.recoverParty) {
-      const keptStates = new Set(['ESCUDO', 'KI', 'CONCENTRACION', 'FRUTO_DE_VIDA', 'FURIA', 'ENTROPIA']);
+      const keptStates = new Set(getAdventurePreservedStateIds(mainBox || 'core'));
       (trackerData.heroes || []).forEach((heroId) => {
         const extras = getHeroExtras(heroId);
         if (!extras) return;
@@ -5838,7 +5842,7 @@ const InitTracker = () => {
     resetNodeMechanics();
     resetSpecialMechanics();
 
-    const keptStates = new Set(['ESCUDO', 'KI', 'CONCENTRACION', 'FRUTO_DE_VIDA', 'FURIA', 'ENTROPIA']);
+    const keptStates = new Set(getAdventurePreservedStateIds(mainBox || 'core'));
     (trackerData.heroes || []).forEach((heroId) => {
       const extras = getHeroExtras(heroId);
       if (!extras) return;
@@ -7222,7 +7226,11 @@ const InitTracker = () => {
             <li>{ti.sequentialAdventurePets || 'Eliminar mascotas.'}</li>
             <li>{ti.sequentialAdventureHealth || 'Recuperar la salud máxima de héroes, compañeros y seguidores.'}</li>
             <li>{ti.sequentialAdventureCubes || 'Recobrar los cubos de acción.'}</li>
-            <li>{ti.sequentialAdventureStates || 'Quitar estados salvo Escudo, Ki, Concentración, Fruto de Vida, Furia y Entropía.'}</li>
+            <li>
+              {mainBox === 'apocalypse'
+                ? (ti.sequentialAdventureStatesApocalypse || 'Quitar todos los estados excepto Fragmento de Alma.')
+                : (ti.sequentialAdventureStates || 'Quitar estados salvo Escudo, Ki, Concentración, Fruto de Vida, Furia y Entropía.')}
+            </li>
             <li>{ti.sequentialAdventureTurn || 'Reiniciar el turno.'}</li>
             <li>{ti.sequentialAdventurePlaceRunes || 'Recolocar las runas contadas.'}</li>
           </ul>

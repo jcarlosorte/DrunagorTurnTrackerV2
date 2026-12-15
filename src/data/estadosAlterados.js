@@ -28,6 +28,7 @@ import idoloDeResistencia from "@/assets/assets_logo/idolo_de_resistencia.webp";
 import idoloDeTormenta from "@/assets/assets_logo/idolo_de_tormenta.webp";
 import idoloDeTranquilidad from "@/assets/assets_logo/idolo_de_tranquilidad.webp";
 import inspiracion from "@/assets/assets_logo/inspiracion.png";
+import fragmentoDeAlma from "@/assets/assets_logo/fragmento_de_alma.png";
 import { getHeroClassId } from "@/data/heroClasses";
 
 export const ESTADOS_ALTERADOS = [
@@ -35,6 +36,11 @@ export const ESTADOS_ALTERADOS = [
     id: "INSPIRACION", texto: "inspiracion", accion: "inspiracion",
     reduce: "no", numReduce: 0, turno: "", daño: 0, max: 1,
     imagen: inspiracion, mostrar: "si", prevenible: "si", soloHeroes: true,
+  },
+  {
+    id: "FRAGMENTO_DE_ALMA", texto: "fragmento_de_alma", accion: "fragmento_de_alma",
+    reduce: "no", numReduce: 0, turno: "", daño: 0, max: 1,
+    imagen: fragmentoDeAlma, mostrar: "si", prevenible: "si", soloHeroes: true,
   },
 
   // condiciones redundantes
@@ -124,6 +130,24 @@ export const ESTADOS_ALTERADOS = [
     soloHeroes: true, clases: ["chaman"], version: "2.0",
   },
 ];
+
+export const ADVENTURE_PRESERVED_STATE_IDS = [
+  'ESCUDO',
+  'KI',
+  'CONCENTRACION',
+  'FRUTO_DE_VIDA',
+  'FURIA',
+  'ENTROPIA',
+];
+
+export const APOCALYPSE_PRESERVED_STATE_IDS = ['FRAGMENTO_DE_ALMA'];
+
+/** Estados que sobreviven a una limpieza de aventura/scene según la campaña. */
+export function getAdventurePreservedStateIds(campaign = 'core') {
+  return campaign === 'apocalypse'
+    ? APOCALYPSE_PRESERVED_STATE_IDS
+    : ADVENTURE_PRESERVED_STATE_IDS;
+}
 
 export const INMUNIDADES = [
   // condiciones redundantes
