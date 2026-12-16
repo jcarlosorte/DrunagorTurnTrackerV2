@@ -151,3 +151,23 @@ test('elegir No hacerlo conserva la consecuencia y las runas', async ({ page }) 
     consecuencias: ['ojo_herido', 'pata_herida'],
   });
 });
+
+test('el Encuentro Final comparte el mazo de ataque del Jinete de la Guerra', async ({ page }) => {
+  await openFinalWarHorseman(page, {
+    ...BASE_TRACKER_DATA,
+    campRecord: { consecuencias: ['ojo_herido', 'pata_herida'] },
+  }, {
+    answerPrompts: [
+      { question: /«Ojo Herido».*De qué color/i, button: 'No hacerlo' },
+      { question: /«Pata Herida».*De qué color/i, button: 'No hacerlo' },
+    ],
+  });
+
+  await page.getByRole('button', { name: 'Cerrar', exact: true }).last().click();
+  await expect(page.getByTestId('commander-attack-card')).toHaveCount(1);
+  await page.locator('button.boss-banner__card').filter({
+    hasText: 'Jinete de la Guerra - Encuentro Final',
+  }).click();
+  await expect(page.getByTestId('commander-deck-panel')).toBeVisible();
+  await expect(page.getByTestId('commander-deck-remaining')).toHaveText('4');
+});

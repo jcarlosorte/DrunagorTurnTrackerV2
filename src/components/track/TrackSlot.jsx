@@ -53,6 +53,7 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
     openEnemyModal,
     removeRuneByUUID,
     onSummonEnemy,
+    onSummonWarRevenants,
     setSelectedHeroId,
     companions = [],
     onOpenCompanion,
@@ -351,7 +352,11 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
                 estadosLabels={tea}
               />
             ) : type === 'enemy' && (item.enemy.tipo === 'especial' || item.enemy.tipo === 'fallenHero') ? (
-              <CommanderCard carta={item.enemy} highlight={item.enemy.highlight} />
+              <CommanderCard
+                carta={item.enemy}
+                highlight={item.enemy.highlight}
+                onSummonRevenants={onSummonWarRevenants}
+              />
             ) : type === 'enemy' ? (
               <EnemyCard
                 uuid={item.enemy.uuid}

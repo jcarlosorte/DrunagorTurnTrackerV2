@@ -1907,8 +1907,12 @@ const InitTracker = () => {
   const placeBossCards = (enemy, bossUUID, isTurnActivation = false) => {
     const enemyId = enemy.id;
     const enemyColor = enemy.color;
-    // El Encuentro Final del Jinete comparte el mazo de su versión estándar.
-    const deckEnemyId = enemyId === 'plague_horsemen_final' ? 'plague_horsemen' : enemyId;
+    // Los Encuentros Finales de Jinete comparten el mazo de su versión estándar.
+    const deckEnemyId = enemyId === 'plague_horsemen_final'
+      ? 'plague_horsemen'
+      : enemyId === 'war_horsemen_final'
+        ? 'war_horsemen'
+        : enemyId;
   
     // 🔍 Filtrar cartas de este jefe según su id
     const cartasJefe = CARTAS_JEFE.filter(c => c.idJefe === deckEnemyId && (!c.cara || c.cara === 'A'));
@@ -5716,6 +5720,14 @@ const InitTracker = () => {
     }));
   })();
 
+  const handleSummonWarRevenants = async (requested) => {
+    const amount = Math.max(0, Math.floor(Number(requested) || 0));
+    if (amount <= 0) return 0;
+    const colorSim = { small: [...usedColors], big: [...usedColorsBig] };
+    const limits = createGilGarothSummonLimits();
+    return summonGilGarothMinionGroup('garothian_revenant', amount, colorSim, limits);
+  };
+
   const slotDeps = {
     runesColorMap,
     getRuneColorFromIndex,
@@ -5755,6 +5767,7 @@ const InitTracker = () => {
     openEnemyModal,
     removeRuneByUUID,
     onSummonEnemy: (enemyId) => handleManualEnemyAdd(enemyId, 'estandar', 'esbirro', 'NoShow'),
+    onSummonWarRevenants: handleSummonWarRevenants,
     setSelectedHeroId,
     companions: trackerData.companions || [],
     onOpenCompanion: setSelectedCompanionUid,
@@ -7144,6 +7157,7 @@ const InitTracker = () => {
         {pendingResolutionCard && (
           <CommanderCardModal
             carta={pendingResolutionCard}
+            onSummonRevenants={handleSummonWarRevenants}
             onClose={() => {
               setPendingResolutionCard(null);
               setPendingResolutionQuestion(false);

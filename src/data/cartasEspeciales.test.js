@@ -113,3 +113,41 @@ describe('cartas del Jinete de la Plaga', () => {
     expect(card.lista_capacidad).toContain('CONDICIONES');
   });
 });
+
+describe('cartas del Jinete de la Guerra', () => {
+  it('incluye las cinco cartas con sus runas y posiciones', () => {
+    const deck = CARTAS_JEFE.filter((carta) => carta.idJefe === 'war_horsemen');
+    expect(deck.map((carta) => carta.id)).toEqual([
+      'boss_36', 'boss_37', 'boss_38', 'boss_39', 'boss_40',
+    ]);
+    expect(deck.map((carta) => `${carta.rune}-${carta.runePosition}`)).toEqual([
+      'azul-arriba',
+      'naranja-arriba',
+      'gris-arriba',
+      'rojo-abajo',
+      'verde-abajo',
+    ]);
+  });
+
+  it('traduce sus cinco acciones y calcula los valores X', () => {
+    const deck = CARTAS_JEFE.filter((carta) => carta.idJefe === 'war_horsemen');
+    for (const carta of deck) {
+      expect(es.cartas_ataque.nombre[carta.id]).toBeTruthy();
+      expect(en.cartas_ataque.nombre[carta.id]).toBeTruthy();
+      expect(es.cartas_ataque.capacidad[carta.id]).toBeTruthy();
+      expect(en.cartas_ataque.capacidad[carta.id]).toBeTruthy();
+    }
+    expect(es.cartas_ataque.capacidad.boss_37).toContain('{X+2}');
+    expect(es.cartas_ataque.capacidad.boss_38).toContain('{X+3}');
+    expect(es.cartas_ataque.capacidad.boss_39).toContain('{X_HALF}');
+    expect(es.cartas_ataque.capacidad.boss_40).toContain('{X+2}');
+    expect(en.cartas_ataque.nombre.boss_36).toBe('MYSTIC KNOT');
+  });
+
+  it('reutiliza las acciones de nodo y la invocación de Espectros', () => {
+    expect(CARTAS_JEFE.find((carta) => carta.id === 'boss_36')?.lista_capacidad)
+      .toContain('CONDICIONES');
+    expect(CARTAS_JEFE.find((carta) => carta.id === 'boss_39')?.lista_capacidad)
+      .toContain('garothian_revenant');
+  });
+});

@@ -460,6 +460,8 @@ Bosses may ask for:
 
 The resulting health uses the boss's own values. Some bosses have additional consequence questions.
 
+Apocalypse horsemen with an attack deck show their cards in the boss sheet. Keywords are highlighted and **X** is calculated from the runes of the card's color. Cards equivalent to Link/Unlink Node and Mounted Charge act on active Darkness Nodes, and **Order of the Lady of War** lets you summon Garoth Specters while respecting the usual limits of 4 per enemy and 12 in total.
+
 #### Double-faced cards
 
 Some enemies have face A and B. Click the card to open its sheet and flip it. Face B may change values and abilities.

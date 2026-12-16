@@ -464,6 +464,8 @@ Los jefes pueden pedir:
 
 La vida resultante se calcula con los valores propios del jefe. Algunos jefes tienen preguntas adicionales de consecuencias.
 
+Los jinetes de Apocalipsis con mazo de ataque muestran sus cartas en la ficha del jefe. Las palabras clave aparecen resaltadas y las **X** se calculan con las runas del color de la carta. Las cartas equivalentes a Enlazar/Desenlazar Nodo y Carga con Montura actúan sobre los Nodos de Oscuridad activos, y **Orden de la Señora de la Guerra** permite invocar Espectros de Garoth respetando los límites habituales de 4 por enemigo y 12 en total.
+
 #### Cartas de doble cara
 
 Algunos enemigos tienen cara A y B. Haz clic en la carta para abrir la ficha y voltearla. La cara B puede cambiar valores y capacidades.

@@ -7882,3 +7882,16 @@ E2E        277 tests
 Unit       355 tests
 E2E        278 tests
 ```
+
+## Iteración 471 — Mazo de ataque del Jinete de la Guerra
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Cartas** | Añadidas las cinco cartas `boss_36`–`boss_40` con runas/posiciones y traducciones ES/EN: Nudo Místico (azul/arriba), Carga con Montura (naranja/arriba), Estampida de la Mantícora (gris/arriba), Orden de la Señora de la Guerra (rojo/abajo) y Cadenas Infernales (verde/abajo). | `src/data/cartasEspeciales.js`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Presentación** | Arte propio `card-war-horseman.webp`; resaltado de palabras clave; cálculo de `{X+2}`, `{X+3}` y `{X_HALF}`; reutilización de Enlazar/Desenlazar y Absorber Nodo; botón de invocación de `floor(X/2)` Espectros de Garoth con límites de 4 por enemigo y 12 en total. | `src/components/CommanderCard.jsx`, `src/components/CommanderCardModal.jsx`, `src/components/track/TrackSlot.jsx`, `src/pages/InitTracker.jsx` |
+| **Pruebas** | Unitarias de las cinco cartas y el Encuentro Final compartiendo mazo; E2E de mazo, nodos, valores X, invocación y ficha final. | `src/data/cartasEspeciales.test.js`, `tests/e2e/mazo-jinete-guerra.spec.js`, `tests/e2e/jinete-guerra-final.spec.js` |
+
+```text
+Unit       358 tests
+E2E        280 tests
+```

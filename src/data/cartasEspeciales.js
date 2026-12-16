@@ -603,6 +603,51 @@ export const CARTAS_JEFE = [
     lista_capacidad: ['DAÑO_X']
   },
   {
+    id: 'boss_36',
+    nombre: 'boss_36',
+    rune: 'azul',
+    runePosition: 'arriba',
+    idJefe: 'war_horsemen',
+    capacidades: 'boss_36',
+    lista_capacidad: ['CONDICIONES', 'ENLAZA', 'DESENLAZA']
+  },
+  {
+    id: 'boss_37',
+    nombre: 'boss_37',
+    rune: 'naranja',
+    runePosition: 'arriba',
+    idJefe: 'war_horsemen',
+    capacidades: 'boss_37',
+    lista_capacidad: ['DAÑO_X', 'ASALTA', 'ABSORBE']
+  },
+  {
+    id: 'boss_38',
+    nombre: 'boss_38',
+    rune: 'gris',
+    runePosition: 'arriba',
+    idJefe: 'war_horsemen',
+    capacidades: 'boss_38',
+    lista_capacidad: ['DAÑO_X', 'VENENO_X', 'INTIMIDAR_X']
+  },
+  {
+    id: 'boss_39',
+    nombre: 'boss_39',
+    rune: 'rojo',
+    runePosition: 'abajo',
+    idJefe: 'war_horsemen',
+    capacidades: 'boss_39',
+    lista_capacidad: ['INVOCA_X_MITAD', 'garothian_revenant', 'esbirro']
+  },
+  {
+    id: 'boss_40',
+    nombre: 'boss_40',
+    rune: 'verde',
+    runePosition: 'abajo',
+    idJefe: 'war_horsemen',
+    capacidades: 'boss_40',
+    lista_capacidad: ['DAÑO_X', 'ARRASTRA']
+  },
+  {
     id: 'boss_21',
     nombre: 'boss_21',
     rune: 'naranja',

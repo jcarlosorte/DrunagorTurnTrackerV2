@@ -48,26 +48,56 @@ const PLAGUE_KEYWORDS = [
   'héroe más fuerte',
   'héroe agarrado',
   'nodo de oscuridad',
+  'ficha de generación',
+  'espectros de garoth',
+  'pilas de runas',
+  'pila de runas',
+  'condiciones',
+  'condición',
   'daño',
   'veneno',
+  'intimidar',
   'derribo',
   'agarrado',
   'enlaza',
   'desenlaza',
   'asalta',
   'absorbe',
+  'arrastrados',
+  'arrastra',
+  'alcance',
+  'arpones',
+  'manifiesta',
+  'runas',
+  'runa',
   'weakest hero',
   'strongest hero',
   'grabbed hero',
   'darkness node',
+  'generation tile',
+  'garoth specters',
+  'rune piles',
+  'rune pile',
+  'conditions',
+  'condition',
   'damage',
   'venom',
+  'intimidate',
   'knockdown',
   'grabbed',
   'lay',
   'claim',
   'charge',
   'absorb',
+  'assaults',
+  'assault',
+  'dragged',
+  'drag',
+  'range',
+  'harpoons',
+  'manifest',
+  'runes',
+  'rune',
 ];
 
 const PLAGUE_KEYWORD_PATTERN = new RegExp(
@@ -107,7 +137,7 @@ const pushPlagueKeywords = (target, text, keyPrefix) => {
   });
 };
 
-const CommanderCardModal = ({ carta, onClose, onDelete }) => {
+const CommanderCardModal = ({ carta, onClose, onDelete, onSummonRevenants }) => {
   const { translations } = useLanguage();
   const { getRuneCount } = useGame();
   const { trackerData } = useTracker();
@@ -115,6 +145,7 @@ const CommanderCardModal = ({ carta, onClose, onDelete }) => {
   const titleId = useId();
   const [wisdomCubes, setWisdomCubes] = useState(0);
   const [drawnCard, setDrawnCard] = useState(null);
+  const [warRevenantSummoned, setWarRevenantSummoned] = useState(false);
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -142,11 +173,18 @@ const CommanderCardModal = ({ carta, onClose, onDelete }) => {
   const nombreEnemy = carta.nombreEnemy;
   const isWakenedCard = ['boss_26', 'boss_27', 'boss_28', 'boss_29', 'boss_30'].includes(carta.id);
   const isPlagueHorsemenCard = carta.idJefe === 'plague_horsemen';
+  const isWarHorsemenCard = carta.idJefe === 'war_horsemen';
+  const isHorsemenCard = isPlagueHorsemenCard || isWarHorsemenCard;
   const plagueNodeMode = carta.id === 'boss_34'
     ? 'link'
     : carta.id === 'boss_35'
       ? 'absorb'
-      : null;
+      : carta.id === 'boss_36'
+        ? 'link'
+        : carta.id === 'boss_37'
+          ? 'absorb'
+          : null;
+  const warRevenantCount = Math.floor(numRunasColor / 2);
   const timeCount = (carta.estadosAlterados || []).find((estado) => estado.id === 'TIEMPO')?.count || 0;
   const setTime = (next) => {
     const count = Math.max(0, Math.min(4, next));
@@ -195,6 +233,8 @@ const CommanderCardModal = ({ carta, onClose, onDelete }) => {
     // 1. Sustituimos valores numéricos dinámicos
     capacidad = capacidad
       .replaceAll('{X_H}', numHeroes)
+      .replaceAll('{X_HALF}', Math.floor(numRunasColor / 2))
+      .replaceAll('{X+3}', numRunasColor + 3)
       .replaceAll('{X+2}', numRunasColor + 2)
       .replaceAll('{X}', numRunasColor)
       .replaceAll('{2*X}', numRunasColor * 2)
@@ -252,7 +292,7 @@ const CommanderCardModal = ({ carta, onClose, onDelete }) => {
             finalPartes.push(token); // Agregamos el punto original
             finalPartes.push(<br key={`br-${i}-${idx}`} />); // Luego el salto
           } else if (token.trim() !== "") {
-            if (isPlagueHorsemenCard) {
+            if (isHorsemenCard) {
               pushPlagueKeywords(finalPartes, token, `${i}-${idx}`);
             } else if (isWakenedCard) {
               pushWakenedKeywords(finalPartes, token, `${i}-${idx}`);
@@ -368,6 +408,43 @@ const CommanderCardModal = ({ carta, onClose, onDelete }) => {
               mode={plagueNodeMode}
               sourceEnemyUUID={carta.sourceEnemyUUID}
             />
+          )}
+          {isWarHorsemenCard && carta.id === 'boss_39' && (
+            <div
+              data-testid="war-revenant-actions"
+              className="mt-3 rounded-xl border border-rose-700/60 bg-rose-950/30 p-3 text-xs text-rose-100"
+            >
+              <p className="font-bold uppercase tracking-wide">
+                {ta.warRevenantTitle || 'Invocar Espectros de Garoth'}
+              </p>
+              {warRevenantCount > 0 ? (
+                <>
+                  <p className="mt-1 text-rose-100/80">
+                    {(ta.warRevenantHint
+                      || 'Se invocan {n} (la mitad de X, redondeando hacia abajo), respetando los límites de invocación.')
+                      .replace('{n}', String(warRevenantCount))}
+                  </p>
+                  <button
+                    type="button"
+                    data-testid="war-summon-revenants"
+                    disabled={warRevenantSummoned || !onSummonRevenants}
+                    onClick={async () => {
+                      if (!onSummonRevenants || warRevenantCount <= 0) return;
+                      await onSummonRevenants(warRevenantCount);
+                      setWarRevenantSummoned(true);
+                    }}
+                    className="mt-2 min-h-8 rounded-lg border border-rose-500/60 bg-rose-800/60 px-3 py-1.5 font-bold text-rose-50 hover:bg-rose-700/60 disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    {(ta.warRevenantAction || 'Invocar {n} Espectro(s) de Garoth')
+                      .replace('{n}', String(warRevenantCount))}
+                  </button>
+                </>
+              ) : (
+                <p className="mt-1 text-rose-100/80">
+                  {ta.warRevenantNone || 'X es 0: no hay Espectros que invocar.'}
+                </p>
+              )}
+            </div>
           )}
           {carta.id === 'cmd_12' && (
             <div className="mt-3 rounded-lg border border-sky-700/50 bg-sky-950/30 p-3 text-xs text-sky-100">

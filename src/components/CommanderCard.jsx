@@ -11,6 +11,7 @@ import attackCardOverlord from '@/assets/attack-cards/card-overlord.webp';
 import attackCardBoss from '@/assets/attack-cards/card-boss.webp';
 import attackCardFallenHero from '@/assets/attack-cards/card-fallen-hero.webp';
 import attackCardPlagueHorsemen from '@/assets/attack-cards/card-plague-horsemen.webp';
+import attackCardWarHorseman from '@/assets/attack-cards/card-war-horseman.webp';
 
 const ATTACK_CARD_BACKGROUNDS = {
   comandante: attackCardCommander,
@@ -19,7 +20,7 @@ const ATTACK_CARD_BACKGROUNDS = {
   hero: attackCardFallenHero,
 };
 
-const CommanderCard = ({ carta }) => {
+const CommanderCard = ({ carta, onSummonRevenants }) => {
   const { translations } = useLanguage();
   const { removeEnemyByUUID, setPlacedEnemies } = useInitEnemies();
   const [showModal, setShowModal] = useState(false);
@@ -32,9 +33,12 @@ const CommanderCard = ({ carta }) => {
   const tiempoCount = (carta.estadosAlterados || []).find((estado) => estado.id === 'TIEMPO')?.count || 0;
   const tone = getEnemyTone(carta.color, carta.categoria);
   const isPlagueHorsemenCard = carta.idJefe === 'plague_horsemen';
+  const isWarHorsemenCard = carta.idJefe === 'war_horsemen';
   const attackCardBackground = isPlagueHorsemenCard
     ? attackCardPlagueHorsemen
-    : ATTACK_CARD_BACKGROUNDS[carta.categoria];
+    : isWarHorsemenCard
+      ? attackCardWarHorseman
+      : ATTACK_CARD_BACKGROUNDS[carta.categoria];
   // 🎨 Clases visuales condicionales por tipo
   const ringClass =
     carta.categoria === "overlord"
@@ -128,7 +132,13 @@ const CommanderCard = ({ carta }) => {
                   alt=""
                   data-testid="attack-card-background"
                   className="absolute inset-0 h-full w-full object-cover"
-                  style={{ objectPosition: isPlagueHorsemenCard ? 'center 38%' : 'center 32%' }}
+                  style={{
+                    objectPosition: isPlagueHorsemenCard
+                      ? 'center 38%'
+                      : isWarHorsemenCard
+                        ? 'center 42%'
+                        : 'center 32%',
+                  }}
                   loading="lazy"
                   decoding="async"
                 />
@@ -203,6 +213,7 @@ const CommanderCard = ({ carta }) => {
       {showModal && (
         <CommanderCardModal
           carta={carta}
+          onSummonRevenants={onSummonRevenants}
           onClose={() => setShowModal(false)}
           onDelete={() => {
             removeEnemyByUUID(carta.uuid);
