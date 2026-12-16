@@ -17,6 +17,8 @@ describe('vista previa social', () => {
     expect(html).toContain('<meta property="og:image:height" content="630" />');
     expect(html).toContain('property="og:image:alt"');
     expect(html).not.toContain('%BASE_URL%logo.png');
+    expect(html).toContain('property="og:title" content="Chronicles of Drunagor · Turn Tracker"');
+    expect(html).toContain('property="og:site_name" content="Chronicles of Drunagor · Turn Tracker"');
   });
 
   it('publica una imagen 1200×630 optimizada', async () => {

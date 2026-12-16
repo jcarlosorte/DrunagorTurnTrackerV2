@@ -7793,3 +7793,16 @@ E2E        272 tests
 Unit       348 tests
 E2E        272 tests
 ```
+
+## Iteración 464 — Nueva vista previa social internacional
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Tarjeta social** | Nueva imagen 1200×630 con el estilo actual de la app: fondo esmeralda oscuro, tipografía Grenze Gotisch, marca **Chronicles of Drunagor · Turn Tracker**, lema en inglés, tablero mock con iniciativa, ficha de héroe, Jinete de la Peste y Acto 1: Peste. | `public/social-preview.jpg` |
+| **Metadatos** | Open Graph y Twitter/X pasan a título, descripción, locale y texto alternativo en inglés (`en_US` con `es_ES` alternativo) para una vista previa más internacional. | `index.html`, `src/socialPreview.test.js` |
+| **Pruebas** | Comprobación unitaria del título y sitio en inglés; la E2E previa valida que la imagen JPEG se sirve con las dimensiones 1200×630. | `src/socialPreview.test.js`, `tests/e2e/social-preview.spec.js` |
+
+```text
+Unit       348 tests
+E2E        272 tests
+```
