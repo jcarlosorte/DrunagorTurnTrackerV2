@@ -11,7 +11,7 @@ test.describe('Escenas', () => {
     await seedStorage(page, awakeningsSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await page.getByTestId('scene-chapter4').getByRole('button', { name: /Activar capítulo/ }).click();
 
@@ -46,14 +46,19 @@ test.describe('Escenas', () => {
     await seedStorage(page, buildSeed());
     await openTracker(page);
     await expect(page.getByRole('button', { name: 'Eventos', exact: true })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Escenas', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Capítulos', exact: true })).toBeVisible();
   });
 
   test('renombra la escena especial base y oculta el número de capítulo', async ({ page }) => {
     await seedStorage(page, buildSeed());
     await openTracker(page);
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
+    await expect(page.getByTestId('scene-group-base')).toContainText('18 capítulos · 1 escena');
+    const chapterGroup = page.getByTestId('scene-chapter-group-base_chapter2');
+    await expect(chapterGroup).toBeVisible();
+    await expect(chapterGroup.getByTestId('scene-base_chapter2').getByRole('button', { name: /Activar capítulo/ })).toBeVisible();
+    await expect(chapterGroup.getByTestId('scene-base_chapter2b').getByRole('button', { name: /Activar escena/ })).toBeVisible();
     await expect(page.getByTestId('scene-base_chapter2b')).toHaveText('Escena: Una Audiencia con su Majestad');
     await expect(page.getByTestId('scene-base_chapter2b')).not.toContainText('02b');
   });

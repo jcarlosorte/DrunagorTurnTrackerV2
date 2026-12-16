@@ -7,16 +7,16 @@ const infernalSeed = () => buildSeed({
 });
 
 async function activateScene(page, id) {
-  await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+  await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
   await expandAllSceneGroups(page);
-  await page.getByTestId(`scene-${id}`).getByRole('button', { name: /Activar capítulo/ }).click();
+  await page.getByTestId(`scene-${id}`).getByRole('button', { name: /Activar (capítulo|escena)/ }).click();
 }
 
 test.describe('Escenas de Desierto Avernal', () => {
   test('solo aparecen si la expansión está activa', async ({ page }) => {
     await seedStorage(page, buildSeed());
     await openTracker(page);
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expect(page.getByTestId('scene-infernal_chapter1')).toHaveCount(0);
   });
 

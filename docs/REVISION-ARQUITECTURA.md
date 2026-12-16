@@ -7765,3 +7765,18 @@ E2E        272 tests
 Unit       345 tests
 E2E        271 tests
 ```
+
+
+## Iteración 462 — Jerarquía Acto → Capítulo → Escena
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Jerarquía de escenas** | Nueva utilidad que asocia las escenas con letra (02b, 02c, 08b, 1b, 3b…) como hijas de su capítulo numérico y deja los capítulos 4A, 4B y 5 de Apocalipsis como independientes. | `src/utils/sceneHierarchy.js`, `src/utils/sceneHierarchy.test.js` |
+| **Menú Capítulos** | El menú «Escenas» pasa a llamarse **Capítulos / Chapters**. Cada grupo muestra Acto (solo Apocalipsis) → Capítulo → Escena; el capítulo principal y sus escenas hijas se activan por separado. | `src/components/TopMenu.jsx`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Pruebas** | Nueva prueba unitaria de jerarquía (348 unitarias) y actualización de pruebas E2E para el nuevo nombre de menú y botones de capítulo/escena. | `tests/e2e/escenas*.spec.js` |
+| **Documentación** | README y tutorial ES/EN actualizados con la jerarquía y el nuevo nombre del menú. | `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       348 tests
+E2E        272 tests
+```

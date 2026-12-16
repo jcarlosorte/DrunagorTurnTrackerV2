@@ -16,7 +16,7 @@ const followersSeed = () => {
 };
 
 async function activateScene(page, id) {
-  await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+  await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
   await expandAllSceneGroups(page);
   await page.getByTestId(`scene-${id}`).getByRole('button', { name: /Activar capítulo/ }).click();
 }

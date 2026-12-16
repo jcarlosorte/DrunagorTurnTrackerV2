@@ -10,7 +10,7 @@ test('el menú Nodos reinicia todas sus mecánicas', async ({ page }) => {
   await seedStorage(page, awakeningsSeed());
   await openTracker(page);
 
-  await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+  await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
   await expandAllSceneGroups(page);
   await page.getByTestId('scene-chapter2').getByRole('button', { name: /Activar capítulo/ }).click();
   await page.getByRole('button', { name: 'Nodos', exact: true }).click();

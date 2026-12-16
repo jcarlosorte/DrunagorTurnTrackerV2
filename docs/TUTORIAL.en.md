@@ -94,7 +94,7 @@ flowchart TD
 |---|---|---|
 | **Campaign / box** | Base game, Awakenings or Apocalypse | Settings and first game step |
 | **Expansion** | Additional content inside a campaign | Settings |
-| **Scene / chapter** | Specific adventure setup | **Scenes** menu |
+| **Scene / chapter** | Specific adventure setup | **Chapters** menu |
 
 Active expansions filter heroes, enemies, cards and scenes. If an expansion is inactive, its content does not appear in normal selectors.
 
@@ -287,7 +287,7 @@ If something is missing, the app moves you to the right step and shows a message
 | **Scenario** | Scenario monster, incursion and defense |
 | **Companions** | Companions, pets and followers |
 | **Events** | Surprises, special decks and mechanics |
-| **Scenes** | Chapters grouped by expansion |
+| **Chapters** | Acts, chapters and scenes grouped by expansion |
 | **Game menu** | Saves, settings, camp, sequential adventure and restart |
 
 ### 7.2 Board toolbar
@@ -613,11 +613,11 @@ Mechanics display a persistent notice above the board. Some are only available i
 
 ---
 
-### 9.7 Scenes
+### 9.7 Chapters and scenes
 
-![Scenes grouped by expansion](tutorial/assets/en/05-scenes.webp)
+![Chapters grouped by expansion](tutorial/assets/en/05-scenes.webp)
 
-Scenes are grouped by **game or expansion**:
+The menu is called **Chapters**. The hierarchy is **Act → Chapter → Scene**: only Apocalypse uses acts; in the rest, each group shows chapters and, where applicable, scenes nested under their chapter. Groups are separated by **game or expansion**:
 
 - Base game.
 - Awakenings.
@@ -631,13 +631,14 @@ Scenes are grouped by **game or expansion**:
 Each group:
 
 - Is **collapsed by default**.
-- Shows image, name, scene count and chapter range.
+- Shows image, name and a chapter/scene summary.
 - Expands when you click its header.
-- Sorts scenes by chapter.
+- Sorts chapters by number. Lettered scenes (`02b`, `02c`, `08b`…) are nested under their numeric chapter, which can also be activated separately.
+- In Apocalypse, chapters `4A`, `4B` and `5` are independent chapters of the act, not nested scenes.
 
-#### Activate a scene
+#### Activate a chapter or scene
 
-Click a scene to apply its setup. Depending on the scene, the app may:
+Click a chapter or nested scene to apply its setup. Depending on the case, the app may:
 
 - Reset enemies, runes and board.
 - Preserve track runes.
@@ -648,9 +649,9 @@ Click a scene to apply its setup. Depending on the scene, the app may:
 - Activate a boss.
 - Ask about conditions, trauma or curses.
 
-#### Sequential scenes
+#### Sequential chapters
 
-Some scenes are designed to be played in sequence:
+Some chapters are designed to be played in sequence:
 
 - They keep track runes.
 - They clear disallowed conditions.
@@ -661,9 +662,9 @@ The app shows a summary after applying the scene.
 
 In **Apocalypse**, sequential chapters apply the sequential adventure rules: they remove nodes and piles, recover action cubes and health, keep only **Inspired** and **Soul Shard** among altered states, discard pets and Cohort companions, heal followers and remaining companions, remove cards and special mechanics, reset the turn and let you redeal the rune meter. Apocalypse scenes only appear when playing that campaign with the expansion enabled.
 
-#### Lettered scenes
+#### Nested lettered scenes
 
-Scenes with letters (`01b`, `02b`, `02c`...) are usually continuations. Their behavior may vary: some do not reset the board, others do. Always check the summary and confirmations.
+Scenes with letters (`01b`, `02b`, `02c`...) are usually continuations and appear under their numeric chapter. Their behavior may vary: some do not reset the board, others do. Always check the summary and confirmations.
 
 > **Important:** activate a scene only when you are about to start that chapter. Setup changes the current state.
 
@@ -1052,7 +1053,7 @@ Check:
 - Check active expansions.
 - Check the selected campaign.
 - Check manual selector filters.
-- In Scenes, expand the correct expansion group.
+- In Chapters, expand the correct expansion group.
 
 ### “A notice is not visible”
 
@@ -1121,7 +1122,7 @@ The app validates data. A file from another version may contain unknown entries,
 | 2 | `tutorial/assets/en/02-settings.webp` | Expansions | Active/inactive, rules version, saves |
 | 3 | `tutorial/assets/en/03-setup.webp` | Setup wizard | Steps, campaign, heroes, roles, enemies |
 | 4 | `tutorial/assets/en/04-board.webp` | Board | Menus, toolbar, stacks, bag, carousel |
-| 5 | `tutorial/assets/en/05-scenes.webp` | Scenes | Collapsed groups, images, chapter ranges |
+| 5 | `tutorial/assets/en/05-scenes.webp` | Chapters | Groups with act/chapter/scene hierarchy |
 | 6 | `tutorial/assets/en/06-runes.webp` | Runes | Cards, bag, track, bulk, risk zone |
 | 7 | `tutorial/assets/en/07-enemies.webp` | Enemies | Random, manual, filters, risk zone |
 | 8 | `tutorial/assets/en/08-hero-card.webp` | Hero sheet | Health, conditions, cubes, trauma, curses |

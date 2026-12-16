@@ -11,9 +11,9 @@ test('ver contenido de otras cajas muestra las escenas y cartas de Despertar des
   await page.getByRole('button', { name: 'Menú de juego' }).click();
   await page.getByRole('menuitem', { name: /Ver contenido de otras campañas/ }).click();
 
-  await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+  await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
   await expect(page.getByTestId('scene-group-awakenings')).toBeVisible();
-  await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+  await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
 
   await page.getByRole('button', { name: 'Runas', exact: true }).click();
   const awakeningRune = page.locator('[data-testid^="despertar-rune-"]').first();
@@ -24,6 +24,6 @@ test('ver contenido de otras cajas muestra las escenas y cartas de Despertar des
 
   await page.getByRole('button', { name: 'Menú de juego' }).click();
   await page.getByRole('menuitem', { name: /Ocultar contenido de otras campañas/ }).click();
-  await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+  await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
   await expect(page.getByTestId('scene-group-awakenings')).toHaveCount(0);
 });

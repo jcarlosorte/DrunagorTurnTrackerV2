@@ -37,6 +37,7 @@ import { getInteractionBackgroundAt } from '@/data/companions';
 import { saveCampFollower } from '@/utils/campFollowers';
 import { createId } from '@/utils/id';
 import { appNotify, appConfirm } from '@/utils/appDialogs';import { SCENES } from '@/data/scenes';
+import { buildSceneHierarchy } from '@/utils/sceneHierarchy';
 import { EXPANSIONS } from '@/data/expansions';
 import SceneFollowerDialog from '@/components/track/SceneFollowerDialog';
 import SceneFollowerSelectionDialog from '@/components/track/SceneFollowerSelectionDialog';
@@ -161,10 +162,33 @@ function getSceneGroupTheme(key) {
   return SCENE_FALLBACK_THEMES[hash % SCENE_FALLBACK_THEMES.length];
 }
 
-function getSceneBadge(scene, index) {
-  const match = String(scene.id).match(/chapter(\d+)([a-z]?)/i);
-  if (!match) return String(index + 1).padStart(2, '0');
-  return `${match[1].padStart(2, '0')}${match[2]?.toUpperCase() || ''}`;
+function getSceneDisplayTitle(rawTitle, groupKey) {
+  if (groupKey === 'base' || groupKey === 'awakenings') return rawTitle;
+  return rawTitle.includes('·')
+    ? rawTitle.split('·').slice(1).join('·').trim()
+    : rawTitle;
+}
+
+function SceneMenuRow({ scene, title, theme, onActivate, activateLabel, compact = false, embedded = false }) {
+  const rowClass = compact
+    ? 'group relative flex min-h-8 items-start gap-2 rounded-md px-2 py-1 transition hover:bg-white/5'
+    : embedded
+      ? 'group relative flex min-h-9 items-start gap-2 rounded-lg px-2 py-1.5 transition hover:bg-white/5'
+      : `group relative flex min-h-9 items-start gap-2 rounded-lg border px-2 py-1.5 transition hover:border-white/50 hover:brightness-110 ${theme.card}`;
+  return (
+    <div data-testid={`scene-${scene.id}`} className={rowClass}>
+      <button
+        type="button"
+        aria-label={`${title} · ${activateLabel}`}
+        title={title}
+        onClick={() => onActivate(scene)}
+        className="absolute inset-0 z-10 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+      />
+      <span className={`relative z-0 min-w-0 flex-1 whitespace-normal break-words ${compact ? 'text-[0.64rem]' : 'text-[0.68rem]'} font-semibold leading-snug ${theme.title}`}>
+        {title}
+      </span>
+    </div>
+  );
 }
 
 const TopMenu = ({
@@ -252,14 +276,14 @@ const TopMenu = ({
       return group.scenes[0]?.order ?? Number(group.scenes[0]?.id.replace(/\D/g, ''));
     };
     return [...grouped.entries()]
-      .map(([key, scenes]) => ({
-        key,
-        scenes: [...scenes].sort((a, b) => {
+      .map(([key, scenes]) => {
+        const sorted = [...scenes].sort((a, b) => {
           const orderA = a.order ?? Number(a.id.replace(/\D/g, ''));
           const orderB = b.order ?? Number(b.id.replace(/\D/g, ''));
           return orderA - orderB;
-        }),
-      }))
+        });
+        return { key, scenes: sorted, chapters: buildSceneHierarchy(sorted) };
+      })
       .sort((a, b) => groupOrder(a) - groupOrder(b));
   }, [mainBox, previewOtherBoxes, selectedExpansions]);
   const activeEnemyExpansions = selectedExpansions.filter((expansionId) => (
@@ -675,7 +699,7 @@ const TopMenu = ({
                 { id: 'events', icon: SpecialEventIcon, label: t.eventsMenu || 'Eventos', tone: 'amber' },
               ] : []),
               ...(['awakenings', 'core', 'apocalypse'].includes(mainBox) ? [
-                { id: 'scenes', icon: GiStoneTower, label: t.scenesMenu || 'Escenas', tone: 'amber' },
+                { id: 'scenes', icon: GiStoneTower, label: t.scenesMenu || 'Capítulos', tone: 'amber' },
               ] : []),
               { id: 'effects', icon: GiAura, label: effectsLabel, tone: 'teal' },
               { id: 'compendium', icon: GiBookCover, label: compendiumLabel, tone: 'violet' },
@@ -2670,7 +2694,7 @@ const TopMenu = ({
           <motion.div
             id="track-menu-scenes"
             role="region"
-            aria-label={t.scenesMenu || 'Escenas'}
+            aria-label={t.scenesMenu || 'Capítulos'}
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -2681,7 +2705,7 @@ const TopMenu = ({
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-900/60 text-amber-200">
                 <GiStoneTower size={20} />
               </span>
-              <h2 className="text-base font-bold">{t.scenesTitle || 'Escenas'}</h2>
+              <h2 className="text-base font-bold">{t.scenesTitle || 'Capítulos'}</h2>
             </div>
             <div className="space-y-2">
               {sceneGroups.map((group) => {
@@ -2700,9 +2724,15 @@ const TopMenu = ({
                   : group.key === 'awakenings'
                     ? EXPANSIONS.find((expansion) => expansion.id === 'apocalypse_awakenings')?.imagen
                     : EXPANSIONS.find((expansion) => expansion.id === group.key)?.imagen;
-                const firstBadge = getSceneBadge(group.scenes[0], 0);
-                const lastBadge = getSceneBadge(group.scenes[group.scenes.length - 1], group.scenes.length - 1);
-                const groupRange = firstBadge === lastBadge ? firstBadge : `${firstBadge}–${lastBadge}`;
+                const chapterCount = group.chapters.length;
+                const nestedSceneCount = group.scenes.length - chapterCount;
+                const chapterLabel = chapterCount === 1
+                  ? (t.sceneGroupChapter || 'capítulo')
+                  : (t.sceneGroupsChapters || 'capítulos');
+                const nestedSceneLabel = nestedSceneCount === 1
+                  ? (t.sceneGroupScene || 'escena')
+                  : (t.sceneGroupsScenes || 'escenas');
+                const groupSummary = `${chapterCount} ${chapterLabel}${nestedSceneCount > 0 ? ` · ${nestedSceneCount} ${nestedSceneLabel}` : ''}`;
                 return (
                   <section
                     key={group.key}
@@ -2725,7 +2755,7 @@ const TopMenu = ({
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-extrabold tracking-wide">{groupLabel}</span>
                           <span className="mt-0.5 block text-[0.58rem] font-semibold uppercase tracking-wider opacity-75">
-                            {group.scenes.length} escenas · {groupRange}
+                            {groupSummary}
                           </span>
                         </span>
                       </span>
@@ -2733,29 +2763,47 @@ const TopMenu = ({
                     </button>
                     {!collapsed && (
                       <div id={`scene-group-content-${group.key}`} className="mt-1 grid grid-cols-1 gap-1 pl-2 sm:grid-cols-2 xl:grid-cols-3">
-                        {group.scenes.map((scene) => {
-                          const rawTitle = t[scene.titleKey] || scene.titleEn;
-                          const sceneTitle = group.key === 'base' || group.key === 'awakenings'
-                            ? rawTitle
-                            : rawTitle.includes('·')
-                              ? rawTitle.split('·').slice(1).join('·').trim()
-                              : rawTitle;
+                        {group.chapters.map(({ scene, children }) => {
+                          const sceneTitle = getSceneDisplayTitle(t[scene.titleKey] || scene.titleEn, group.key);
+                          if (children.length === 0) {
+                            return (
+                              <SceneMenuRow
+                                key={scene.id}
+                                scene={scene}
+                                title={sceneTitle}
+                                theme={theme}
+                                onActivate={activateScene}
+                                activateLabel={t.activateChapter || 'Activar capítulo'}
+                              />
+                            );
+                          }
                           return (
                             <div
                               key={scene.id}
-                              data-testid={`scene-${scene.id}`}
-                              className={`group relative flex min-h-9 items-start gap-2 rounded-lg border px-2 py-1.5 transition hover:border-white/50 hover:brightness-110 ${theme.card}`}
+                              data-testid={`scene-chapter-group-${scene.id}`}
+                              className={`rounded-lg border p-1 ${theme.card}`}
                             >
-                              <button
-                                type="button"
-                                aria-label={`${sceneTitle} · ${t.activateChapter || 'Activar capítulo'}`}
+                              <SceneMenuRow
+                                scene={scene}
                                 title={sceneTitle}
-                                onClick={() => activateScene(scene)}
-                                className="absolute inset-0 z-10 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                                theme={theme}
+                                onActivate={activateScene}
+                                activateLabel={t.activateChapter || 'Activar capítulo'}
+                                embedded
                               />
-                              <span className={`relative z-0 min-w-0 flex-1 whitespace-normal break-words text-[0.68rem] font-semibold leading-snug ${theme.title}`}>
-                                {sceneTitle}
-                              </span>
+                              <div className="mt-1 ml-3 space-y-1 border-l border-white/15 pb-0.5 pl-2">
+                                {children.map((child) => (
+                                  <SceneMenuRow
+                                    key={child.id}
+                                    scene={child}
+                                    title={getSceneDisplayTitle(t[child.titleKey] || child.titleEn, group.key)}
+                                    theme={theme}
+                                    onActivate={activateScene}
+                                    activateLabel={t.activateScene || 'Activar escena'}
+                                    compact
+                                  />
+                                ))}
+                              </div>
                             </div>
                           );
                         })}

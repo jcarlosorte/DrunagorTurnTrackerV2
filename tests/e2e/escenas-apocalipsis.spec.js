@@ -7,7 +7,7 @@ const apocalypseSeed = () => buildSeed({
 });
 
 async function activateScene(page, id, { sequential = false } = {}) {
-  await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+  await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
   await expandAllSceneGroups(page);
   await page.getByTestId(`scene-${id}`).getByRole('button', { name: /Activar capítulo/ }).click();
   if (sequential) {
@@ -19,15 +19,17 @@ test.describe('Escenas de Apocalipsis — Acto 1 (Peste)', () => {
   test('muestra el Acto 1 con su bandera y los seis capítulos', async ({ page }) => {
     await seedStorage(page, apocalypseSeed());
     await openTracker(page);
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
 
     const group = page.getByTestId('scene-group-apocalypse_act_1');
     await expect(group).toBeVisible();
     await expect(group).toContainText('Acto 1: Peste');
+    await expect(group).toContainText('6 capítulos');
     await expect(group).toHaveAttribute('data-act-theme', '1');
     await expect(group.locator('img').first()).toHaveAttribute('src', /apocalypse-act-1/);
 
     await expandAllSceneGroups(page);
+    await expect(group.locator('[data-testid^="scene-chapter-group-"]')).toHaveCount(0);
     for (const id of [
       'apocalypse_act1_chapter1',
       'apocalypse_act1_chapter2',

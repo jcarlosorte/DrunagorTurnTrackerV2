@@ -7,7 +7,7 @@ const luccanorSeed = () => buildSeed({
 });
 
 async function activateScene(page, id) {
-  await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+  await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
   await expandAllSceneGroups(page);
   await page.getByTestId(`scene-${id}`).getByRole('button', { name: /Activar capítulo/ }).click();
 }
@@ -16,7 +16,7 @@ test.describe('Escenas de La Ruina de Luccanor', () => {
   test('solo aparecen cuando la expansión está activa', async ({ page }) => {
     await seedStorage(page, buildSeed());
     await openTracker(page);
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expect(page.getByTestId('scene-luccanor_chapter1')).toHaveCount(0);
   });
 
@@ -68,9 +68,9 @@ test.describe('Escenas de La Ruina de Luccanor', () => {
   test('Capítulo 2c pregunta por Ruido y añade al Comandante con PC 1', async ({ page }) => {
     await seedStorage(page, luccanorSeed());
     await openTracker(page);
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
-    await page.getByTestId('scene-luccanor_chapter2c').getByRole('button', { name: /Activar capítulo/ }).click();
+    await page.getByTestId('scene-luccanor_chapter2c').getByRole('button', { name: /Activar escena/ }).click();
     const dialog = page.getByRole('dialog').filter({ hasText: 'Ruido' });
     await expect(dialog).toBeVisible();
     await dialog.getByRole('button', { name: 'Sí' }).click();

@@ -32,6 +32,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Mazo del Jinete de la Peste**: las cartas Enlazar/Desenlazar y Carga con Montura muestran el nodo activo como *Nodo 1, Nodo 2…*, curan al jefe al desenlazar o absorber y resuelven los estados alterados del jefe cuando llega su turno.
 - **Jinete de la Guerra - Encuentro Final** (Apocalipsis): al invocarlo comprueba las consecuencias compartidas **Ojo Herido** y **Pata Herida** (preguntando si no constan). Si se confirman, deja elegir un color para devolver a la bolsa sus runas del medidor: azul o verde por Ojo Herido, o naranja o rojo por Pata Herida. Solo se retiran las runas del color elegido y se elimina la consecuencia; cada opción es independiente y se puede rechazar.
 - **Escenas de Apocalipsis**: las escenas de la campaña Apocalipsis se agrupan por **actos** con la bandera de cada Jinete como icono y tema del jefe correspondiente. Incluye el **Acto 1: Peste** completo (capítulos 1, 2, 3, 4A, 4B y 5), con runas de Oscuridad de Caza, 5 runas de cada color, Nodos de Oscuridad activos, Incursión Atroz con Portador de Peste, La Muerte se Acerca, Nube Letal, enemigos acumulativos por número de héroes y capítulos secuenciales.
+- **Jerarquía de capítulos y escenas**: el menú **Capítulos** organiza **Acto → Capítulo → Escena**. Solo Apocalipsis usa actos; en el resto, las escenas con letra (02b, 02c, 08b...) se anidan bajo su capítulo numérico. El capítulo principal y sus escenas hijas se activan por separado.
 - **Puerta con Rejas**: enemigo especial de Despertar con vida 6 × héroes, panel lateral bajo la bolsa de runas e inmune a todos los estados alterados.
 - **Runas**: cartas de runa (oscuridad, asalto, rey redivivo, huÃ©sped, invadidos),
   estado de la bolsa, manifestar, fichas, Oscuridad Inquieta (+1 a +6 por color) y zona
@@ -242,7 +243,7 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      345 tests
+unit      348 tests
 e2e       272 tests
 build     OK
 ```

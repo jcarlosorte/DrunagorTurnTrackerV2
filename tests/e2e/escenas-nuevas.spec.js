@@ -11,7 +11,7 @@ test.describe('Escenas de Despertar', () => {
     await seedStorage(page, awakeningsSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await page.getByTestId('scene-chapter1').getByRole('button', { name: /Activar capítulo/ }).click();
 
@@ -55,7 +55,7 @@ test.describe('Escenas de Despertar', () => {
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForSelector('.track-slot');
 
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await page.getByTestId('scene-chapter1').getByRole('button', { name: /Activar capítulo/ }).click();
 
@@ -87,7 +87,7 @@ test.describe('Escenas de Despertar', () => {
     await seedStorage(page, awakeningsSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await page.getByTestId('scene-chapter2').getByRole('button', { name: /Activar capítulo/ }).click();
 
@@ -122,7 +122,7 @@ test.describe('Escenas de Despertar', () => {
     await seedStorage(page, awakeningsSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await page.getByTestId('scene-chapter3').getByRole('button', { name: /Activar capítulo/ }).click();
 
@@ -152,7 +152,7 @@ test.describe('Escenas de Despertar', () => {
     await seedStorage(page, awakeningsSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await page.getByTestId('scene-chapter4').getByRole('button', { name: /Activar capítulo/ }).click();
     const followerDialog = page.getByRole('dialog', { name: 'Seguidores de la escena' });
@@ -181,7 +181,7 @@ test.describe('Escenas de Despertar', () => {
     await seedStorage(page, awakeningsSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await page.getByTestId('scene-chapter5').getByRole('button', { name: /Activar capítulo/ }).click();
 
@@ -216,7 +216,7 @@ test.describe('Escenas de Despertar', () => {
     await seedStorage(page, awakeningsSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await page.getByTestId('scene-chapter6').getByRole('button', { name: /Activar capítulo/ }).click();
 
@@ -244,7 +244,7 @@ test.describe('Escenas de Despertar', () => {
     await seedStorage(page, awakeningsSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await page.getByTestId('scene-chapter7').getByRole('button', { name: /Activar capítulo/ }).click();
 
@@ -277,7 +277,7 @@ test.describe('Escenas de Despertar', () => {
     await seedStorage(page, awakeningsSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await page.getByTestId('scene-chapter8').getByRole('button', { name: /Activar capítulo/ }).click();
 
@@ -300,10 +300,10 @@ test.describe('Escenas de Despertar', () => {
     await seedStorage(page, awakeningsSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await expect(page.getByTestId('scene-chapter8b')).toHaveText('Escena: Enfrentamiento Final');
-    await page.getByTestId('scene-chapter8b').getByRole('button', { name: /Activar capítulo/ }).click();
+    await page.getByTestId('scene-chapter8b').getByRole('button', { name: /Activar escena/ }).click();
 
     await expect.poll(async () => page.evaluate(() => {
       const game = JSON.parse(localStorage.getItem('gameState') || '{}');
@@ -329,7 +329,7 @@ test.describe('Escenas de Despertar', () => {
     await seedStorage(page, awakeningsSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await page.getByTestId('scene-chapter9').getByRole('button', { name: /Activar capítulo/ }).click();
 
@@ -355,7 +355,7 @@ test.describe('Escenas de Despertar', () => {
     await seedStorage(page, awakeningsSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await page.getByTestId('scene-chapter9').getByRole('button', { name: /Activar capítulo/ }).click();
     const normalHeight = await page.locator('.track-slot').first().evaluate((element) => element.getBoundingClientRect().height);

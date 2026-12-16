@@ -7,16 +7,16 @@ const baseSeed = () => buildSeed({
 });
 
 async function activateScene(page, id) {
-  await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+  await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
   await expandAllSceneGroups(page);
-  await page.getByTestId(`scene-${id}`).getByRole('button', { name: /Activar capítulo/ }).click();
+  await page.getByTestId(`scene-${id}`).getByRole('button', { name: /Activar (capítulo|escena)/ }).click();
 }
 
 test.describe('Escenas del juego base', () => {
   test('el menú muestra solo las escenas del juego base', async ({ page }) => {
     await seedStorage(page, baseSeed());
     await openTracker(page);
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await expect(page.getByTestId('scene-base_chapter1')).toBeVisible();
     await expect(page.getByTestId('scene-base_chapter2')).toBeVisible();
@@ -69,7 +69,7 @@ test.describe('Escenas del juego base', () => {
     seed.trackerData = JSON.stringify(tracker);
     await seedStorage(page, seed);
     await openTracker(page);
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await page.getByTestId('scene-base_chapter5').getByRole('button', { name: /Activar capítulo/ }).click();
 
@@ -229,7 +229,7 @@ test.describe('Escenas del juego base', () => {
       expansions: JSON.stringify(['base', 'apocalypse_awakenings']),
     }));
     await openTracker(page);
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
 
     const awakeningsGroup = page.getByTestId('scene-group-awakenings');
     await expect(awakeningsGroup).toBeVisible();
@@ -244,7 +244,7 @@ test.describe('Escenas del juego base', () => {
       expansions: JSON.stringify(['base', 'luccanor', 'dark_world']),
     }));
     await openTracker(page);
-    await page.getByRole('button', { name: 'Escenas', exact: true }).click();
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
 
     const baseGroup = page.getByTestId('scene-group-base');
     const luccanorGroup = page.getByTestId('scene-group-luccanor');

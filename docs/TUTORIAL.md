@@ -96,7 +96,7 @@ La aplicación distingue tres niveles:
 |---|---|---|
 | **Campaña / caja** | Juego base, Despertar o Apocalipsis | Configuración y primer paso de la partida |
 | **Expansión** | Contenido adicional dentro de una campaña | Configuración |
-| **Escena / capítulo** | Preparación concreta de una aventura | Menú **Escenas** |
+| **Escena / capítulo** | Preparación concreta de una aventura | Menú **Capítulos** |
 
 Las expansiones activas filtran héroes, enemigos, cartas y escenas. Si falta una expansión, su contenido no aparece en los selectores normales.
 
@@ -192,7 +192,7 @@ Las expansiones activas determinan:
 - Héroes disponibles.
 - Enemigos y comandantes disponibles.
 - Cartas de runa e incursión.
-- Escenas visibles.
+- Escenas hijas visibles.
 - Mazos especiales.
 
 ### 5.3 Versión de reglas
@@ -291,7 +291,7 @@ De izquierda a derecha:
 | **Escenario** | Monstruo de escenario, incursión y defensa |
 | **Compañeros** | Compañeros, mascotas y seguidores |
 | **Eventos** | Sorpresas, mazos especiales y mecánicas |
-| **Escenas** | Capítulos agrupados por expansión |
+| **Capítulos** | Actos, capítulos y escenas agrupados por expansión |
 | **Menú de juego** | Guardados, configuración, campamento, aventura secuencial y reinicio |
 
 ### 7.2 Barra del tablero
@@ -617,11 +617,11 @@ Las mecánicas muestran un aviso persistente sobre el track. Algunas solo están
 
 ---
 
-### 9.7 Escenas
+### 9.7 Capítulos y escenas
 
-![Menú de escenas agrupado por expansión](tutorial/assets/05-escenas.webp)
+![Menú de capítulos agrupado por expansión](tutorial/assets/05-escenas.webp)
 
-Las escenas están agrupadas por **juego o expansión**:
+El menú se llama **Capítulos**. La jerarquía es **Acto → Capítulo → Escena**: solo Apocalipsis usa actos; en el resto cada grupo muestra capítulos y, si procede, escenas anidadas bajo su capítulo. Los grupos están separados por **juego o expansión**:
 
 - Juego base.
 - Despertar.
@@ -635,13 +635,14 @@ Las escenas están agrupadas por **juego o expansión**:
 Cada grupo:
 
 - Está **plegado por defecto**.
-- Muestra imagen, nombre, número de escenas y rango de capítulos.
+- Muestra imagen, nombre y resumen de capítulos/escenas.
 - Se despliega al pulsar la cabecera.
-- Ordena sus escenas por capítulo.
+- Ordena sus capítulos por número. Las escenas con letra (`02b`, `02c`, `08b`…) aparecen anidadas debajo de su capítulo numérico, que también se puede activar por separado.
+- En Apocalipsis los capítulos `4A`, `4B` y `5` son capítulos independientes del acto, no escenas hijas.
 
-#### Activar una escena
+#### Activar un capítulo o una escena
 
-Pulsa una escena para aplicar su preparación. Según la escena, la app puede:
+Pulsa un capítulo o una escena hija para aplicar su preparación. Según el caso, la app puede:
 
 - Reiniciar enemigos, runas y tablero.
 - Conservar las runas del track.
@@ -652,9 +653,9 @@ Pulsa una escena para aplicar su preparación. Según la escena, la app puede:
 - Activar un jefe.
 - Preguntar por estados, trauma o maldición.
 
-#### Escenas secuenciales
+#### Capítulos secuenciales
 
-Algunas escenas están pensadas para jugarse seguidas:
+Algunos capítulos están pensados para jugarse seguidos:
 
 - Conservan las runas del track.
 - Limpian estados no permitidos.
@@ -665,9 +666,9 @@ La app muestra un aviso/resumen cuando aplica la escena.
 
 En **Apocalipsis**, los capítulos secuenciales aplican las reglas de aventura secuencial: retiran nodos y pilas, recuperan cubos de acción y vida, conservan solo **Inspiración** y **Fragmento de Alma** entre los estados alterados, descartan mascotas y Acompañantes (Cohort), curan seguidores y compañeros que quedan, retiran cartas y mecánicas especiales, reinician el turno y permiten recolocar las runas del medidor. Las escenas de Apocalipsis solo aparecen al jugar esa campaña con la expansión activa.
 
-#### Escenas con letra
+#### Escenas anidadas con letra
 
-Las escenas con letra (`01b`, `02b`, `02c`…) suelen ser continuaciones. Su comportamiento puede variar: algunas no reinician el tablero, otras sí. Comprueba siempre el resumen y las confirmaciones.
+Las escenas con letra (`01b`, `02b`, `02c`…) suelen ser continuaciones y aparecen debajo de su capítulo numérico. Su comportamiento puede variar: algunas no reinician el tablero, otras sí. Comprueba siempre el resumen y las confirmaciones.
 
 > **Importante:** activa una escena solo cuando vayas a empezar ese capítulo. La preparación modifica el estado actual.
 
@@ -1125,7 +1126,7 @@ La app valida los datos. Un archivo de otra versión puede tener entradas descon
 | 2 | `tutorial/assets/02-configuracion.webp` | Expansiones | Activa/inactiva, versión de reglas, guardado |
 | 3 | `tutorial/assets/03-seleccion.webp` | Asistente | Pasos, campaña, héroes, roles, enemigos |
 | 4 | `tutorial/assets/04-tablero.webp` | Tablero | Menús, barra, pilas, bolsa, carrusel |
-| 5 | `tutorial/assets/05-escenas.webp` | Escenas | Grupos plegados, imagen, rango de capítulos |
+| 5 | `tutorial/assets/05-escenas.webp` | Capítulos | Grupos con jerarquía de actos, capítulos y escenas |
 | 6 | `tutorial/assets/06-runas.webp` | Runas | Cartas, bolsa, medidor, masa, zona de riesgo |
 | 7 | `tutorial/assets/07-guardados.webp` | Partidas | Guardar, exportar, importar, historial |
 | 8 | `tutorial/assets/08-enemigos.webp` | Enemigos | Aleatorios, manuales, filtros, zona de riesgo |
