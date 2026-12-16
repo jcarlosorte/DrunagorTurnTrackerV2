@@ -29,8 +29,8 @@ test.describe('Compañeros y mascotas', () => {
     await seedStorage(page, { ...buildSeed(), trackerData: JSON.stringify({ ...baseTracker, companions: [] }) });
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Compañeros' }).click();
-    const picker = page.getByRole('dialog', { name: 'Compañeros y mascotas' });
+    await page.getByRole('button', { name: 'Aliados', exact: true }).click();
+    const picker = page.getByRole('dialog', { name: 'Aliados' });
     await picker.getByRole('button', { name: /Drumm/ }).click();
     await picker.getByLabel('Héroe').selectOption('vorn');
     await picker.getByRole('button', { name: '+ Añadir' }).click();
@@ -102,8 +102,8 @@ test.describe('Compañeros y mascotas', () => {
     await seedStorage(page, { ...buildSeed(), trackerData: JSON.stringify({ ...baseTracker, companions: [] }) });
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Compañeros' }).click();
-    const picker = page.getByRole('dialog', { name: 'Compañeros y mascotas' });
+    await page.getByRole('button', { name: 'Aliados', exact: true }).click();
+    const picker = page.getByRole('dialog', { name: 'Aliados' });
     const catalogue = picker.locator('section').filter({ hasText: 'Disponibles' });
     await expect(catalogue.getByRole('button', { name: /Drumm/ })).toHaveCount(1);
 
@@ -131,8 +131,8 @@ test.describe('Compañeros y mascotas', () => {
     });
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Compañeros' }).click();
-    const picker = page.getByRole('dialog', { name: 'Compañeros y mascotas' });
+    await page.getByRole('button', { name: 'Aliados', exact: true }).click();
+    const picker = page.getByRole('dialog', { name: 'Aliados' });
     await expect(picker).toBeVisible();
     await page.locator('#track-menu-companions').getByRole('button', { name: /Resetear/ }).click();
     const confirm = page.getByRole('dialog', { name: 'Resetear compañeros' });
@@ -176,8 +176,8 @@ test.describe('Compañeros y mascotas', () => {
     await seedStorage(page, { ...buildSeed(), trackerData: JSON.stringify({ ...baseTracker, companions: [] }) });
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Compañeros' }).click();
-    const picker = page.getByRole('dialog', { name: 'Compañeros y mascotas' });
+    await page.getByRole('button', { name: 'Aliados', exact: true }).click();
+    const picker = page.getByRole('dialog', { name: 'Aliados' });
 
     await expect(picker.getByText('Mascotas (7)')).toBeVisible();
     await expect(picker.getByText('Compañeros (10)')).toBeVisible();
@@ -194,8 +194,8 @@ test.describe('Compañeros y mascotas', () => {
     });
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Compañeros' }).click();
-    const picker = page.getByRole('dialog', { name: 'Compañeros y mascotas' });
+    await page.getByRole('button', { name: 'Aliados', exact: true }).click();
+    const picker = page.getByRole('dialog', { name: 'Aliados' });
     const catalogue = picker.locator('section').filter({ hasText: 'Disponibles' });
 
     await catalogue.getByRole('button', { name: /Hakkon/ }).click();
@@ -218,8 +218,8 @@ test.describe('Compañeros y mascotas', () => {
     await seedStorage(page, { ...buildSeed({ lang: JSON.stringify('en') }) });
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Companions' }).click();
-    const picker = page.getByRole('dialog', { name: 'Companions and pets' });
+    await page.getByRole('button', { name: 'Allies', exact: true }).click();
+    const picker = page.getByRole('dialog', { name: 'Allies' });
 
     await expect(picker.getByText('Available (23)')).toBeVisible();
     await expect(picker.getByText('Pets (7)')).toBeVisible();

@@ -7780,3 +7780,16 @@ E2E        271 tests
 Unit       348 tests
 E2E        272 tests
 ```
+
+## Iteración 463 — Menú Aliados
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Menú** | El botón superior «Compañeros» pasa a llamarse **Aliados** (inglés **Allies**) y cambia el icono de huella a un grupo de aliados (`GiThreeFriends`) para distinguirlo del tipo de unidad Compañero. | `TopMenu.jsx`, `CompanionPicker.jsx`, `i18n` |
+| **Textos** | El título del panel y las referencias al menú en la ficha de héroe usan «Aliados / Allies»; los nombres de los tipos (Compañeros, Mascotas, etc.) no cambian. | `es.json`, `en.json`, `ModalHeroCard.jsx` |
+| **Documentación y pruebas** | Tutorial ES/EN y README actualizados; pruebas E2E de compañeros y seguidores ajustadas al nuevo nombre de menú y diálogo. | `docs/TUTORIAL*.md`, `README.md`, `tests/e2e/companeros.spec.js`, `tests/e2e/seguidores-apocalipsis.spec.js` |
+
+```text
+Unit       348 tests
+E2E        272 tests
+```

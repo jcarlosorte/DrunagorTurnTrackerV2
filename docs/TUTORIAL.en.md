@@ -285,7 +285,7 @@ If something is missing, the app moves you to the right step and shows a message
 | **Runes** | Rune cards, bag, track, manifest and mechanics |
 | **Nodes** | Stacks, nodes, areas, generation points, keys and rescue |
 | **Scenario** | Scenario monster, incursion and defense |
-| **Companions** | Companions, pets and followers |
+| **Allies** | Companions, pets, followers and Cohort companions |
 | **Events** | Surprises, special decks and mechanics |
 | **Chapters** | Acts, chapters and scenes grouped by expansion |
 | **Game menu** | Saves, settings, camp, sequential adventure and restart |
@@ -574,13 +574,14 @@ The final **risk zone** removes:
 
 ---
 
-### 9.5 Companions
+### 9.5 Allies
 
-The **Companions** menu lets you:
+The **Allies** menu lets you:
 
 - Add companions.
 - Add pets.
 - Add followers.
+- Add Cohort companions.
 - Choose the active hero they are attached to.
 - Open their sheet for health, conditions and abilities.
 - Reset health and conditions.
@@ -746,7 +747,7 @@ Cubes are spent and recovered during play. The app lets you mark and review them
 
 ### Companions and followers
 
-- Added from **Companions**.
+- Added from **Allies**.
 - Placed behind their hero.
 - Have their own health, conditions and sheet.
 - Followers use the same flow.

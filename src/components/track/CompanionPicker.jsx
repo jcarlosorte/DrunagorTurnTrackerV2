@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { GiPawPrint, GiHearts, GiSwordWound } from 'react-icons/gi';
+import { GiThreeFriends, GiHearts, GiSwordWound } from 'react-icons/gi';
 import { useTracker } from '@/context/TrackerContext';
 import { useExpansions } from '@/context/ExpansionContext';
 import { useLanguage } from '@/context/LanguageContext';
@@ -451,9 +451,9 @@ export default function CompanionPicker({ open, onClose, onOpenCompanion, onOpen
           : 'flex max-h-[70dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border-2 border-amber-900/60 bg-slate-900 text-slate-100 shadow-2xl'}
       >
         <header className="flex items-center gap-2 border-b border-slate-700 px-4 py-3">
-          <GiPawPrint className="text-xl text-amber-300" aria-hidden="true" />
+          <GiThreeFriends className="text-xl text-amber-300" aria-hidden="true" />
           <h2 id="companions-picker-title" className="min-w-0 flex-1 truncate text-lg font-black">
-            {t.companionsPickerTitle || 'Compañeros y mascotas'}
+            {t.companionsPickerTitle || 'Aliados'}
           </h2>
           <span className="shrink-0 rounded-full border border-slate-600 bg-slate-800 px-2 py-0.5 text-xs font-semibold tabular-nums">
             {companions.length}

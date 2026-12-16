@@ -289,7 +289,7 @@ De izquierda a derecha:
 | **Runas** | Cartas de runa, bolsa, medidor, manifestar y mecánicas |
 | **Nodos** | Pilas, nodos, áreas, puntos de generación, llaves y rescate |
 | **Escenario** | Monstruo de escenario, incursión y defensa |
-| **Compañeros** | Compañeros, mascotas y seguidores |
+| **Aliados** | Compañeros, mascotas, seguidores y Acompañantes (Cohort) |
 | **Eventos** | Sorpresas, mazos especiales y mecánicas |
 | **Capítulos** | Actos, capítulos y escenas agrupados por expansión |
 | **Menú de juego** | Guardados, configuración, campamento, aventura secuencial y reinicio |
@@ -578,13 +578,14 @@ Al final hay una **zona de riesgo** para quitar:
 
 ---
 
-### 9.5 Compañeros
+### 9.5 Aliados
 
-El menú **Compañeros** permite:
+El menú **Aliados** permite:
 
 - Añadir compañeros.
 - Añadir mascotas.
 - Añadir seguidores.
+- Añadir Acompañantes (Cohort).
 - Elegir el héroe activo al que se asocian.
 - Abrir su ficha para vida, estados y capacidades.
 - Resetear vida y estados.
@@ -750,7 +751,7 @@ Los cubos se recobran y se gastan durante la partida. La app permite marcarlos y
 
 ### Compañeros y seguidores
 
-- Se añaden desde **Compañeros**.
+- Se añaden desde **Aliados**.
 - Se colocan detrás de su héroe.
 - Tienen vida, estados y ficha propia.
 - Los seguidores se gestionan con el mismo flujo.

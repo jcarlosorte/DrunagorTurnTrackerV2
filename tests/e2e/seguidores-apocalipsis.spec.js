@@ -12,8 +12,8 @@ test.describe('Seguidores de Apocalipsis', () => {
     await seedStorage(page, apocalypseSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Compañeros' }).click();
-    const picker = page.getByRole('dialog', { name: 'Compañeros y mascotas' });
+    await page.getByRole('button', { name: 'Aliados', exact: true }).click();
+    const picker = page.getByRole('dialog', { name: 'Aliados' });
     const followers = picker.locator('section').filter({ hasText: 'Seguidores (6)' });
 
     await expect(followers).toBeVisible();
@@ -56,8 +56,8 @@ test.describe('Seguidores de Apocalipsis', () => {
     await seedStorage(page, apocalypseSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Compañeros' }).click();
-    const picker = page.getByRole('dialog', { name: 'Compañeros y mascotas' });
+    await page.getByRole('button', { name: 'Aliados', exact: true }).click();
+    const picker = page.getByRole('dialog', { name: 'Aliados' });
     const followers = picker.locator('section').filter({ hasText: 'Seguidores (6)' });
 
     await followers.getByRole('button', { name: /Robin Rising/ }).click();
@@ -76,8 +76,8 @@ test.describe('Seguidores de Apocalipsis', () => {
     await seedStorage(page, apocalypseSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Compañeros' }).click();
-    const picker = page.getByRole('dialog', { name: 'Compañeros y mascotas' });
+    await page.getByRole('button', { name: 'Aliados', exact: true }).click();
+    const picker = page.getByRole('dialog', { name: 'Aliados' });
     const cohorts = picker.locator('section').filter({ hasText: 'Acompañantes (4)' });
 
     await expect(cohorts).toBeVisible();
@@ -113,8 +113,8 @@ test.describe('Seguidores de Apocalipsis', () => {
     await seedStorage(page, apocalypseSeed());
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Compañeros' }).click();
-    const picker = page.getByRole('dialog', { name: 'Compañeros y mascotas' });
+    await page.getByRole('button', { name: 'Aliados', exact: true }).click();
+    const picker = page.getByRole('dialog', { name: 'Aliados' });
     const cohorts = picker.locator('section').filter({ hasText: 'Acompañantes (4)' });
 
     const card = cohorts.getByTestId('follower-card-surcadora');
@@ -164,8 +164,8 @@ test.describe('Seguidores de Apocalipsis', () => {
     await seedStorage(page, { ...apocalypseSeed(), lang: JSON.stringify('en') });
     await openTracker(page);
 
-    await page.getByRole('button', { name: 'Companions' }).click();
-    const picker = page.getByRole('dialog', { name: 'Companions and pets' });
+    await page.getByRole('button', { name: 'Allies', exact: true }).click();
+    const picker = page.getByRole('dialog', { name: 'Allies' });
     const cohorts = picker.locator('section').filter({ hasText: /Cohort \(4\)/i });
 
     await expect(cohorts).toBeVisible();

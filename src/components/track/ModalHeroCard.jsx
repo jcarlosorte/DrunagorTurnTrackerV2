@@ -716,7 +716,7 @@ export default function ModalHeroCard({ heroId, role, onClose, onChanged, onOpen
               {t.companionsTitle || 'Compañeros y mascotas'}
             </p>
             <p className="mb-1.5 text-[0.65rem] text-slate-400">
-              {t.companionsFromMenu || 'Se añaden desde el menú Compañeros de la barra superior.'}
+              {t.companionsFromMenu || 'Se añaden desde el menú Aliados de la barra superior.'}
             </p>
             {heroCompanions.length === 0 ? (
               <p className="mt-1.5 text-[0.7rem] text-slate-400">{t.companionsEmpty || 'Sin compañeros ni mascotas.'}</p>
