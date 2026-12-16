@@ -7832,3 +7832,15 @@ E2E        272 tests
 Unit       349 tests
 E2E        272 tests
 ```
+
+## Iteración 467 — Vida de jefes con ±10
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Botones de vida** | La ficha ampliada de los jefes añade **−10** y **+10** a los controles de vida existentes; en pantallas pequeñas se colocan en dos filas. El resto de enemigos mantiene solo −5/−1/+1/+5. | `src/components/ModalEnemyCard.jsx` |
+| **Pruebas** | Nueva prueba E2E sobre la ficha de un jefe: botones visibles y ajuste 30 → 20 → 30. | `tests/e2e/vida-jefe.spec.js` |
+
+```text
+Unit       349 tests
+E2E        273 tests
+```

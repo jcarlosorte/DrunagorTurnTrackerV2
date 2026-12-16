@@ -769,7 +769,7 @@ Los cubos se recobran y se gastan durante la partida. La app permite marcarlos y
 Haz clic en una carta de enemigo para abrir su ficha. Desde ella puedes:
 
 - Consultar vida, ataque, movimiento e inmunidades.
-- Cambiar vida.
+- Cambiar vida (los **Jefes** incluyen botones **−10** y **+10** adicionales).
 - Añadir o quitar estados.
 - Voltear cartas de doble cara.
 - Eliminar el enemigo del track.

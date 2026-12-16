@@ -910,12 +910,14 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                 />
               </div>
 
-              <div className="mt-1.5 grid grid-cols-4 gap-1">
+              <div className={`mt-1.5 grid gap-1 ${categoria === 'jefe' ? 'grid-cols-3 sm:grid-cols-6' : 'grid-cols-4'}`}>
                 {[
+                  ...(categoria === 'jefe' ? [{ delta: -10, label: '−10', tone: 'border-red-800 bg-red-900/70 text-red-100 hover:bg-red-800' }] : []),
                   { delta: -5, label: '−5', tone: 'border-red-800 bg-red-900/70 text-red-100 hover:bg-red-800' },
                   { delta: -1, label: '−1', tone: 'border-red-800 bg-red-900/70 text-red-100 hover:bg-red-800' },
                   { delta: 1, label: '+1', tone: 'border-emerald-800 bg-emerald-900/70 text-emerald-100 hover:bg-emerald-800' },
                   { delta: 5, label: '+5', tone: 'border-emerald-800 bg-emerald-900/70 text-emerald-100 hover:bg-emerald-800' },
+                  ...(categoria === 'jefe' ? [{ delta: 10, label: '+10', tone: 'border-emerald-800 bg-emerald-900/70 text-emerald-100 hover:bg-emerald-800' }] : []),
                 ].map(({ delta, label, tone }) => (
                   <button
                     key={delta}

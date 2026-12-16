@@ -765,7 +765,7 @@ Cubes are spent and recovered during play. The app lets you mark and review them
 Click an enemy card to open its sheet. There you can:
 
 - View health, attack, movement and immunities.
-- Change health.
+- Change health (bosses also include **−10** and **+10** buttons).
 - Add or remove conditions.
 - Flip double-faced cards.
 - Remove the enemy from the board.
