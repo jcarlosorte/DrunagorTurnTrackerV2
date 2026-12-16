@@ -7806,3 +7806,16 @@ E2E        272 tests
 Unit       348 tests
 E2E        272 tests
 ```
+
+## Iteración 465 — Favicon con la bandera esmeralda
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Favicon** | Nuevo icono vectorial inspirado en la bandera adjunta: fondo de bandera esmeralda oscura, emblema de calavera con espada y llamas laterales en verde menta, marco y resplandor suaves. | `public/favicon.svg` |
+| **Iconos derivados** | Regenerados `favicon-16x16.png`, `favicon-32x32.png`, `favicon.ico` (16/32/48), `apple-touch-icon.png`, `android-chrome-192x192.png` y `android-chrome-512x512.png`. | `public/` |
+| **Documentación** | Nueva iteración documentada; sin cambios de lógica ni de pruebas. | `docs/REVISION-ARQUITECTURA.md` |
+
+```text
+Unit       348 tests
+E2E        272 tests
+```
