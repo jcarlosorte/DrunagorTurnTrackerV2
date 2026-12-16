@@ -167,8 +167,9 @@ export const EXPANSIONS = [
     heroes: [],
     enemies: [
       "dream_titan", "hellish_flayer", "faceless_conjurer", "shadow_witch",
-      "skeleton_knight", "war_horsemen", "death_horsemen",
-      "plague_horsemen", "famine_horsemen",
+      "skeleton_knight", "war_horsemen", "war_horsemen_final", "death_horsemen_final",
+      "plague_horsemen", "plague_horsemen_final",
+      "famine_horsemen", "famine_horsemen_final", "famine_horsemen_rematch",
       "hellscar_dunedancer", "umbral_condottieri", "mindless_reaver",
       "garothian_marksman", "garothian_revenant", "plague_carrier",
       "ravenous_stalker", "unstable_devourer", "ravenous_abomination",
@@ -235,4 +236,3 @@ export const EXPANSIONS = [
     active: "on"
   }
 ];
-

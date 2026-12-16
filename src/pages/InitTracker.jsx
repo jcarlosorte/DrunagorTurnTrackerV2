@@ -1522,7 +1522,7 @@ const InitTracker = () => {
           // Los jefes del juego base usan cubos de trauma/maldición; los de
           // campañas posteriores (Despertar) no pasan por esas preguntas.
           const useCubes = selected.expansionId === 'base'
-            || ['wermunggdir', 'aralhezec', 'plague_horsemen_final', 'death_horsemen_final'].includes(selected.id);
+            || ['wermunggdir', 'aralhezec', 'plague_horsemen_final', 'war_horsemen_final', 'famine_horsemen_final', 'death_horsemen_final'].includes(selected.id);
           const cubosTrauma = useCubes
             ? (parseInt(await appPrompt(`${ti.cubosTrauma}`, '0', { title: ti.cubosTrauma || 'Cubos de trauma' }), 10) || 0)
             : 0;
@@ -1644,7 +1644,7 @@ const InitTracker = () => {
               showScenarioToast(`⚡ ${ti.consecuencias}: ${getEnemyName(selected.id)} ${ti.pierde} ${vidaReducida} ${ti.pH}`);
             }
           }
-          if (selected.id === 'death_horsemen_final') {
+          if (selected.id === 'war_horsemen_final') {
             await handleDeathHorsemanFinalConsequences();
           }
           // 7- Iniciar turno

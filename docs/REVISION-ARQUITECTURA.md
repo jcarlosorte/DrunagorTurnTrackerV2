@@ -7844,3 +7844,16 @@ E2E        272 tests
 Unit       349 tests
 E2E        273 tests
 ```
+
+## Iteración 468 — Jefes de los jinetes actualizados
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Base de datos** | Catálogo actualizado con los jefes de los cuatro jinetes: `war_horsemen`, `war_horsemen_final`, `death_horsemen_final`, `plague_horsemen`, `plague_horsemen_final`, `famine_horsemen`, `famine_horsemen_final` y `famine_horsemen_rematch`. Corregidos el id duplicado de La Revancha y los retratos intercambiados de Guerra/Muerte. | `src/data/enemies.js`, `src/data/expansions.js`, `src/data/apocalypseActs.js` |
+| **Traducciones y reglas** | Nombres ES/EN de los nuevos jefes y asignación a su acto. Los encuentros finales con cubos piden trauma y maldición; La Revancha no. Las consecuencias Ojo Herido/Pata Herida se activan en el Encuentro Final de Guerra. | `src/i18n/es.json`, `src/i18n/en.json`, `src/pages/InitTracker.jsx` |
+| **Pruebas** | Unitarias de catálogo, duplicados y tema de acto; E2E del selector de Jefes, del Jinete de la Muerte Final y de La Revancha del Hambre. | `src/data/enemiesApocalypse.test.js`, `tests/e2e/jefes-jinetes.spec.js` |
+
+```text
+Unit       350 tests
+E2E        276 tests
+```

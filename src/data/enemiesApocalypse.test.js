@@ -7,6 +7,7 @@ import {
   getEnemyAurasForCampaign,
 } from '@/data/enemies/auras';
 import { EXPANSIONS } from '@/data/expansions';
+import { getApocalypseBossTheme } from '@/data/apocalypseActs';
 import es from '@/i18n/es.json';
 import en from '@/i18n/en.json';
 
@@ -36,14 +37,15 @@ describe('enemigos de Apocalipsis', () => {
       .map((enemy) => enemy.id));
     expect(ids).toEqual(new Set([
       'dream_titan', 'hellish_flayer', 'faceless_conjurer', 'shadow_witch', 'skeleton_knight',
-      'war_horsemen', 'death_horsemen', 'death_horsemen_final', 'plague_horsemen', 'famine_horsemen',
+      'war_horsemen', 'war_horsemen_final', 'death_horsemen_final',
+      'plague_horsemen', 'plague_horsemen_final',
+      'famine_horsemen', 'famine_horsemen_final', 'famine_horsemen_rematch',
       'hellscar_dunedancer', 'umbral_condottieri', 'mindless_reaver',
       'garothian_marksman', 'garothian_revenant', 'plague_carrier',
       'ravenous_stalker', 'unstable_devourer', 'ravenous_abomination',
       'sower_cultist', 'scavenger_com', 'commander_golem', 'lovers',
       'hero_lorennor', 'hero_uldannor', 'black_prince', 'fallen_maiden',
       'undead_king_com', 'radoslaw_radek', 'underworld_flayer', 'grand_betrayer',
-      'plague_horsemen_final',
     ]));
   });
 
@@ -66,9 +68,24 @@ describe('enemigos de Apocalipsis', () => {
     expect(final.auras).toEqual(['aura_enfermiza']);
     expect(es.enemies.plague_horsemen).toBe('Jinete de la Peste - Encuentro Inicial');
     expect(es.enemies.plague_horsemen_final).toBe('Jinete de la Peste - Encuentro Final');
-    expect(es.enemies.death_horsemen).toBe('Jinete de la Guerra - Encuentro Inicial');
-    expect(es.enemies.death_horsemen_final).toBe('Jinete de la Guerra - Encuentro Final');
-    expect(en.enemies.death_horsemen_final).toBe('War Horseman - Final Encounter');
+    expect(es.enemies.war_horsemen).toBe('Jinete de la Guerra - Encuentro Inicial');
+    expect(es.enemies.war_horsemen_final).toBe('Jinete de la Guerra - Encuentro Final');
+    expect(es.enemies.death_horsemen_final).toBe('Jinete de la Muerte - Encuentro Final');
+    expect(es.enemies.famine_horsemen).toBe('Jinete del Hambre - Encuentro Inicial');
+    expect(es.enemies.famine_horsemen_final).toBe('Jinete del Hambre - Encuentro Final');
+    expect(es.enemies.famine_horsemen_rematch).toBe('Jinete del Hambre - La Revancha');
+    expect(en.enemies.war_horsemen).toBe('War Horseman - Initial Encounter');
+    expect(en.enemies.war_horsemen_final).toBe('War Horseman - Final Encounter');
+    expect(en.enemies.death_horsemen_final).toBe('Death Horsemen - Final Encounter');
+  });
+
+  it('mantiene únicos los jefes de los jinetes y su tema de acto', () => {
+    expect(ENEMIES.filter((enemy) => enemy.id === 'famine_horsemen')).toHaveLength(1);
+    expect(ENEMIES.filter((enemy) => enemy.id === 'famine_horsemen_rematch')).toHaveLength(1);
+    expect(getApocalypseBossTheme('war_horsemen_final')?.id).toBe(2);
+    expect(getApocalypseBossTheme('famine_horsemen_rematch')?.id).toBe(3);
+    expect(getApocalypseBossTheme('death_horsemen_final')?.id).toBe(4);
+    expect(getApocalypseBossTheme('unknown_enemy')).toBeNull();
   });
 
   it('expone el catálogo de auras de enemigos', () => {
