@@ -18,7 +18,7 @@
 - Runes, bag, track, stacks, nodes and areas.
 - The scenario monster and its incursion and defense cards.
 - Conditions, immunities, health and action cubes.
-- Campaign scenes and automatic chapter setup.
+- Campaign cutscenes and automatic chapter setup.
 - Local saves, export and import.
 
 ### First things to know
@@ -80,7 +80,7 @@ flowchart TD
 
 1. **Configure**: language, campaign, expansions and rules.
 2. **Create game**: heroes and roles.
-3. **Prepare the table**: enemies, runes, scenario and scenes.
+3. **Prepare the table**: enemies, runes, scenario and cutscenes.
 4. **Play turns** on the board.
 5. **Save or export** before closing.
 
@@ -94,9 +94,9 @@ flowchart TD
 |---|---|---|
 | **Campaign / box** | Base game, Awakenings or Apocalypse | Settings and first game step |
 | **Expansion** | Additional content inside a campaign | Settings |
-| **Scene / chapter** | Specific adventure setup | **Chapters** menu |
+| **Cutscene / chapter** | Specific adventure setup | **Chapters** menu |
 
-Active expansions filter heroes, enemies, cards and scenes. If an expansion is inactive, its content does not appear in normal selectors.
+Active expansions filter heroes, enemies, cards and cutscenes. If an expansion is inactive, its content does not appear in normal selectors.
 
 > **View other campaigns** lets you inspect another box's content without changing the active game. It does not make that campaign active.
 
@@ -190,7 +190,7 @@ Active expansions determine:
 - Available heroes.
 - Available enemies and commanders.
 - Rune and incursion cards.
-- Visible scenes.
+- Visible cutscenes.
 - Special decks.
 
 ### 5.3 Rules version
@@ -287,7 +287,7 @@ If something is missing, the app moves you to the right step and shows a message
 | **Scenario** | Scenario monster, incursion and defense |
 | **Allies** | Companions, pets, followers and Cohort companions |
 | **Events** | Surprises, special decks and mechanics |
-| **Chapters** | Acts, chapters and scenes grouped by expansion |
+| **Chapters** | Acts, chapters and cutscenes grouped by expansion |
 | **Game menu** | Saves, settings, camp, sequential adventure and restart |
 
 ### 7.2 Board toolbar
@@ -592,7 +592,7 @@ On the board, the companion appears **behind its hero** and joins initiative ord
 
 ### 9.6 Events and special mechanics
 
-This menu activates mechanics that do not belong to a specific scene:
+This menu activates mechanics that do not belong to a specific cutscene:
 
 - **Buried Surprise**.
 - **Host Monster**.
@@ -614,11 +614,11 @@ Mechanics display a persistent notice above the board. Some are only available i
 
 ---
 
-### 9.7 Chapters and scenes
+### 9.7 Chapters and cutscenes
 
 ![Chapters grouped by expansion](tutorial/assets/en/05-scenes.webp)
 
-The menu is called **Chapters**. The hierarchy is **Act → Chapter → Scene**: only Apocalypse uses acts; in the rest, each group shows chapters and, where applicable, scenes nested under their chapter. Groups are separated by **game or expansion**:
+The menu is called **Chapters**. The hierarchy is **Act → Chapter → Cutscene**: only Apocalypse uses acts; in the rest, each group shows chapters and, where applicable, cutscenes nested under their chapter. Groups are separated by **game or expansion**:
 
 - Base game.
 - Awakenings.
@@ -632,14 +632,14 @@ The menu is called **Chapters**. The hierarchy is **Act → Chapter → Scene**:
 Each group:
 
 - Is **collapsed by default**.
-- Shows image, name and a chapter/scene summary.
+- Shows image, name and a chapter/cutscene summary.
 - Expands when you click its header.
-- Sorts chapters by number. Lettered scenes (`02b`, `02c`, `08b`…) are nested under their numeric chapter, which can also be activated separately.
-- In Apocalypse, chapters `4A`, `4B` and `5` are independent chapters of the act, not nested scenes.
+- Sorts chapters by number. Lettered cutscenes (`02b`, `02c`, `08b`…) are nested under their numeric chapter, which can also be activated separately.
+- In Apocalypse, chapters `4A`, `4B` and `5` are independent chapters of the act, not nested cutscenes.
 
-#### Activate a chapter or scene
+#### Activate a chapter or cutscene
 
-Click a chapter or nested scene to apply its setup. Depending on the case, the app may:
+Click a chapter or nested cutscene to apply its setup. Depending on the case, the app may:
 
 - Reset enemies, runes and board.
 - Preserve track runes.
@@ -659,15 +659,15 @@ Some chapters are designed to be played in sequence:
 - They keep trauma and curses.
 - They reset enemies or other elements.
 
-The app shows a summary after applying the scene.
+The app shows a summary after applying the cutscene.
 
-In **Apocalypse**, sequential chapters apply the sequential adventure rules: they remove nodes and piles, recover action cubes and health, keep only **Inspired** and **Soul Shard** among altered states, discard pets and Cohort companions, heal followers and remaining companions, remove cards and special mechanics, reset the turn and let you redeal the rune meter. Apocalypse scenes only appear when playing that campaign with the expansion enabled.
+In **Apocalypse**, sequential chapters apply the sequential adventure rules: they remove nodes and piles, recover action cubes and health, keep only **Inspired** and **Soul Shard** among altered states, discard pets and Cohort companions, heal followers and remaining companions, remove cards and special mechanics, reset the turn and let you redeal the rune meter. Apocalypse cutscenes only appear when playing that campaign with the expansion enabled.
 
-#### Nested lettered scenes
+#### Nested lettered cutscenes
 
-Scenes with letters (`01b`, `02b`, `02c`...) are usually continuations and appear under their numeric chapter. Their behavior may vary: some do not reset the board, others do. Always check the summary and confirmations.
+Cutscenes with letters (`01b`, `02b`, `02c`...) are usually continuations and appear under their numeric chapter. Their behavior may vary: some do not reset the board, others do. Always check the summary and confirmations.
 
-> **Important:** activate a scene only when you are about to start that chapter. Setup changes the current state.
+> **Important:** activate a cutscene only when you are about to start that chapter. Setup changes the current state.
 
 ---
 
@@ -781,7 +781,7 @@ The expanded sheet places **Stats** (health, attack, movement, immunities and ab
 | **Overlord** | Uses its own deck |
 | **Boss** | Highlighted banner, trauma/curse questions and boss cards |
 | **Fallen hero** | Special defeated-hero card |
-| **Scenario** | Placed from Scenario menu or a scene |
+| **Scenario** | Placed from Scenario menu or a cutscene |
 
 ### Bosses with questions
 
@@ -1025,10 +1025,10 @@ These are strategies for using the app, not in-game tactics:
 1. **Configure once**: expansions and rules version.
 2. **Export** before a boss or chapter change.
 3. **Use named saves** for “before boss”, “camp” and “end of session”.
-4. **Activate a scene** only when starting the chapter.
-5. **Add the boss last** during scene setup.
+4. **Activate a cutscene** only when starting the chapter.
+5. **Add the boss last** during cutscene setup.
 6. **Use manual enemies** for specific creatures you do not want to randomize.
-7. **Check the bag** after every sequential scene.
+7. **Check the bag** after every sequential cutscene.
 8. **Use simplified view** when many enemies are on the board.
 9. **Use presentation mode** on a shared screen.
 10. **Export history** if you want a session log.
@@ -1063,7 +1063,7 @@ Persistent notices stack above the board. If there are several, they display ver
 ### “The rune bag does not add up”
 
 - Check drawn tiles.
-- Check whether a scene consumed runes for stacks or spawn points.
+- Check whether a cutscene consumed runes for stacks or spawn points.
 - Use the Runes risk zone only when you want to reset the economy.
 
 ### “An imported save does not load”
@@ -1092,7 +1092,7 @@ The app validates data. A file from another version may contain unknown entries,
 
 ### Starting a chapter
 
-- [ ] Correct scene.
+- [ ] Correct cutscene.
 - [ ] Confirm setup summary.
 - [ ] Review track runes.
 - [ ] Review enemies and boss.
@@ -1123,7 +1123,7 @@ The app validates data. A file from another version may contain unknown entries,
 | 2 | `tutorial/assets/en/02-settings.webp` | Expansions | Active/inactive, rules version, saves |
 | 3 | `tutorial/assets/en/03-setup.webp` | Setup wizard | Steps, campaign, heroes, roles, enemies |
 | 4 | `tutorial/assets/en/04-board.webp` | Board | Menus, toolbar, stacks, bag, carousel |
-| 5 | `tutorial/assets/en/05-scenes.webp` | Chapters | Groups with act/chapter/scene hierarchy |
+| 5 | `tutorial/assets/en/05-scenes.webp` | Chapters | Groups with act/chapter/cutscene hierarchy |
 | 6 | `tutorial/assets/en/06-runes.webp` | Runes | Cards, bag, track, bulk, risk zone |
 | 7 | `tutorial/assets/en/07-enemies.webp` | Enemies | Random, manual, filters, risk zone |
 | 8 | `tutorial/assets/en/08-hero-card.webp` | Hero sheet | Health, conditions, cubes, trauma, curses |
@@ -1142,7 +1142,7 @@ The app validates data. A file from another version may contain unknown entries,
 
 - Onboarding and setup flow.
 - Turn loop.
-- Scene decision tree (normal, sequential, lettered event).
+- Cutscene decision tree (normal, sequential, lettered event).
 - Board menu map.
 - Color and icon legend.
 
@@ -1166,7 +1166,7 @@ The app validates data. A file from another version may contain unknown entries,
 | **Pet** | Companion of type pet |
 | **Follower** | Ally following a hero |
 | **PC** | Commander power value |
-| **Scene** | Automatic chapter setup |
+| **Cutscene** | Automatic chapter setup |
 | **Campaign** | Main box: base, Awakenings or Apocalypse |
 | **Expansion** | Additional campaign content |
 
@@ -1183,6 +1183,6 @@ You now know the full flow:
 5. Manage runes, enemies, heroes and scenario.
 6. Save and export.
 
-The best way to learn is a test game with one hero, one enemy and one rune. Once you master that loop, add companions, bosses and scenes.
+The best way to learn is a test game with one hero, one enemy and one rune. Once you master that loop, add companions, bosses and cutscenes.
 
 > **Golden rule:** if something does not add up, review the state before restarting. The app keeps a lot of context, and fixing is usually faster than starting over.

@@ -7819,3 +7819,16 @@ E2E        272 tests
 Unit       348 tests
 E2E        272 tests
 ```
+
+## Iteración 466 — Escenas en inglés como Cutscene
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Terminología** | Las escenas hijas de capítulo pasan de «Scene» a **Cutscene** en inglés: contadores (`cutscenes` / `cutscene`), acción (`Activate cutscene`), seguidores (`Cutscene followers`) y títulos (`Cutscene: …`). | `src/i18n/en.json`, `src/data/scenes.js` |
+| **Descripciones** | Textos que hablaban de «scene enemies» o «normal scene» pasan a «cutscene enemies» y «normal cutscene». | `src/i18n/en.json` |
+| **Documentación y pruebas** | Tutorial inglés actualizado a la jerarquía Act → Chapter → Cutscene; nueva prueba unitaria de terminología (349 unitarias). | `docs/TUTORIAL.en.md`, `src/data/scenes.test.js` |
+
+```text
+Unit       349 tests
+E2E        272 tests
+```

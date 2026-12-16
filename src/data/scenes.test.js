@@ -142,3 +142,19 @@ describe('escenas de Apocalipsis — Acto 1', () => {
     });
   });
 });
+
+describe('terminología inglesa de escenas', () => {
+  it('usa Cutscene en títulos, contadores y acciones', () => {
+    const titles = SCENES.filter((scene) => /^Cutscene:/i.test(scene.titleEn || ''));
+    expect(titles).toHaveLength(10);
+    expect(SCENES.some((scene) => /^Scene:/i.test(scene.titleEn || ''))).toBe(false);
+    expect(en.trackerInit.sceneGroupsScenes).toBe('cutscenes');
+    expect(en.trackerInit.sceneGroupScene).toBe('cutscene');
+    expect(en.trackerInit.activateScene).toBe('Activate cutscene');
+    expect(en.trackerInit.sceneFollowersTitle).toBe('Cutscene followers');
+    expect(en.trackerInit.sceneCoreChapter2b).toBe('Cutscene: An Audience With Your Majesty');
+    expect(en.trackerInit.sceneChapter8b).toBe('Cutscene: Final Showdown');
+    expect(en.trackerInit.sceneDarkWorldChapter1bDescription).toContain('normal cutscene');
+    expect(en.trackerInit.sceneChapter1Description).toContain('cutscene enemies');
+  });
+});

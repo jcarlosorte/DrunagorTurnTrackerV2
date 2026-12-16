@@ -244,7 +244,7 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      348 tests
+unit      349 tests
 e2e       272 tests
 build     OK
 ```
