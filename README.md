@@ -27,6 +27,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   bolsa de colores, jefes con inmunidades y ficha ampliada con **EstadÃ­sticas** y
   **Estados** sin scroll, imagen adaptable, inmunidades con icono y anillo desplegable.
   La vida de los **Jefes** incluye botones **−10 / +10** además de **−5 / −1 / +1 / +5**.
+- **Alta manual de Jefes**: al añadir un Jefe desde el menú se pregunta si se limpia el **Medidor de Iniciativa de Enemigos** (retirando también las runas colocadas) o se conserva el estado actual. Los jefes invocados por una escena mantienen la limpieza automática.
 - **Mazos de ataque**: panel bajo la imagen del comandante o del JabalÃ­, a la izquierda de la vida, con cartas restantes y robar 1; los comandantes aÃ±aden barajar y robar segÃºn hÃ©roes. El estado se guarda con la partida y se puede deshacer; respeta la baraja manual o aleatoria elegida al invocar.
 - **La Muerte se Acerca**: mazo de 6 cartas de Apocalipsis que se revela en orden al final de la ronda, tras la Carta de Runa, con su texto completo en espaÃ±ol e inglÃ©s y panel lateral con el arte de la carta como fondo para consultar la carta actual.
 - **Batalla por Gil Garoth** (Apocalipsis): mazo de 9 cartas propio de una carta de runa activa. Se activa desde **Eventos** solo si hay runas activas y se desactiva automáticamente al retirarlas. Cada carta de runa resuelve la siguiente carta del mazo; las cartas 2/4/6/8 colocan PNJ heridos en columna bajo su ficha de generación (con acción **Rescatar** ligada a las consecuencias Aliada Avernal / Aliado Umbraliano), las cartas 3/5/7 invocan batallones de Campeones y la carta 9 permanece activa invocando Tiradores y Espectros de Garoth. Todas las invocaciones del mazo respetan los límites de 4 por enemigo y 12 en total. Sus dos esbirros de escenario excluyen del aleatorio a los Arqueros y Caballeros Esqueleto base, aviso que también se muestra en el menú **Escenario**.
@@ -248,7 +249,7 @@ Suite esperada antes de cada entrega:
 ```text
 lint      0 errores / 0 avisos
 unit      355 tests
-e2e       277 tests
+e2e       278 tests
 build     OK
 ```
 

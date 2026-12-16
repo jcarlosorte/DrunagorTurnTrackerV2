@@ -1519,6 +1519,13 @@ const InitTracker = () => {
           return;
           
         } else if (selected.rune === 'jefe'){
+          // Al añadir un Jefe manualmente se pregunta si se limpia el medidor
+          // de enemigos (y las runas colocadas) o se conserva el estado actual.
+          const clearEnemyTrack = ver !== 'show' || await appConfirm(`${ti.bossClearEnemiesQuestion}`, {
+            title: ti.bossClearEnemiesTitle || 'Medidor de Iniciativa de Enemigos',
+            confirmLabel: ti.bossClearEnemiesConfirm || 'Limpiar',
+            cancelLabel: ti.bossClearEnemiesCancel || 'Dejar actual',
+          });
           // Los jefes del juego base usan cubos de trauma/maldición; los de
           // campañas posteriores (Despertar) no pasan por esas preguntas.
           const useCubes = selected.expansionId === 'base'
@@ -1563,10 +1570,12 @@ const InitTracker = () => {
             estadosAlterados: initialStates
           };
           //if (ver === 'show') showToast(selected);
-          // 1- Eliminar cartas de Runa
-          resetPlacedRunes();
-          // 2- Eliminar monstruos
-          resetPlacedEnemies();
+          if (clearEnemyTrack) {
+            // 1- Eliminar cartas de Runa
+            resetPlacedRunes();
+            // 2- Eliminar monstruos
+            resetPlacedEnemies();
+          }
           // 3- Colocar carta de Jefe
           placeEnemyWithDarkness({ enemy });
           // 👉 Añadir cartas de ataque del jefe:

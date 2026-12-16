@@ -99,6 +99,15 @@ export async function openTracker(page) {
   await page.waitForSelector('.track-slot');
 }
 
+/** Responde al aviso de limpiar o conservar el medidor al añadir un Jefe. */
+export async function answerBossTrackPrompt(page, action = 'keep') {
+  const label = action === 'clear' ? /^(Limpiar|Clear)$/ : /^(Dejar actual|Keep current)$/;
+  const dialog = page.getByRole('dialog').filter({
+    hasText: /Medidor de Iniciativa de Enemigos|Enemy Initiative Track/,
+  });
+  await dialog.getByRole('button', { name: label }).click();
+}
+
 /** Despliega todos los contenedores de expansiones del menú de Escenas. */
 export async function expandAllSceneGroups(page) {
   const collapsed = page.locator('[data-scene-group] button[aria-expanded="false"]');

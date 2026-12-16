@@ -1223,6 +1223,10 @@
     "manualOf": "of",
     "manualNoMatches": "No results with the current filters.",
     "manualRavenousAbominationHint": "This is the evolution of Unstable Devourer. To keep its health and conditions, use “Change phase” from the Unstable Devourer card.",
+    "bossClearEnemiesTitle": "Enemy Initiative Track",
+    "bossClearEnemiesQuestion": "Do you want to clear the Enemy Initiative Track or keep its current state? Clearing also removes placed runes.",
+    "bossClearEnemiesConfirm": "Clear",
+    "bossClearEnemiesCancel": "Keep current",
     "manualColors": {
       "blanco": "White",
       "gris": "Gray",

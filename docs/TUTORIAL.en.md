@@ -788,6 +788,8 @@ The expanded sheet places **Stats** (health, attack, movement, immunities and ab
 
 ### Bosses with questions
 
+When adding a **Boss** manually from the menu, the app asks whether to clear the **Enemy Initiative Track** or keep its current state. **Clear** removes enemies and placed runes; **Keep current** keeps both. Bosses summoned by a cutscene keep the automatic cleanup.
+
 When summoning a boss, the app may ask for removed cubes:
 
 - **Trauma**: increases health according to the boss value.

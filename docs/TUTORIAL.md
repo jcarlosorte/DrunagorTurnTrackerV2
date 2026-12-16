@@ -792,6 +792,8 @@ La ficha ampliada coloca a la derecha de la imagen el panel **Estadísticas** (v
 
 ### Jefes con preguntas
 
+Al añadir un **Jefe** manualmente desde el menú, la app pregunta si se limpia el **Medidor de Iniciativa de Enemigos** o se conserva el estado actual. **Limpiar** retira los enemigos y las runas colocadas; **Dejar actual** mantiene ambos. Los jefes invocados por una escena conservan la limpieza automática.
+
 Al invocar un jefe, la app puede preguntar por cubos retirados:
 
 - **Trauma**: aumenta la vida según el valor del jefe.

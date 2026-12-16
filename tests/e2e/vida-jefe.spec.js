@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { buildSeed, openTracker, seedStorage } from './helpers';
+import { answerBossTrackPrompt, buildSeed, openTracker, seedStorage } from './helpers';
 
 test('la ficha de jefe permite ajustar la vida con ±10', async ({ page }) => {
   await seedStorage(page, buildSeed({
@@ -12,6 +12,7 @@ test('la ficha de jefe permite ajustar la vida con ±10', async ({ page }) => {
   const dialog = page.getByRole('dialog', { name: 'Seleccionar enemigo manualmente' });
   await dialog.getByRole('searchbox').fill('Wermunggdir');
   await dialog.getByRole('button', { name: /^Añadir$|^Add$/ }).first().click();
+  await answerBossTrackPrompt(page, 'keep');
 
   for (const [label, value] of [['Cubos de trauma', '0'], ['Cubos de maldición', '0']]) {
     const prompt = page.getByRole('dialog').filter({ hasText: label });

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { buildSeed, openTracker, seedStorage } from './helpers';
+import { answerBossTrackPrompt, buildSeed, openTracker, seedStorage } from './helpers';
 
 const HORSEMEN_BOSSES = [
   'Jinete de la Guerra - Encuentro Inicial',
@@ -45,6 +45,7 @@ test('el Jinete de la Muerte del Encuentro Final pide trauma y maldición', asyn
     hasText: 'Jinete de la Muerte - Encuentro Final',
   });
   await finalCard.getByRole('button', { name: /^Añadir$|^Add$/ }).click();
+  await answerBossTrackPrompt(page, 'keep');
 
   for (const label of ['Cubos de trauma', 'Cubos de maldición']) {
     const prompt = page.getByRole('dialog').filter({ hasText: label });
@@ -67,6 +68,7 @@ test('la Revancha del Hambre no pide cubos de trauma o maldición', async ({ pag
     hasText: 'Jinete del Hambre - La Revancha',
   });
   await rematchCard.getByRole('button', { name: /^Añadir$|^Add$/ }).click();
+  await answerBossTrackPrompt(page, 'keep');
 
   await expect.poll(async () => {
     const state = await page.evaluate(() => JSON.parse(localStorage.getItem('initEnemiesState')));

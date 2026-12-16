@@ -7870,3 +7870,15 @@ E2E        276 tests
 Unit       355 tests
 E2E        277 tests
 ```
+
+## Iteración 470 — Alta manual de Jefes y limpieza del medidor
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Pregunta al añadir Jefe** | Al añadir un Jefe manualmente desde el menú se pregunta si se limpia el **Medidor de Iniciativa de Enemigos** o se conserva el estado actual. **Limpiar** retira enemigos y runas colocadas; **Dejar actual** conserva ambos. Los jefes invocados por escenas mantienen la limpieza automática. | `src/pages/InitTracker.jsx`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Pruebas** | Nueva E2E de conservación y limpieza del medidor; actualizadas las pruebas existentes de alta manual de jefes. | `tests/e2e/jefe-medidor.spec.js`, `tests/e2e/helpers.js` y pruebas de jefes |
+
+```text
+Unit       355 tests
+E2E        278 tests
+```

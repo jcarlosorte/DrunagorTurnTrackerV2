@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { buildSeed, openTracker, seedStorage } from './helpers';
+import { answerBossTrackPrompt, buildSeed, openTracker, seedStorage } from './helpers';
 
 test.describe('Jinete de la Plaga', () => {
   test('invoca su mazo y gestiona los Nodos de Oscuridad', async ({ page }) => {
@@ -33,6 +33,7 @@ test.describe('Jinete de la Plaga', () => {
       .first();
     await expect(addButton).toBeVisible();
     await addButton.click();
+    await answerBossTrackPrompt(page, 'keep');
 
     const prompts = page.getByRole('dialog').filter({ hasText: /Cubos de trauma|Trauma cubes/ });
     for (const prompt of await prompts.all()) {
@@ -271,6 +272,7 @@ test('el Jinete de la Peste del Encuentro Final pide trauma y maldición', async
     hasText: 'Jinete de la Peste - Encuentro Final',
   });
   await finalCard.getByRole('button', { name: /^Añadir$|^Add$/ }).click();
+  await answerBossTrackPrompt(page, 'keep');
 
   for (const [label, value] of [['Cubos de trauma', '2'], ['Cubos de maldición', '3']]) {
     const prompt = page.getByRole('dialog').filter({ hasText: label });

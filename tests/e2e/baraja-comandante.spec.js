@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { buildSeed, openTracker, readStorage, seedStorage } from './helpers';
+import { answerBossTrackPrompt, buildSeed, openTracker, readStorage, seedStorage } from './helpers';
 
 const MODAL = 'Seleccionar enemigo manualmente';
 
@@ -91,6 +91,7 @@ test('el jefe usa el mismo panel de mazo con su baraja persistida', async ({ pag
   const dialog = page.getByRole('dialog', { name: MODAL });
   await dialog.getByRole('searchbox').fill('Wermunggdir');
   await dialog.getByRole('button', { name: /Añadir/ }).first().click();
+  await answerBossTrackPrompt(page, 'keep');
   for (const [label, value] of [['Cubos de trauma', '2'], ['Cubos de maldición', '3']]) {
     const prompt = page.getByRole('dialog').filter({ hasText: label });
     await prompt.locator('input').fill(value);

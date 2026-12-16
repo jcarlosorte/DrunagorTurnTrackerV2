@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { buildSeed, openTracker, readStorage, seedStorage } from './helpers';
+import { answerBossTrackPrompt, buildSeed, openTracker, readStorage, seedStorage } from './helpers';
 
 const GAME_STATE = {
   runes: { rojo: 1, azul: 2, verde: 1, naranja: 2, gris: 0 },
@@ -38,6 +38,7 @@ async function openFinalWarHorseman(page, trackerData, { answerPrompts = [] } = 
     hasText: 'Jinete de la Guerra - Encuentro Final',
   });
   await finalCard.getByRole('button', { name: /^Añadir$|^Add$/ }).click();
+  await answerBossTrackPrompt(page, 'keep');
 
   for (const label of ['Cubos de trauma', 'Cubos de maldición']) {
     const prompt = page.getByRole('dialog').filter({ hasText: label });

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { buildSeed, openTracker, readStorage, seedStorage } from './helpers';
+import { answerBossTrackPrompt, buildSeed, openTracker, readStorage, seedStorage } from './helpers';
 
 test('Aral’hezec gana vida con los cubos de trauma y maldición', async ({ page }) => {
   await seedStorage(page, buildSeed({
@@ -13,6 +13,7 @@ test('Aral’hezec gana vida con los cubos de trauma y maldición', async ({ pag
   await expect(dialog).toBeVisible();
   await dialog.getByRole('searchbox').fill('Aral');
   await dialog.getByRole('button', { name: 'Añadir' }).first().click();
+  await answerBossTrackPrompt(page, 'keep');
 
   for (const [label, value] of [['Cubos de trauma', '2'], ['Cubos de maldición', '3']]) {
     const prompt = page.getByRole('dialog').filter({ hasText: label });
@@ -40,6 +41,7 @@ test('Wermunggdir gana vida con los cubos de trauma y maldición', async ({ page
   await expect(dialog).toBeVisible();
   await dialog.getByRole('searchbox').fill('Wermunggdir');
   await dialog.getByRole('button', { name: 'Añadir' }).first().click();
+  await answerBossTrackPrompt(page, 'keep');
 
   for (const [label, value] of [['Cubos de trauma', '2'], ['Cubos de maldición', '3']]) {
     const prompt = page.getByRole('dialog').filter({ hasText: label });
