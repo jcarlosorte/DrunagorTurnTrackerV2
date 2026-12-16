@@ -28,6 +28,7 @@ import {
   withEstadoCompartido,
 } from '@/utils/campRecord';
 import { appNotify } from '@/utils/appDialogs';
+import RulesText from '@/components/RulesText';
 
 const MAX_STATUS_COUNT = 99;
 
@@ -66,7 +67,11 @@ function StatusList({ entries, language, t, onRemove, testPrefix }) {
                 {entry.count > 1 && <span className="ml-1 text-[0.65rem] font-bold text-sky-300">×{entry.count}</span>}
                 <span className="ml-1 text-[0.58rem] text-slate-400">{entry.owner}</span>
               </summary>
-              {effect && <p className="mt-1 text-[0.65rem] leading-snug text-slate-300">{effect}</p>}
+              {effect && (
+                <p className="mt-1 text-[0.65rem] leading-snug text-slate-300">
+                  <RulesText text={effect} />
+                </p>
+              )}
             </details>
             <button
               type="button"
@@ -278,7 +283,11 @@ export default function EffectsPanel({ onClose }) {
                 <span className="text-[0.68rem] font-semibold text-slate-100">{name}</span>
                 <span className="rounded bg-slate-800 px-1 text-[0.52rem] text-slate-400">{expansion}</span>
               </div>
-              {effect && <p className="mt-0.5 text-[0.6rem] leading-snug text-slate-400">{effect}</p>}
+              {effect && (
+                <p className="mt-0.5 text-[0.6rem] leading-snug text-slate-400">
+                  <RulesText text={effect} />
+                </p>
+              )}
             </div>
           );
         })}
@@ -338,7 +347,9 @@ export default function EffectsPanel({ onClose }) {
                       <span className="text-xs font-semibold text-amber-100">{getAuraName(aura.id, language)}</span>
                       <span className="ml-1 text-[0.58rem] text-slate-400">{heroName(hero.id)}</span>
                     </summary>
-                    <p className="mt-1 text-[0.65rem] leading-snug text-slate-300">{getAuraEffect(aura.id, language)}</p>
+                    <p className="mt-1 text-[0.65rem] leading-snug text-slate-300">
+                      <RulesText text={getAuraEffect(aura.id, language)} />
+                    </p>
                   </details>
                   <button
                     type="button"

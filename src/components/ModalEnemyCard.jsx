@@ -23,6 +23,7 @@ import { getEnemyAuraName, getEnemyAuraDescription } from '@/data/enemies/auras'
 import { getApocalypseBossTheme } from '@/data/apocalypseActs';
 import BossRunesColumn from '@/components/track/BossRunesColumn';
 import CommanderDeckPanel from '@/components/track/CommanderDeckPanel';
+import RulesText from '@/components/RulesText';
 import boarBackground from '@/assets/interactions/runic.avif';
 import { GiHealthPotion, GiRunningNinja, GiSwordClash, GiShieldReflect, GiSteeltoeBoots, GiBloodySword, GiArcheryTarget, GiMoebiusTrefoil } from "react-icons/gi";
 import { MdLooksOne,  MdLooksTwo,  MdLooks3,  MdLooks4,  MdLooks5,  MdLooks6,} from 'react-icons/md';
@@ -359,7 +360,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
   
                   return (
                     <span key={clave + idx} className={`inline-flex items-center gap-0.5 text-[0.65rem] leading-tight ${classColor}`}>
-                      {texto}
+                      <RulesText text={texto} />
                       {detalle && (
                         <FiInfo
                           title={detalle}
@@ -504,7 +505,11 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
         return (
           <div key={auraId}>
             <p className="font-bold uppercase tracking-wide">✦ {auraName}</p>
-            {auraDesc && <p className="mt-0.5 text-amber-100/85">{auraDesc}</p>}
+            {auraDesc && (
+              <p className="mt-0.5 text-amber-100/85">
+                <RulesText text={auraDesc} />
+              </p>
+            )}
           </div>
         );
       })}

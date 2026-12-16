@@ -9,6 +9,7 @@ import { CARTAS_COMANDANTE, CARTAS_JEFE } from '@/data/cartasEspeciales';
 import { formatCardText } from '@/utils/cardText';
 import { getAralAllAttackValues, isAralAllAttacksCard } from '@/utils/aralAttacks';
 import PlagueNodeActions from '@/components/track/PlagueNodeActions';
+import RulesText from '@/components/RulesText';
 
 const WAKENED_KEYWORDS = [
   'héroe menos corrompido',
@@ -85,7 +86,7 @@ const pushWakenedKeywords = (target, text, keyPrefix) => {
         </span>,
       );
     } else {
-      target.push(part);
+      target.push(<RulesText key={`${keyPrefix}-txt-${index}`} text={part} />);
     }
   });
 };
@@ -101,7 +102,7 @@ const pushPlagueKeywords = (target, text, keyPrefix) => {
         </span>,
       );
     } else {
-      target.push(part);
+      target.push(<RulesText key={`${keyPrefix}-txt-${index}`} text={part} />);
     }
   });
 };
@@ -256,7 +257,7 @@ const CommanderCardModal = ({ carta, onClose, onDelete }) => {
             } else if (isWakenedCard) {
               pushWakenedKeywords(finalPartes, token, `${i}-${idx}`);
             } else {
-              finalPartes.push(token);
+              finalPartes.push(<RulesText key={`${i}-${idx}-txt`} text={token} />);
             }
           }
         });
@@ -419,11 +420,13 @@ const CommanderCardModal = ({ carta, onClose, onDelete }) => {
                 <div className="mt-2 rounded border border-violet-700/60 bg-slate-950/60 p-2">
                   <p className="font-bold">{ta.nombre?.[drawnCard.id] || drawnCard.id}</p>
                   <p className="mt-1 text-violet-100">
-                    {formatCardText(ta.capacidad?.[drawnCard.id] || '', {
-                      x: numRunasColor,
-                      heroes: numHeroes,
-                      ttr,
-                    })}
+                    <RulesText
+                      text={formatCardText(ta.capacidad?.[drawnCard.id] || '', {
+                        x: numRunasColor,
+                        heroes: numHeroes,
+                        ttr,
+                      })}
+                    />
                   </p>
                   <button
                     type="button"

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { getEnemyAuraIds } from '@/data/enemies';
 import { getEnemyAuraName, getEnemyAuraDescription } from '@/data/enemies/auras';
+import RulesText from '@/components/RulesText';
 
 /** Aviso de auras pasivas de los jefes colocados, encima del track. */
 export default function BossAurasPanel({ enemies = [], getEnemyName, labels = {} }) {
@@ -49,7 +50,7 @@ export default function BossAurasPanel({ enemies = [], getEnemyName, labels = {}
           ✦ {labels.title || 'Auras de jefes'} ({entries.length})
         </span>
         <span className="line-clamp-2 min-w-0 flex-1 text-[0.68rem] leading-snug text-amber-100/85">
-          {summary}
+          <RulesText text={summary} />
         </span>
         <span aria-hidden="true" className="shrink-0">{open ? '▾' : '▸'}</span>
       </button>
@@ -68,7 +69,7 @@ export default function BossAurasPanel({ enemies = [], getEnemyName, labels = {}
               </p>
               {entry.description && (
                 <p className="mt-0.5 text-[0.7rem] leading-snug text-amber-100/90">
-                  {entry.description}
+                  <RulesText text={entry.description} />
                 </p>
               )}
             </li>

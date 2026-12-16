@@ -127,6 +127,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **MenÃº Efectos**: reÃºne auras, consecuencias y estados activos con detalles, altas y
   bajas, catÃ¡logos por campaÃ±a/expansiÃ³n y reinicio propio en la zona de riesgo.
 - **Compendio de palabras clave** con 187 tÃ©rminos bilingÃ¼es, bÃºsqueda, filtros, iconos y descripciones.
+- **Tipografía Drunagor e iconos de daño**: la interfaz usa la fuente Drunagor y los textos de reglas muestran los iconos de Daño de Ataque y Daño de Hechizo junto a sus términos.
 
 ## Stack
 
@@ -246,8 +247,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      350 tests
-e2e       276 tests
+unit      355 tests
+e2e       277 tests
 build     OK
 ```
 

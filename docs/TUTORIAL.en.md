@@ -135,8 +135,11 @@ Cards stack **above and below** the central bar. The central line moves independ
 | **Round shield** | Immunity |
 | **Time token** | Time counter on a card or defense |
 | **Color dot** | Rune or generation color |
+| **Weapon icon** | Attack Damage |
+| **Spell icon** | Spell Damage |
 
 > Do not rely on color alone: the app adds initials, icons and labels so the same state is recognizable without color vision.
+> The interface uses the **Drunagor** typeface; in rules text, Attack Damage and Spell Damage terms are accompanied by their icon.
 
 ---
 

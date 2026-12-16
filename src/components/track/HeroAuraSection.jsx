@@ -9,6 +9,7 @@ import {
   isLeaderRole,
 } from '@/data/heroes/index';
 import { getHeroExtras } from '@/utils/heroExtras';
+import RulesText from '@/components/RulesText';
 
 const GROUP_LABEL_KEYS = {
   'leader-private': 'auraGroupLeaderPrivate',
@@ -41,10 +42,10 @@ function AuraCard({ aura, language, t, editable, onRemove, testId, party = false
             )}
           </span>
           <span className="mt-0.5 block text-[0.65rem] font-semibold text-amber-300">
-            {getAuraCapability(aura.id, language)}
+            <RulesText text={getAuraCapability(aura.id, language)} />
           </span>
           <span className="mt-0.5 block text-[0.65rem] leading-snug text-slate-400">
-            {getAuraEffect(aura.id, language)}
+            <RulesText text={getAuraEffect(aura.id, language)} />
           </span>
         </span>
         {editable && (
@@ -181,10 +182,10 @@ export default function HeroAuraSection({
                       </span>
                     </span>
                     <span className="block text-[0.65rem] text-amber-300/90">
-                      {getAuraCapability(aura.id, language)}
+                      <RulesText text={getAuraCapability(aura.id, language)} />
                     </span>
                     <span className="block text-[0.65rem] text-slate-400">
-                      {getAuraEffect(aura.id, language)}
+                      <RulesText text={getAuraEffect(aura.id, language)} />
                     </span>
                   </button>
                 ))}
@@ -211,10 +212,10 @@ export default function HeroAuraSection({
                   >
                     <span className="font-semibold">{getAuraName(aura.id, language)}</span>
                     <span className="block text-[0.65rem] text-amber-300/90">
-                      {getAuraCapability(aura.id, language)}
+                      <RulesText text={getAuraCapability(aura.id, language)} />
                     </span>
                     <span className="block text-[0.65rem] text-slate-400">
-                      {getAuraEffect(aura.id, language)}
+                      <RulesText text={getAuraEffect(aura.id, language)} />
                     </span>
                   </button>
                 ))}

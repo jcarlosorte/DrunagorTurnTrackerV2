@@ -18,6 +18,7 @@ import {
   compendiumCategoryLabel,
   searchCompendium,
 } from '@/data/compendium';
+import RulesText from '@/components/RulesText';
 
 const CATEGORY_ICONS = {
   book: GiBookCover,
@@ -287,7 +288,7 @@ export default function CompendiumPanel({ onClose }) {
                       </span>
                     </span>
                     <span className="mt-0.5 line-clamp-2 block text-[0.7rem] leading-4 text-slate-400">
-                      {entry.description[language]}
+                      <RulesText text={entry.description[language]} />
                     </span>
                   </span>
                 </button>
@@ -315,7 +316,9 @@ export default function CompendiumPanel({ onClose }) {
                 <h4 className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-slate-400">
                   {t.description || 'Descripción'}
                 </h4>
-                <p className="mt-1.5 text-sm leading-6 text-slate-200">{selected.description[language]}</p>
+                <p className="mt-1.5 text-sm leading-6 text-slate-200">
+                  <RulesText text={selected.description[language]} />
+                </p>
               </div>
 
               {selected.aliases[language].length > 1 && (

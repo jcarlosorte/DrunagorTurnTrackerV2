@@ -6,6 +6,7 @@ import {
   getGilGarothCard,
   getGilGarothCardLabel,
 } from '@/data/gilGaroth';
+import RulesText from '@/components/RulesText';
 
 export default function GilGarothCardModal({ cardNumber, onClose, labels = {} }) {
   const { language } = useLanguage();
@@ -53,7 +54,7 @@ export default function GilGarothCardModal({ cardNumber, onClose, labels = {} })
         <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
           {flavor && (
             <p className="whitespace-pre-line text-xs italic leading-relaxed text-slate-300">
-              {flavor}
+              <RulesText text={flavor} />
             </p>
           )}
           {effect && (
@@ -61,7 +62,7 @@ export default function GilGarothCardModal({ cardNumber, onClose, labels = {} })
               data-testid="gil-garoth-card-effect"
               className="whitespace-pre-line text-sm leading-relaxed text-amber-50"
             >
-              {effect}
+              <RulesText text={effect} />
             </p>
           )}
           {effect2 && (
@@ -69,7 +70,7 @@ export default function GilGarothCardModal({ cardNumber, onClose, labels = {} })
               data-testid="gil-garoth-card-effect2"
               className="whitespace-pre-line text-sm leading-relaxed text-amber-50"
             >
-              {effect2}
+              <RulesText text={effect2} />
             </p>
           )}
         </div>

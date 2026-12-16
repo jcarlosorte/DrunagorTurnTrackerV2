@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import FitText from '@/components/track/FitText';
+import RulesText from '@/components/RulesText';
 import { RiArrowTurnBackLine, RiArrowTurnForwardLine } from 'react-icons/ri';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTracker } from '@/context/TrackerContext';
@@ -236,7 +237,7 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
         <div className="space-y-2 text-left">
           {rune.pasos.map((paso, index) => (
             <p key={`${rune.id}-${index}`} className="text-sm leading-relaxed text-slate-200">
-              {paso}
+              <RulesText text={paso} />
             </p>
           ))}
         </div>
@@ -327,7 +328,7 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
                 {renderMechanics()}
                 {rune.descripcion && !rune.pasos?.length && (
                   <p className="mt-2 border-t border-slate-700/60 pt-2 text-left text-xs leading-relaxed text-slate-300">
-                    {ts[rune.descripcionKey] || rune.descripcion}
+                    <RulesText text={ts[rune.descripcionKey] || rune.descripcion} />
                   </p>
                 )}
               </div>

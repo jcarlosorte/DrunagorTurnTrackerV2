@@ -8,6 +8,7 @@ import {
   isLeaderRole,
 } from '@/data/heroes/index';
 import { getHeroExtraId, getHeroExtras } from '@/utils/heroExtras';
+import RulesText from '@/components/RulesText';
 
 const GROUP_LABEL_KEYS = {
   'leader-private': 'statusGroupLeaderPrivate',
@@ -73,7 +74,7 @@ function StatusCard({
           </span>
           {!compact && effect && (
             <span className="mt-0.5 block text-[0.65rem] leading-snug text-slate-400">
-              {effect}
+              <RulesText text={effect} />
             </span>
           )}
         </span>
@@ -269,7 +270,7 @@ export default function HeroStatusSection({
                     </span>
                     {getEstadoEffect(estado.id, language) && (
                       <span className="block truncate text-[0.65rem] text-slate-400">
-                        {getEstadoEffect(estado.id, language)}
+                        <RulesText text={getEstadoEffect(estado.id, language)} />
                       </span>
                     )}
                   </button>
@@ -300,7 +301,7 @@ export default function HeroStatusSection({
                     )}
                     {getEstadoEffect(estado.id, language) && (
                       <span className="block truncate text-[0.65rem] text-slate-400">
-                        {getEstadoEffect(estado.id, language)}
+                        <RulesText text={getEstadoEffect(estado.id, language)} />
                       </span>
                     )}
                   </button>

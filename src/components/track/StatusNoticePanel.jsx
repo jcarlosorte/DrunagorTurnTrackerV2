@@ -1,4 +1,5 @@
 import { GiHealthDecrease } from 'react-icons/gi';
+import RulesText from '@/components/RulesText';
 
 /**
  * Resumen persistente de los estados activos durante el turno de un héroe.
@@ -61,7 +62,7 @@ export default function StatusNoticePanel({ heroName, statuses, labels = {} }) {
                   {status.ownerName ? `${status.ownerName}: ` : ''}{status.name}
                 </span>
                 {' — '}
-                {status.effect}
+                <RulesText text={status.effect} />
               </li>
             ))}
           </ul>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { GiHealthDecrease } from 'react-icons/gi';
 import { getEstadoEffect, getEstadoName, getEstadosForCampaign } from '@/data/heroes/index';
 import { normalizeCampRecord, withEstadoCompartido } from '@/utils/campRecord';
+import RulesText from '@/components/RulesText';
 
 /**
  * Estados compartidos por todo el grupo.
@@ -167,7 +168,9 @@ export default function SharedStatusesPanel({
                 <li key={id} className="text-[0.62rem] leading-snug text-slate-300">
                   <strong className="text-slate-200">{getEstadoName(id, language)}</strong>
                   {byId.get(id)?.effect && (
-                    <span className="block text-slate-400">{getEstadoEffect(id, language)}</span>
+                    <span className="block text-slate-400">
+                      <RulesText text={getEstadoEffect(id, language)} />
+                    </span>
                   )}
                 </li>
               ))}

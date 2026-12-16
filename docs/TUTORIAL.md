@@ -137,8 +137,11 @@ Las cartas se apilan **por encima y por debajo** de la barra central. La línea 
 | **Escudo circular** | Inmunidad |
 | **Ficha de tiempo** | Contador de tiempo de una carta o defensa |
 | **Punto de color** | Color de runa o generación |
+| **Icono de arma** | Daño de Ataque |
+| **Icono de hechizo** | Daño de Hechizo |
 
 > No dependas solo del color: la app añade iniciales, iconos y etiquetas para que el mismo estado se reconozca también sin distinguir colores.
+> La interfaz usa la tipografía **Drunagor**; en los textos de reglas, los términos de Daño de Ataque y Daño de Hechizo se acompañan de su icono.
 
 ---
 

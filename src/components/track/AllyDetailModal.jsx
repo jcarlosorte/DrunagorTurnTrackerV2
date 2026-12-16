@@ -10,6 +10,7 @@ import {
 import { FiInfo, FiTrash2, FiX } from 'react-icons/fi';
 import { useLanguage } from '@/context/LanguageContext';
 import { getEstadoMeta } from '@/data/estadosAlterados';
+import RulesText from '@/components/RulesText';
 
 const normalizeAttackType = (value) => {
   const text = String(value || '').toLowerCase();
@@ -204,7 +205,9 @@ export default function AllyDetailModal({
                         )}
                       </div>
                       {isOpen && ability.description && (
-                        <p className="mt-1 text-[0.6rem] leading-snug text-slate-300">{ability.description}</p>
+                        <p className="mt-1 text-[0.6rem] leading-snug text-slate-300">
+                          <RulesText text={ability.description} />
+                        </p>
                       )}
                     </li>
                   );

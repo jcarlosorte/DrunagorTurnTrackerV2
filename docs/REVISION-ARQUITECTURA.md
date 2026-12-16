@@ -7857,3 +7857,16 @@ E2E        273 tests
 Unit       350 tests
 E2E        276 tests
 ```
+
+## Iteración 469 — Tipografía Drunagor e iconos de daño
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Tipografía** | La interfaz usa la fuente **Drunagor** (Lite 400 y Bold 700) como tipo de letra normal; la marca mantiene Grenze Gotisch. | `src/assets/fonts/`, `src/index.css` |
+| **Iconos de daño** | Componente `RulesText` que inserta el icono de **Daño de Ataque** o **Daño de Hechizo** cuando se nombran en ES/EN y consume los huecos `( )` de KI/SIGILO. Aplicado a compendio, auras, consecuencias, estados, efectos, fichas de enemigo, runas y mazos. | `src/components/RulesText.jsx` y componentes de fichas/menús |
+| **Pruebas** | 5 unitarias de `RulesText` y E2E de fuente cargada + iconos en el Compendio. | `src/components/RulesText.test.js`, `tests/e2e/fuentes-iconos.spec.js` |
+
+```text
+Unit       355 tests
+E2E        277 tests
+```

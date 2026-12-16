@@ -1,4 +1,5 @@
 import { getAuraCapability, getAuraEffect, getAuraName } from '@/data/heroes/index';
+import RulesText from '@/components/RulesText';
 
 /** Aviso persistente del aura activa durante el turno de un héroe. */
 export default function AuraNoticeBanner({ heroName, aura, language, labels = {} }) {
@@ -22,7 +23,7 @@ export default function AuraNoticeBanner({ heroName, aura, language, labels = {}
         <span className="text-amber-300/80"> · </span>
         <span className="font-semibold text-amber-50">{name}</span>
         <span className="text-amber-300/80"> · </span>
-        <span>{capability}</span>
+        <span><RulesText text={capability} /></span>
         {aura.scope === 'party' && (
           <span className="ml-1 rounded bg-sky-900/60 px-1 text-[0.55rem] uppercase tracking-wide text-sky-200">
             {labels.party || 'Grupo'}
@@ -35,7 +36,7 @@ export default function AuraNoticeBanner({ heroName, aura, language, labels = {}
             {labels.details || 'Detalles'}
           </summary>
           <p className="mt-1 max-w-xl whitespace-pre-line text-[0.68rem] leading-snug text-amber-100/90">
-            {effect}
+            <RulesText text={effect} />
           </p>
         </details>
       )}

@@ -7,6 +7,7 @@ import {
   getConsecuenciasForCampaign,
   isLeaderRole,
 } from '@/data/heroes/index';
+import RulesText from '@/components/RulesText';
 
 /**
  * Consecuencias individuales del hÃ©roe.
@@ -95,7 +96,7 @@ export default function HeroConsequenceSection({
               </span>
               {consecuencia.effect && (
                 <span className="block text-[0.62rem] leading-snug text-slate-400">
-                  {consecuencia.effect[language] || consecuencia.effect.es}
+                  <RulesText text={consecuencia.effect[language] || consecuencia.effect.es} />
                 </span>
               )}
             </button>
@@ -124,7 +125,7 @@ export default function HeroConsequenceSection({
                     </span>
                     {consecuencia?.effect && (
                       <span className="mt-0.5 block text-[0.62rem] leading-snug text-slate-400">
-                        {consecuencia.effect[language] || consecuencia.effect.es}
+                        <RulesText text={consecuencia.effect[language] || consecuencia.effect.es} />
                       </span>
                     )}
                   </span>
@@ -145,4 +146,3 @@ export default function HeroConsequenceSection({
     </section>
   );
 }
-
