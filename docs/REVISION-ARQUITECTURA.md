@@ -7895,3 +7895,16 @@ E2E        278 tests
 Unit       358 tests
 E2E        280 tests
 ```
+
+## Iteración 472 — Aura Imponente del Jinete de la Guerra
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Aura de jefe** | Añadida **Aura Imponente / Imposing Aura** al catálogo de auras pasivas de Apocalipsis y enlazada a los Encuentros Inicial y Final del Jinete de la Guerra. Se muestra en el panel de auras del jefe y en su ficha ampliada igual que **Aura Enfermiza**. | `src/data/enemies/auras.js`, `src/data/enemies.js`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Activación al Recobrar** | Cada vez que un Héroe pulsa **Recobrar**, si hay un jefe con Aura Imponente y Esbirros en juego, se activa el Esbirro con más salud. En caso de empate, un diálogo deja que el Líder del Grupo elija el Esbirro; el turno extra queda encolado en el cursor de turno y se anuncia con un aviso. | `src/utils/enemyAuras.js`, `src/components/track/ModalHeroCard.jsx`, `src/pages/InitTracker.jsx` |
+| **Pruebas** | Unitarias de detección del aura, selección del Esbirro más fuerte y empates; E2E de aviso, activación y elección en empate. | `src/utils/enemyAuras.test.js`, `src/data/enemiesApocalypse.test.js`, `tests/e2e/aura-imponente.spec.js` |
+
+```text
+Unit       361 tests
+E2E        282 tests
+```

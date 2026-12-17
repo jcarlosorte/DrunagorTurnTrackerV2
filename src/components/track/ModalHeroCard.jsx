@@ -67,7 +67,7 @@ const STAT_LABELS = {
   vida: { es: 'Vida', en: 'Life' },
 };
 
-export default function ModalHeroCard({ heroId, role, onClose, onChanged, onOpenCompanion, onCannonShotEndRound }) {
+export default function ModalHeroCard({ heroId, role, onClose, onChanged, onOpenCompanion, onCannonShotEndRound, onRecover }) {
   const { language, translations } = useLanguage();
   const { trackerData, setTrackerData } = useTracker();
   const { placedEnemies } = useInitEnemies();
@@ -440,6 +440,7 @@ export default function ModalHeroCard({ heroId, role, onClose, onChanged, onOpen
                   onClick={() => {
                     apply(recobrarCubos(heroId));
                     setRecobrado(true);
+                    onRecover?.(heroId);
                   }}
                   className="min-h-7 rounded-lg bg-emerald-700 px-2 text-[0.7rem] font-semibold text-white hover:bg-emerald-600"
                 >

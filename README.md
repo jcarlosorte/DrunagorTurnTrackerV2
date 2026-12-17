@@ -68,9 +68,11 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   capacidad durante el turno correspondiente. El selector separa las auras base, las de cada
   expansiÃ³n y las de la campaÃ±a activa.
 - **Auras pasivas de enemigos**: los jefes con aura, como el Jinete de la Peste
-  (**Aura Enfermiza**), la muestran en un panel compacto entre el banner del jefe y el
-  track (resumen de una o dos líneas y detalles desplegables), y en su ficha ampliada
-  debajo de Inmunidades.
+  (**Aura Enfermiza**) o el Jinete de la Guerra (**Aura Imponente**), la muestran en un
+  panel compacto entre el banner del jefe y el track (resumen de una o dos líneas y
+  detalles desplegables), y en su ficha ampliada debajo de Inmunidades. **Aura Imponente**
+  activa al Esbirro con más salud cuando un Héroe realiza la acción de Recobrar; si hay
+  empate, el Líder del Grupo elige cuál se Activa.
 - **Avisos en la carta del track**: la carta del hÃ©roe muestra iconos flotantes para
   auras, consecuencias compartidas y estados. Al pasar el cursor o enfocar el aviso se
   despliega la lista de nombres de cada categorÃ­a, con un color propio. Al pasar el ratÃ³n
@@ -249,8 +251,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      358 tests
-e2e       280 tests
+unit      361 tests
+e2e       282 tests
 build     OK
 ```
 

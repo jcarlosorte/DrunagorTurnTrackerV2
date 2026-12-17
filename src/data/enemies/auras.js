@@ -14,6 +14,16 @@ export const ENEMY_AURAS = [
       en: 'Other Characters lose Immunity to Poison regardless of its origin.',
     },
   },
+  {
+    id: 'aura_imponente',
+    name: { es: 'Aura Imponente', en: 'Imposing Aura' },
+    campaign: 'apocalypse',
+    expansionId: 'apocalypse_adventures',
+    description: {
+      es: 'Cada vez que un Héroe realice una Acción de Recobrar, ACTIVA al Esbirro más Fuerte (el que tenga más salud), si hay Esbirros en juego. Si 2 Esbirros empatan, el Líder del Grupo decide cuál se Activará.',
+      en: 'Every time a Hero performs a Recover action, ACTIVATE the Strongest Minion (the one with the most health), if there are Minions in play. If 2 Minions tie, the party Leader decides which one is activated.',
+    },
+  },
 ];
 
 const ENEMY_AURAS_BY_ID = new Map(ENEMY_AURAS.map((aura) => [aura.id, aura]));

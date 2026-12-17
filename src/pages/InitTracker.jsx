@@ -8,6 +8,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { HEROES } from '@/data/heroes';
 import { getHeroClass } from '@/data/heroClasses';
 import { ENEMIES } from '@/data/enemies';
+import { AURA_IMPONENTE_ID, getStrongestMinionCandidates, hasActiveEnemyAura } from '@/utils/enemyAuras';
 import { EXPANSIONS } from '@/data/expansions';
 import { RUNAS, ASALTO } from '@/data/runas';
 import { RUNAS_DESPERTAR } from '@/data/runasDespertar';
@@ -4963,6 +4964,50 @@ const InitTracker = () => {
       return updated;
     });
   };
+
+  const handleHeroRecover = async () => {
+    if (!hasActiveEnemyAura(placedEnemies, AURA_IMPONENTE_ID)) return;
+    const candidates = getStrongestMinionCandidates(placedEnemies);
+    if (candidates.length === 0) return;
+
+    let selected = candidates[0];
+    if (candidates.length > 1) {
+      const nameCounts = new Map();
+      const candidateNames = candidates.map((entry) => {
+        const name = getEnemyName(entry.enemy.id, entry.enemy.color, entry.enemy.nombre);
+        nameCounts.set(name, (nameCounts.get(name) || 0) + 1);
+        return name;
+      });
+      const seenNames = new Map();
+      const choices = candidates.map((entry, index) => {
+        const name = candidateNames[index];
+        let label = name;
+        if ((nameCounts.get(name) || 0) > 1) {
+          const occurrence = (seenNames.get(name) || 0) + 1;
+          seenNames.set(name, occurrence);
+          label = `${name} #${occurrence}`;
+        }
+        return { value: entry.enemy.uuid, label, tone: 'amber' };
+      });
+      const chosenUuid = await appConfirm(
+        ti.auraImponenteTie || 'Hay un empate entre los Esbirros con más salud. El Líder del Grupo decide cuál se Activa.',
+        {
+          title: ti.auraImponenteTieTitle || 'Aura Imponente',
+          choices,
+        },
+      );
+      const chosen = candidates.find((entry) => entry.enemy.uuid === chosenUuid);
+      if (!chosen) return;
+      selected = chosen;
+    }
+
+    addExtraTurn(selected.enemy.uuid);
+    const name = getEnemyName(selected.enemy.id, selected.enemy.color, selected.enemy.nombre);
+    showScenarioToast(
+      (ti.auraImponenteActivated || '⚡ Aura Imponente: {name} se Activa.')
+        .replace('{name}', name),
+    );
+  };
   
   /** Siguiente entidad activa en el orden de iniciativa (utilidad pura). */
   const getNextActiveEntity = (startIndex) => findNextActiveEntity({
@@ -7282,6 +7327,7 @@ const InitTracker = () => {
             onClose={() => setSelectedHeroId(null)}
             onChanged={refreshHeroExtras}
             onCannonShotEndRound={endRoundAfterCannonShot}
+            onRecover={handleHeroRecover}
             onOpenCompanion={(uid) => {
               setSelectedHeroId(null);
               setSelectedCompanionUid(uid);
