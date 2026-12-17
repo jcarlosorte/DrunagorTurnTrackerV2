@@ -42,6 +42,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Runas**: cartas de runa (oscuridad, asalto, rey redivivo, huÃ©sped, invadidos),
   estado de la bolsa, manifestar, fichas, Oscuridad Inquieta (+1 a +6 por color) y zona
   de riesgo con confirmaciones.
+- **Fichas de Mecánica Especial**: en las cartas de runa e incursión de Apocalipsis, un panel morado con el icono de Mecánica Especial permite añadir, quitar o reiniciar fichas. Al llegar el turno de la carta se retira una ficha y, al agotarse el contador, se muestra un aviso; no incluye opción de saltar turno.
 - **Nodos y Ã¡reas**: pilas de runas, nodos de niebla, barricadas, puntos de
   apariciÃ³n, llaves rÃºnicas y rescate.
 - **Escenario**: monstruo de escenario, su monstruo base equivalente y cartas de incursiÃ³n y defensa. El monstruo base queda excluido del sorteo aleatorio mientras haya un escenario seleccionado.
@@ -251,8 +252,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      361 tests
-e2e       282 tests
+unit      364 tests
+e2e       284 tests
 build     OK
 ```
 

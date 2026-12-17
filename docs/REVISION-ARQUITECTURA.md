@@ -7908,3 +7908,16 @@ E2E        280 tests
 Unit       361 tests
 E2E        282 tests
 ```
+
+## Iteración 473 — Fichas de Mecánica Especial en Apocalipsis
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Estado y contador** | Añadido el estado oculto `MECANICA_ESPECIAL` con el icono `mecanica_especial.png`, máximo 4 y reducción de 1 al inicio del turno de la carta; utilidades `getSpecialMechanicTokenCount` y `decrementSpecialMechanicTokens`. | `src/data/estadosAlterados.js`, `src/utils/specialMechanicTokens.js` |
+| **Panel de carta** | Las cartas de runa e incursión de Apocalipsis muestran un panel morado para añadir, quitar o reiniciar fichas, sin opción de saltar turno; el contador aparece como insignia sobre la carta. Al agotarse se muestra un aviso y se registra en el historial. | `src/components/track/RuneCard.jsx`, `src/pages/InitTracker.jsx`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Pruebas** | 3 unitarias del contador y 2 E2E de gestión, persistencia, aviso al agotarse y ocultación fuera de Apocalipsis. | `src/utils/specialMechanicTokens.test.js`, `tests/e2e/fichas-mecanica-especial.spec.js` |
+
+```text
+Unit       364 tests
+E2E        284 tests
+```

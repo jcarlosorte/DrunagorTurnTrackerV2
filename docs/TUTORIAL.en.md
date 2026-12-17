@@ -853,6 +853,13 @@ The app distinguishes three areas:
 - On **Incursion Atroz**, the expanded view offers **Do not flip when its turn starts** to keep the current face when it activates; the Flip button still works manually.
 - The option is off by default, so the turn is not skipped.
 
+### Special Mechanic Tokens
+
+- On **Apocalypse** rune and incursion cards, a second purple panel with the **Special Mechanic** icon lets you add, remove or reset its tokens.
+- When the card's turn arrives, one token is removed automatically. When the counter reaches 0, a notice is shown.
+- There is no skip-turn checkbox: the card still resolves its mechanics normally.
+- The counter is also shown as a badge on the track card.
+
 ### Stacks and nodes
 
 - **Rune stack**: rune group that can be activated, returned or used in close combat.

@@ -150,6 +150,7 @@ import { CAMPAIGN_EXPANSIONS, getExpansionCampaigns, getScenarioExpansionIds } f
 import { getCommanderCandidates } from '@/utils/commanderSelection';
 import { resolveSoulHarvesterTimeZero, getSoulHarvesterTime, formatEstadoAlterado } from '@/utils/soulHarvester';
 import { shouldSkipTimeTurn } from '@/utils/timeTokens';
+import { decrementSpecialMechanicTokens } from '@/utils/specialMechanicTokens';
 
 
 const rolesPositionMap = {
@@ -4607,8 +4608,27 @@ const InitTracker = () => {
               }
             }
             notifyTimeReduction(runeName, skippedData);
-            if (skippedData.skipped) return;
           }
+
+          if (mainBox === 'apocalypse') {
+            const specialUpdate = decrementSpecialMechanicTokens(currentRune.estadosAlterados || []);
+            if (specialUpdate.previous > 0) {
+              setPlacedRunes((prev) => prev.map((entry) => {
+                if (entry.rune.uuid !== currentRune.uuid) return entry;
+                const updated = decrementSpecialMechanicTokens(entry.rune.estadosAlterados || []);
+                return { ...entry, rune: { ...entry.rune, estadosAlterados: updated.estados } };
+              }));
+              if (specialUpdate.finished) {
+                const specialRuneName = translations.scenarioCard?.[currentRune.id] || currentRune.nombre || currentRune.id;
+                const template = ti.mecanicaEspecialAgotada || 'La Ficha de Mecánica Especial de la carta {carta} se ha agotado.';
+                const message = template.replace('{carta}', specialRuneName);
+                showScenarioToast(`✨ ${message}`);
+                appendGameLog('event', `✨ ${message}`, { round: roundRef.current, turn: turnIndex });
+              }
+            }
+          }
+
+          if (skippedData?.skipped) return;
 
           if (currentRune.timeStartsOnTurn && !currentRune.timeStarted) {
             setPlacedRunes((prev) => prev.map((entry) => {

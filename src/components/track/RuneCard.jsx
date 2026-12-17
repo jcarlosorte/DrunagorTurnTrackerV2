@@ -96,6 +96,10 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
   const tiempoConfig = ESTADOS_ALTERADOS.find((estado) => estado.id === 'TIEMPO');
   const tiempoEstado = estados.find((estado) => estado.id === 'TIEMPO');
   const tiempoCount = tiempoEstado?.count || 0;
+  const mecanicaEspecialConfig = ESTADOS_ALTERADOS.find((estado) => estado.id === 'MECANICA_ESPECIAL');
+  const mecanicaEspecialEstado = estados.find((estado) => estado.id === 'MECANICA_ESPECIAL');
+  const mecanicaEspecialCount = mecanicaEspecialEstado?.count || 0;
+  const showMecanicaEspecial = (tipo === 'runa' || tipo === 'incursion') && mainBox === 'apocalypse';
   const skipTurnOnTimeZero = rune.skipTurnOnTimeZero === true;
   const isAtroz = rune.id === 'incursion_despertar_atroz';
   const preventTurnFlip = rune.preventTurnFlip === true;
@@ -137,6 +141,12 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
     ) {
       applyFuriaDecrease(clamped);
     }
+  };
+
+  const setMecanicaEspecial = (next) => {
+    const max = mecanicaEspecialConfig?.max || 4;
+    const clamped = Math.max(0, Math.min(max, next));
+    setRuneEstadoCount(rune.uuid, 'MECANICA_ESPECIAL', clamped);
   };
 
   const applyFuriaDecrease = (nextTiempo) => {
@@ -287,10 +297,25 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
             <RiArrowTurnForwardLine className="text-[0.55rem]" />
           </span>
         )}
-        {tiempoCount > 0 && (
-          <span className="absolute right-1 top-1 flex items-center gap-0.5 rounded-full bg-slate-950/85 px-1 py-0.5 text-[0.55rem] font-bold text-amber-100">
-            {tiempoConfig?.imagen && <img src={tiempoConfig.imagen} alt="" className="h-3.5 w-3.5 rounded-full" />}
-            {tiempoCount}
+        {(tiempoCount > 0 || (showMecanicaEspecial && mecanicaEspecialCount > 0)) && (
+          <span className="absolute right-1 top-1 flex flex-col items-end gap-0.5">
+            {tiempoCount > 0 && (
+              <span className="flex items-center gap-0.5 rounded-full bg-slate-950/85 px-1 py-0.5 text-[0.55rem] font-bold text-amber-100">
+                {tiempoConfig?.imagen && <img src={tiempoConfig.imagen} alt="" className="h-3.5 w-3.5 rounded-full" />}
+                {tiempoCount}
+              </span>
+            )}
+            {showMecanicaEspecial && mecanicaEspecialCount > 0 && (
+              <span
+                data-testid="rune-special-mechanic-badge"
+                className="flex items-center gap-0.5 rounded-full bg-slate-950/85 px-1 py-0.5 text-[0.55rem] font-bold text-violet-100"
+              >
+                {mecanicaEspecialConfig?.imagen && (
+                  <img src={mecanicaEspecialConfig.imagen} alt="" className="h-3.5 w-3.5 rounded-full" />
+                )}
+                {mecanicaEspecialCount}
+              </span>
+            )}
           </span>
         )}
       </button>
@@ -398,6 +423,52 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
                       {ti.runaFuriaTime || 'Retirar 1 Ficha de Tiempo de esta carta y del Cosechador'}
                     </button>
                   )}
+                </div>
+              )}
+
+              {showMecanicaEspecial && (
+                <div
+                  className="rounded-lg border border-violet-700/60 bg-violet-950/25 px-2 py-1.5"
+                  data-testid="rune-special-mechanic-control"
+                  title={ti.mecanicaEspecialCartaAyuda || 'Al llegar el turno de esta carta se retira 1 ficha de mecánica especial.'}
+                >
+                  <div className="flex items-center gap-1.5">
+                    {mecanicaEspecialConfig?.imagen && (
+                      <img src={mecanicaEspecialConfig.imagen} alt="" className="h-4 w-4 rounded-full" />
+                    )}
+                    <span className="min-w-0 flex-1 truncate text-[0.6rem] font-bold uppercase tracking-wide text-violet-200">
+                      {ti.gestionMecanicaEspecial || 'Fichas de Mecánica Especial'}
+                    </span>
+                    <span className="min-w-5 text-center text-sm font-black text-violet-100" data-testid="rune-special-mechanic-value">
+                      {mecanicaEspecialCount}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setMecanicaEspecial(mecanicaEspecialCount - 1)}
+                      disabled={mecanicaEspecialCount <= 0}
+                      aria-label={ti.quitarMecanicaEspecial || 'Quitar ficha de mecánica especial'}
+                      className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-700 text-xs font-black text-white hover:bg-slate-600 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
+                    >
+                      −
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMecanicaEspecial(mecanicaEspecialCount + 1)}
+                      aria-label={ti.anadirMecanicaEspecial || 'Añadir ficha de mecánica especial'}
+                      className="flex h-6 w-6 items-center justify-center rounded-md bg-violet-700 text-xs font-black text-white hover:bg-violet-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
+                    >
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMecanicaEspecial(0)}
+                      disabled={mecanicaEspecialCount <= 0}
+                      aria-label={ti.reiniciarMecanicaEspecial || 'Reiniciar fichas de mecánica especial'}
+                      className="flex h-6 w-6 items-center justify-center rounded-md border border-slate-600 text-[0.65rem] font-black text-slate-200 hover:bg-slate-700 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
+                    >
+                      ↺
+                    </button>
+                  </div>
                 </div>
               )}
 
@@ -512,9 +583,9 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
                 </div>
               )}
 
-              {estados.filter((estado) => estado.count > 0 && estado.id !== 'TIEMPO').length > 0 && (
+              {estados.filter((estado) => estado.count > 0 && estado.id !== 'TIEMPO' && estado.id !== 'MECANICA_ESPECIAL').length > 0 && (
                 <div className="flex flex-wrap gap-2">
-                  {estados.filter((estado) => estado.count > 0 && estado.id !== 'TIEMPO').map((estado) => {
+                  {estados.filter((estado) => estado.count > 0 && estado.id !== 'TIEMPO' && estado.id !== 'MECANICA_ESPECIAL').map((estado) => {
                     const estadoConfig = ESTADOS_ALTERADOS.find((item) => item.id === estado.id);
                     if (!estadoConfig) return null;
                     return (

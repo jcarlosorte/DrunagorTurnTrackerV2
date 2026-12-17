@@ -857,6 +857,13 @@ La app distingue tres zonas:
 - En **Incursión Atroz**, la vista ampliada ofrece **No voltear al llegar su turno** para mantener la cara actual cuando le toque actuar; el botón Voltear sigue funcionando manualmente.
 - Por defecto la opción está desactivada y el turno no se salta.
 
+### Fichas de Mecánica Especial
+
+- En las cartas de runa e incursión de **Apocalipsis** aparece un segundo panel morado, con el icono de **Mecánica Especial**, para añadir, quitar o reiniciar sus fichas.
+- Al llegar el turno de la carta se retira una ficha automáticamente. Cuando el contador llega a 0 se muestra un aviso.
+- No tiene casilla para saltar el turno: la carta sigue resolviendo su mecánica con normalidad.
+- El contador también se muestra como insignia sobre la carta en el track.
+
 ### Pilas y nodos
 
 - **Pila de runas**: agrupación de runas que se puede activar, devolver o usar en combate estrecho.
