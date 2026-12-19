@@ -177,4 +177,26 @@ test.describe('Escenas de Apocalipsis — Acto 1 (Peste)', () => {
     await expect(bossDialog).toHaveAttribute('data-act-theme', '1');
     await expect(bossDialog).toHaveAttribute('style', /apocalypse-act-1/);
   });
+
+  test('marca los capítulos secuenciales con su icono y explicación', async ({ page }) => {
+    await seedStorage(page, apocalypseSeed());
+    await openTracker(page);
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
+    await expandAllSceneGroups(page);
+
+    for (const id of [
+      'apocalypse_act1_chapter4a',
+      'apocalypse_act1_chapter4b',
+      'apocalypse_act1_chapter5',
+    ]) {
+      const icon = page.getByTestId(`scene-${id}`).getByTestId(`scene-sequential-icon-${id}`);
+      await expect(icon).toBeVisible();
+      await expect(icon).toHaveAttribute('title', /Capítulo secuencial/);
+      await expect(icon).toHaveAttribute('aria-label', /conserva los recursos indicados/);
+    }
+
+    const normalChapter = page.getByTestId('scene-apocalypse_act1_chapter1');
+    await expect(normalChapter.locator('[data-testid^="scene-sequential-icon-"]')).toHaveCount(0);
+    await expect(page.getByTestId('scene-base_chapter2b').locator('[data-testid^="scene-sequential-icon-"]')).toHaveCount(0);
+  });
 });

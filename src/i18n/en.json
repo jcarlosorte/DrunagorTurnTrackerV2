@@ -1158,6 +1158,7 @@
     "campPhaseSaved": "Camp Phase completed and game saved.",
     "campPhaseSaveError": "Could not save the camp phase game.",
     "sequentialAdventureMenu": "Sequential Adventure",
+    "sequentialChapterInfo": "Sequential chapter: clears enemies, cards, nodes and mechanics; keeps the indicated resources, restores health and action cubes, resets the turn and redeals the counted runes.",
     "sequentialAdventureTitle": "Sequential Adventure",
     "sequentialAdventureDescription": "The track will be cleared while keeping the indicated resources. You will then choose how to place the counted runes.",
     "sequentialAdventureAction": "Start Sequential Adventure",

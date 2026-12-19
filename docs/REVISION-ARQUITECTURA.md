@@ -7921,3 +7921,15 @@ E2E        282 tests
 Unit       364 tests
 E2E        284 tests
 ```
+
+## Iteración 474 — Icono de capítulos secuenciales
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Icono y tooltip** | Los capítulos con `sequential: true` de cualquier expansión muestran el sello rojo junto al título, con `title`/`aria-label` explicando la limpieza y conservación de recursos; las escenas hijas y capítulos normales no lo muestran. | `src/components/TopMenu.jsx`, `src/assets/assets_logo/secuencial.webp`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Pruebas** | E2E de presencia del icono y su explicación en los tres capítulos secuenciales de Apocalipsis y ausencia en un capítulo normal y una escena hija. | `tests/e2e/escenas-apocalipsis.spec.js` |
+
+```text
+Unit       364 tests
+E2E        285 tests
+```

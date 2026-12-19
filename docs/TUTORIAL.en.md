@@ -668,6 +668,8 @@ The app shows a summary after applying the cutscene.
 
 In **Apocalypse**, sequential chapters apply the sequential adventure rules: they remove nodes and piles, recover action cubes and health, keep only **Inspired** and **Soul Shard** among altered states, discard pets and Cohort companions, heal followers and remaining companions, remove cards and special mechanics, reset the turn and let you redeal the rune meter. Apocalypse cutscenes only appear when playing that campaign with the expansion enabled.
 
+Sequential chapters in any expansion show a **red seal** next to the title. Hovering over the icon shows a summary of what the sequential chapter does; nested cutscenes do not show this seal.
+
 #### Nested lettered cutscenes
 
 Cutscenes with letters (`01b`, `02b`, `02c`...) are usually continuations and appear under their numeric chapter. Their behavior may vary: some do not reset the board, others do. Always check the summary and confirmations.

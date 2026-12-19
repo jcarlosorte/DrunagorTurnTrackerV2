@@ -672,6 +672,8 @@ La app muestra un aviso/resumen cuando aplica la escena.
 
 En **Apocalipsis**, los capítulos secuenciales aplican las reglas de aventura secuencial: retiran nodos y pilas, recuperan cubos de acción y vida, conservan solo **Inspiración** y **Fragmento de Alma** entre los estados alterados, descartan mascotas y Acompañantes (Cohort), curan seguidores y compañeros que quedan, retiran cartas y mecánicas especiales, reinician el turno y permiten recolocar las runas del medidor. Las escenas de Apocalipsis solo aparecen al jugar esa campaña con la expansión activa.
 
+Los capítulos secuenciales de cualquier expansión llevan un **sello rojo** junto al título. Al pasar el ratón sobre el icono se muestra un resumen de lo que hace el capítulo; las escenas hijas no llevan este sello.
+
 #### Escenas anidadas con letra
 
 Las escenas con letra (`01b`, `02b`, `02c`…) suelen ser continuaciones y aparecen debajo de su capítulo numérico. Su comportamiento puede variar: algunas no reinician el tablero, otras sí. Comprueba siempre el resumen y las confirmaciones.

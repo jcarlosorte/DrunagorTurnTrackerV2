@@ -43,6 +43,7 @@ import SceneFollowerDialog from '@/components/track/SceneFollowerDialog';
 import SceneFollowerSelectionDialog from '@/components/track/SceneFollowerSelectionDialog';
 import pilaRunasIcon from '@/assets/assets_logo/pila-runas.webp';
 import mecanicaEspecialIcon from '@/assets/assets_logo/mecanica_especial.png';
+import secuencialIcon from '@/assets/assets_logo/secuencial.webp';
 import ScenarioPanels from '@/components/scenario/ScenarioPanels';
 import NodosOscuridadPanel from '@/components/scenario/NodosOscuridadPanel';
 import ResponsiveImage from '@/components/track/ResponsiveImage';
@@ -169,7 +170,17 @@ function getSceneDisplayTitle(rawTitle, groupKey) {
     : rawTitle;
 }
 
-function SceneMenuRow({ scene, title, theme, onActivate, activateLabel, compact = false, embedded = false }) {
+function SceneMenuRow({
+  scene,
+  title,
+  theme,
+  onActivate,
+  activateLabel,
+  compact = false,
+  embedded = false,
+  showSequentialIcon = false,
+  sequentialHelp = '',
+}) {
   const rowClass = compact
     ? 'group relative flex min-h-8 items-start gap-2 rounded-md px-2 py-1 transition hover:bg-white/5'
     : embedded
@@ -187,6 +198,26 @@ function SceneMenuRow({ scene, title, theme, onActivate, activateLabel, compact 
       <span className={`relative z-0 min-w-0 flex-1 whitespace-normal break-words ${compact ? 'text-[0.64rem]' : 'text-[0.68rem]'} font-semibold leading-snug ${theme.title}`}>
         {title}
       </span>
+      {showSequentialIcon && (
+        <button
+          type="button"
+          title={sequentialHelp}
+          aria-label={sequentialHelp}
+          data-testid={`scene-sequential-icon-${scene.id}`}
+          onClick={(event) => {
+            event.stopPropagation();
+            onActivate(scene);
+          }}
+          className="relative z-20 ml-auto inline-flex h-5 w-5 shrink-0 cursor-help items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+        >
+          <img
+            src={secuencialIcon}
+            alt=""
+            className="h-full w-full object-contain"
+            aria-hidden="true"
+          />
+        </button>
+      )}
     </div>
   );
 }
@@ -2774,6 +2805,8 @@ const TopMenu = ({
                                 theme={theme}
                                 onActivate={activateScene}
                                 activateLabel={t.activateChapter || 'Activar capítulo'}
+                                showSequentialIcon={Boolean(scene.sequential)}
+                                sequentialHelp={t.sequentialChapterInfo || 'Capítulo secuencial: conserva los recursos entre capítulos, aplica la limpieza de aventura secuencial y recoloca las runas contadas.'}
                               />
                             );
                           }
@@ -2790,6 +2823,8 @@ const TopMenu = ({
                                 onActivate={activateScene}
                                 activateLabel={t.activateChapter || 'Activar capítulo'}
                                 embedded
+                                showSequentialIcon={Boolean(scene.sequential)}
+                                sequentialHelp={t.sequentialChapterInfo || 'Capítulo secuencial: conserva los recursos entre capítulos, aplica la limpieza de aventura secuencial y recoloca las runas contadas.'}
                               />
                               <div className="mt-1 ml-3 space-y-1 border-l border-white/15 pb-0.5 pl-2">
                                 {children.map((child) => (
