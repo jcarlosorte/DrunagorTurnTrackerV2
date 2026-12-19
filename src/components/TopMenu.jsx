@@ -17,6 +17,7 @@ import { DEFENSA } from '@/data/defensa';
 import { getScenarioBaseEnemyName, getScenarioMonsterName, getScenarioMonstersForCampaign } from '@/utils/scenarioCampaign';
 import { countPaleDeathDeathCards, getPaleDeathCardLabel, PALE_DEATH_DEATH_CARD_COUNT } from '@/data/paleDeath';
 import { GIL_GAROTH_CARD_COUNT, GIL_GAROTH_SCENARIO_ENEMY_IDS, getGilGarothCardLabel } from '@/data/gilGaroth';
+import { CALL_TO_ARMS_TITLE } from '@/data/callToArms';
 import { getScenarioExcludedEnemyIds, getScenarioLinkedEnemyIds } from '@/utils/scenarioEnemyRandom';
 import { getApocalypseActThemeByGroupKey } from '@/data/apocalypseActs';
 import { GENERATION_COLORS, GENERATION_IMAGES } from '@/components/track/GenerationPointsBar';
@@ -259,7 +260,7 @@ const TopMenu = ({
   const [showEmbrujoOptions, setShowEmbrujoOptions] = useState(false);
   const [showScenarioFaceOptions, setShowScenarioFaceOptions] = useState({ incursion: false, defensa: false });
   const [pendingRuneAction, setPendingRuneAction] = useState(null);
-  const { removeRune, availableTiles, usedTiles, showTileToast, drawTileByColor, addRunesCascade, resetTiles, resetNodeMechanics, deleteAvailableTileByColor, scenarioMonster, setScenarioMonster, manifestTile, pilas, pilasConcentrada, spawnPoints, generationPoints, addGenerationPoint, removeGenerationPoint, magicCannons, addMagicCannon, toggleMagicCannon, removeMagicCannon, controlPoints, runeKeys, rescue, erradenEvent, addErradenEvent, resetErradenEvent, sorpresaEvent, addSorpresaEvent, resetSorpresaEvent, corruptShipEvent, addCorruptShipEvent, resetCorruptShipEvent, swanShipEvent, addSwanShipEvent, resetSwanShipEvent, siegeEvent, addSiegeEvent, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, resetPaleDeathEvent, gilGaroth, addGilGaroth, resetGilGaroth, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, addBarredDoor } = useGame();
+  const { removeRune, availableTiles, usedTiles, showTileToast, drawTileByColor, addRunesCascade, resetTiles, resetNodeMechanics, deleteAvailableTileByColor, scenarioMonster, setScenarioMonster, manifestTile, pilas, pilasConcentrada, spawnPoints, generationPoints, addGenerationPoint, removeGenerationPoint, magicCannons, addMagicCannon, toggleMagicCannon, removeMagicCannon, controlPoints, runeKeys, rescue, erradenEvent, addErradenEvent, resetErradenEvent, sorpresaEvent, addSorpresaEvent, resetSorpresaEvent, corruptShipEvent, addCorruptShipEvent, resetCorruptShipEvent, swanShipEvent, addSwanShipEvent, resetSwanShipEvent, siegeEvent, addSiegeEvent, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, resetPaleDeathEvent, gilGaroth, addGilGaroth, resetGilGaroth, callToArms, activateCallToArms, resetCallToArms, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, addBarredDoor } = useGame();
   const { trackerData, setTrackerData } = useTracker();
   const { placedRunes, setPlacedRunes, resetPlacedRunes } = useInitRunes();
   const [gameMenuOpen, setGameMenuOpen] = useState(false);
@@ -2521,6 +2522,34 @@ const TopMenu = ({
               </div>
             )}
 
+            {mainBox === 'apocalypse' && (
+              <div
+                data-testid="call-to-arms-event"
+                className="rounded-xl border border-rose-700/60 bg-rose-950/30 p-2"
+              >
+                <p className="text-xs font-bold text-rose-100">
+                  {t.callToArmsTitle || CALL_TO_ARMS_TITLE[language] || 'Llamada a las Armas'}
+                </p>
+                <p className="mt-1 line-clamp-2 text-[0.6rem] text-rose-200/80">
+                  {t.callToArmsDescription || 'Añade PNJ heridos de la Surcadora de dunas y el Condotiero para rescatarlos.'}
+                </p>
+                {!callToArms?.active ? (
+                  <button
+                    type="button"
+                    data-testid="call-to-arms-add"
+                    onClick={activateCallToArms}
+                    className="mt-3 min-h-9 rounded-lg bg-rose-700 px-3 text-xs font-bold text-white hover:bg-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
+                  >
+                    ➕ {t.callToArmsAdd || 'Añadir Llamada a las Armas'}
+                  </button>
+                ) : (
+                  <span className="mt-3 inline-flex rounded-full border border-rose-700 bg-slate-950/50 px-2 py-1 text-[0.65rem] text-rose-100">
+                    {t.callToArmsActive || 'Activa'} · {(callToArms.pnjs || []).length} PNJ
+                  </span>
+                )}
+              </div>
+            )}
+
             {showCoreContent && (
               <div data-testid="buried-surprise-event" className="rounded-xl border border-fuchsia-800/60 bg-fuchsia-950/30 p-2">
                 <p className="text-xs font-bold text-fuchsia-100">{t.buriedSurpriseTitle || 'Sorpresa Enterrada'}</p>
@@ -2701,6 +2730,26 @@ const TopMenu = ({
                     <div className="flex flex-wrap gap-1.5">
                       <button type="button" onClick={addGilGaroth} className="min-h-8 rounded bg-slate-700 px-2 text-[0.65rem] font-bold text-white hover:bg-slate-600">{t.resetDeck || 'Reiniciar mazo'}</button>
                       <button type="button" onClick={resetGilGaroth} className="min-h-8 rounded bg-red-900 px-2 text-[0.65rem] font-bold text-white hover:bg-red-800">{t.removeDeck || 'Quitar'}</button>
+                    </div>
+                  </div>
+                )}
+                {callToArms?.active && (
+                  <div
+                    data-testid="call-to-arms-risk"
+                    className="rounded-xl border border-red-900/60 bg-slate-950/50 p-2"
+                  >
+                    <p className="mb-1 text-xs font-semibold text-red-200">
+                      {t.callToArmsTitle || CALL_TO_ARMS_TITLE[language] || 'Llamada a las Armas'}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        data-testid="call-to-arms-remove"
+                        onClick={resetCallToArms}
+                        className="min-h-8 rounded bg-red-900 px-2 text-[0.65rem] font-bold text-white hover:bg-red-800"
+                      >
+                        {t.removeDeck || 'Quitar'}
+                      </button>
                     </div>
                   </div>
                 )}

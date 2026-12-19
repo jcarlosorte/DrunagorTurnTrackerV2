@@ -31,6 +31,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Mazos de ataque**: panel bajo la imagen del comandante o del JabalÃ­, a la izquierda de la vida, con cartas restantes y robar 1; los comandantes aÃ±aden barajar y robar segÃºn hÃ©roes. El estado se guarda con la partida y se puede deshacer; respeta la baraja manual o aleatoria elegida al invocar.
 - **La Muerte se Acerca**: mazo de 6 cartas de Apocalipsis que se revela en orden al final de la ronda, tras la Carta de Runa, con su texto completo en espaÃ±ol e inglÃ©s y panel lateral con el arte de la carta como fondo para consultar la carta actual.
 - **Batalla por Gil Garoth** (Apocalipsis): mazo de 9 cartas propio de una carta de runa activa. Se activa desde **Eventos** solo si hay runas activas y se desactiva automáticamente al retirarlas. Cada carta de runa resuelve la siguiente carta del mazo; las cartas 2/4/6/8 colocan PNJ heridos en columna bajo su ficha de generación (con acción **Rescatar** ligada a las consecuencias Aliada Avernal / Aliado Umbraliano), las cartas 3/5/7 invocan batallones de Campeones y la carta 9 permanece activa invocando Tiradores y Espectros de Garoth. Todas las invocaciones del mazo respetan los límites de 4 por enemigo y 12 en total. Sus dos esbirros de escenario excluyen del aleatorio a los Arqueros y Caballeros Esqueleto base, aviso que también se muestra en el menú **Escenario**.
+- **Llamada a las Armas** (Apocalipsis): mecánica especial activable desde **Eventos** que abre un panel lateral con fondo de barricada y dos columnas, **Surcadora de dunas herida** y **Condotiero herido**. Cada columna tiene su icono y botón de añadir PNJ, que se apilan debajo. El botón **Rescatar** elimina el PNJ y comprueba la consecuencia compartida correspondiente (**Aliada Avernal** / **Aliado Umbraliano**); si no consta, pregunta si el grupo la tiene y, al confirmarla, invoca el acompañante Cohort (Surcadora Avernal / Condotierro Umbraliano) y añade la consecuencia. Si se rechaza, solo se retira el PNJ.
 - **Mazo del Jinete de la Peste**: las cartas Enlazar/Desenlazar y Carga con Montura muestran el nodo activo como *Nodo 1, Nodo 2…*, curan al jefe al desenlazar o absorber y resuelven los estados alterados del jefe cuando llega su turno.
 - **Mazo del Jinete de la Guerra**: sus cinco cartas resaltan las palabras clave, calculan las X según las runas de su color, reutilizan Enlazar/Desenlazar Nodo y Absorber Nodo en las cartas correspondientes y permiten invocar los Espectros de Garoth de *Orden de la Señora de la Guerra* con los límites habituales de invocación. El Encuentro Final comparte el mismo mazo.
 - **Jefes de los jinetes de Apocalipsis**: incluye los Encuentros Iniciales y Finales del Jinete de la Guerra y del Jinete de la Peste, los Encuentros Inicial, Final y La Revancha del Jinete del Hambre y el Encuentro Final del Jinete de la Muerte, con sus retratos, auras, vida y tema de acto correspondientes.
@@ -252,8 +253,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      364 tests
-e2e       285 tests
+unit      365 tests
+e2e       288 tests
 build     OK
 ```
 

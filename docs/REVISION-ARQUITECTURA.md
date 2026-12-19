@@ -7933,3 +7933,16 @@ E2E        284 tests
 Unit       364 tests
 E2E        285 tests
 ```
+
+## Iteración 475 — Llamada a las Armas
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Mecánica especial** | Nueva mecánica de Apocalipsis activable desde Eventos, con entorno `active/pnjs` persistido en `gameState`, dos columnas de PNJ heridos, fondo de barricada y panel lateral junto al track. | `src/data/callToArms.js`, `src/components/track/CallToArmsPanel.jsx`, `src/context/GameContext.jsx`, `src/components/TopMenu.jsx`, `src/pages/InitTracker.jsx` |
+| **Rescatar** | Comprueba Aliada Avernal / Aliado Umbraliano, pregunta si no consta, añade la consecuencia e invoca la Acompañante Cohort correspondiente; si se rechaza, elimina solo el PNJ. Se reutiliza la lógica de rescate de Gil Garoth. | `src/pages/InitTracker.jsx`, `src/data/gilGaroth.js` |
+| **Pruebas y manual** | Prueba unitaria del catálogo de PNJ, tres pruebas E2E (panel/columnas/quitado, rescatar con y sin consecuencia) y actualización de README y tutoriales ES/EN. | `src/data/callToArms.test.js`, `tests/e2e/llamada-armas.spec.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       365 tests
+E2E        288 tests
+```

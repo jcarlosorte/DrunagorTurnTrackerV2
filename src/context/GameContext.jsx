@@ -20,6 +20,8 @@ const defaultRunes = { rojo: 0, azul: 0, verde: 0, naranja: 0, gris: 0 };
 const defaultDiscardedTiles = { rojo: [], azul: [], verde: [], naranja: [], gris: [] };
 const createInitialTiles = () => FICHAS.map((f) => ({ ...f, uuid: createId() }));
 const createEmptyGilGaroth = () => ({ active: false, deck: [], current: null, pnjs: [] });
+const CALL_TO_ARMS_PNJ_KINDS = ['surcadora', 'condotiero'];
+const createEmptyCallToArms = () => ({ active: false, pnjs: [] });
 const CAMP_LIMIT = 30;
 
 const normalizeCamp = (raw) => (
@@ -103,6 +105,20 @@ export const GameProvider = ({ children }) => {
   });
   const gilGarothRef = useRef(gilGaroth);
   gilGarothRef.current = gilGaroth;
+  const [callToArms, setCallToArms] = useState(() => {
+    const saved = persisted.callToArms;
+    if (!saved?.active) return createEmptyCallToArms();
+    return {
+      active: true,
+      pnjs: Array.isArray(saved.pnjs)
+        ? saved.pnjs
+          .filter((pnj) => pnj && CALL_TO_ARMS_PNJ_KINDS.includes(pnj.kind))
+          .map((pnj) => ({ id: pnj.id || createId(), kind: pnj.kind }))
+        : [],
+    };
+  });
+  const callToArmsRef = useRef(callToArms);
+  callToArmsRef.current = callToArms;
   const [visionClaraActive, setVisionClaraActive] = useState(Boolean(persisted.visionClaraActive));
   const [eternalDarknessActive, setEternalDarknessActive] = useState(Boolean(persisted.eternalDarknessActive));
   const [deathCloudActive, setDeathCloudActive] = useState(Boolean(persisted.deathCloudActive));
@@ -160,6 +176,7 @@ export const GameProvider = ({ children }) => {
       siegeEvent,
       paleDeathEvent,
       gilGaroth,
+      callToArms,
       visionClaraActive,
       eternalDarknessActive,
       deathCloudActive,
@@ -174,7 +191,7 @@ export const GameProvider = ({ children }) => {
     aldeanos, aldeanosRescatados,
     aldeanoDeck, errantesDeck, codigosPilas, campamento, erradenEvent,
     sorpresaEvent,
-    corruptShipEvent, swanShipEvent, flickeringBoarDeck, siegeEvent, paleDeathEvent, gilGaroth, visionClaraActive, eternalDarknessActive, deathCloudActive, bodyBlockActive, barredDoor, terribleCannons,
+    corruptShipEvent, swanShipEvent, flickeringBoarDeck, siegeEvent, paleDeathEvent, gilGaroth, callToArms, visionClaraActive, eternalDarknessActive, deathCloudActive, bodyBlockActive, barredDoor, terribleCannons,
   ]);
 
   const handleCodigoChange = (pilaId, nuevoCodigo) => {
@@ -359,6 +376,7 @@ export const GameProvider = ({ children }) => {
     setSiegeEvent({ active: false, deck: [], discarded: [], current: null });
     setPaleDeathEvent({ active: false, deck: [], current: null });
     setGilGaroth(createEmptyGilGaroth());
+    setCallToArms(createEmptyCallToArms());
     setVisionClaraActive(false);
     setEternalDarknessActive(false);
     setDeathCloudActive(false);
@@ -1312,6 +1330,37 @@ export const GameProvider = ({ children }) => {
     });
   };
 
+  const activateCallToArms = () => {
+    const next = { active: true, pnjs: [] };
+    callToArmsRef.current = next;
+    setCallToArms(next);
+  };
+
+  const resetCallToArms = () => {
+    const next = createEmptyCallToArms();
+    callToArmsRef.current = next;
+    setCallToArms(next);
+  };
+
+  const addCallToArmsPnj = (kind) => {
+    if (!CALL_TO_ARMS_PNJ_KINDS.includes(kind)) return null;
+    const pnj = { id: createId(), kind };
+    setCallToArms((previous) => {
+      const next = { ...previous, active: true, pnjs: [...(previous.pnjs || []), pnj] };
+      callToArmsRef.current = next;
+      return next;
+    });
+    return pnj;
+  };
+
+  const removeCallToArmsPnj = (id) => {
+    setCallToArms((previous) => {
+      const next = { ...previous, pnjs: (previous.pnjs || []).filter((pnj) => pnj.id !== id) };
+      callToArmsRef.current = next;
+      return next;
+    });
+  };
+
   const activateVisionClara = () => setVisionClaraActive(true);
   const deactivateVisionClara = () => setVisionClaraActive(false);
 
@@ -1724,6 +1773,7 @@ export const GameProvider = ({ children }) => {
         siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent,
         paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent,
         gilGaroth, addGilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj,
+        callToArms, activateCallToArms, resetCallToArms, addCallToArmsPnj, removeCallToArmsPnj,
         visionClaraActive, activateVisionClara, deactivateVisionClara,
         eternalDarknessActive, setEternalDarknessActive,
         deathCloudActive, setDeathCloudActive,

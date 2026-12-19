@@ -90,6 +90,8 @@ import { getPaleDeathCardLabel } from '@/data/paleDeath';
 import GilGarothBar from '@/components/track/GilGarothBar';
 import GilGarothCardModal from '@/components/track/GilGarothCardModal';
 import GilGarothGenerationChoice from '@/components/track/GilGarothGenerationChoice';
+import CallToArmsPanel from '@/components/track/CallToArmsPanel';
+import { getCallToArmsPnj } from '@/data/callToArms';
 import {
   GIL_GAROTH_SCENARIO_ENEMY_IDS,
   getGilGarothBattalion,
@@ -353,7 +355,7 @@ const InitTracker = () => {
     ...pilasConcentrada.filter((pila) => pila.estado === 'activa'),
     ...nodosOscuridad.filter((nodo) => nodo.estado === 'activa'),
   ];
-  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
+  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, callToArms, resetCallToArms, removeCallToArmsPnj, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
   siegeActiveRef.current = siegeEvent.active;
   paleDeathActiveRef.current = paleDeathEvent.active;
 
@@ -2102,6 +2104,7 @@ const InitTracker = () => {
     resetPaleDeathEvent();
     resetGilGaroth();
     setGilGarothCardNumber(null);
+    resetCallToArms();
     resetFlickeringBoarDeck();
     resetGenerationPoints();
     resetMagicCannons();
@@ -6242,18 +6245,19 @@ const InitTracker = () => {
     }
   };
 
-  const handleRescueGilGarothPnj = async (pnj) => {
-    if (!pnj) return;
-    const pnjData = getGilGarothPnj(pnj.kind);
-    if (!pnjData) return;
+  const rescueWoundedPnj = async ({ pnj, pnjData, removePnj, labels = {} }) => {
+    if (!pnj || !pnjData) return;
     const record = normalizeCampRecord(trackerData.campRecord);
     const hasConsequence = record.consecuencias.includes(pnjData.consequenceId);
     let canRescue = hasConsequence;
     if (!hasConsequence) {
       const consequenceName = getConsecuenciaLabel(pnjData.consequenceId, language);
+      const question = labels.question
+        || ti.gilGarothRescueQuestion
+        || '¿El grupo tiene la Consecuencia «{name}»?';
       const confirmed = await appConfirm(
-        (ti.gilGarothRescueQuestion || '¿El grupo tiene la Consecuencia «{name}»?').replace('{name}', consequenceName),
-        { title: ti.gilGarothRescueTitle || 'Rescatar PNJ' },
+        question.replace('{name}', consequenceName),
+        { title: labels.title || ti.gilGarothRescueTitle || 'Rescatar PNJ' },
       );
       if (confirmed) {
         canRescue = true;
@@ -6267,7 +6271,7 @@ const InitTracker = () => {
         }));
       }
     }
-    removeGilGarothPnj(pnj.id);
+    removePnj(pnj.id);
     if (!canRescue) return;
     const follower = getFollower(pnjData.followerId);
     if (!follower) return;
@@ -6293,7 +6297,33 @@ const InitTracker = () => {
       ...prev,
       followers: [...(prev.followers || []), entry],
     }));
-    showScenarioToast(`${ti.gilGarothRescue || 'Rescatar'}: ${name}`);
+    showScenarioToast(`${labels.rescue || ti.gilGarothRescue || 'Rescatar'}: ${name}`);
+  };
+
+  const handleRescueGilGarothPnj = async (pnj) => {
+    await rescueWoundedPnj({
+      pnj,
+      pnjData: getGilGarothPnj(pnj?.kind),
+      removePnj: removeGilGarothPnj,
+      labels: {
+        question: ti.gilGarothRescueQuestion,
+        title: ti.gilGarothRescueTitle,
+        rescue: ti.gilGarothRescue,
+      },
+    });
+  };
+
+  const handleRescueCallToArmsPnj = async (pnj) => {
+    await rescueWoundedPnj({
+      pnj,
+      pnjData: getCallToArmsPnj(pnj?.kind),
+      removePnj: removeCallToArmsPnj,
+      labels: {
+        question: ti.callToArmsRescueQuestion,
+        title: ti.callToArmsRescueTitle,
+        rescue: ti.callToArmsRescue,
+      },
+    });
   };
 
   const handleDeathHorsemanFinalConsequences = async () => {
@@ -6453,6 +6483,7 @@ const InitTracker = () => {
       resetSwanShipEvent();
       resetGilGaroth();
       setGilGarothCardNumber(null);
+      resetCallToArms();
       resetTerribleCannons();
       setEternalDarknessActive(false);
       setDeathCloudActive(false);
@@ -6814,7 +6845,7 @@ const InitTracker = () => {
                 || spawnPoints.length > 0 || controlPoints.length > 0 || runeKeys.length > 0 || rescue.length > 0
                 || aldeanos.length > 0 || aldeanosRescatados > 0
                 || corruptShipEvent?.active || swanShipEvent.active || erradenEvent?.active || sorpresaEvent?.active
-                || gilGaroth?.active) && (
+                || gilGaroth?.active || callToArms?.active) && (
                 <aside className={panelsBelow
                   ? 'grid w-full grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3'
                   : 'flex min-h-0 w-full max-h-[70dvh] flex-col gap-3 overflow-y-auto lg:max-h-none lg:w-64 lg:shrink-0'}>
@@ -6872,6 +6903,7 @@ const InitTracker = () => {
                     labels={ti}
                     onOpen={() => setGilGarothCardNumber(gilGaroth?.current ?? null)}
                   />
+                  <CallToArmsPanel onRescuePnj={handleRescueCallToArmsPnj} />
 
                   <BarredDoorPanel />
 
