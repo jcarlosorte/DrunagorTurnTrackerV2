@@ -1970,19 +1970,8 @@ const InitTracker = () => {
       if (idxTiempo !== -1) initialStates[idxTiempo].count = tiempoInicial;
     }
     const newRune = {
+      ...runeCard,
       uuid: createId(),
-      id: runeCard.id,
-      nombre: runeCard.nombre,
-      cara: runeCard.cara,
-      posicion: runeCard.posicion, // 'arriba' o 'abajo'
-      accion: runeCard.accion,
-      numRunas: runeCard.numRunas,
-      pasos: runeCard.pasos,
-      incursion: runeCard.incursion,
-      descripcion: runeCard.descripcion,
-      descripcionKey: runeCard.descripcionKey,
-      tipo: runeCard.tipo,
-      carta: runeCard.carta,
       colorIndex: 10,
       estadosAlterados: initialStates
     };
@@ -1991,11 +1980,6 @@ const InitTracker = () => {
       newRune.scenarioMonsterId = scenarioMonsterOverride.id;
     }
 
-    // 👉 Solo añadimos accion2 si existe
-    if (runeCard.accion2) {
-      newRune.accion2 = runeCard.accion2;
-    }
-    
     placeRune({ rune: newRune });
     if (newRune.tipo === 'defensa'){
       initializeDecks();
@@ -3991,6 +3975,7 @@ const InitTracker = () => {
   const processedCardsRef = useRef(toSet(persistedSession?.processed?.cards));
   const processedBoarTurnRef = useRef(new Set());
   const processedTiempoRef = useRef(toSet(persistedSession?.processed?.tiempo));
+  const warriorFaceBInitPromisesRef = useRef(new Map());
   const [presentation, setPresentation] = useState(false);
   const [panelsBelow, setPanelsBelow] = useState(false);
   const [simplified, setSimplified] = useState(false);
@@ -4664,6 +4649,9 @@ const InitTracker = () => {
           if (currentRune.applyEffect !== false && !executedRunes.includes(currentRune.uuid)) {
       
             if (currentRune.tipo === 'runa') {
+              if (currentRune.id === 'runa_apocalipsis_guarida_guerrera' && currentRune.cara === 'B') {
+                void ensureWarriorFaceBConsequences(currentRune.uuid);
+              }
               if (currentRune.id === 'runa_despertar_caza') {
                 const draws = currentRune.cara === 'B' ? 2 : 1;
                 const drawnByColor = {};
@@ -4690,6 +4678,14 @@ const InitTracker = () => {
                 tiles?.forEach(tile => handleTileDraw(tile));
                 if (!tiles) setTileWarning(ti.aviso);
                 handleAcechoEffect(tiles);
+                if (currentRune.id === 'runa_apocalipsis_guarida_guerrera' && Array.isArray(tiles)) {
+                  const drawnColors = tiles.map((tile) => tile.runa);
+                  setPlacedRunes((prev) => prev.map((entry) => (
+                    entry.rune.uuid === currentRune.uuid
+                      ? { ...entry, rune: { ...entry.rune, lastDrawnColors: drawnColors } }
+                      : entry
+                  )));
+                }
                 if (invadidosActivo && isCaraB){
                   handleInvadidosEffect();
                 }
@@ -5055,7 +5051,10 @@ const InitTracker = () => {
     if (!nextCard) return;
     setPlacedRunes((prev) => prev.map((entry) => (
       entry.rune.uuid === runeCard.uuid
-        ? { ...entry, rune: { ...entry.rune, ...nextCard, cara: nextFace } }
+        ? {
+          ...entry,
+          rune: { ...entry.rune, ...nextCard, cara: nextFace, lastDrawnColors: [] },
+        }
         : entry
     )));
     appendGameLog(
@@ -5063,6 +5062,9 @@ const InitTracker = () => {
       `🔄 ${translations.scenarioCard?.[runeCard.id] || runeCard.nombre || runeCard.id}: se voltea a la cara ${nextFace}.`,
       { round: roundRef.current, turn: turnIndex },
     );
+    if (nextFace === 'B' && runeCard.id === 'runa_apocalipsis_guarida_guerrera') {
+      void ensureWarriorFaceBConsequences(runeCard.uuid);
+    }
   };
 
   const handleNextTurn = () => {
@@ -5287,7 +5289,7 @@ const InitTracker = () => {
         // La cara actual se toma del tablero para no repetir siempre la misma.
         const runaEnTablero = placedRunes.find(r => r.rune.uuid === currentTurnEntity.uuid)?.rune;
         // La carta puede bloquear el volteo automático al llegar su turno.
-        if (!runaEnTablero?.preventTurnFlip) {
+        if (!runaEnTablero?.preventTurnFlip && !runaEnTablero?.flipAtTurnEnd) {
           const caraRuna = runaEnTablero?.cara || currentTurnEntity.cara;
           const caraDestinoRuna = caraRuna === 'A' ? 'B' : 'A';
           // Buscar la misma carta pero en la cara opuesta
@@ -5296,7 +5298,7 @@ const InitTracker = () => {
           if (nueva) {
             setPlacedRunes(prev => prev.map(item =>
               item.rune.uuid === currentTurnEntity.uuid
-                ? { rune: { ...item.rune, ...nueva, cara: caraDestinoRuna } }
+                ? { rune: { ...item.rune, ...nueva, cara: caraDestinoRuna, lastDrawnColors: [] } }
                 : item
             ));
             setFlippedCards(prev => (prev.includes(currentTurnEntity.uuid) ? prev : [...prev, currentTurnEntity.uuid]));
@@ -5836,6 +5838,10 @@ const InitTracker = () => {
     removeRuneByUUID,
     onSummonEnemy: (enemyId) => handleManualEnemyAdd(enemyId, 'estandar', 'esbirro', 'NoShow'),
     onSummonWarRevenants: handleSummonWarRevenants,
+    onWarriorSummon: (runeUuid, kind) => handleWarriorRuneSummon(runeUuid, kind),
+    onWarriorFaceBEnter: (runeUuid) => {
+      void ensureWarriorFaceBConsequences(runeUuid);
+    },
     setSelectedHeroId,
     companions: trackerData.companions || [],
     onOpenCompanion: setSelectedCompanionUid,
@@ -6121,7 +6127,7 @@ const InitTracker = () => {
     const choice = gilGarothGenerationChoice;
     if (!choice) return;
     setGilGarothGenerationChoice(null);
-    choice.resolve(option?.color || null);
+    choice.resolve(choice.resolveOption ? (option || null) : (option?.color || null));
   };
 
   const pickGilGarothChampion = (color) => {
@@ -6324,6 +6330,203 @@ const InitTracker = () => {
         rescue: ti.callToArmsRescue,
       },
     });
+  };
+
+  const addWarriorCohortFollower = (followerId) => {
+    const follower = getFollower(followerId);
+    if (!follower) return null;
+    const state = getFollowerState(follower.id) || follower.states?.[0];
+    if (!state) return null;
+    const name = language === 'en' ? (follower.nameEn || follower.name) : follower.name;
+    const epithet = language === 'en' ? (follower.epithetEn || follower.epithet) : follower.epithet;
+    const entry = {
+      uid: createId(),
+      id: follower.id,
+      name,
+      epithet,
+      role: follower.role,
+      cohort: Boolean(follower.cohort),
+      position: ROLE_POSITIONS[follower.role] ?? 0,
+      stateId: state.id,
+      vida: state.vida,
+      vidaMax: state.vida,
+      estadosAlterados: [],
+      background: getInteractionBackgroundAt((trackerData.followers || []).length),
+      image: null,
+    };
+    setTrackerData((prev) => ({
+      ...prev,
+      followers: [...(prev.followers || []), entry],
+    }));
+    showScenarioToast(`${ti.warriorFollowerSummon || (language === 'en' ? 'Cohort summoned' : 'Acompañante invocado')}: ${name}`);
+    return entry;
+  };
+
+  const ensureWarriorFaceBConsequences = async (runeUuid) => {
+    const rune = placedRunes.find((entry) => entry.rune.uuid === runeUuid)?.rune;
+    const empty = { avernal: null, umbralian: null };
+    if (!rune) return empty;
+    const activePromise = warriorFaceBInitPromisesRef.current.get(runeUuid);
+    if (activePromise) return activePromise;
+    const promise = (async () => {
+      let record = normalizeCampRecord(trackerData.campRecord);
+      const currentKey = (enemyId, allyId) => {
+        if (record.consecuencias.includes(enemyId)) return enemyId;
+        if (record.consecuencias.includes(allyId)) return allyId;
+        return null;
+      };
+      let avernalKey = currentKey('enemiga_avernal', 'aliada_avernal');
+      let umbralianKey = currentKey('enemigo_umbraliano', 'aliado_umbraliano');
+      if (!rune.warriorFaceBInitialized) {
+        const askPair = async (enemyId, allyId, current) => {
+          if (current) return current;
+          const questionTemplate = ti.warriorConsequenceQuestion
+            || (language === 'en'
+              ? 'Does the party have the Outcome “{name}”?'
+              : '¿El grupo tiene la Consecuencia «{name}»?');
+          const title = ti.warriorConsequencesTitle
+            || (language === 'en' ? 'Den of the Warrior' : 'Guarida de la Guerrera');
+          const enemyName = getConsecuenciaLabel(enemyId, language);
+          const hasEnemy = await appConfirm(questionTemplate.replace('{name}', enemyName), {
+            title,
+            confirmLabel: ti.si,
+            cancelLabel: ti.no,
+          });
+          if (hasEnemy) {
+            setTrackerData((prev) => ({
+              ...prev,
+              campRecord: withConsecuencia(normalizeCampRecord(prev.campRecord), enemyId, true),
+            }));
+            return enemyId;
+          }
+          const allyName = getConsecuenciaLabel(allyId, language);
+          const hasAlly = await appConfirm(questionTemplate.replace('{name}', allyName), {
+            title,
+            confirmLabel: ti.si,
+            cancelLabel: ti.no,
+          });
+          if (hasAlly) {
+            setTrackerData((prev) => ({
+              ...prev,
+              campRecord: withConsecuencia(normalizeCampRecord(prev.campRecord), allyId, true),
+            }));
+            return allyId;
+          }
+          return null;
+        };
+        avernalKey = await askPair('enemiga_avernal', 'aliada_avernal', avernalKey);
+        umbralianKey = await askPair('enemigo_umbraliano', 'aliado_umbraliano', umbralianKey);
+        setPlacedRunes((prev) => prev.map((entry) => (
+          entry.rune.uuid === runeUuid
+            ? { ...entry, rune: { ...entry.rune, warriorFaceBInitialized: true } }
+            : entry
+        )));
+      }
+      record = normalizeCampRecord(trackerData.campRecord);
+      const outcomeFor = (enemyId, allyId, key) => {
+        if (key === enemyId) return 'enemy';
+        if (key === allyId) return 'ally';
+        return null;
+      };
+      return {
+        avernal: outcomeFor('enemiga_avernal', 'aliada_avernal', avernalKey),
+        umbralian: outcomeFor('enemigo_umbraliano', 'aliado_umbraliano', umbralianKey),
+      };
+    })();
+    warriorFaceBInitPromisesRef.current.set(runeUuid, promise);
+    try {
+      return await promise;
+    } finally {
+      warriorFaceBInitPromisesRef.current.delete(runeUuid);
+    }
+  };
+
+  const chooseWarriorGenerationPoint = async (runeColor) => {
+    if (!runeColor) return null;
+    const points = (generationPoints || []).filter((point) => (
+      runeColor === 'azul' ? Boolean(point.color) : point.color === runeColor
+    ));
+    if (points.length === 0) {
+      appNotify(ti.gilGarothNoGeneration || 'No hay ficha de generación disponible del color de la runa.');
+      return null;
+    }
+    if (points.length === 1) return points[0];
+    const colorCounts = {};
+    points.forEach((point) => {
+      colorCounts[point.color] = (colorCounts[point.color] || 0) + 1;
+    });
+    const colorIndexes = {};
+    const options = points.map((point) => {
+      const index = (colorIndexes[point.color] || 0) + 1;
+      colorIndexes[point.color] = index;
+      const baseLabel = ti.colores?.[point.color] || point.color;
+      const duplicate = colorCounts[point.color] > 1;
+      return {
+        id: point.id,
+        color: point.color,
+        label: duplicate ? `${baseLabel} ${index}` : baseLabel,
+        testId: duplicate
+          ? `warrior-generation-${point.color}-${index}`
+          : `warrior-generation-${point.color}`,
+      };
+    });
+    return new Promise((resolve) => {
+      setGilGarothGenerationChoice({
+        title: ti.gilGarothChooseGeneration || 'Elige la ficha de generación',
+        options,
+        resolveOption: true,
+        resolve,
+      });
+    });
+  };
+
+  const handleWarriorRuneSummon = async (runeUuid, kind) => {
+    const rune = placedRunes.find((entry) => entry.rune.uuid === runeUuid)?.rune;
+    if (!rune || rune.id !== 'runa_apocalipsis_guarida_guerrera') return;
+    const drawnColors = Array.isArray(rune.lastDrawnColors) ? rune.lastDrawnColors : [];
+    if (kind === 'revenants' || rune.cara === 'A') {
+      const color = drawnColors[0];
+      if (!color) {
+        showScenarioToast(ti.warriorNoDrawnRune || 'Primero hay que robar las runas de esta carta.');
+        return;
+      }
+      const point = await chooseWarriorGenerationPoint(color);
+      if (!point) return;
+      const heroCount = Math.max(1, Math.min(5, trackerData.placedHeroes?.length || 0));
+      const count = heroCount <= 2 ? 1 : heroCount <= 4 ? 2 : 3;
+      const colorSim = { small: [...usedColors], big: [...usedColorsBig] };
+      const limits = createGilGarothSummonLimits();
+      const placed = await summonGilGarothMinionGroup('garothian_revenant', count, colorSim, limits);
+      if (placed > 0) {
+        showScenarioToast(`${ti.added || (language === 'en' ? 'Added' : 'Añadido')}: ${placed} ${ti.colores?.[color] || color}`);
+      }
+      return;
+    }
+    if (rune.cara !== 'B') return;
+    const outcomes = await ensureWarriorFaceBConsequences(runeUuid);
+    const isDunedancer = kind === 'dunedancer';
+    const outcome = isDunedancer ? outcomes.avernal : outcomes.umbralian;
+    if (!outcome) {
+      showScenarioToast(ti.warriorNoConsequence || (language === 'en'
+        ? 'The party has no faction Outcome for this summon.'
+        : 'El grupo no tiene ninguna consecuencia de facción para esta invocación.'));
+      return;
+    }
+    const color = drawnColors[isDunedancer ? 0 : 1] || drawnColors[0];
+    if (!color) {
+      showScenarioToast(ti.warriorNoDrawnRune || 'Primero hay que robar las runas de esta carta.');
+      return;
+    }
+    const point = await chooseWarriorGenerationPoint(color);
+    if (!point) return;
+    if (outcome === 'enemy') {
+      const enemyId = isDunedancer ? 'hellscar_dunedancer' : 'umbral_condottieri';
+      const colorSim = { small: [...usedColors], big: [...usedColorsBig] };
+      const limits = createGilGarothSummonLimits();
+      await summonGilGarothMinionGroup(enemyId, 1, colorSim, limits);
+      return;
+    }
+    addWarriorCohortFollower(isDunedancer ? 'surcadora' : 'condotierro');
   };
 
   const handleDeathHorsemanFinalConsequences = async () => {

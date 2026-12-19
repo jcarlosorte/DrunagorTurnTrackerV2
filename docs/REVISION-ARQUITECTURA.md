@@ -7946,3 +7946,17 @@ E2E        285 tests
 Unit       365 tests
 E2E        288 tests
 ```
+
+## Iteración 476 — Guarida de la Guerrera
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Volteo de la carta** | Al añadir una carta de runa desde el menú se conservan todos sus campos (`flipAtTurnEnd`, `timeStartsOnTurn`, etc.); la Guarida de la Guerrera se voltea correctamente al terminar su turno. | `src/pages/InitTracker.jsx` |
+| **Invocaciones de la cara A y B** | La cara A invoca Espectros de Garoth (1/2/3 según héroes) con los límites de 4 por enemigo y 12 en total. La cara B muestra dos botones independientes (Surcadora Avernal y Condotiero Umbraliano) y consulta las consecuencias Enemiga/Aliada Avernal y Enemigo/Aliado Umbraliano para invocar un enemigo o un Acompañante Cohort; si faltan, pregunta una sola vez y guarda las respuestas afirmativas. | `src/components/track/RuneCard.jsx`, `src/pages/InitTracker.jsx`, `src/components/track/TrackSlot.jsx`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Ficha de Generación** | Si la runa robada para una invocación es azul, el Líder elige una de las Fichas de Generación disponibles; el selector reutiliza el diálogo de elección de Gil Garoth. | `src/components/track/GilGarothGenerationChoice.jsx`, `src/pages/InitTracker.jsx` |
+| **Pruebas y manual** | Pruebas E2E de volteo desde el menú, invocaciones por consecuencias, elección de ficha azul, creación de Acompañantes y actualización de README y tutoriales ES/EN. | `tests/e2e/runas-apocalipsis-ajustes.spec.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       365 tests
+E2E        291 tests
+```

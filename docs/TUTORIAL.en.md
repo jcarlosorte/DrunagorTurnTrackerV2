@@ -569,6 +569,8 @@ In **Apocalypse**, the **Final Incursion** and **Empyrean Incursion** cards are 
 
 Valid **rune piles** include both Darkness piles and active **Darkness Nodes**. Cards such as **Incursion Atroz** therefore count an active Darkness Node containing the manifested rune.
 
+The **Den of the Warrior** card flips at the end of its turn, including when added from the menu. Face A summons Garoth Specters based on the number of heroes (1–2: 1, 3–4: 2, 5: 3), respecting the limits of 4 per enemy and 12 in total. Face B has two independent buttons, one for the Hellscarian Dunedancer and one for the Umbralian Condottieri: it uses the Hellscarian Enemy/Ally and Umbralian Enemy/Ally Outcomes to decide whether to summon an enemy or a Cohort companion. The first time face B is reached, the app checks the recorded Outcomes and only asks for the missing ones, saving affirmative answers; Enemy/Ally pairs are mutually exclusive. If the drawn rune for that summon is blue, the Leader chooses one of the available Generation tokens.
+
 The final **risk zone** removes:
 
 - The scenario monster.

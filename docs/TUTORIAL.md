@@ -573,6 +573,8 @@ En **Apocalipsis** aparecen además **Incursión Final** e **Incursión de Empí
 
 Las **pilas de runas** válidas incluyen tanto las pilas de Oscuridad como los **Nodos de Oscuridad activos**. Por eso cartas como **Incursión Atroz** cuentan un Nodo de Oscuridad activo que contenga la runa manifestada.
 
+La carta **Guarida de la Guerrera** se voltea al terminar su turno, también cuando se añade desde el menú. La cara A invoca Espectros de Garoth según el número de héroes (1–2: 1, 3–4: 2, 5: 3) respetando los límites de 4 por enemigo y 12 en total. La cara B tiene dos botones independientes, uno para la Surcadora Avernal y otro para el Condotiero Umbraliano: usa las consecuencias Enemiga/Aliada Avernal y Enemigo/Aliado Umbraliano para decidir si invoca un enemigo o un Acompañante. La primera vez que se llega a la cara B, la app comprueba las consecuencias guardadas y pregunta solo las que falten, dejando apuntadas las respuestas afirmativas; las parejas Enemigo/Aliado son excluyentes. Si la runa robada para esa invocación es azul, el Líder elige una de las Fichas de Generación disponibles.
+
 Al final hay una **zona de riesgo** para quitar:
 
 - El monstruo de escenario.

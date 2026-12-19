@@ -47,7 +47,7 @@ const TONES = {
  * Carta de runa del track: solo título y cara. El resto de mecánicas se
  * resuelven en la vista ampliada.
  */
-export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = false }) {
+export default function RuneCard({ rune, onRemove, onWarriorSummon, onWarriorFaceBEnter, flipped = false }) {
   const { language, translations } = useLanguage();
   const { trackerData } = useTracker();
   const {
@@ -195,9 +195,12 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
     if (!nueva) return;
     setPlacedRunes(prev => prev.map(item => (
       item.rune.uuid === rune.uuid
-        ? { ...item, rune: { ...item.rune, ...nueva, cara: caraDestino } }
+        ? { ...item, rune: { ...item.rune, ...nueva, cara: caraDestino, lastDrawnColors: [] } }
         : item
     )));
+    if (rune.id === 'runa_apocalipsis_guarida_guerrera' && caraDestino === 'B') {
+      onWarriorFaceBEnter?.(rune.uuid);
+    }
   };
 
   const isEnglish = language === 'en';
@@ -226,10 +229,6 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
   const fillActiveNodes = () => {
     fillActiveNodesWithMissingColors();
     appendGameLog('event', `🌑 ${title}: se completan los colores faltantes de los nodos activos.`);
-  };
-
-  const summonEnemies = (enemyIds) => {
-    enemyIds.forEach((enemyId) => onSummonEnemy?.(enemyId));
   };
 
   const renderMechanics = () => {
@@ -558,28 +557,43 @@ export default function RuneCard({ rune, onRemove, onSummonEnemy, flipped = fals
 
               {rune.id === 'runa_apocalipsis_guarida_guerrera' && (
                 <div className="rounded-lg border border-rose-700/50 bg-rose-950/25 p-2" data-testid="warrior-rune-actions">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[0.65rem] font-bold text-rose-100">
-                      {rune.cara === 'A'
-                        ? (isEnglish ? 'Summon Garoth Revenants' : 'Invocar Espectros de Garoth')
-                        : (isEnglish ? 'Summon Hellscar and Umbral' : 'Invocar Surcadora y Condotiero')}
-                    </span>
-                    <button
-                      type="button"
-                      data-testid="warrior-summon"
-                      onClick={() => {
-                        if (rune.cara === 'A') {
-                          const count = totalHeroes <= 2 ? 1 : totalHeroes <= 4 ? 2 : 3;
-                          summonEnemies(Array.from({ length: count }, () => 'garothian_revenant'));
-                        } else {
-                          summonEnemies(['hellscar_dunedancer', 'umbral_condottieri']);
-                        }
-                      }}
-                      className="min-h-8 rounded-md bg-rose-700 px-3 text-xs font-bold text-white hover:bg-rose-600"
-                    >
-                      {isEnglish ? 'Summon' : 'Invocar'}
-                    </button>
-                  </div>
+                  {rune.cara === 'A' ? (
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[0.65rem] font-bold text-rose-100">
+                        {isEnglish ? 'Summon Garoth Revenants' : 'Invocar Espectros de Garoth'}
+                      </span>
+                      <button
+                        type="button"
+                        data-testid="warrior-summon"
+                        onClick={() => onWarriorSummon?.(rune.uuid, 'revenants')}
+                        className="min-h-8 rounded-md bg-rose-700 px-3 text-xs font-bold text-white hover:bg-rose-600"
+                      >
+                        {isEnglish ? 'Summon' : 'Invocar'}
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      <span className="block text-[0.65rem] font-bold text-rose-100">
+                        {isEnglish ? 'Summon according to the party Outcomes' : 'Invocar según las consecuencias del grupo'}
+                      </span>
+                      <button
+                        type="button"
+                        data-testid="warrior-summon-dunedancer"
+                        onClick={() => onWarriorSummon?.(rune.uuid, 'dunedancer')}
+                        className="w-full min-h-8 rounded-md bg-rose-700 px-3 text-xs font-bold text-white hover:bg-rose-600"
+                      >
+                        {isEnglish ? 'Summon Hellscarian Dunedancer' : 'Invocar Surcadora Avernal'}
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="warrior-summon-condottieri"
+                        onClick={() => onWarriorSummon?.(rune.uuid, 'condottieri')}
+                        className="w-full min-h-8 rounded-md bg-rose-700 px-3 text-xs font-bold text-white hover:bg-rose-600"
+                      >
+                        {isEnglish ? 'Summon Umbralian Condottieri' : 'Invocar Condotiero Umbraliano'}
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
 

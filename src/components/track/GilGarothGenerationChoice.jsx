@@ -17,11 +17,11 @@ export default function GilGarothGenerationChoice({ choice, onSelect, onCancel, 
             <button
               key={quantity.id}
               type="button"
-              data-testid={`gil-garoth-generation-${quantity.color}`}
+              data-testid={quantity.testId || `gil-garoth-generation-${quantity.color}`}
               onClick={() => onSelect(quantity)}
               className="min-h-11 rounded-xl border border-cyan-600/60 bg-cyan-950/50 px-4 text-sm font-bold text-cyan-100 hover:border-cyan-300"
             >
-              {labels.colores?.[quantity.color] || quantity.color}
+              {quantity.label || labels.colores?.[quantity.color] || quantity.color}
             </button>
           ))}
         </div>

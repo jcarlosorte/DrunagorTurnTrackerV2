@@ -52,8 +52,9 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
     onRemove,
     openEnemyModal,
     removeRuneByUUID,
-    onSummonEnemy,
     onSummonWarRevenants,
+    onWarriorSummon,
+    onWarriorFaceBEnter,
     setSelectedHeroId,
     companions = [],
     onOpenCompanion,
@@ -386,7 +387,8 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
               <RuneCard
                 rune={item}
                 onRemove={removeRuneByUUID}
-                onSummonEnemy={onSummonEnemy}
+                onWarriorSummon={onWarriorSummon}
+                onWarriorFaceBEnter={onWarriorFaceBEnter}
                 flipped={flippedCards.includes(item.uuid)}
               />
             ) : (
