@@ -9,7 +9,20 @@ export const CALL_TO_ARMS_TITLE = {
 };
 
 /** Both mechanics rescue the same two wounded NPCs. */
-export const CALL_TO_ARMS_PNJS = GIL_GAROTH_PNJS;
+export const CALL_TO_ARMS_PNJS = GIL_GAROTH_PNJS.map((pnj) => {
+  const avernal = pnj.id === 'surcadora';
+  const name = avernal
+    ? { es: 'PNJ Herido Avernal', en: 'Wounded Hellscarian NPC' }
+    : { es: 'PNJ Herido Umbraliano', en: 'Wounded Umbralian NPC' };
+  return {
+    ...pnj,
+    name,
+    rescue: {
+      es: `Rescatar ${name.es}`,
+      en: `Rescue ${name.en}`,
+    },
+  };
+});
 
 export const getCallToArmsPnj = (kind) => (
   CALL_TO_ARMS_PNJS.find((pnj) => pnj.id === kind) || null

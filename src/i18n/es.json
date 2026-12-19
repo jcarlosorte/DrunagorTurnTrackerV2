@@ -1023,7 +1023,7 @@
     "gilGarothPnjs": "PNJ heridos",
     "gilGarothScenarioExclusions": "Excluidos del aleatorio por Batalla por Gil Garoth",
     "callToArmsTitle": "Llamada a las Armas",
-    "callToArmsDescription": "Añade PNJ heridos de la Surcadora de dunas y el Condotiero para rescatarlos.",
+    "callToArmsDescription": "Añade PNJ heridos avernales y umbralianos para rescatarlos.",
     "callToArmsAdd": "Añadir Llamada a las Armas",
     "callToArmsActive": "Activa",
     "callToArmsAddPnj": "Añadir {name}",

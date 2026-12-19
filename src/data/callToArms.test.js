@@ -18,8 +18,15 @@ describe('Llamada a las Armas', () => {
       { id: 'surcadora', followerId: 'surcadora', consequenceId: 'aliada_avernal' },
       { id: 'condotiero', followerId: 'condotierro', consequenceId: 'aliado_umbraliano' },
     ]);
-    expect(getCallToArmsPnj('surcadora').name.es).toBe('Surcadora de dunas herida');
-    expect(getCallToArmsPnj('condotiero').name.es).toBe('Condotiero herido');
+    expect(getCallToArmsPnj('surcadora').name).toEqual({
+      es: 'PNJ Herido Avernal',
+      en: 'Wounded Hellscarian NPC',
+    });
+    expect(getCallToArmsPnj('condotiero').name).toEqual({
+      es: 'PNJ Herido Umbraliano',
+      en: 'Wounded Umbralian NPC',
+    });
+    expect(getCallToArmsPnj('surcadora').rescue.es).toBe('Rescatar PNJ Herido Avernal');
     expect(getCallToArmsPnj('desconocido')).toBeNull();
   });
 });
