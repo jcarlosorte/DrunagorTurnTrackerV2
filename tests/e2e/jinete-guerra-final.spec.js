@@ -50,7 +50,11 @@ async function openFinalWarHorseman(page, trackerData, { answerPrompts = [] } = 
   for (const answer of answerPrompts) {
     const prompt = page.getByRole('dialog').filter({ hasText: answer.question });
     await expect(prompt).toBeVisible();
-    await prompt.getByRole('button', { name: answer.button, exact: true }).click();
+    const button = prompt.getByRole('button', { name: answer.button, exact: true });
+    if (answer.className) {
+      await expect(button).toHaveClass(answer.className);
+    }
+    await button.click();
   }
 }
 
@@ -58,9 +62,9 @@ test('pregunta por las consecuencias ausentes y devuelve solo las runas elegidas
   await openFinalWarHorseman(page, BASE_TRACKER_DATA, {
     answerPrompts: [
       { question: '¿El grupo tiene la Consecuencia «Ojo Herido»?', button: 'Sí' },
-      { question: /«Ojo Herido».*De qué color/i, button: 'Azul' },
+      { question: /«Ojo Herido».*De qué color/i, button: 'Azul', className: /bg-blue-600/ },
       { question: '¿El grupo tiene la Consecuencia «Pata Herida»?', button: 'Sí' },
-      { question: /«Pata Herida».*De qué color/i, button: 'Naranja' },
+      { question: /«Pata Herida».*De qué color/i, button: 'Naranja', className: /bg-orange-600/ },
     ],
   });
 
@@ -86,7 +90,7 @@ test('con las consecuencias ya anotadas no pregunta si el grupo las tiene', asyn
   }, {
     answerPrompts: [
       { question: /«Ojo Herido».*De qué color/i, button: 'Verde' },
-      { question: /«Pata Herida».*De qué color/i, button: 'Rojo' },
+      { question: /«Pata Herida».*De qué color/i, button: 'Rojo', className: /bg-red-600/ },
     ],
   });
 

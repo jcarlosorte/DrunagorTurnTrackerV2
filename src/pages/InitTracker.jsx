@@ -6577,7 +6577,13 @@ const InitTracker = () => {
       const colorChoices = group.colors.map((color) => ({
         value: color,
         label: ti.colores?.[color] || color,
-        tone: color === 'verde' ? 'green' : color === 'azul' ? 'blue' : color,
+        tone: {
+          azul: 'blue',
+          verde: 'green',
+          naranja: 'orange',
+          rojo: 'red',
+          gris: 'slate',
+        }[color] || 'slate',
       }));
       colorChoices.push({
         value: null,

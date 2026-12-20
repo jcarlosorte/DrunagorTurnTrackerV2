@@ -7985,3 +7985,15 @@ E2E        291 tests
 Unit       365 tests
 E2E        294 tests
 ```
+
+## Iteración 479 — Colores de runa en las preguntas del Jinete de la Guerra Final
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Botones de color** | Las preguntas de devolución de runas del Jinete de la Guerra - Encuentro Final mapean ahora los cuatro colores a sus estilos (`azul`, `verde`, `naranja` y `rojo`); la segunda pregunta (Pata Herida) muestra los botones Naranja y Rojo con su color correspondiente. | `src/pages/InitTracker.jsx` |
+| **Pruebas** | La prueba E2E del Encuentro Final comprueba las clases de color de Azul, Naranja y Rojo. | `tests/e2e/jinete-guerra-final.spec.js` |
+
+```text
+Unit       365 tests
+E2E        294 tests
+```
