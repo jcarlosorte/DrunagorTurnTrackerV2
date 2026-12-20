@@ -107,6 +107,7 @@ export default function EnemyCard({
         <EnemyPortraitBackdrop
           color={color}
           categoria={categoria}
+          enemyId={id}
           className={classNames(
             'aspect-[567/827] w-full rounded-xl border-2 shadow-[0_6px_16px_rgba(0,0,0,0.65)]',
             !isBoss && ringClass,

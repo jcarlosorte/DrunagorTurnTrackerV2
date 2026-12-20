@@ -172,10 +172,16 @@ test.describe('Escenas de Apocalipsis — Acto 1 (Peste)', () => {
     }).first();
     await expect(bossButton).toHaveAttribute('data-act-theme', '1');
     await expect(bossButton).toHaveAttribute('style', /apocalypse-act-1/);
+    const bannerPortrait = bossButton.getByTestId('enemy-portrait-backdrop');
+    await expect(bannerPortrait).toHaveAttribute('data-act-theme', '1');
+    await expect(bannerPortrait).toHaveAttribute('style', /apocalypse-act-1/);
     await bossButton.click();
     const bossDialog = page.getByRole('dialog').filter({ hasText: 'Jinete de la Peste - Encuentro Inicial' }).first();
     await expect(bossDialog).toHaveAttribute('data-act-theme', '1');
     await expect(bossDialog).toHaveAttribute('style', /apocalypse-act-1/);
+    const modalPortrait = bossDialog.getByTestId('enemy-portrait-backdrop');
+    await expect(modalPortrait).toHaveAttribute('data-act-theme', '1');
+    await expect(modalPortrait).toHaveAttribute('style', /apocalypse-act-1/);
   });
 
   test('marca los capítulos secuenciales con su icono y explicación', async ({ page }) => {

@@ -49,9 +49,9 @@ export default function BossBanner({ enemies = [], getEnemyName, onOpen, labels 
           const nombre = getEnemyName?.(enemy.id, enemy.color) || enemy.nombre || enemy.id;
           const bossTheme = getApocalypseBossTheme(enemy.id);
           const bossThemeStyle = bossTheme ? {
-            backgroundImage: `linear-gradient(90deg, rgba(2, 6, 23, 0.86), rgba(2, 6, 23, 0.62)), url(${bossTheme.flag})`,
+            backgroundImage: `${bossTheme.bannerGradient}, url(${bossTheme.flag})`,
             backgroundSize: 'cover',
-            backgroundPosition: 'center',
+            backgroundPosition: bossTheme.portraitPosition,
             borderColor: bossTheme.accent,
             boxShadow: `0 0 14px ${bossTheme.glow}`,
           } : undefined;
@@ -76,6 +76,7 @@ export default function BossBanner({ enemies = [], getEnemyName, onOpen, labels 
                 <EnemyPortraitBackdrop
                   color={enemy.color}
                   categoria={enemy.categoria}
+                  enemyId={enemy.id}
                   className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-red-500/50"
                 >
                   {enemy.imagen ? (
@@ -110,6 +111,7 @@ export default function BossBanner({ enemies = [], getEnemyName, onOpen, labels 
               <EnemyPortraitBackdrop
                 color={enemy.color}
                 categoria={enemy.categoria}
+                enemyId={enemy.id}
                 className="boss-banner__portrait relative flex h-24 w-auto shrink-0 items-center justify-center rounded-lg border border-red-500/50 sm:h-32"
               >
                 {enemy.imagen ? (

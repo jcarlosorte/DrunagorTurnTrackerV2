@@ -7960,3 +7960,15 @@ E2E        288 tests
 Unit       365 tests
 E2E        291 tests
 ```
+## Iteración 477 — Fondos de acto en los retratos de los jinetes
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Fondo de acto en el retrato** | `EnemyPortraitBackdrop` acepta `enemyId` y aplica la bandera del acto del jinete como fondo de su imagen en el banner del jefe, el track y la ficha ampliada, con degradado y posición ajustados a la silueta horizontal del jefe. | `src/components/track/EnemyPortraitBackdrop.jsx`, `src/components/track/BossBanner.jsx`, `src/components/track/EnemyCard.jsx`, `src/components/ModalEnemyCard.jsx` |
+| **Temas de acto** | Cada tema de Apocalipsis define `portraitGradient` y `portraitPosition`; el banner y el modal reutilizan sus gradientes de acto con la bandera y la posición adaptada. | `src/data/apocalypseActs.js` |
+| **Pruebas y manual** | La prueba E2E de escenas comprueba que el retrato del banner y el de la ficha ampliada llevan `data-act-theme` y la bandera del acto; README y tutoriales ES/EN documentan el estilo. | `tests/e2e/escenas-apocalipsis.spec.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       365 tests
+E2E        291 tests
+```

@@ -21,6 +21,8 @@ export const APOCALYPSE_ACT_THEMES = {
     glow: "rgba(34, 197, 94, 0.45)",
     bannerGradient: "linear-gradient(180deg, rgba(21, 128, 61, 0.55), rgba(2, 6, 23, 0.94))",
     modalGradient: "linear-gradient(180deg, rgba(21, 128, 61, 0.62), rgba(2, 6, 23, 0.93))",
+    portraitGradient: "linear-gradient(180deg, rgba(21, 128, 61, 0.2) 0%, rgba(2, 6, 23, 0.36) 54%, rgba(2, 6, 23, 0.84) 100%)",
+    portraitPosition: "center 35%",
     sceneTheme: {
       header: "border-emerald-700/60 bg-emerald-950/40 text-emerald-100",
       card: "border-emerald-800/60 bg-emerald-950/30",
@@ -40,6 +42,8 @@ export const APOCALYPSE_ACT_THEMES = {
     glow: "rgba(249, 115, 22, 0.45)",
     bannerGradient: "linear-gradient(180deg, rgba(154, 52, 18, 0.58), rgba(2, 6, 23, 0.94))",
     modalGradient: "linear-gradient(180deg, rgba(154, 52, 18, 0.64), rgba(2, 6, 23, 0.93))",
+    portraitGradient: "linear-gradient(180deg, rgba(154, 52, 18, 0.22) 0%, rgba(2, 6, 23, 0.4) 54%, rgba(2, 6, 23, 0.86) 100%)",
+    portraitPosition: "center 36%",
     sceneTheme: {
       header: "border-orange-700/60 bg-orange-950/40 text-orange-100",
       card: "border-orange-800/60 bg-orange-950/30",
@@ -59,6 +63,8 @@ export const APOCALYPSE_ACT_THEMES = {
     glow: "rgba(56, 189, 248, 0.45)",
     bannerGradient: "linear-gradient(180deg, rgba(12, 74, 110, 0.58), rgba(2, 6, 23, 0.94))",
     modalGradient: "linear-gradient(180deg, rgba(12, 74, 110, 0.64), rgba(2, 6, 23, 0.93))",
+    portraitGradient: "linear-gradient(180deg, rgba(12, 74, 110, 0.22) 0%, rgba(2, 6, 23, 0.4) 54%, rgba(2, 6, 23, 0.86) 100%)",
+    portraitPosition: "center 34%",
     sceneTheme: {
       header: "border-sky-700/60 bg-sky-950/40 text-sky-100",
       card: "border-sky-800/60 bg-sky-950/30",
@@ -78,6 +84,8 @@ export const APOCALYPSE_ACT_THEMES = {
     glow: "rgba(148, 163, 184, 0.45)",
     bannerGradient: "linear-gradient(180deg, rgba(51, 65, 85, 0.58), rgba(2, 6, 23, 0.94))",
     modalGradient: "linear-gradient(180deg, rgba(51, 65, 85, 0.64), rgba(2, 6, 23, 0.93))",
+    portraitGradient: "linear-gradient(180deg, rgba(51, 65, 85, 0.24) 0%, rgba(2, 6, 23, 0.42) 54%, rgba(2, 6, 23, 0.86) 100%)",
+    portraitPosition: "center 30%",
     sceneTheme: {
       header: "border-slate-600/70 bg-slate-900/60 text-slate-100",
       card: "border-slate-700/70 bg-slate-900/40",

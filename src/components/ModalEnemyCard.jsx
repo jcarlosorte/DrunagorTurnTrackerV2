@@ -526,9 +526,9 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
         data-act-theme={apocalypseBossTheme?.id || undefined}
         style={apocalypseBossTheme ? {
           backgroundColor: '#020617',
-          backgroundImage: `linear-gradient(180deg, rgba(2, 6, 23, 0.52), rgba(2, 6, 23, 0.9)), url(${apocalypseBossTheme.flag})`,
+          backgroundImage: `${apocalypseBossTheme.modalGradient}, url(${apocalypseBossTheme.flag})`,
           backgroundSize: 'cover',
-          backgroundPosition: 'center',
+          backgroundPosition: apocalypseBossTheme.portraitPosition,
           borderColor: apocalypseBossTheme.accent,
           boxShadow: `0 0 28px ${apocalypseBossTheme.glow}`,
         } : undefined}
@@ -571,6 +571,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
             <EnemyPortraitBackdrop
               color={color}
               categoria={categoria}
+              enemyId={id}
               className={`relative min-h-[18rem] w-full flex-1 shrink-0 rounded-lg border-2 ${
                 borderColorMap[color] || 'border-slate-600'
               }`}
