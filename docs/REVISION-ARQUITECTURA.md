@@ -7972,3 +7972,16 @@ E2E        291 tests
 Unit       365 tests
 E2E        291 tests
 ```
+
+## Iteración 478 — Guarida de la Guerrera: invocación automática y consecuencias
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Invocación automática** | Al resolver el turno de la carta, la cara A invoca automáticamente los Espectros de Garoth que correspondan y la cara B invoca según las consecuencias del grupo; los botones manuales se mantienen. | `src/pages/InitTracker.jsx` |
+| **Momento de comprobar consecuencias** | La comprobación de las consecuencias Enemiga/Aliada Avernal y Enemigo/Aliado Umbraliano se hace al empezar el turno de la cara B por primera vez, no al voltear la carta desde la cara A ni al pulsar el botón de volteo. | `src/pages/InitTracker.jsx`, `src/components/track/RuneCard.jsx`, `src/components/track/TrackSlot.jsx` |
+| **Pruebas y manual** | Nuevas pruebas E2E de invocación automática en caras A y B y del momento de comprobar las consecuencias; README y tutoriales ES/EN actualizados. | `tests/e2e/runas-apocalipsis-ajustes.spec.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       365 tests
+E2E        294 tests
+```

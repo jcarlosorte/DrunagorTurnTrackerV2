@@ -47,7 +47,7 @@ const TONES = {
  * Carta de runa del track: solo título y cara. El resto de mecánicas se
  * resuelven en la vista ampliada.
  */
-export default function RuneCard({ rune, onRemove, onWarriorSummon, onWarriorFaceBEnter, flipped = false }) {
+export default function RuneCard({ rune, onRemove, onWarriorSummon, flipped = false }) {
   const { language, translations } = useLanguage();
   const { trackerData } = useTracker();
   const {
@@ -198,9 +198,6 @@ export default function RuneCard({ rune, onRemove, onWarriorSummon, onWarriorFac
         ? { ...item, rune: { ...item.rune, ...nueva, cara: caraDestino, lastDrawnColors: [] } }
         : item
     )));
-    if (rune.id === 'runa_apocalipsis_guarida_guerrera' && caraDestino === 'B') {
-      onWarriorFaceBEnter?.(rune.uuid);
-    }
   };
 
   const isEnglish = language === 'en';

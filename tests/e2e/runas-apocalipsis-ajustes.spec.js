@@ -195,6 +195,91 @@ test.describe('Ajustes de las runas de Apocalipsis', () => {
     }).toBe('B');
   });
 
+  test('Guerrera solo comprueba las consecuencias al llegar al turno de la cara B', async ({ page }) => {
+    await openWithRune(page, CARD.guerrera, 'A', { flipAtTurnEnd: true, numRunas: 1 }, {
+      heroes: ['vorn'],
+      roles: { vorn: 'defensor' },
+      enemies: [],
+      behaviors: ['estandar'],
+      placedHeroes: [{ id: 'vorn', role: 'defensor', position: 0, image: '' }],
+    }, {
+      availableTiles: [{ uuid: 'tile-rojo', runa: 'rojo' }],
+      generationPoints: [{ id: 'gp-rojo', color: 'rojo' }],
+    });
+    await advanceTurns(page, 3);
+    const dialog = page.getByRole('dialog').filter({ hasText: 'Enemiga Avernal' });
+    await expect(dialog).toHaveCount(0);
+    const flipped = await readStorage(page, 'initRunesState', {});
+    expect(flipped.placedRunes[0].rune.cara).toBe('B');
+    expect(flipped.placedRunes[0].rune.warriorFaceBInitialized).toBeFalsy();
+    for (let i = 0; i < 6 && !(await dialog.isVisible()); i += 1) {
+      await advanceTurns(page, 1);
+    }
+    await expect(dialog).toBeVisible();
+    for (const [label, value] of [
+      ['Enemiga Avernal', 'No'],
+      ['Aliada Avernal', 'No'],
+      ['Enemigo Umbraliano', 'No'],
+      ['Aliado Umbraliano', 'No'],
+    ]) {
+      const prompt = page.getByRole('dialog').filter({ hasText: label });
+      await expect(prompt).toBeVisible();
+      await prompt.getByRole('button', { name: value, exact: true }).click();
+    }
+    await expect(dialog).toHaveCount(0);
+  });
+
+  test('Guerrera A invoca automáticamente al resolver su turno', async ({ page }) => {
+    await openWithRune(page, CARD.guerrera, 'A', { flipAtTurnEnd: true, numRunas: 1 }, {
+      heroes: ['vorn'],
+      roles: { vorn: 'defensor' },
+      enemies: [],
+      behaviors: ['estandar'],
+      placedHeroes: [{ id: 'vorn', role: 'defensor', position: 0, image: '' }],
+    }, {
+      availableTiles: [{ uuid: 'tile-rojo', runa: 'rojo' }],
+      generationPoints: [{ id: 'gp-rojo', color: 'rojo' }],
+    });
+    await advanceTurns(page, 2);
+    await expect.poll(async () => {
+      const state = await readStorage(page, 'initEnemiesState', {});
+      return state.placedEnemies.map((entry) => entry.enemy.id);
+    }).toEqual(['garothian_revenant']);
+  });
+
+  test('Guerrera B invoca automáticamente según las consecuencias al resolver su turno', async ({ page }) => {
+    await page.addInitScript(() => {
+      Math.random = () => 0;
+    });
+    await openWithRune(page, CARD.guerrera, 'B', { flipAtTurnEnd: true, numRunas: 2 }, {
+      heroes: ['vorn'],
+      roles: { vorn: 'defensor' },
+      enemies: [],
+      behaviors: ['estandar'],
+      placedHeroes: [{ id: 'vorn', role: 'defensor', position: 0, image: '' }],
+      campRecord: { consecuencias: ['aliada_avernal', 'enemigo_umbraliano'] },
+    }, {
+      availableTiles: [
+        { uuid: 'tile-rojo', runa: 'rojo' },
+        { uuid: 'tile-azul', runa: 'azul' },
+      ],
+      generationPoints: [
+        { id: 'gp-rojo', color: 'rojo' },
+        { id: 'gp-azul', color: 'azul' },
+      ],
+    });
+    await advanceTurns(page, 2);
+    await page.getByTestId('warrior-generation-azul').click();
+    await expect.poll(async () => {
+      const state = await readStorage(page, 'initEnemiesState', {});
+      return state.placedEnemies.map((entry) => entry.enemy.id);
+    }).toEqual(['umbral_condottieri']);
+    await expect.poll(async () => {
+      const data = await readStorage(page, 'trackerData', {});
+      return (data.followers || []).map((entry) => entry.id);
+    }).toEqual(['surcadora']);
+  });
+
   test('Caída se voltea al terminar su turno', async ({ page }) => {
     await openWithRune(page, CARD.caida, 'A', { flipAtTurnEnd: true });
     await advanceTurns(page, 3);

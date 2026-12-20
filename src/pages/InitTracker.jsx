@@ -4649,9 +4649,10 @@ const InitTracker = () => {
           if (currentRune.applyEffect !== false && !executedRunes.includes(currentRune.uuid)) {
       
             if (currentRune.tipo === 'runa') {
-              if (currentRune.id === 'runa_apocalipsis_guarida_guerrera' && currentRune.cara === 'B') {
-                void ensureWarriorFaceBConsequences(currentRune.uuid);
-              }
+              const warriorOutcomesPromise = currentRune.id === 'runa_apocalipsis_guarida_guerrera'
+                && currentRune.cara === 'B'
+                ? ensureWarriorFaceBConsequences(currentRune.uuid)
+                : null;
               if (currentRune.id === 'runa_despertar_caza') {
                 const draws = currentRune.cara === 'B' ? 2 : 1;
                 const drawnByColor = {};
@@ -4685,6 +4686,7 @@ const InitTracker = () => {
                       ? { ...entry, rune: { ...entry.rune, lastDrawnColors: drawnColors } }
                       : entry
                   )));
+                  void autoResolveWarriorRune(currentRune, drawnColors, warriorOutcomesPromise);
                 }
                 if (invadidosActivo && isCaraB){
                   handleInvadidosEffect();
@@ -5062,9 +5064,6 @@ const InitTracker = () => {
       `🔄 ${translations.scenarioCard?.[runeCard.id] || runeCard.nombre || runeCard.id}: se voltea a la cara ${nextFace}.`,
       { round: roundRef.current, turn: turnIndex },
     );
-    if (nextFace === 'B' && runeCard.id === 'runa_apocalipsis_guarida_guerrera') {
-      void ensureWarriorFaceBConsequences(runeCard.uuid);
-    }
   };
 
   const handleNextTurn = () => {
@@ -5839,9 +5838,6 @@ const InitTracker = () => {
     onSummonEnemy: (enemyId) => handleManualEnemyAdd(enemyId, 'estandar', 'esbirro', 'NoShow'),
     onSummonWarRevenants: handleSummonWarRevenants,
     onWarriorSummon: (runeUuid, kind) => handleWarriorRuneSummon(runeUuid, kind),
-    onWarriorFaceBEnter: (runeUuid) => {
-      void ensureWarriorFaceBConsequences(runeUuid);
-    },
     setSelectedHeroId,
     companions: trackerData.companions || [],
     onOpenCompanion: setSelectedCompanionUid,
@@ -6480,10 +6476,13 @@ const InitTracker = () => {
     });
   };
 
-  const handleWarriorRuneSummon = async (runeUuid, kind) => {
-    const rune = placedRunes.find((entry) => entry.rune.uuid === runeUuid)?.rune;
+  const handleWarriorRuneSummon = async (runeUuid, kind, options = {}) => {
+    const rune = options.rune
+      || placedRunes.find((entry) => entry.rune.uuid === runeUuid)?.rune;
     if (!rune || rune.id !== 'runa_apocalipsis_guarida_guerrera') return;
-    const drawnColors = Array.isArray(rune.lastDrawnColors) ? rune.lastDrawnColors : [];
+    const drawnColors = Array.isArray(options.drawnColors)
+      ? options.drawnColors
+      : (Array.isArray(rune.lastDrawnColors) ? rune.lastDrawnColors : []);
     if (kind === 'revenants' || rune.cara === 'A') {
       const color = drawnColors[0];
       if (!color) {
@@ -6503,7 +6502,7 @@ const InitTracker = () => {
       return;
     }
     if (rune.cara !== 'B') return;
-    const outcomes = await ensureWarriorFaceBConsequences(runeUuid);
+    const outcomes = options.outcomes || await ensureWarriorFaceBConsequences(runeUuid);
     const isDunedancer = kind === 'dunedancer';
     const outcome = isDunedancer ? outcomes.avernal : outcomes.umbralian;
     if (!outcome) {
@@ -6527,6 +6526,23 @@ const InitTracker = () => {
       return;
     }
     addWarriorCohortFollower(isDunedancer ? 'surcadora' : 'condotierro');
+  };
+
+  const autoResolveWarriorRune = async (rune, drawnColors, outcomesPromise = null) => {
+    if (!rune || rune.id !== 'runa_apocalipsis_guarida_guerrera') return;
+    if (rune.cara === 'A') {
+      await handleWarriorRuneSummon(rune.uuid, 'revenants', { rune, drawnColors });
+      return;
+    }
+    if (rune.cara !== 'B') return;
+    const outcomes = await (outcomesPromise || ensureWarriorFaceBConsequences(rune.uuid));
+    if (!outcomes) return;
+    if (outcomes.avernal) {
+      await handleWarriorRuneSummon(rune.uuid, 'dunedancer', { rune, drawnColors, outcomes });
+    }
+    if (outcomes.umbralian) {
+      await handleWarriorRuneSummon(rune.uuid, 'condottieri', { rune, drawnColors, outcomes });
+    }
   };
 
   const handleDeathHorsemanFinalConsequences = async () => {

@@ -44,7 +44,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   estado de la bolsa, manifestar, fichas, Oscuridad Inquieta (+1 a +6 por color) y zona
   de riesgo con confirmaciones.
 - **Fichas de Mecánica Especial**: en las cartas de runa e incursión de Apocalipsis, un panel morado con el icono de Mecánica Especial permite añadir, quitar o reiniciar fichas. Al llegar el turno de la carta se retira una ficha y, al agotarse el contador, se muestra un aviso; no incluye opción de saltar turno.
-- **Guarida de la Guerrera**: la carta añadida desde el menú se voltea correctamente al terminar su turno. La cara A invoca Espectros de Garoth (1/2/3 según héroes) con los límites habituales de invocación; la cara B ofrece un botón por facción (Surcadora Avernal y Condotiero Umbraliano) y usa las consecuencias Enemiga/Aliada Avernal y Enemigo/Aliado Umbraliano para invocar enemigo o Acompañante, preguntando las que falten la primera vez y guardando las afirmaciones. Si la runa robada es azul, el Líder elige una Ficha de Generación.
+- **Guarida de la Guerrera**: la carta añadida desde el menú se voltea correctamente al terminar su turno. Al resolver su turno invoca automáticamente: la cara A trae Espectros de Garoth (1/2/3 según héroes) con los límites habituales de invocación; la cara B usa las consecuencias Enemiga/Aliada Avernal y Enemigo/Aliado Umbraliano para invocar enemigo o Acompañante. La comprobación de consecuencias se hace al empezar el turno de la cara B por primera vez; además se mantienen los botones manuales. Si la runa robada es azul, el Líder elige una Ficha de Generación.
 - **Nodos y Ã¡reas**: pilas de runas, nodos de niebla, barricadas, puntos de
   apariciÃ³n, llaves rÃºnicas y rescate.
 - **Escenario**: monstruo de escenario, su monstruo base equivalente y cartas de incursiÃ³n y defensa. El monstruo base queda excluido del sorteo aleatorio mientras haya un escenario seleccionado.
@@ -255,7 +255,7 @@ Suite esperada antes de cada entrega:
 ```text
 lint      0 errores / 0 avisos
 unit      365 tests
-e2e       291 tests
+e2e       294 tests
 build     OK
 ```
 
