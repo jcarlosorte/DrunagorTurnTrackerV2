@@ -270,6 +270,22 @@ function ManualEnemyBehaviorPicker({
   );
 }
 
+const resolveSceneRuneCard = (scene) => {
+  if (scene.runeCard) return scene.runeCard;
+  if (!scene.runeId) return null;
+  const face = scene.runeFace || 'A';
+  return [...RUNAS, ...RUNAS_DESPERTAR, ...RUNAS_APOCALIPSIS]
+    .find((card) => card.id === scene.runeId && card.cara === face) || null;
+};
+
+const resolveSceneIncursion = (scene) => {
+  if (scene.incursionCard) return scene.incursionCard;
+  if (!scene.incursionId) return null;
+  const face = scene.incursionFace || 'A';
+  return [...INCURSION, ...INCURSION_DESPERTAR, ...INCURSION_APOCALIPSIS]
+    .find((card) => card.id === scene.incursionId && card.cara === face) || null;
+};
+
 const InitTracker = () => {
   const { trackerData, setTrackerData } = useTracker();
   const effectiveTurnOrder = useMemo(
@@ -355,7 +371,7 @@ const InitTracker = () => {
     ...pilasConcentrada.filter((pila) => pila.estado === 'activa'),
     ...nodosOscuridad.filter((nodo) => nodo.estado === 'activa'),
   ];
-  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, callToArms, resetCallToArms, removeCallToArmsPnj, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
+  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, addEmptyDarknessNodes, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, addGilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, callToArms, activateCallToArms, resetCallToArms, addCallToArmsPnj, removeCallToArmsPnj, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
   siegeActiveRef.current = siegeEvent.active;
   paleDeathActiveRef.current = paleDeathEvent.active;
 
@@ -1398,9 +1414,19 @@ const InitTracker = () => {
       if (commanderNoPc.includes(selected.id)) {
         createAndPlaceCommander(); // sin PC
       }
-      // ⚙️ Si viene valor forzado → usarlo directamente
-      else if (typeof forcedPcValue === 'number') {
-        createAndPlaceCommander(forcedPcValue);
+      // ⚙️ Si viene valor forzado → usarlo directamente (admite PC, multiplicador y baraja estándar)
+      else if (typeof forcedPcValue === 'number' || (forcedPcValue && typeof forcedPcValue === 'object')) {
+        const forcedPcNumber = typeof forcedPcValue === 'object'
+          ? Number(forcedPcValue.pc ?? forcedPcValue.pcValue)
+          : forcedPcValue;
+        const forcedMultiplier = typeof forcedPcValue === 'object'
+          ? Number(forcedPcValue.multiplier)
+          : 1;
+        createAndPlaceCommander(
+          Number.isFinite(forcedPcNumber) ? forcedPcNumber : 1,
+          null,
+          Number.isFinite(forcedMultiplier) && forcedMultiplier >= 0 ? forcedMultiplier : 1,
+        );
       }
       // ⚙️ Si no, abrir modal como antes
       else {
@@ -1962,12 +1988,23 @@ const InitTracker = () => {
   };
 
 
-  const handleAddRuneCard = (runeCard, timeToken, timeTokens = 0, scenarioMonsterOverride = scenarioMonster) => {
+  const handleAddRuneCard = (
+    runeCard,
+    timeToken,
+    timeTokens = 0,
+    scenarioMonsterOverride = scenarioMonster,
+    options = {},
+  ) => {
     const initialStates = getEnemyStatusCatalog().map(estado => ({ id: estado.id, count: 0 }));
     const tiempoInicial = timeTokens || (timeToken ? 2 : 0);
     if (tiempoInicial > 0) {
       const idxTiempo = initialStates.findIndex(e => e.id === "TIEMPO");
       if (idxTiempo !== -1) initialStates[idxTiempo].count = tiempoInicial;
+    }
+    const specialMechanicTokens = Math.max(0, Number(options.specialMechanicTokens) || 0);
+    if (specialMechanicTokens > 0) {
+      const idxEspecial = initialStates.findIndex(e => e.id === 'MECANICA_ESPECIAL');
+      if (idxEspecial !== -1) initialStates[idxEspecial].count = specialMechanicTokens;
     }
     const newRune = {
       ...runeCard,
@@ -1975,6 +2012,7 @@ const InitTracker = () => {
       colorIndex: 10,
       estadosAlterados: initialStates
     };
+    if (options.preventTurnFlip) newRune.preventTurnFlip = true;
     const needsScenarioMonster = runeCard.tipo === 'incursion' && !runeCard.incursion?.fixedMonsterId;
     if (needsScenarioMonster && scenarioMonsterOverride?.id) {
       newRune.scenarioMonsterId = scenarioMonsterOverride.id;
@@ -2146,6 +2184,21 @@ const InitTracker = () => {
     return runeSequence;
   };
 
+  const applySceneMechanicActivations = (scene) => {
+    if (scene.gilGaroth) addGilGaroth();
+    if (scene.callToArms) {
+      activateCallToArms();
+      (scene.callToArmsPnjKinds || []).forEach((kind) => addCallToArmsPnj(kind));
+    }
+  };
+
+  const ensureSceneNodeCount = (scene, prepared) => {
+    const expected = Math.max(0, Number(scene.nodes) || 0);
+    const missing = expected - (prepared.nodes?.length || 0);
+    if (missing > 0) addEmptyDarknessNodes(missing);
+    return prepared;
+  };
+
   const activateScene = async (scene) => {
     const sequentialHandled = Boolean(scene.sequential);
     const needsSceneReset = !sequentialHandled && (
@@ -2223,16 +2276,22 @@ const InitTracker = () => {
     if (scene.setupAfterEnemies) {
       await spawnSceneEnemies(scene);
 
-      const runeCard = scene.runeCard || (scene.runeId
-        ? RUNAS_DESPERTAR.find((card) => card.id === scene.runeId && card.cara === 'A')
-        : null);
-      if (runeCard) handleAddRuneCard(runeCard, false, scene.timeTokens || 0);
+      const runeCard = resolveSceneRuneCard(scene);
+      if (runeCard) {
+        handleAddRuneCard(runeCard, false, scene.timeTokens || 0, scenarioMonster, {
+          specialMechanicTokens: scene.specialMechanicTokens || 0,
+          preventTurnFlip: scene.preventTurnFlip,
+        });
+      }
 
-      const prepared = placeSceneRunes(scene.runesPerColor || 0, scene.nodes || 0, { fresh: forceSceneCards });
+      const prepared = ensureSceneNodeCount(
+        scene,
+        placeSceneRunes(scene.runesPerColor || 0, scene.nodes || 0, { fresh: forceSceneCards }),
+      );
       if (scene.controlAreas) initializeControlPoints(needsSceneReset);
 
       if (scene.incursionId || scene.incursionCard) {
-        const incursion = scene.incursionCard || [...INCURSION_DESPERTAR, ...INCURSION_APOCALIPSIS].find((card) => card.id === scene.incursionId && card.cara === 'A');
+        const incursion = resolveSceneIncursion(scene);
         if (incursion) {
           const sceneMonster = scene.scenarioMonsterId
             ? ENEMIES.find((entry) => entry.id === scene.scenarioMonsterId && entry.cara !== 'B')
@@ -2244,7 +2303,9 @@ const InitTracker = () => {
               && (entry.scenario === 'escenario' || entry.color === 'escenario')
             ))
             : null;
-          handleAddRuneCard(incursion, false, 0, incursionMonster || sceneMonster || scenarioMonster);
+          handleAddRuneCard(incursion, false, 0, incursionMonster || sceneMonster || scenarioMonster, {
+            preventTurnFlip: scene.preventTurnFlip,
+          });
         }
       }
       if (scene.scenarioMonsterId) {
@@ -2264,24 +2325,29 @@ const InitTracker = () => {
         if (existing) setMagicCannonLoaded(existing.id, true);
         else addMagicCannon(color, true);
       });
+      applySceneMechanicActivations(scene);
 
       const title = scene.titleKey ? (ti[scene.titleKey] || scene.titleEn) : scene.titleEn;
       showScenarioToast(`🎬 ${title}${prepared.placed.length ? ` · ${prepared.placed.length} runas en el track` : ''}${prepared.nodes.length ? ` · ${prepared.nodes.length} Nodos activos` : ''}`);
       return;
     }
 
-    const runeCard = scene.runeCard || (scene.runeId
-      ? RUNAS_DESPERTAR.find((card) => card.id === scene.runeId && card.cara === 'A')
-      : null);
+    const runeCard = resolveSceneRuneCard(scene);
     if (runeCard && (forceSceneCards || !placedRunes.some((entry) => entry.rune.id === runeCard.id))) {
-      handleAddRuneCard(runeCard, false, scene.timeTokens || 0);
+      handleAddRuneCard(runeCard, false, scene.timeTokens || 0, scenarioMonster, {
+        specialMechanicTokens: scene.specialMechanicTokens || 0,
+        preventTurnFlip: scene.preventTurnFlip,
+      });
     }
 
     // Las runas se colocan primero y los Nodos se forman después con las runas
     // que ya están en el track.
-    const prepared = sequentialHandled
+    const prepared = sequentialHandled && !(scene.runesPerColor || scene.nodes)
       ? { placed: [], nodes: [], remaining: [] }
-      : placeSceneRunes(scene.runesPerColor || 0, scene.nodes || 0, { fresh: needsSceneReset });
+      : ensureSceneNodeCount(
+        scene,
+        placeSceneRunes(scene.runesPerColor || 0, scene.nodes || 0, { fresh: needsSceneReset }),
+      );
     if (scene.controlAreas) initializeControlPoints(needsSceneReset);
     if (scene.controlAreaSpawn) initializeSpawnPoints('runa', needsSceneReset, prepared.remaining);
     if (scene.controlAreaKeys) initializeRuneKeys(needsSceneReset);
@@ -2328,7 +2394,10 @@ const InitTracker = () => {
         'NoShow',
         null,
         null,
-        scene.commanderWithPc.pc ?? 1,
+        {
+          pc: scene.commanderWithPc.pc ?? 1,
+          multiplier: scene.commanderWithPc.multiplier ?? 1,
+        },
       );
     }
 
@@ -2407,7 +2476,7 @@ const InitTracker = () => {
     }
 
     if (scene.incursionId || scene.incursionCard) {
-      const incursion = scene.incursionCard || [...INCURSION_DESPERTAR, ...INCURSION_APOCALIPSIS].find((card) => card.id === scene.incursionId && card.cara === 'A');
+      const incursion = resolveSceneIncursion(scene);
       if (incursion && (forceSceneCards || !placedRunes.some((entry) => entry.rune.id === incursion.id))) {
         const sceneMonster = scene.scenarioMonsterId
           ? ENEMIES.find((entry) => entry.id === scene.scenarioMonsterId && entry.cara !== 'B')
@@ -2419,7 +2488,9 @@ const InitTracker = () => {
             && (entry.scenario === 'escenario' || entry.color === 'escenario')
           ))
           : null;
-        handleAddRuneCard(incursion, false, 0, incursionMonster || sceneMonster || scenarioMonster);
+        handleAddRuneCard(incursion, false, 0, incursionMonster || sceneMonster || scenarioMonster, {
+          preventTurnFlip: scene.preventTurnFlip,
+        });
         if (incursion.monsterId) {
           const monster = ENEMIES.find((entry) => (
             entry.id === incursion.monsterId
@@ -2499,9 +2570,7 @@ const InitTracker = () => {
 
     // Los jefes limpian las cartas al colocarse; la escena conserva su carta
     // de Runa de apoyo (incluida la que se resuelve desde runeId).
-    const finalRuneCard = scene.runeCard || (scene.runeId
-      ? RUNAS_DESPERTAR.find((card) => card.id === scene.runeId && card.cara === 'A')
-      : null);
+    const finalRuneCard = resolveSceneRuneCard(scene);
     if (finalRuneCard) {
       const finalScenarioMonster = scene.scenarioMonsterId
         ? ENEMIES.find((entry) => entry.id === scene.scenarioMonsterId && entry.cara !== 'B')
@@ -2511,8 +2580,14 @@ const InitTracker = () => {
         false,
         scene.timeTokens || 0,
         finalScenarioMonster || scenarioMonster,
+        {
+          specialMechanicTokens: scene.specialMechanicTokens || 0,
+          preventTurnFlip: scene.preventTurnFlip,
+        },
       );
     }
+
+    applySceneMechanicActivations(scene);
 
     if (scene.resetInitiative) {
       endRoundAfterCannonShot();

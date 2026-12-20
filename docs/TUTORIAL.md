@@ -641,6 +641,8 @@ El menú se llama **Capítulos**. La jerarquía es **Acto → Capítulo → Esce
 - Futuras expansiones.
 - Apocalipsis, agrupado por **actos** (Acto 1: Peste, etc.) y con la bandera de cada Jinete como icono del grupo.
 
+El **Acto 2: Guerra** incluye los capítulos 6 (El León y El Cordero), 7 (La Caída) con la cutscene 7B (Sepultura Desenterrada), 8 (Asaltando el Hogar de la Jinete) con la cutscene 8B (Un Momento Liberador) y 9 (El Festival Nefasto). Los capítulos 8 y 9 son secuenciales.
+
 Cada grupo:
 
 - Está **plegado por defecto**.

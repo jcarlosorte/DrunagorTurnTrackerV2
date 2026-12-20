@@ -7986,6 +7986,19 @@ Unit       365 tests
 E2E        294 tests
 ```
 
+## Iteración 480 — Acto 2 de Apocalipsis
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Capítulos 6 a 9** | Añadidos El León y El Cordero (Influencia Creciente A, Batalla por Gil Garoth, 6 runas de cada color, 6 Nodos activos, fichas de generación y enemigos acumulativos), La Caída (Oscuridad de Caza A con ficha de mecánica especial y Nodo activo), Asaltando el Hogar de la Jinete (secuencial, Llamada a las Armas con 2 PNJ heridos, Atroz con Espectro de Garoth y enemigos acumulativos) y El Festival Nefasto (secuencial, Guarida de la Guerrera A, fichas de generación y Jinete de la Guerra Final). | `src/data/scenes.js`, `src/pages/InitTracker.jsx`, `src/context/GameContext.jsx`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Cutscenes** | Cambiando el Curso / Turning The Tide invoca al Jinete de la Guerra Inicial en una escena hija; Sepultura Desenterrada configura Incursión Atroz cara B con Espectro de Garoth y la opción de no voltear; Un Momento Liberador añade al Comandante Lovers con PC 2, multiplicador 2 y baraja estándar. | `src/data/scenes.js` |
+| **Pruebas y manual** | Pruebas unitarias de datos y jerarquía del Acto 2 y pruebas E2E para los capítulos 6-9, sus cutscenes y la activación de mecánicas; README y tutoriales ES/EN actualizados. | `src/data/scenes.test.js`, `src/utils/sceneHierarchy.test.js`, `tests/e2e/escenas-apocalipsis.spec.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       370 tests
+E2E        299 tests
+```
+
 ## Iteración 479 — Colores de runa en las preguntas del Jinete de la Guerra Final
 
 | Cambio | Detalle | Archivos |

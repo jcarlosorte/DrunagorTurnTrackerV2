@@ -206,3 +206,222 @@ test.describe('Escenas de Apocalipsis — Acto 1 (Peste)', () => {
     await expect(page.getByTestId('scene-base_chapter2b').locator('[data-testid^="scene-sequential-icon-"]')).toHaveCount(0);
   });
 });
+
+test.describe('Escenas de Apocalipsis — Acto 2 (Guerra)', () => {
+  test('muestra el Acto 2 con capítulos, cutscenes y marcas secuenciales', async ({ page }) => {
+    await seedStorage(page, apocalypseSeed());
+    await openTracker(page);
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
+
+    const group = page.getByTestId('scene-group-apocalypse_act_2');
+    await expect(group).toBeVisible();
+    await expect(group).toContainText('Acto 2: Guerra');
+    await expect(group).toContainText('4 capítulos');
+    await expect(group).toHaveAttribute('data-act-theme', '2');
+
+    await expandAllSceneGroups(page);
+    for (const id of [
+      'apocalypse_act2_chapter6',
+      'apocalypse_act2_chapter6b',
+      'apocalypse_act2_chapter7',
+      'apocalypse_act2_chapter7b',
+      'apocalypse_act2_chapter8',
+      'apocalypse_act2_chapter8b',
+      'apocalypse_act2_chapter9',
+    ]) {
+      await expect(page.getByTestId(`scene-${id}`)).toBeVisible();
+    }
+
+    await expect(page.getByTestId('scene-chapter-group-apocalypse_act2_chapter6'))
+      .toContainText('Cambiando el Curso');
+    await expect(page.getByTestId('scene-chapter-group-apocalypse_act2_chapter7'))
+      .toContainText('Sepultura Desenterrada');
+    await expect(page.getByTestId('scene-chapter-group-apocalypse_act2_chapter8'))
+      .toContainText('Un Momento Liberador');
+    for (const id of ['apocalypse_act2_chapter8', 'apocalypse_act2_chapter9']) {
+      await expect(page.getByTestId(`scene-${id}`).getByTestId(`scene-sequential-icon-${id}`)).toBeVisible();
+    }
+  });
+
+  test('Capítulo 6 coloca Influencia Creciente, Gil Garoth, 6 Nodos y las fichas de generación', async ({ page }) => {
+    await seedStorage(page, apocalypseSeed());
+    await openTracker(page);
+    await activateScene(page, 'apocalypse_act2_chapter6');
+
+    await expect.poll(async () => {
+      const runes = await readStorage(page, 'initRunesState', {});
+      const game = await readStorage(page, 'gameState', {});
+      const enemies = await readStorage(page, 'initEnemiesState', {});
+      const placed = enemies.placedEnemies || [];
+      const shadowWitch = placed.find((entry) => entry.enemy.id === 'shadow_witch');
+      return {
+        cards: (runes.placedRunes || []).map((entry) => `${entry.rune.id}:${entry.rune.cara}`),
+        counts: game.runes,
+        nodes: (game.nodosOscuridad || []).map((node) => `${node.estado}:${(node.tiles || []).length}`),
+        generationColors: (game.generationPoints || []).map((point) => point.color).sort(),
+        gilGaroth: game.gilGaroth?.active,
+        totalEnemies: placed.length,
+        shadowWitch: shadowWitch
+          ? `${shadowWitch.enemy.color}:${shadowWitch.enemy.categoria}:${shadowWitch.enemy.comportamiento}`
+          : null,
+        greyChampions: placed.filter((entry) => (
+          entry.enemy.color === 'gris' && entry.enemy.categoria === 'campeon'
+        )).length,
+        hellishFlayer: placed.some((entry) => (
+          entry.enemy.id === 'hellish_flayer'
+          && entry.enemy.categoria === 'campeon'
+          && entry.enemy.comportamiento === 'estandar'
+        )),
+      };
+    }).toEqual({
+      cards: ['runa_despertar_influencia:A'],
+      counts: { rojo: 0, azul: 0, verde: 0, naranja: 0, gris: 0 },
+      nodes: ['activa:5', 'activa:5', 'activa:5', 'activa:5', 'activa:5', 'activa:5'],
+      generationColors: ['gris', 'naranja', 'rojo', 'verde'],
+      gilGaroth: true,
+      totalEnemies: 3,
+      shadowWitch: 'blanco:campeon:alternativo',
+      greyChampions: 2,
+      hellishFlayer: true,
+    });
+  });
+
+  test('Capítulo 7 añade la ficha de mecánica especial y la Cutscene 7B configura Atroz cara B', async ({ page }) => {
+    await seedStorage(page, apocalypseSeed());
+    await openTracker(page);
+    await activateScene(page, 'apocalypse_act2_chapter7');
+
+    await expect.poll(async () => {
+      const runes = await readStorage(page, 'initRunesState', {});
+      const game = await readStorage(page, 'gameState', {});
+      const enemies = await readStorage(page, 'initEnemiesState', {});
+      const runeCard = (runes.placedRunes || []).find((entry) => entry.rune.id === 'runa_base_oscuridad_caza');
+      return {
+        cards: (runes.placedRunes || []).map((entry) => `${entry.rune.id}:${entry.rune.cara}`),
+        specialToken: runeCard?.rune?.estadosAlterados
+          ?.find((estado) => estado.id === 'MECANICA_ESPECIAL')?.count,
+        counts: game.runes,
+        nodes: (game.nodosOscuridad || []).map((node) => `${node.estado}:${(node.tiles || []).length}`),
+        enemies: (enemies.placedEnemies || []).length,
+      };
+    }).toEqual({
+      cards: ['runa_base_oscuridad_caza:A'],
+      specialToken: 1,
+      counts: { rojo: 5, azul: 5, verde: 5, naranja: 5, gris: 5 },
+      nodes: ['activa:5'],
+      enemies: 0,
+    });
+
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
+    await expandAllSceneGroups(page);
+    await page.getByTestId('scene-apocalypse_act2_chapter7b')
+      .getByRole('button', { name: /Activar escena/ })
+      .click();
+
+    await expect.poll(async () => {
+      const runes = await readStorage(page, 'initRunesState', {});
+      const game = await readStorage(page, 'gameState', {});
+      const incursion = (runes.placedRunes || []).find((entry) => entry.rune.id === 'incursion_despertar_atroz');
+      return {
+        incursion: incursion
+          ? `${incursion.rune.cara}:${incursion.rune.scenarioMonsterId}:${Boolean(incursion.rune.preventTurnFlip)}`
+          : null,
+        scenarioMonster: game.scenarioMonster?.id,
+      };
+    }).toEqual({
+      incursion: 'B:garothian_revenant:true',
+      scenarioMonster: 'garothian_revenant',
+    });
+  });
+
+  test('Capítulo 8 secuencial activa Llamada a las Armas y su Cutscene añade a Lovers', async ({ page }) => {
+    await seedStorage(page, apocalypseSeed());
+    await openTracker(page);
+    await activateScene(page, 'apocalypse_act2_chapter8', { sequential: true });
+
+    await expect.poll(async () => {
+      const runes = await readStorage(page, 'initRunesState', {});
+      const game = await readStorage(page, 'gameState', {});
+      const enemies = await readStorage(page, 'initEnemiesState', {});
+      const placed = enemies.placedEnemies || [];
+      const incursion = (runes.placedRunes || []).find((entry) => entry.rune.id === 'incursion_despertar_atroz');
+      return {
+        cards: (runes.placedRunes || []).map((entry) => `${entry.rune.id}:${entry.rune.cara}`).sort(),
+        incursionMonster: incursion?.rune?.scenarioMonsterId,
+        nodes: (game.nodosOscuridad || []).map((node) => node.estado),
+        callToArms: {
+          active: game.callToArms?.active,
+          pnjs: (game.callToArms?.pnjs || []).map((pnj) => pnj.kind).sort(),
+        },
+        enemies: placed.map((entry) => entry.enemy.id).sort(),
+      };
+    }).toEqual({
+      cards: ['incursion_despertar_atroz:A', 'runa_base_oscuridad_caza:A'],
+      incursionMonster: 'garothian_revenant',
+      nodes: ['activa', 'activa'],
+      callToArms: { active: true, pnjs: ['condotiero', 'surcadora'] },
+      enemies: ['hellish_flayer', 'sower_cultist', 'unstable_devourer'],
+    });
+
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
+    await expandAllSceneGroups(page);
+    await page.getByTestId('scene-apocalypse_act2_chapter8b')
+      .getByRole('button', { name: /Activar escena/ })
+      .click();
+
+    await expect.poll(async () => {
+      const enemies = await readStorage(page, 'initEnemiesState', {});
+      const commander = (enemies.placedEnemies || []).find((entry) => entry.enemy.id === 'lovers');
+      return {
+        id: commander?.enemy?.id,
+        vida: commander?.enemy?.vida,
+        vidaMax: commander?.enemy?.vidaMax,
+        origin: commander?.enemy?.commanderDeckOrigin?.length,
+        remaining: commander?.enemy?.commanderDeck?.length,
+      };
+    }).toEqual({
+      id: 'lovers',
+      vida: 24,
+      vidaMax: 24,
+      origin: 10,
+      remaining: 9,
+    });
+  });
+
+  test('Capítulo 9 secuencial coloca Guarida de la Guerrera A, sus fichas y al Jinete de la Guerra Final', async ({ page }) => {
+    await seedStorage(page, apocalypseSeed());
+    await openTracker(page);
+    await activateScene(page, 'apocalypse_act2_chapter9', { sequential: true });
+
+    for (const label of ['Cubos de trauma', 'Cubos de maldición']) {
+      const prompt = page.getByRole('dialog').filter({ hasText: label });
+      await expect(prompt).toBeVisible();
+      await prompt.locator('input').fill('0');
+      await prompt.getByRole('button', { name: /^Aceptar$|^Accept$/ }).click();
+    }
+
+    for (const label of ['Ojo Herido', 'Pata Herida']) {
+      const prompt = page.getByRole('dialog').filter({ hasText: label });
+      await expect(prompt).toBeVisible();
+      await prompt.getByRole('button', { name: /^No$/ }).click();
+    }
+
+    await expect.poll(async () => {
+      const runes = await readStorage(page, 'initRunesState', {});
+      const game = await readStorage(page, 'gameState', {});
+      const enemies = await readStorage(page, 'initEnemiesState', {});
+      const boss = (enemies.placedEnemies || []).find((entry) => entry.enemy.id === 'war_horsemen_final');
+      return {
+        cards: (runes.placedRunes || []).map((entry) => `${entry.rune.id}:${entry.rune.cara}`),
+        generationColors: (game.generationPoints || []).map((point) => point.color).sort(),
+        boss: boss?.enemy?.categoria,
+        deckOrigin: boss?.enemy?.commanderDeckOrigin?.length,
+      };
+    }).toEqual({
+      cards: ['runa_apocalipsis_guarida_guerrera:A'],
+      generationColors: ['gris', 'naranja', 'rojo', 'verde'],
+      boss: 'jefe',
+      deckOrigin: 5,
+    });
+  });
+});

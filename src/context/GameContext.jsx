@@ -1001,6 +1001,21 @@ export const GameProvider = ({ children }) => {
     return { placed, nodes, remaining };
   };
 
+  const addEmptyDarknessNodes = (count = 1) => {
+    const amount = Math.max(0, Number(count) || 0);
+    if (!amount) return;
+    const maxExisting = nodosOscuridad.reduce((max, node) => Math.max(max, Number(node.numPila) || 0), 0);
+    const base = Math.max(contadorNodosOscuridad, maxExisting);
+    const nodes = Array.from({ length: amount }, (_, index) => ({
+      id: createId(),
+      tiles: [],
+      estado: 'activa',
+      numPila: base + index + 1,
+    }));
+    setNodosOscuridad((prev) => [...prev, ...nodes]);
+    setContadorNodosOscuridad((prev) => prev + amount);
+  };
+
   const removeTileFromNodoOscuridad = (nodoId) => {
     const nodoActual = nodosOscuridad.find((nodo) => nodo.id === nodoId);
     if (!nodoActual || nodoActual.tiles.length === 0) return null;
@@ -1763,7 +1778,7 @@ export const GameProvider = ({ children }) => {
         pilasConcentrada, setPilasConcentrada, addNewPilaConcentrada, addActiveFogNode, removeTileFromPilaConcentrada, removeSingleTileFromPilaConcentrada, placeTilesFromPilaConcentradaToTrack,
         nodosOscuridad, addNewNodoOscuridad, activarNodoOscuridad, unlinkNodoOscuridad, addTileToNodoOscuridad, fillActiveNodesWithMissingColors,
         removeTileFromNodoOscuridad, removeSingleTileFromNodoOscuridad, placeTilesFromNodoOscuridadToTrack,
-        placeSceneRunes,
+        placeSceneRunes, addEmptyDarknessNodes,
         rompenodoNotice, notifyRompenodo, clearRompenodoNotice,
         erradenEvent, addErradenEvent, drawErradenCard, resetErradenEvent,
         sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent,

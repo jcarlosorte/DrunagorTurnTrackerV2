@@ -26,7 +26,7 @@ describe('base_chapter3 enemies', () => {
 });
 
 describe('escenas de Apocalipsis — Acto 1', () => {
-  const act1 = SCENES.filter((scene) => scene.campaign === 'apocalypse');
+  const act1 = SCENES.filter((scene) => scene.campaign === 'apocalypse' && scene.act === 1);
   const byId = (id) => act1.find((scene) => scene.id === id);
 
   const countForHeroes = (scene, heroes) => {
@@ -143,10 +143,131 @@ describe('escenas de Apocalipsis — Acto 1', () => {
   });
 });
 
+describe('escenas de Apocalipsis — Acto 2', () => {
+  const act2 = SCENES.filter((scene) => scene.campaign === 'apocalypse' && scene.act === 2);
+  const byId = (id) => act2.find((scene) => scene.id === id);
+
+  const countForHeroes = (scene, heroes) => {
+    const counts = {};
+    for (let current = 1; current <= heroes; current += 1) {
+      (scene.enemiesByHeroes?.[current] || []).forEach((group) => {
+        const key = group.enemyId || `${group.color}:${group.category}`;
+        counts[key] = (counts[key] || 0) + (group.quantity || 1);
+      });
+    }
+    return counts;
+  };
+
+  it('incluye los capítulos y escenas del Acto 2', () => {
+    expect(act2.map((scene) => scene.id)).toEqual([
+      'apocalypse_act2_chapter6',
+      'apocalypse_act2_chapter6b',
+      'apocalypse_act2_chapter7',
+      'apocalypse_act2_chapter7b',
+      'apocalypse_act2_chapter8',
+      'apocalypse_act2_chapter8b',
+      'apocalypse_act2_chapter9',
+    ]);
+    expect(act2.every((scene) => scene.expansionId === 'apocalypse_adventures' && scene.act === 2)).toBe(true);
+    expect(byId('apocalypse_act2_chapter6b').parentId).toBe('apocalypse_act2_chapter6');
+    expect(byId('apocalypse_act2_chapter7b').parentId).toBe('apocalypse_act2_chapter7');
+    expect(byId('apocalypse_act2_chapter8b').parentId).toBe('apocalypse_act2_chapter8');
+  });
+
+  it('define las mecánicas de cada capítulo del Acto 2', () => {
+    expect(byId('apocalypse_act2_chapter6')).toMatchObject({
+      runeId: 'runa_despertar_influencia',
+      runeFace: 'A',
+      gilGaroth: true,
+      runesPerColor: 6,
+      nodes: 6,
+      generationColors: ['naranja', 'verde', 'rojo', 'gris'],
+    });
+    expect(byId('apocalypse_act2_chapter7')).toMatchObject({
+      runeCard: { id: 'runa_base_oscuridad_caza', cara: 'A' },
+      specialMechanicTokens: 1,
+      runesPerColor: 6,
+      nodes: 1,
+      enemiesByHeroes: {},
+    });
+    expect(byId('apocalypse_act2_chapter7b')).toMatchObject({
+      incursionId: 'incursion_despertar_atroz',
+      incursionFace: 'B',
+      scenarioMonsterId: 'garothian_revenant',
+      preventTurnFlip: true,
+    });
+    expect(byId('apocalypse_act2_chapter8')).toMatchObject({
+      sequential: true,
+      runeCard: { id: 'runa_base_oscuridad_caza', cara: 'A' },
+      incursionId: 'incursion_despertar_atroz',
+      incursionFace: 'A',
+      scenarioMonsterId: 'garothian_revenant',
+      nodes: 2,
+      callToArms: true,
+      callToArmsPnjKinds: ['condotiero', 'surcadora'],
+    });
+    expect(byId('apocalypse_act2_chapter8b').commanderWithPc).toEqual({
+      id: 'lovers',
+      pc: 2,
+      multiplier: 2,
+    });
+    expect(byId('apocalypse_act2_chapter9')).toMatchObject({
+      sequential: true,
+      runeId: 'runa_apocalipsis_guarida_guerrera',
+      runeFace: 'A',
+      generationColors: ['naranja', 'verde', 'rojo', 'gris'],
+      fixedEnemies: [
+        { enemyId: 'war_horsemen_final', color: 'jefe', category: 'jefe', quantity: 1 },
+      ],
+    });
+  });
+
+  it('acumula los enemigos del Acto 2 según el número de héroes', () => {
+    const chapter6 = byId('apocalypse_act2_chapter6');
+    expect(countForHeroes(chapter6, 1)).toEqual({
+      shadow_witch: 1,
+      hellish_flayer: 1,
+      'gris:campeon': 1,
+    });
+    expect(countForHeroes(chapter6, 5)).toEqual({
+      shadow_witch: 3,
+      hellish_flayer: 3,
+      'gris:campeon': 3,
+      shadow_knight: 2,
+    });
+
+    const chapter8 = byId('apocalypse_act2_chapter8');
+    expect(countForHeroes(chapter8, 1)).toEqual({
+      sower_cultist: 1,
+      unstable_devourer: 1,
+      hellish_flayer: 1,
+    });
+    expect(countForHeroes(chapter8, 5)).toEqual({
+      sower_cultist: 3,
+      unstable_devourer: 1,
+      hellish_flayer: 3,
+      shadow_witch: 2,
+    });
+  });
+
+  it('tiene traducciones ES/EN para el Acto 2 y sus escenas', () => {
+    act2.forEach((scene) => {
+      expect(es.trackerInit[scene.titleKey]).toBeTruthy();
+      expect(en.trackerInit[scene.titleKey]).toBeTruthy();
+      expect(es.trackerInit[scene.descriptionKey]).toBeTruthy();
+      expect(en.trackerInit[scene.descriptionKey]).toBeTruthy();
+    });
+    expect(en.trackerInit.sceneApocAct2Chapter6).toBe('Chapter 6: The Lion and the Lamb');
+    expect(en.trackerInit.sceneApocAct2Chapter7).toBe('Chapter 7: The Fall');
+    expect(en.trackerInit.sceneApocAct2Chapter8).toBe("Chapter 8: Raiding The Rider's Home");
+    expect(en.trackerInit.sceneApocAct2Chapter9).toBe('Chapter 9: The Grim Carnival');
+  });
+});
+
 describe('terminología inglesa de escenas', () => {
   it('usa Cutscene en títulos, contadores y acciones', () => {
     const titles = SCENES.filter((scene) => /^Cutscene:/i.test(scene.titleEn || ''));
-    expect(titles).toHaveLength(10);
+    expect(titles).toHaveLength(13);
     expect(SCENES.some((scene) => /^Scene:/i.test(scene.titleEn || ''))).toBe(false);
     expect(en.trackerInit.sceneGroupsScenes).toBe('cutscenes');
     expect(en.trackerInit.sceneGroupScene).toBe('cutscene');

@@ -637,6 +637,8 @@ The menu is called **Chapters**. The hierarchy is **Act → Chapter → Cutscene
 - Future expansions.
 - Apocalypse, grouped by **acts** (Act 1: Pestilence, etc.) with each Horseman's banner as the group icon.
 
+**Act 2: War** includes Chapter 6 (The Lion And The Lamb), Chapter 7 (The Fall) with cutscene 7B (Unearthed Entombment), Chapter 8 (Raiding The Rider's Home) with cutscene 8B (A Liberating Moment) and Chapter 9 (The Grim Carnival). Chapters 8 and 9 are sequential.
+
 Each group:
 
 - Is **collapsed by default**.

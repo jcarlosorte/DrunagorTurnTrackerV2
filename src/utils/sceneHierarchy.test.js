@@ -47,6 +47,21 @@ describe('jerarquía de escenas', () => {
     expect(hierarchy.every(({ children }) => children.length === 0)).toBe(true);
   });
 
+  it('anida las escenas del Acto 2 bajo sus capítulos', () => {
+    const apocalypseScenes = SCENES.filter((scene) => scene.campaign === 'apocalypse' && scene.act === 2);
+    const hierarchy = buildSceneHierarchy(apocalypseScenes);
+    expect(hierarchy.map(({ scene }) => scene.id)).toEqual([
+      'apocalypse_act2_chapter6',
+      'apocalypse_act2_chapter7',
+      'apocalypse_act2_chapter8',
+      'apocalypse_act2_chapter9',
+    ]);
+    expect(hierarchy[0].children.map(({ id }) => id)).toEqual(['apocalypse_act2_chapter6b']);
+    expect(hierarchy[1].children.map(({ id }) => id)).toEqual(['apocalypse_act2_chapter7b']);
+    expect(hierarchy[2].children.map(({ id }) => id)).toEqual(['apocalypse_act2_chapter8b']);
+    expect(hierarchy[3].children).toEqual([]);
+  });
+
   it('respeta un parentId explícito y no engancha letras sin capítulo padre', () => {
     const scenes = [
       { id: 'chapter1' },
