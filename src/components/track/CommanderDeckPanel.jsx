@@ -11,6 +11,8 @@ export default function CommanderDeckPanel({
   labels,
   disabled = false,
   testIdPrefix = 'commander-deck',
+  showTitle = true,
+  showStats = true,
   onDraw,
   onShuffle,
   onReset,
@@ -22,24 +24,28 @@ export default function CommanderDeckPanel({
       aria-label={l.commanderDeckTitle || 'Mazo de ataque'}
       className="flex h-full flex-col justify-between rounded-xl border border-amber-700/60 bg-gradient-to-b from-amber-950/70 to-slate-950/90 p-2 shadow-inner"
     >
-      <div className="flex items-center gap-1.5 text-amber-200">
-        <GiCardPlay className="shrink-0 text-base" aria-hidden="true" />
-        <h4 className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-amber-100/90">
-          {l.commanderDeckTitle || 'Mazo de ataque'}
-        </h4>
-      </div>
-
-      <div className="my-1 text-center">
-        <div data-testid={`${testIdPrefix}-remaining`} className="text-2xl font-bold leading-none text-amber-50">{remaining}</div>
-        <div className="mt-0.5 text-[0.58rem] leading-tight text-amber-100/60">
-          {l.commanderDeckRemaining || 'Cartas restantes'}
+      {showTitle && (
+        <div className="flex items-center gap-1.5 text-amber-200">
+          <GiCardPlay className="shrink-0 text-base" aria-hidden="true" />
+          <h4 className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-amber-100/90">
+            {l.commanderDeckTitle || 'Mazo de ataque'}
+          </h4>
         </div>
-        {discardCount > 0 && (
-          <div className="mt-0.5 text-[0.55rem] leading-tight text-amber-200/50">
-            {l.commanderDeckDiscarded || 'Descartadas'}: {discardCount}
+      )}
+
+      {showStats && (
+        <div className="my-1 text-center">
+          <div data-testid={`${testIdPrefix}-remaining`} className="text-2xl font-bold leading-none text-amber-50">{remaining}</div>
+          <div className="mt-0.5 text-[0.58rem] leading-tight text-amber-100/60">
+            {l.commanderDeckRemaining || 'Cartas restantes'}
           </div>
-        )}
-      </div>
+          {discardCount > 0 && (
+            <div className="mt-0.5 text-[0.55rem] leading-tight text-amber-200/50">
+              {l.commanderDeckDiscarded || 'Descartadas'}: {discardCount}
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="grid gap-1">
         <button

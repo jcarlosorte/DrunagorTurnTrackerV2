@@ -2572,7 +2572,10 @@ const TopMenu = ({
                   <button
                     type="button"
                     data-testid="unaware-monsters-add"
-                    onClick={activateUnawareMonsters}
+                    onClick={() => {
+                      activateUnawareMonsters();
+                      setActiveMenu(null);
+                    }}
                     className="mt-3 min-h-9 rounded-lg bg-orange-700 px-3 text-xs font-bold text-white hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
                   >
                     {t.unawareActivate || '➕ Añadir Monstruos Distraídos'}
@@ -2610,7 +2613,10 @@ const TopMenu = ({
                   <button
                     type="button"
                     data-testid="polymorph-deck-add"
-                    onClick={activatePolymorphDeckMechanic}
+                    onClick={() => {
+                      activatePolymorphDeckMechanic();
+                      setActiveMenu(null);
+                    }}
                     className="mt-3 min-h-9 rounded-lg bg-lime-700 px-3 text-xs font-bold text-white hover:bg-lime-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300"
                   >
                     {t.polymorphDeckMechanicActivate || '➕ Añadir Mazo Monstruos Polimorfos'}
@@ -2641,9 +2647,12 @@ const TopMenu = ({
                   <button
                     type="button"
                     data-testid="shared-lifeline-add"
-                    onClick={() => activateSharedLifeline(
-                      (placedEnemies || []).map((entry) => entry?.enemy?.uuid).filter(Boolean),
-                    )}
+                    onClick={() => {
+                      activateSharedLifeline(
+                        (placedEnemies || []).map((entry) => entry?.enemy?.uuid).filter(Boolean),
+                      );
+                      setActiveMenu(null);
+                    }}
                     className="mt-3 min-h-9 rounded-lg bg-red-700 px-3 text-xs font-bold text-white hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
                   >
                     {t.sharedLifelineActivate || '➕ Añadir Vida Compartida'}

@@ -346,6 +346,7 @@ const InitTracker = () => {
   const paleDeathActiveRef = useRef(false);
   const processedPaleDeathTurnRef = useRef(new Set());
   const sharedLifelineMarkedRef = useRef([]);
+  const trackEnemyCountRef = useRef(placedEnemies.length);
   const [selectedEnemyUuid, setSelectedEnemyUuid] = useState(null);
   const [pendingBoarCard, setPendingBoarCard] = useState(null);
   const [pendingPolymorphCard, setPendingPolymorphCard] = useState(null);
@@ -446,9 +447,14 @@ const InitTracker = () => {
   }, [placedEnemies, flickeringBoarDeck.active, flickeringBoarDeck.enemyUuid]);
 
   useEffect(() => {
+    const previousEnemyCount = trackEnemyCountRef.current;
+    trackEnemyCountRef.current = placedEnemies.length;
     if (!unawareMonsters?.active) return;
     if (unawareMonsters.face !== 'aware') return;
     if (placedEnemies.length > 0) return;
+    // Solo vuelve a Distraído al quedarse vacío el track; cambiar de cara
+    // manualmente con el track vacío debe respetar la elección del jugador.
+    if (previousEnemyCount === 0) return;
     setUnawareFace('unaware');
     // Las funciones del contexto se recrean en cada render; el estado evita bucles.
     // eslint-disable-next-line react-hooks/exhaustive-deps

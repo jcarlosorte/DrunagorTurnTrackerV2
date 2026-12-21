@@ -53,8 +53,6 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
     unawareMonsters,
     sharedLifeline,
     polymorphMonsterDeck,
-    shufflePolymorphMonsterDeckNow,
-    resetPolymorphMonsterDeckFull,
   } = useGame();
   const { setPlacedEnemies } = useInitEnemies();
   const closeRef = useRef(null);
@@ -560,9 +558,9 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
           commanderDeckShuffle: ti.unawareDeckShuffle || 'Barajar',
           commanderDeckReset: ti.unawareDeckReset || 'Reiniciar',
         }}
+        showTitle={false}
+        showStats={false}
         onDraw={() => onDrawPolymorphCard?.(uuid)}
-        onShuffle={shufflePolymorphMonsterDeckNow}
-        onReset={resetPolymorphMonsterDeckFull}
       />
     </section>
   );

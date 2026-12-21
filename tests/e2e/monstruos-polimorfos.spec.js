@@ -85,7 +85,6 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
 
     await toggleEvents(page);
     await page.getByTestId('unaware-monsters-add').click();
-    await toggleEvents(page);
 
     const panel = page.getByTestId('unaware-monsters-panel');
     await expect(panel).toBeVisible();
@@ -100,14 +99,17 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
     await expect(dialog.getByTestId('enemy-unaware-indicator')).toContainText('Distraído');
     await expect(dialog.getByTestId('enemy-unaware-panel')).toBeVisible();
     await expect(dialog.getByText('ANDANADA 2')).toHaveCount(0);
+    await expect(dialog.getByTestId('enemy-polymorph-deck-remaining')).toHaveCount(0);
+    await expect(dialog.getByTestId('enemy-polymorph-deck-shuffle')).toHaveCount(0);
+    await expect(dialog.getByTestId('enemy-polymorph-deck-reset')).toHaveCount(0);
 
     await dialog.getByTestId('enemy-polymorph-deck-draw').click();
     const cardModal = page.getByTestId('polymorph-card-modal');
     await expect(cardModal).toBeVisible();
     await cardModal.getByTestId('polymorph-card-resolve').click();
     await expect(cardModal).toHaveCount(0);
-    await expect(dialog.getByTestId('enemy-polymorph-deck-remaining')).toHaveText('7');
     await dialog.getByRole('button', { name: 'Cerrar' }).click();
+    await expect(page.getByTestId('unaware-deck-remaining')).toHaveText('7');
 
     await page.getByTestId('unaware-face-aware').click();
     await expect(page.getByTestId('unaware-face-aware')).toHaveAttribute('data-active', 'true');
@@ -134,7 +136,6 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
 
     await toggleEvents(page);
     await page.getByTestId('unaware-monsters-add').click();
-    await toggleEvents(page);
 
     await page.getByTestId('unaware-take-down').check();
     await expect.poll(async () => {
@@ -161,12 +162,27 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
     await expect(page.getByTestId('unaware-deck-panel')).toBeVisible();
   });
 
+  test('la cara se puede cambiar manualmente aunque el track esté vacío', async ({ page }) => {
+    await openApocalypse(page);
+
+    await toggleEvents(page);
+    await page.getByTestId('unaware-monsters-add').click();
+    await expect(page.getByRole('region', { name: 'Eventos' })).toHaveCount(0);
+
+    await page.getByTestId('unaware-face-aware').click();
+    await expect(page.getByTestId('unaware-face-aware')).toHaveAttribute('data-active', 'true');
+    await expect(page.getByTestId('unaware-deck-panel')).toHaveCount(0);
+
+    await page.getByTestId('unaware-flip').click();
+    await expect(page.getByTestId('unaware-face-unaware')).toHaveAttribute('data-active', 'true');
+    await expect(page.getByTestId('unaware-deck-panel')).toBeVisible();
+  });
+
   test('Unaware y la mecánica independiente comparten el mismo mazo', async ({ page }) => {
     await openApocalypse(page);
 
     await toggleEvents(page);
     await page.getByTestId('unaware-monsters-add').click();
-    await toggleEvents(page);
 
     await expect(page.getByTestId('unaware-deck-remaining')).toHaveText('8');
     await page.getByTestId('unaware-deck-draw').click();
@@ -176,7 +192,6 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
 
     await toggleEvents(page);
     await page.getByTestId('polymorph-deck-add').click();
-    await toggleEvents(page);
 
     const standalone = page.getByTestId('polymorph-deck-mechanic-panel');
     await expect(standalone).toBeVisible();
@@ -197,7 +212,6 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
 
     await toggleEvents(page);
     await page.getByTestId('unaware-monsters-add').click();
-    await toggleEvents(page);
 
     await expect.poll(async () => {
       const game = await readStorage(page, 'gameState', {});
@@ -247,7 +261,6 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
 
     await toggleEvents(page);
     await page.getByTestId('shared-lifeline-add').click();
-    await toggleEvents(page);
 
     const notice = page.getByTestId('shared-lifeline-notice');
     await expect(notice).toBeVisible();
@@ -283,7 +296,6 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
 
     await toggleEvents(page);
     await page.getByTestId('shared-lifeline-add').click();
-    await toggleEvents(page);
 
     await page.evaluate((newEnemy) => {
       const state = JSON.parse(localStorage.getItem('initEnemiesState') || '{}');
