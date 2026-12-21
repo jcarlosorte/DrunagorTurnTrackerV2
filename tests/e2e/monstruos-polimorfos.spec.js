@@ -101,7 +101,7 @@ async function reduceByOne(page, uuid) {
   return dialog;
 }
 
-test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartida', () => {
+test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Hilo de Vida Compartido', () => {
   test('Monstruos Distraídos muestra el mazo, oculta capacidades y las recupera en Alerta', async ({ page }) => {
     await openApocalypse(page, [enemyEntry('e2e-unaware-a')]);
 
@@ -305,7 +305,7 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
     }).toEqual({ ataque: 4, movimiento: 4 });
   });
 
-  test('Vida Compartida retiene a los enemigos a 0 y los derrota a todos a la vez', async ({ page }) => {
+  test('Hilo de Vida Compartido retiene a los enemigos a 0 y los derrota a todos a la vez', async ({ page }) => {
     await openApocalypse(page, [
       enemyEntry('e2e-life-a', { position: 1 }),
       enemyEntry('e2e-life-b', { position: 3 }),
@@ -316,8 +316,10 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
 
     const notice = page.getByTestId('shared-lifeline-notice');
     await expect(notice).toBeVisible();
-    await expect(notice).toContainText('Vida Compartida');
+    await expect(notice).toContainText('Hilo de Vida Compartido');
     await expect(page.getByTestId('shared-lifeline-enemy')).toHaveCount(2);
+    await expect(page.locator('[data-enemy-card="e2e-life-a"]')
+      .getByTestId('enemy-card-shared-lifeline-badge')).toHaveText('HVC');
 
     const dialogA = await reduceByOne(page, 'e2e-life-a');
     await expect.poll(async () => {
@@ -340,7 +342,7 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
     await expect(page.getByTestId('shared-lifeline-panel')).toContainText('No hay enemigos marcados');
   });
 
-  test('Vida Compartida solo marca a los presentes y al desactivarse limpia los retenidos', async ({ page }) => {
+  test('Hilo de Vida Compartido solo marca a los presentes y al desactivarse limpia los retenidos', async ({ page }) => {
     await openApocalypse(page, [
       enemyEntry('e2e-life-c', { position: 1 }),
       enemyEntry('e2e-life-d', { position: 3 }),
@@ -384,7 +386,7 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
     }).toBe(false);
   });
 
-  test('Vida Compartida mantiene a 0 a un enemigo marcado cuando llega su turno', async ({ page }) => {
+  test('Hilo de Vida Compartido mantiene a 0 a un enemigo marcado cuando llega su turno', async ({ page }) => {
     await openApocalypse(page, [
       enemyEntry('e2e-life-turn-a', { position: 1, id: 'rotten_flesh' }),
       enemyEntry('e2e-life-turn-b', { position: 3 }),
@@ -425,7 +427,7 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
     }).toEqual([0, 1]);
   });
 
-  test('Vida Compartida mantiene al marcado tras el daño de estado al inicio del turno', async ({ page }) => {
+  test('Hilo de Vida Compartido mantiene al marcado tras el daño de estado al inicio del turno', async ({ page }) => {
     await openApocalypse(page, [
       enemyEntry('e2e-life-status-a', {
         position: 1,
@@ -460,7 +462,7 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
     }).toEqual([0, 1]);
   });
 
-  test('Vida Compartida excluye cartas especiales sin Vida al marcar y al eliminar', async ({ page }) => {
+  test('Hilo de Vida Compartido excluye cartas especiales sin Vida al marcar y al eliminar', async ({ page }) => {
     await openApocalypse(page, [
       enemyEntry('e2e-life-special-a', { position: 1 }),
       specialEntry('e2e-life-special-card', { position: 3 }),

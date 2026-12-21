@@ -1613,17 +1613,17 @@
     "polymorphMonsterEvolution": "EVOLUCIÓN: +2 Ataque y +1 Movimiento",
     "polymorphMonsterActivate": "El Monstruo se ACTIVA y ataca",
     "polymorphMonsterResolve": "Aceptar",
-    "sharedLifelineTitle": "Vida Compartida",
+    "sharedLifelineTitle": "Hilo de Vida Compartido",
     "sharedLifelineDescription": "Marca a los enemigos que estén en el track para que no sean derrotados hasta que todos los marcados lleguen a 0 de Vida.",
-    "sharedLifelineActivate": "➕ Añadir Vida Compartida",
+    "sharedLifelineActivate": "➕ Añadir Hilo de Vida Compartido",
     "sharedLifelineSummary": "Mientras cualquier Monstruo introducido por esta Preparación siga con vida, los Monstruos revelados NO serán derrotados cuando sus puntos de Vida se reduzcan a 0. En su lugar, TODOS serán derrotados simultáneamente cuando todos ellos hayan reducido sus puntos de Vida a 0.",
     "sharedLifelineDetails": "Los Monstruos pueden seguir siendo «derrotados» de forma normal.",
     "sharedLifelineEmpty": "No hay enemigos marcados en el track.",
     "sharedLifelineMarked": "Enemigos marcados",
-    "sharedLifelineHoldToast": "☠ {name} llega a 0 de Vida, pero Vida Compartida lo mantiene en el track hasta que todos los marcados lleguen a 0.",
-    "sharedLifelineDefeatToast": "☠ Todos los Monstruos de Vida Compartida son derrotados.",
+    "sharedLifelineHoldToast": "☠ {name} llega a 0 de Vida, pero el Hilo de Vida Compartido lo mantiene en el track hasta que todos los marcados lleguen a 0.",
+    "sharedLifelineDefeatToast": "☠ Todos los Monstruos marcados por el Hilo de Vida Compartido son derrotados.",
     "sharedLifelineHealth": "Vida",
-    "sharedLifelineMarkedBadge": "Vida Compartida"
+    "sharedLifelineMarkedBadge": "Hilo de Vida Compartido"
   },
   "scenarioCard": {
     "Manifiesta": "Manifiesta",

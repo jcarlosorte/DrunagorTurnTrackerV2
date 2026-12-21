@@ -625,7 +625,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                     data-testid="enemy-shared-lifeline-indicator"
                     className="inline-flex items-center rounded-full border border-red-500/60 bg-red-950/80 px-2 py-0.5 text-[0.65rem] font-bold text-red-100"
                   >
-                    {ti.sharedLifelineMarkedBadge || 'Vida Compartida'}
+                    {ti.sharedLifelineMarkedBadge || 'Hilo de Vida Compartido'}
                   </span>
                 )}
               </div>

@@ -467,7 +467,7 @@ const InitTracker = () => {
       .map((entry) => entry.enemy.uuid);
     if (uuids.length === 0) return;
     removeEnemiesByUUIDs(uuids);
-    showScenarioToast(ti.sharedLifelineDefeatToast || '☠ Todos los Monstruos de Vida Compartida son derrotados.');
+    showScenarioToast(ti.sharedLifelineDefeatToast || '☠ Todos los Monstruos marcados por el Hilo de Vida Compartido son derrotados.');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [placedEnemies, sharedLifeline]);
 
@@ -5811,14 +5811,14 @@ const InitTracker = () => {
     ) {
       // Un enemigo marcado nunca se elimina por una comprobación individual
       // (inicio/fin de turno, estados o daño). Queda retenido a 0 hasta que el
-      // efecto colectivo de Vida Compartida retire a todos los marcados.
+      // efecto colectivo de Hilo de Vida Compartido retire a todos los marcados.
       setPlacedEnemies((prev) => prev.map((entry) => (
         entry.enemy.uuid === enemy.uuid ? { ...entry, enemy } : entry
       )));
       if (!areAllMarkedSharedLifelineEnemiesAtZero(placedEnemies, sharedLifeline)) {
         const name = tee?.[enemy.id] || enemy.nombre || enemy.id;
         const holdMessage = ti.sharedLifelineHoldToast
-          || '☠ {name} llega a 0 de Vida, pero Vida Compartida lo mantiene en el track hasta que todos los marcados lleguen a 0.';
+          || '☠ {name} llega a 0 de Vida, pero el Hilo de Vida Compartido lo mantiene en el track hasta que todos los marcados lleguen a 0.';
         showScenarioToast(holdMessage.replace('{name}', name));
       }
       return false;

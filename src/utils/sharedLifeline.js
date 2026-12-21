@@ -3,7 +3,7 @@ const SHARED_LIFELINE_NON_MONSTER_TYPES = new Set(['especial', 'fallenHero']);
 /**
  * True solo para enemigos con Vida real. Las cartas especiales (ataques de
  * jefes, comandantes u overlords) y los héroes caídos no tienen Vida y no
- * deben entrar en la Vida Compartida.
+ * deben entrar en el Hilo de Vida Compartido.
  */
 export function isSharedLifelineMonster(enemy) {
   if (!enemy?.uuid) return false;

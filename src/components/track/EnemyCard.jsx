@@ -186,13 +186,13 @@ export default function EnemyCard({
             {isSharedLifelineMarked && (
               <span
                 data-testid="enemy-card-shared-lifeline-badge"
-                title={translations.trackerInit?.sharedLifelineMarkedBadge || 'Vida Compartida'}
-                aria-label={translations.trackerInit?.sharedLifelineMarkedBadge || 'Vida Compartida'}
+                title={translations.trackerInit?.sharedLifelineMarkedBadge || 'Hilo de Vida Compartido'}
+                aria-label={translations.trackerInit?.sharedLifelineMarkedBadge || 'Hilo de Vida Compartido'}
                 className={`flex items-center justify-center rounded-full border border-red-200 bg-red-700/90 font-black text-white ${
                   isBoss ? 'h-6 min-w-6 px-1 text-[0.6rem]' : 'h-4 min-w-4 px-0.5 text-[0.45rem]'
                 }`}
               >
-                VC
+                HVC
               </span>
             )}
           </div>

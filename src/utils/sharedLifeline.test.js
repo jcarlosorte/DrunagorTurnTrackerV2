@@ -18,7 +18,7 @@ const placed = [
 ];
 const shared = { active: true, enemyUuids: ['a', 'b'] };
 
-describe('Vida Compartida', () => {
+describe('Hilo de Vida Compartido', () => {
   it('expone los UUID marcados y solo con la mecánica activa', () => {
     expect(getSharedLifelineUuids(shared)).toEqual(['a', 'b']);
     expect(getSharedLifelineUuids(null)).toEqual([]);

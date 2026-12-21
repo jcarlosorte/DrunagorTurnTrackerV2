@@ -17,7 +17,7 @@ export default function SharedLifelineNotice({ getEnemyName }) {
   return (
     <div data-testid="shared-lifeline-notice" className="mb-2">
       <TrackWarningBanner
-        title={t.sharedLifelineTitle || 'Vida Compartida'}
+        title={t.sharedLifelineTitle || 'Hilo de Vida Compartido'}
         summary={t.sharedLifelineSummary || ''}
         details={t.sharedLifelineDetails || ''}
         labels={t}

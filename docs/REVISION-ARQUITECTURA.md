@@ -8025,27 +8025,27 @@ Unit       372 tests
 E2E        299 tests
 ```
 
-## Iteración 482 — Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartida
+## Iteración 482 — Monstruos Distraídos, Mazo Monstruos Polimorfos y Hilo de Vida Compartido
 
 | Cambio | Detalle | Archivos |
 |---|---|---|
 | **Monstruos Distraídos** | Nueva mecánica de Apocalipsis activable desde Eventos. Panel lateral con caras Distraído/Alerta, botón de volteo, opción interna Abatir desactivada por defecto y mazo de Comportamiento Errático. En Distraído los enemigos ocultan sus capacidades en la ficha ampliada y ofrecen robar carta; en Alerta se muestran con normalidad. Si estando en Alerta no quedan enemigos en el track, vuelve automáticamente a Distraído; un cambio manual de cara se respeta aunque el track esté vacío, y el menú de Eventos se cierra al activar las mecánicas para dejar visible el panel lateral. | `src/context/GameContext.jsx`, `src/components/track/UnawareMonstersPanel.jsx`, `src/components/ModalEnemyCard.jsx`, `src/components/track/EnemyCard.jsx`, `src/pages/InitTracker.jsx`, `src/components/TopMenu.jsx` |
 | **Mazo Monstruos Polimorfos** | Nuevo mazo de 8 cartas compartido entre Monstruos Distraídos y la mecánica independiente del mismo nombre. Se puede robar desde el panel o desde la ficha de un enemigo; una carta FURIA robada desde la ficha activa a ese Monstruo con +2 de Ataque y +1 de Movimiento. Barajar, reiniciar y quitar desde Eventos. | `src/data/polymorphMonsterDeck.js`, `src/utils/polymorphMonsterDeck.js`, `src/components/track/PolymorphDeckPanel.jsx`, `src/components/track/PolymorphMonsterCardModal.jsx`, `src/pages/InitTracker.jsx` |
-| **Vida Compartida** | Pasiva de Apocalipsis que marca un snapshot de los enemigos presentes en el track. Los marcados que llegan a 0 de Vida se retienen mientras otro marcado siga vivo; cuando todos los marcados presentes están a 0 se retiran simultáneamente. Los invocados después no se marcan y desactivar la mecánica retira a los retenidos a 0 y restaura las reglas normales. Se añade eliminación agrupada funcional y se centraliza la muerte automática en `finalizeEnemyDeath`. | `src/context/InitEnemiesContext.jsx`, `src/utils/sharedLifeline.js`, `src/components/track/SharedLifelineNotice.jsx`, `src/pages/InitTracker.jsx`, `src/components/TopMenu.jsx` |
+| **Hilo de Vida Compartido** | Pasiva de Apocalipsis que marca un snapshot de los enemigos presentes en el track. Los marcados que llegan a 0 de Vida se retienen mientras otro marcado siga vivo; cuando todos los marcados presentes están a 0 se retiran simultáneamente. Los invocados después no se marcan y desactivar la mecánica retira a los retenidos a 0 y restaura las reglas normales. Se añade eliminación agrupada funcional y se centraliza la muerte automática en `finalizeEnemyDeath`. | `src/context/InitEnemiesContext.jsx`, `src/utils/sharedLifeline.js`, `src/components/track/SharedLifelineNotice.jsx`, `src/pages/InitTracker.jsx`, `src/components/TopMenu.jsx` |
 | **Versión y registro** | Versión 1.1.0 en `package.json` y `package-lock.json`; nuevo registro de cambios bilingüe con hitos 1.1.0 y 1.0.0 accesible desde un botón del pie de la portada. | `package.json`, `package-lock.json`, `src/data/changelog.js`, `src/components/ChangelogModal.jsx`, `src/components/SiteFooter.jsx`, `src/i18n/es.json`, `src/i18n/en.json` |
-| **Pruebas y manual** | 14 pruebas unitarias nuevas y 8 E2E para paneles, volteo, capacidades ocultas, Abatir, auto-volteo, mazo compartido, FURIA, Vida Compartida y registro de cambios. README y tutoriales ES/EN actualizados. | `src/utils/polymorphMonsterDeck.test.js`, `src/utils/sharedLifeline.test.js`, `tests/e2e/monstruos-polimorfos.spec.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+| **Pruebas y manual** | 14 pruebas unitarias nuevas y 8 E2E para paneles, volteo, capacidades ocultas, Abatir, auto-volteo, mazo compartido, FURIA, Hilo de Vida Compartido y registro de cambios. README y tutoriales ES/EN actualizados. | `src/utils/polymorphMonsterDeck.test.js`, `src/utils/sharedLifeline.test.js`, `tests/e2e/monstruos-polimorfos.spec.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
 
 ```text
 Unit       386 tests
 E2E        307 tests
 ```
 
-## Iteración 483 — Ajustes de Abatir y Vida Compartida
+## Iteración 483 — Ajustes de Abatir y Hilo de Vida Compartido
 
 | Cambio | Detalle | Archivos |
 |---|---|---|
 | **Abatir en español** | La etiqueta de la opción interna de Monstruos Distraídos retira el aclarado inglés y queda como Abatir; Take Down se conserva en la interfaz inglesa. | `src/i18n/es.json`, `src/components/track/UnawareMonstersPanel.jsx`, `src/data/changelog.js` |
-| **Vida Compartida y turnos** | Las muertes automáticas de un marcado ya no dependen de que otro marcado siga vivo: el marcado a 0 se retiene siempre, incluso al llegar su turno o al resolver estados de inicio, y solo la retirada conjunta cuando todos los marcados presentes están a 0 puede eliminarlo. | `src/utils/sharedLifeline.js`, `src/pages/InitTracker.jsx`, `src/components/track/SharedLifelineNotice.jsx`, `src/components/ModalEnemyCard.jsx` |
+| **Hilo de Vida Compartido y turnos** | Las muertes automáticas de un marcado ya no dependen de que otro marcado siga vivo: el marcado a 0 se retiene siempre, incluso al llegar su turno o al resolver estados de inicio, y solo la retirada conjunta cuando todos los marcados presentes están a 0 puede eliminarlo. | `src/utils/sharedLifeline.js`, `src/pages/InitTracker.jsx`, `src/components/track/SharedLifelineNotice.jsx`, `src/components/ModalEnemyCard.jsx` |
 | **Cartas especiales** | Se excluyen de la marca las cartas especiales sin Vida y los héroes caídos, tanto al activar como al leer insignias, listas, contadores y eliminaciones; los snapshots antiguos con esos UUID tampoco los cuentan. | `src/utils/sharedLifeline.js`, `src/components/TopMenu.jsx`, `src/components/track/SharedLifelineNotice.jsx`, `src/components/ModalEnemyCard.jsx`, `src/pages/InitTracker.jsx` |
 | **Pruebas y manual** | 2 pruebas unitarias nuevas y 3 E2E nuevas sobre la retención al inicio del turno, la retención tras estados de inicio y la exclusión de cartas especiales. README y tutoriales ES/EN actualizados con la regla. | `src/utils/sharedLifeline.test.js`, `tests/e2e/monstruos-polimorfos.spec.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
 
@@ -8060,6 +8060,18 @@ E2E        310 tests
 |---|---|---|
 | **Ayuda contextual** | El texto completo de Abatir deja de mostrarse en el panel y se abre desde un pequeño icono de información: al pasar el puntero, al enfocarlo o al pulsarlo. Un clic lo fija y otro clic, Escape o un clic fuera lo cierran. | `src/components/track/UnawareMonstersPanel.jsx`, `src/i18n/es.json`, `src/i18n/en.json` |
 | **Pruebas y manual** | 1 prueba E2E nueva para la ayuda al pasar el puntero y fijarla con clic. Registro de cambios, README y tutoriales ES/EN actualizados. | `tests/e2e/monstruos-polimorfos.spec.js`, `src/data/changelog.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       388 tests
+E2E        311 tests
+```
+
+## Iteración 485 — Renombrado a Hilo de Vida Compartido
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Nombre en español** | La mecánica pasa a llamarse Hilo de Vida Compartido en la interfaz, los avisos, la ficha del enemigo, el mazo de eventos, el registro de cambios y la documentación en español. La insignia de la ficha pasa de VC a HVC. Los textos en inglés Shared Lifeline, las claves y los identificadores internos no cambian. | `src/i18n/es.json`, `src/data/changelog.js`, `src/components/TopMenu.jsx`, `src/components/track/EnemyCard.jsx`, `src/components/track/SharedLifelineNotice.jsx`, `src/components/ModalEnemyCard.jsx`, `src/pages/InitTracker.jsx`, `src/utils/sharedLifeline.js`, `README.md`, `docs/TUTORIAL.md`, `docs/REVISION-ARQUITECTURA.md` |
+| **Pruebas** | Descripciones y comprobaciones E2E actualizadas al nuevo nombre, con verificación de la insignia HVC. Sin cambios en las reglas ni en las pruebas unitarias. | `tests/e2e/monstruos-polimorfos.spec.js`, `src/utils/sharedLifeline.test.js` |
 
 ```text
 Unit       388 tests

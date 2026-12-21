@@ -2642,7 +2642,7 @@ const TopMenu = ({
                 className="rounded-xl border border-red-700/60 bg-red-950/30 p-2"
               >
                 <p className="text-xs font-bold text-red-100">
-                  {t.sharedLifelineTitle || 'Vida Compartida'}
+                  {t.sharedLifelineTitle || 'Hilo de Vida Compartido'}
                 </p>
                 <p className="mt-1 line-clamp-2 text-[0.6rem] text-red-200/80">
                   {t.sharedLifelineDescription || 'Marca a los enemigos que estén en el track para que no sean derrotados hasta que todos los marcados lleguen a 0 de Vida.'}
@@ -2661,7 +2661,7 @@ const TopMenu = ({
                     }}
                     className="mt-3 min-h-9 rounded-lg bg-red-700 px-3 text-xs font-bold text-white hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
                   >
-                    {t.sharedLifelineActivate || '➕ Añadir Vida Compartida'}
+                    {t.sharedLifelineActivate || '➕ Añadir Hilo de Vida Compartido'}
                   </button>
                 ) : (
                   <span
@@ -2939,7 +2939,7 @@ const TopMenu = ({
                     className="rounded-xl border border-red-900/60 bg-slate-950/50 p-2"
                   >
                     <p className="mb-1 text-xs font-semibold text-red-200">
-                      {t.sharedLifelineTitle || 'Vida Compartida'}
+                      {t.sharedLifelineTitle || 'Hilo de Vida Compartido'}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       <button

@@ -9,7 +9,7 @@ export const CHANGELOG_ENTRIES = [
   {
     version: '1.1.0',
     title: {
-      es: 'Monstruos Distraídos, Mazo de Monstruos Polimorfos y Vida Compartida',
+      es: 'Monstruos Distraídos, Mazo de Monstruos Polimorfos y Hilo de Vida Compartido',
       en: 'Unaware Monsters, Polymorph Monster Deck and Shared Lifeline',
     },
     groups: [
@@ -47,7 +47,7 @@ export const CHANGELOG_ENTRIES = [
       },
       {
         heading: {
-          es: 'Vida Compartida',
+          es: 'Hilo de Vida Compartido',
           en: 'Shared Lifeline',
         },
         items: [
