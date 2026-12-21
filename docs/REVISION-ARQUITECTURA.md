@@ -8066,6 +8066,20 @@ Unit       388 tests
 E2E        311 tests
 ```
 
+## Iteración 486 — Monstruos Distraídos: cartas de comandante, Incursión Atroz y alerta por jefe
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Cartas de ataque ocultas** | En Distraído, las cartas de ataque de comandantes presentes en el track se muestran como carta boca abajo, tanto en la vista normal como en la simplificada. Al abrirlas ofrecen robar del mazo de Monstruos Polimorfos; una carta FURIA sigue aplicando la evolución al comandante de origen. Las cartas de jefe, overlord y héroes caídos no se ocultan. En Alerta todo vuelve a mostrarse con normalidad. | `src/utils/unawareMonsters.js`, `src/components/CommanderCard.jsx`, `src/components/CommanderCardModal.jsx`, `src/components/track/TrackSlot.jsx`, `src/pages/InitTracker.jsx`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Incursión Atroz en Distraído** | Con Monstruos Distraídos activo y la cara Distraído, la Incursión Atroz no ejecuta su efecto: se marca como resuelta, registra un aviso y salta su turno sin voltear la runa; el autoavance se pospone igual que los saltos existentes. En Alerta se juega con normalidad. | `src/utils/unawareMonsters.js`, `src/pages/InitTracker.jsx`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Invocar un jefe** | Al invocar un jefe con la mecánica activa y sin estar ya en Alerta, la cara cambia a Alerta y se muestra un aviso. La comprobación se centraliza en `handleManualEnemyAdd`, por lo que cubre la invocación manual, las escenas, los efectos y las invocaciones en cadena. | `src/pages/InitTracker.jsx`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Pruebas y manual** | 4 pruebas unitarias nuevas para los predicados y 4 E2E para cartas ocultas, salto de Atroz en Distraído, Atroz normal en Alerta y cambio a Alerta al invocar un jefe. Registro de cambios, README y tutoriales ES/EN actualizados. | `src/utils/unawareMonsters.test.js`, `tests/e2e/monstruos-polimorfos.spec.js`, `src/data/changelog.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       392 tests
+E2E        315 tests
+```
+
 ## Iteración 485 — Renombrado a Hilo de Vida Compartido
 
 | Cambio | Detalle | Archivos |

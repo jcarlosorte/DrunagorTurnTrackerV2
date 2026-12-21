@@ -8,7 +8,9 @@ import { useInitEnemies } from '@/context/InitEnemiesContext';
 import { CARTAS_COMANDANTE, CARTAS_JEFE } from '@/data/cartasEspeciales';
 import { formatCardText } from '@/utils/cardText';
 import { getAralAllAttackValues, isAralAllAttacksCard } from '@/utils/aralAttacks';
+import { isCommanderAttackCardHidden } from '@/utils/unawareMonsters';
 import PlagueNodeActions from '@/components/track/PlagueNodeActions';
+import CommanderDeckPanel from '@/components/track/CommanderDeckPanel';
 import RulesText from '@/components/RulesText';
 
 const WAKENED_KEYWORDS = [
@@ -137,9 +139,9 @@ const pushPlagueKeywords = (target, text, keyPrefix) => {
   });
 };
 
-const CommanderCardModal = ({ carta, onClose, onDelete, onSummonRevenants }) => {
+const CommanderCardModal = ({ carta, onClose, onDelete, onSummonRevenants, onDrawPolymorphCard }) => {
   const { translations } = useLanguage();
-  const { getRuneCount } = useGame();
+  const { getRuneCount, unawareMonsters, polymorphMonsterDeck } = useGame();
   const { trackerData } = useTracker();
   const closeRef = useRef(null);
   const titleId = useId();
@@ -161,6 +163,7 @@ const CommanderCardModal = ({ carta, onClose, onDelete, onSummonRevenants }) => 
   const ta = translations.cartas_ataque || {};
   const ttr = translations.defensaCard.cartas_trad || {};
   const ti = translations.trackerInit || {};
+  const hiddenByUnaware = isCommanderAttackCardHidden(carta, unawareMonsters);
   const { placedEnemies, setPlacedEnemies } = useInitEnemies();
   const commander = placedEnemies.find((entry) => entry.enemy.uuid === carta.sourceEnemyUUID)?.enemy;
   const baseAttack = Number(commander?.ataque) || 0;
@@ -226,6 +229,70 @@ const CommanderCardModal = ({ carta, onClose, onDelete, onSummonRevenants }) => 
       };
     }));
   };
+
+  if (hiddenByUnaware) {
+    return createPortal(
+      <div className="layer-modal fixed inset-0 flex items-center justify-center bg-black/70 p-4" role="presentation">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={titleId}
+          data-testid="commander-unaware-modal"
+          className="relative flex max-h-[86vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-amber-500/60 bg-slate-900/95 text-slate-100 shadow-2xl"
+        >
+          <div className="flex items-start justify-between gap-3 border-b border-slate-700/80 px-5 pb-3 pt-5">
+            <div className="min-w-0">
+              <p className="text-[0.6rem] font-bold uppercase tracking-[0.25em] text-emerald-300">
+                {ta.ataqueC || 'Acción de Comandante'}
+              </p>
+              <h2 id={titleId} className="mt-1 text-lg font-black text-slate-50 sm:text-xl">
+                {ti.unawareHiddenAttackCardTitle || 'Carta de ataque oculta'}
+              </h2>
+            </div>
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={onClose}
+              aria-label={translations.trackerSelect?.close || 'Cerrar'}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-sm text-slate-200 hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div className="flex-1 overflow-y-auto px-5 py-4">
+            <p className="mb-3 text-sm text-slate-300">
+              {ti.unawareHiddenAttackCardHint || 'Robar una carta para revelar su efecto'}
+            </p>
+            <CommanderDeckPanel
+              testIdPrefix="commander-unaware-deck"
+              remaining={polymorphMonsterDeck?.deck?.length || 0}
+              discardCount={polymorphMonsterDeck?.discarded?.length || 0}
+              drawCount={1}
+              labels={{
+                commanderDeckTitle: ti.unawareDeckTitle || 'Comportamiento Errático',
+                commanderDeckDraw: ti.unawareDeckDraw || 'Robar carta',
+              }}
+              showTitle={false}
+              showStats={false}
+              onDraw={() => onDrawPolymorphCard?.(carta.sourceEnemyUUID)}
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-700/80 px-5 py-3">
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-h-9 rounded-lg bg-emerald-600 px-4 text-xs font-bold text-white transition hover:bg-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200"
+            >
+              {ti.close || 'Cerrar'}
+            </button>
+          </div>
+        </div>
+      </div>,
+      document.body
+    );
+  }
   
   let capacidad = ta.capacidad?.[carta.capacidades] || ta.capacidad?.[`${carta.id}_${carta.cara}`] || ta.capacidad?.[carta.id] || carta.capacidad;
   

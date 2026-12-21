@@ -125,6 +125,7 @@ import {
   isSharedLifelineMarked,
   isSharedLifelineMonster,
 } from '@/utils/sharedLifeline';
+import { shouldSkipAtrozTurn } from '@/utils/unawareMonsters';
 import { formatCardText } from '@/utils/cardText';
 import { appendGameLog, clearGameLog, replaceLastGameLog } from '@/utils/gameLog';
 import { shouldResetSceneBoard } from '@/utils/sceneReset';
@@ -347,7 +348,9 @@ const InitTracker = () => {
   const processedPaleDeathTurnRef = useRef(new Set());
   const sharedLifelineMarkedRef = useRef([]);
   const trackEnemyCountRef = useRef(placedEnemies.length);
+  const skippedRuneFlipsRef = useRef(new Set());
   const [selectedEnemyUuid, setSelectedEnemyUuid] = useState(null);
+  const [selectedCommanderAttackUuid, setSelectedCommanderAttackUuid] = useState(null);
   const [pendingBoarCard, setPendingBoarCard] = useState(null);
   const [pendingPolymorphCard, setPendingPolymorphCard] = useState(null);
   const [pendingResolutionCard, setPendingResolutionCard] = useState(null);
@@ -1419,6 +1422,14 @@ const InitTracker = () => {
     if (!selected) {
       showScenarioToast(`${ti.noSePudoColocar || 'No se pudo colocar'}: ${tee?.[enemyId] || enemyId}`);
       return;
+    }
+    if (
+      selected.categoria === 'jefe'
+      && unawareMonsters?.active
+      && unawareMonsters.face !== 'aware'
+    ) {
+      setUnawareFace('aware');
+      showScenarioToast(ti.unawareBossAlert || '👑 Se ha invocado un jefe: Monstruos Distraídos pasa a Alerta.');
     }
     if (selected.id === 'ravenous_abomination' && !silentSummon) {
       showScenarioToast(ti.manualRavenousAbominationHint);
@@ -2742,6 +2753,9 @@ const InitTracker = () => {
   
   const openEnemyModal = (uuid) => {
     setSelectedEnemyUuid(uuid);
+  };
+  const openCommanderAttackModal = (uuid) => {
+    setSelectedCommanderAttackUuid(uuid);
   };
 
   const updateEnemyVida = (uuid, nuevaVida, nuevoMax) => {
@@ -4762,6 +4776,22 @@ const InitTracker = () => {
 
         setCurrentTurnEntity({ ...currentRune, type: 'rune', group: runes });
         setGroupTurnTracker({ group: runes, index: groupTurnTracker.index });
+
+        if (
+          shouldSkipAtrozTurn(currentRune, unawareMonsters)
+          && !executedRunes.includes(currentRune.uuid)
+        ) {
+          skippedRuneFlipsRef.current.add(currentRune.uuid);
+          setExecutedRunes(prev => (
+            prev.includes(currentRune.uuid) ? prev : [...prev, currentRune.uuid]
+          ));
+          const message = ti.unawareAtrozSkip
+            || '⏭️ Incursión Atroz: no se activa en modo Distraído. Salta su turno.';
+          showScenarioToast(message);
+          appendGameLog('event', message, { round: roundRef.current, turn: turnIndex });
+          setTimeout(() => handleNextTurn(), 1500);
+          return;
+        }
         
         // ✅ Controlar TIEMPO solo si no está procesado este turno
         if (!processedTiempoRef.current.has(currentRune.uuid)) {
@@ -5483,8 +5513,11 @@ const InitTracker = () => {
         if (currentTurnEntity.tipo === 'asalto') dataSource = ASALTO;
         // La cara actual se toma del tablero para no repetir siempre la misma.
         const runaEnTablero = placedRunes.find(r => r.rune.uuid === currentTurnEntity.uuid)?.rune;
+        // Una runa omitida por Monstruos Distraídos no debe voltearse al saltar su turno.
+        if (skippedRuneFlipsRef.current.has(currentTurnEntity.uuid)) {
+          skippedRuneFlipsRef.current.delete(currentTurnEntity.uuid);
         // La carta puede bloquear el volteo automático al llegar su turno.
-        if (!runaEnTablero?.preventTurnFlip && !runaEnTablero?.flipAtTurnEnd) {
+        } else if (!runaEnTablero?.preventTurnFlip && !runaEnTablero?.flipAtTurnEnd) {
           const caraRuna = runaEnTablero?.cara || currentTurnEntity.cara;
           const caraDestinoRuna = caraRuna === 'A' ? 'B' : 'A';
           // Buscar la misma carta pero en la cara opuesta
@@ -6055,6 +6088,9 @@ const InitTracker = () => {
     heroManagementEnabled,
     onRemove,
     openEnemyModal,
+    openCommanderAttackModal,
+    unawareMonsters,
+    onDrawPolymorphCard: handleDrawPolymorphCard,
     removeRuneByUUID,
     onSummonEnemy: (enemyId) => handleManualEnemyAdd(enemyId, 'estandar', 'esbirro', 'NoShow'),
     onSummonWarRevenants: handleSummonWarRevenants,
@@ -7824,6 +7860,24 @@ const InitTracker = () => {
             onDrawPolymorphCard={handleDrawPolymorphCard}
           />
           )}
+        {selectedCommanderAttackUuid && (() => {
+          const entry = placedEnemies.find(e => e.enemy.uuid === selectedCommanderAttackUuid);
+          if (!entry) return null;
+          return (
+            <CommanderCardModal
+              key={entry.enemy.uuid}
+              carta={entry.enemy}
+              onSummonRevenants={handleSummonWarRevenants}
+              onDrawPolymorphCard={handleDrawPolymorphCard}
+              onClose={() => setSelectedCommanderAttackUuid(null)}
+              onDelete={() => {
+                const targetUuid = entry.enemy.uuid;
+                setSelectedCommanderAttackUuid(null);
+                onRemove(targetUuid);
+              }}
+            />
+          );
+        })()}
         {selectedHeroId && (
           <ModalHeroCard
             key={selectedHeroId}

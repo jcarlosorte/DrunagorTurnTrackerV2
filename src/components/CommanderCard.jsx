@@ -1,11 +1,13 @@
 // src/components/CommanderCard.jsx
 import React, { useState, useEffect } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { useGame } from '@/context/GameContext';
 import { useInitEnemies } from '@/context/InitEnemiesContext';
 import { ESTADOS_ALTERADOS } from '@/data/estadosAlterados';
 import { getEnemyTone } from '@/components/track/enemyVisuals';
 import CommanderCardModal from '@/components/CommanderCardModal';
 import FitText from '@/components/track/FitText';
+import { isCommanderAttackCardHidden } from '@/utils/unawareMonsters';
 import attackCardCommander from '@/assets/attack-cards/card-commander.webp';
 import attackCardOverlord from '@/assets/attack-cards/card-overlord.webp';
 import attackCardBoss from '@/assets/attack-cards/card-boss.webp';
@@ -20,13 +22,16 @@ const ATTACK_CARD_BACKGROUNDS = {
   hero: attackCardFallenHero,
 };
 
-const CommanderCard = ({ carta, onSummonRevenants }) => {
+const CommanderCard = ({ carta, onSummonRevenants, onDrawPolymorphCard }) => {
   const { translations } = useLanguage();
+  const { unawareMonsters } = useGame();
   const { removeEnemyByUUID, setPlacedEnemies } = useInitEnemies();
   const [showModal, setShowModal] = useState(false);
   const [estadosLocal, setEstadosLocal] = useState(carta?.estadosAlterados || []);
   const ta = translations.cartas_ataque || {};
   const tea = translations.estadosAlterados || {};
+  const ti = translations.trackerInit || {};
+  const hiddenByUnaware = isCommanderAttackCardHidden(carta, unawareMonsters);
   
   const nombre = ta.nombre?.[carta.capacidades] || ta.nombre?.[`${carta.id}_${carta.cara}`] || ta.nombre?.[carta.id] || carta.nombre;
   const nombreEnemy = carta.nombreEnemy;
@@ -86,6 +91,40 @@ const CommanderCard = ({ carta, onSummonRevenants }) => {
     setEstadosLocal(carta?.estadosAlterados ? [...carta.estadosAlterados] : []);
   }, [carta?.estadosAlterados]);
 
+  const modal = showModal ? (
+    <CommanderCardModal
+      carta={carta}
+      onSummonRevenants={onSummonRevenants}
+      onDrawPolymorphCard={onDrawPolymorphCard}
+      onClose={() => setShowModal(false)}
+      onDelete={() => {
+        removeEnemyByUUID(carta.uuid);
+        setShowModal(false);
+      }}
+    />
+  ) : null;
+
+  if (hiddenByUnaware) {
+    return (
+      <div className="flex flex-col items-center mx-1">
+        <div
+          data-testid="commander-attack-card"
+          data-unaware-hidden="true"
+          onClick={() => setShowModal(true)}
+          style={{ aspectRatio: '756 / 1087' }}
+          className="relative flex w-full max-w-[140px] cursor-pointer items-center justify-center rounded-lg border-2 border-slate-500 bg-slate-900 text-4xl text-slate-500 shadow-md hover:border-sky-400"
+          title={ti.unawareHiddenAttackCardTitle || 'Carta de ataque oculta'}
+        >
+          🂠
+        </div>
+        <p className="mt-1 text-center text-[0.6rem] font-bold uppercase text-slate-400">
+          {enemyClass}
+        </p>
+        {modal}
+      </div>
+    );
+  }
+
   if (carta?.bocaAbajo) {
     return (
       <div className="flex flex-col items-center mx-1">
@@ -102,6 +141,7 @@ const CommanderCard = ({ carta, onSummonRevenants }) => {
           🂠
         </div>
         <p className="mt-1 text-center text-[0.6rem] font-bold uppercase text-slate-400">Boca abajo</p>
+        {modal}
       </div>
     );
   }
@@ -210,17 +250,7 @@ const CommanderCard = ({ carta, onSummonRevenants }) => {
           </div>
         </div>
       </div>
-      {showModal && (
-        <CommanderCardModal
-          carta={carta}
-          onSummonRevenants={onSummonRevenants}
-          onClose={() => setShowModal(false)}
-          onDelete={() => {
-            removeEnemyByUUID(carta.uuid);
-            setShowModal(false);
-          }}
-        />
-      )}
+      {modal}
    </div>
   );
 };

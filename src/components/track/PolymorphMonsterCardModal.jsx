@@ -9,7 +9,11 @@ export default function PolymorphMonsterCardModal({
   if (!open || !card) return null;
 
   return (
-    <div className="layer-modal fixed inset-0 z-[97] flex items-center justify-center bg-black/80 p-4" role="presentation">
+    <div
+      className="layer-modal fixed inset-0 z-[97] flex items-center justify-center bg-black/80 p-4"
+      style={{ zIndex: 97 }}
+      role="presentation"
+    >
       <div
         role="dialog"
         data-testid="polymorph-card-modal"

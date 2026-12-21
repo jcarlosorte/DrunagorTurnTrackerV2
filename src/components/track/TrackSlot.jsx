@@ -10,6 +10,7 @@ import CompanionTrackCard from '@/components/track/CompanionTrackCard';
 import FollowerCard from '@/components/track/FollowerCard';
 import CannonShotControl from '@/components/track/CannonShotControl';
 import ResponsiveImage from '@/components/track/ResponsiveImage';
+import { isCommanderAttackCardHidden } from '@/utils/unawareMonsters';
 import { ENEMY_RING_COLORS } from '@/data/enemyRings';
 import { getEnemyTone } from '@/components/track/enemyVisuals';
 import { ENEMY_RING_COLORS_BIG } from '@/data/enemyRingsBig';
@@ -51,6 +52,9 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
     heroManagementEnabled,
     onRemove,
     openEnemyModal,
+    openCommanderAttackModal,
+    unawareMonsters,
+    onDrawPolymorphCard,
     removeRuneByUUID,
     onSummonWarRevenants,
     onWarriorSummon,
@@ -199,17 +203,20 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
       if (type === 'enemy' && simplified) {
         const enemy = item.enemy;
         const isSpecialCard = enemy.tipo === 'especial' || enemy.tipo === 'fallenHero';
-        const name = isSpecialCard
-          ? ta.nombre?.[enemy.capacidades]
-            || ta.nombre?.[`${enemy.id}_${enemy.cara}`]
-            || ta.nombre?.[enemy.id]
-            || enemy.nombre
-            || enemy.id
-          : getEnemyName(enemy.id, enemy.color);
+        const hiddenAttackCard = isCommanderAttackCardHidden(enemy, unawareMonsters);
+        const name = hiddenAttackCard
+          ? ta.ataqueC || 'Acción de Comandante'
+          : isSpecialCard
+            ? ta.nombre?.[enemy.capacidades]
+              || ta.nombre?.[`${enemy.id}_${enemy.cara}`]
+              || ta.nombre?.[enemy.id]
+              || enemy.nombre
+              || enemy.id
+            : getEnemyName(enemy.id, enemy.color);
         const tone = getEnemyTone(enemy.color, enemy.categoria);
         const vida = Number(enemy.vida) || 0;
         const vidaMax = Number(enemy.vidaMax) || 0;
-        const hasHealth = vidaMax > 0;
+        const hasHealth = !hiddenAttackCard && vidaMax > 0;
         const ringClass = ENEMY_RING_COLORS.find((ring) => ring.id === enemy.ringColor)?.className
           || ENEMY_RING_COLORS_BIG.find((ring) => ring.id === enemy.ringColor)?.className
           || '';
@@ -233,14 +240,25 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
             <button
               type="button"
               data-simplified-enemy="true"
-              onClick={() => openEnemyModal(enemy.uuid)}
+              data-unaware-hidden={hiddenAttackCard ? 'true' : undefined}
+              onClick={() => (
+                hiddenAttackCard
+                  ? openCommanderAttackModal?.(enemy.uuid)
+                  : openEnemyModal(enemy.uuid)
+              )}
               className={`flex h-10 w-full min-w-0 items-center gap-1 rounded border px-1 text-left transition hover:border-sky-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-300 ${
                 isCurrentTurn ? 'border-amber-300 ring-1 ring-amber-300/70' : 'border-slate-600/80'
               } ${ringClass.replace('ring-4', 'ring-2')}`}
               style={{ background: `linear-gradient(135deg, ${tone}dd 0%, ${tone}66 100%)` }}
-              title={name}
+              title={hiddenAttackCard
+                ? ti.unawareHiddenAttackCardTitle || 'Carta de ataque oculta'
+                : name}
             >
-              {enemy.imagen ? (
+              {hiddenAttackCard ? (
+                <span className="flex h-8 w-5 shrink-0 items-center justify-center text-xl text-slate-400" aria-hidden="true">
+                  🂠
+                </span>
+              ) : enemy.imagen ? (
                 <ResponsiveImage
                   src={enemy.imagen}
                   alt=""
@@ -356,6 +374,7 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
                 carta={item.enemy}
                 highlight={item.enemy.highlight}
                 onSummonRevenants={onSummonWarRevenants}
+                onDrawPolymorphCard={onDrawPolymorphCard}
               />
             ) : type === 'enemy' ? (
               <EnemyCard

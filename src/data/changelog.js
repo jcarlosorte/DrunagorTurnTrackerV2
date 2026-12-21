@@ -31,6 +31,10 @@ export const CHANGELOG_ENTRIES = [
             es: 'Incluye la opción Abatir, desactivada por defecto, con su explicación completa disponible desde un icono de información para eliminar Monstruos Distraídos y resolver el Comportamiento Errático de los monstruos cercanos.',
             en: 'Includes the optional Take Down toggle, disabled by default, with its full explanation available from an information icon for slaying Unaware Monsters and resolving the Erratic Behavior of nearby monsters.',
           },
+          {
+            es: 'En Distraído, las cartas de ataque de los comandantes presentes en el track se ocultan y se revelan robando una carta del mazo de Comportamiento Errático; las cartas de jefe no se ven afectadas. La Incursión Atroz no se activa en Distraído: salta su turno sin voltearse y en Alerta se juega con normalidad. Al invocar un jefe, la mecánica pasa automáticamente a Alerta.',
+            en: 'While Unaware, attack cards of commanders on the track are hidden and can be revealed by drawing from the Erratic Behavior deck; boss cards are unaffected. Dreadful Raid does not activate while Unaware: its turn is skipped without flipping, and while Aware it resolves normally. Summoning a boss automatically switches the mechanic to Aware.',
+          },
         ],
       },
       {
