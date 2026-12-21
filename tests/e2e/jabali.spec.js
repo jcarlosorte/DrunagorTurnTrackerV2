@@ -54,6 +54,34 @@ test('la baraja del Jabalí se inicializa al colocarlo y permite robar', async (
   await expect(panel.getByTestId('commander-deck-remaining')).toHaveText('8');
   await panel.getByTestId('commander-deck-draw').click();
   await expect(panel.getByTestId('commander-deck-remaining')).toHaveText('7');
+
+  const boarCardModal = page.getByTestId('boar-card-modal');
+  await expect(boarCardModal).toBeVisible();
+  await boarCardModal.getByTestId('boar-card-resolve').click();
+  await expect(boarCardModal).toHaveCount(0);
+
+  await panel.getByTestId('commander-deck-shuffle').click();
+  await expect(panel.getByTestId('commander-deck-remaining')).toHaveText('7');
+
+  await panel.getByTestId('commander-deck-reset').click();
+  await expect(panel.getByTestId('commander-deck-remaining')).toHaveText('8');
+  await expect.poll(async () => page.evaluate(() => {
+    const game = JSON.parse(localStorage.getItem('gameState') || '{}');
+    const deck = game.flickeringBoarDeck || {};
+    return {
+      active: deck.active,
+      enemyUuid: deck.enemyUuid,
+      size: deck.deck?.length,
+      discarded: deck.discarded?.length,
+      cycles: deck.cycles,
+    };
+  })).toEqual({
+    active: true,
+    enemyUuid: 'e2e-flickering-boar',
+    size: 8,
+    discarded: 0,
+    cycles: 0,
+  });
 });
 
 test('el Jabalí muestra su capacidad y se voltea cerrando la vista ampliada', async ({ page }) => {

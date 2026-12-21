@@ -371,7 +371,7 @@ const InitTracker = () => {
     ...pilasConcentrada.filter((pila) => pila.estado === 'activa'),
     ...nodosOscuridad.filter((nodo) => nodo.estado === 'activa'),
   ];
-  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, addEmptyDarknessNodes, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, addGilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, callToArms, activateCallToArms, resetCallToArms, addCallToArmsPnj, removeCallToArmsPnj, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
+  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, addEmptyDarknessNodes, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, shuffleFlickeringBoarDeckNow, resetFlickeringBoarDeckFull, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, addGilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, callToArms, activateCallToArms, resetCallToArms, addCallToArmsPnj, removeCallToArmsPnj, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
   siegeActiveRef.current = siegeEvent.active;
   paleDeathActiveRef.current = paleDeathEvent.active;
 
@@ -2714,6 +2714,29 @@ const InitTracker = () => {
     window.setTimeout(() => {
       setFlippedCards(prev => prev.filter(id => id !== uuid));
     }, 650);
+  };
+
+  const handleDrawBoarCard = () => {
+    if (!selectedEnemyUuid) return;
+    const drawnId = drawFlickeringBoarCardNow();
+    const drawnCard = FLICKERING_BOAR_CARDS.find((card) => card.id === drawnId);
+    if (!drawnCard) {
+      showScenarioToast(`🐗 ${ti.boarDeckEmpty || 'No hay cartas disponibles en el mazo del Jabalí.'}`);
+      return;
+    }
+    const selectedEntry = placedEnemies.find((entry) => entry.uuid === selectedEnemyUuid);
+    setPendingBoarCard({
+      card: drawnCard,
+      enemyUuid: selectedEnemyUuid,
+      movement: Number(selectedEntry?.enemy?.movimiento) || 3,
+    });
+  };
+
+  const handleResetBoarDeck = () => {
+    const targetUuid = selectedEnemyUuid || flickeringBoarDeck.enemyUuid;
+    if (!targetUuid) return;
+    resetFlickeringBoarDeckFull(targetUuid);
+    setPendingBoarCard(null);
   };
 
   const resolvePendingBoarCard = () => {
@@ -7668,7 +7691,9 @@ const InitTracker = () => {
             onDrawCommanderCard={handleDrawCommanderCard}
             onShuffleCommanderDeck={handleShuffleCommanderDeck}
             boarDeck={flickeringBoarDeck}
-            onDrawBoarCard={drawFlickeringBoarCardNow}
+            onDrawBoarCard={handleDrawBoarCard}
+            onShuffleBoarDeck={shuffleFlickeringBoarDeckNow}
+            onResetBoarDeck={handleResetBoarDeck}
           />
           )}
         {selectedHeroId && (

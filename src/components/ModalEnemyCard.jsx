@@ -29,7 +29,7 @@ import { GiHealthPotion, GiRunningNinja, GiSwordClash, GiShieldReflect, GiSteelt
 import { MdLooksOne,  MdLooksTwo,  MdLooks3,  MdLooks4,  MdLooks5,  MdLooks6,} from 'react-icons/md';
 
 
-export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, overhealedEnemies, setOverhealedEnemies, onEstadoChange, getEffectiveStats, onFlip, commanderDrawCount = 1, onDrawCommanderCard, onShuffleCommanderDeck, boarDeck, onDrawBoarCard }) => {
+export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, overhealedEnemies, setOverhealedEnemies, onEstadoChange, getEffectiveStats, onFlip, commanderDrawCount = 1, onDrawCommanderCard, onShuffleCommanderDeck, boarDeck, onDrawBoarCard, onShuffleBoarDeck, onResetBoarDeck }) => {
   const [vidaLocal, setVidaLocal] = useState(enemy?.vida || 0);
   const [vidaMaxLocal, setVidaMaxLocal] = useState(enemy?.vidaMax || 0);
   const [estadosLocal, setEstadosLocal] = useState(enemy?.estadosAlterados || []);
@@ -899,8 +899,12 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                     ...ti,
                     commanderDeckTitle: ti.boarDeckTitle || 'Mazo del Jabalí',
                     commanderDeckDraw: ti.boarDeckDraw || 'Robar 1',
+                    commanderDeckShuffle: ti.boarDeckShuffle || 'Barajar',
+                    commanderDeckReset: ti.boarDeckReset || 'Reiniciar',
                   }}
                   onDraw={() => onDrawBoarCard?.()}
+                  onShuffle={() => onShuffleBoarDeck?.()}
+                  onReset={() => onResetBoarDeck?.()}
                 />
               )}
             <section className="flex h-full w-full flex-col justify-center rounded-xl border border-red-900/60 bg-red-950/40 p-2" aria-label={ti.vida || 'Vida'}>

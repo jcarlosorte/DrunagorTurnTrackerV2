@@ -8010,3 +8010,17 @@ E2E        299 tests
 Unit       365 tests
 E2E        294 tests
 ```
+
+
+## Iteración 481 — Gestión del mazo del Jabalí Parpadeante
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Robar carta** | El botón Robar del panel del Jabalí abre ahora la carta robada en el modal correspondiente, en lugar de limitarse a descontarla del mazo. | `src/pages/InitTracker.jsx`, `src/components/track/FlickeringBoarCardModal.jsx` |
+| **Gestión del mazo** | El panel admite Barajar (reordena las cartas restantes) y Reiniciar (restaura las 8 cartas, limpia descartes y ciclos y conserva el enemigo asociado). | `src/utils/flickeringBoarDeck.js`, `src/context/GameContext.jsx`, `src/components/track/CommanderDeckPanel.jsx`, `src/components/ModalEnemyCard.jsx` |
+| **Pruebas** | Pruebas unitarias de barajar/reiniciar y E2E del Jabalí comprobando la apertura de la carta, barajar y reiniciar. | `src/utils/flickeringBoarDeck.test.js`, `tests/e2e/jabali.spec.js` |
+
+```text
+Unit       372 tests
+E2E        299 tests
+```

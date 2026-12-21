@@ -24,6 +24,16 @@ export function emptyFlickeringBoarDeck() {
   return { active: false, enemyUuid: null, deck: [], discarded: [], current: null, cycles: 0 };
 }
 
+export function shuffleFlickeringBoarDeck(state, random = Math.random) {
+  if (!state?.active) return state;
+  return { ...state, deck: shuffled(state.deck || [], random) };
+}
+
+export function resetFlickeringBoarDeckState(state, random = Math.random) {
+  if (!state?.active && !state?.enemyUuid) return state;
+  return createFlickeringBoarDeck(state.enemyUuid, random);
+}
+
 /**
  * Roba una carta. Si el mazo está agotado, recarga y baraja todas las cartas
  * descartadas antes de robar la siguiente.

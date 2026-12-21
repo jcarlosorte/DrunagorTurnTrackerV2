@@ -14,6 +14,7 @@ export default function FlickeringBoarCardModal({
     <div className="layer-modal fixed inset-0 z-[97] flex items-center justify-center bg-black/80 p-4" role="presentation">
       <div
         role="dialog"
+        data-testid="boar-card-modal"
         aria-modal="true"
         aria-label={labels[card.titleKey] || 'Carta del Jabalí Parpadeante'}
         className="relative w-full max-w-lg overflow-hidden rounded-2xl border-2 border-amber-600/80 bg-slate-900 text-slate-100 shadow-2xl"
@@ -38,6 +39,7 @@ export default function FlickeringBoarCardModal({
           <div className="mt-4 flex justify-end">
             <button
               type="button"
+              data-testid="boar-card-resolve"
               onClick={onResolve}
               className="min-h-10 rounded-xl bg-amber-600 px-4 text-sm font-bold text-white hover:bg-amber-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
             >

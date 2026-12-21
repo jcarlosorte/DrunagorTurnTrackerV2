@@ -1,4 +1,4 @@
-import { GiCardDraw, GiCardRandom, GiCardPlay } from 'react-icons/gi';
+import { GiCardDraw, GiCardRandom, GiCardPlay, GiCycle } from 'react-icons/gi';
 
 /**
  * Panel compacto del mazo de ataque de un comandante. Se coloca bajo la
@@ -12,6 +12,7 @@ export default function CommanderDeckPanel({
   disabled = false,
   onDraw,
   onShuffle,
+  onReset,
 }) {
   const l = labels || {};
   return (
@@ -60,6 +61,18 @@ export default function CommanderDeckPanel({
           >
             <GiCardRandom className="shrink-0" aria-hidden="true" />
             {(l.commanderDeckShuffle || 'Barajar y robar {n}').replace('{n}', drawCount)}
+          </button>
+        )}
+        {onReset && (
+          <button
+            type="button"
+            data-testid="commander-deck-reset"
+            onClick={onReset}
+            disabled={disabled}
+            className="flex items-center justify-center gap-1 rounded-lg border border-red-600/50 bg-red-950/60 px-1.5 py-1 text-[0.6rem] font-semibold leading-tight text-red-100 transition hover:bg-red-900/70 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <GiCycle className="shrink-0" aria-hidden="true" />
+            {l.commanderDeckReset || 'Reiniciar'}
           </button>
         )}
       </div>

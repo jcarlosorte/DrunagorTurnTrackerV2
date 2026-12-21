@@ -9,7 +9,7 @@ import { createId } from '@/utils/id';
 import { appendGenerationPoint } from '@/utils/generationPoints';
 import { appNotify } from '@/utils/appDialogs';
 import { ERRADEN_CARDS, CORRUPT_SHIP_CARDS, SWAN_SHIP_CARDS } from '@/data/eventosEspeciales';
-import { createFlickeringBoarDeck, drawFlickeringBoarCard, emptyFlickeringBoarDeck } from '@/utils/flickeringBoarDeck';
+import { createFlickeringBoarDeck, drawFlickeringBoarCard, emptyFlickeringBoarDeck, resetFlickeringBoarDeckState, shuffleFlickeringBoarDeck } from '@/utils/flickeringBoarDeck';
 import { SIEGE_CARD_IDS } from '@/data/siegeOfEveredge';
 import { PALE_DEATH_CARD_COUNT } from '@/data/paleDeath';
 import { GIL_GAROTH_CARD_COUNT } from '@/data/gilGaroth';
@@ -1249,6 +1249,18 @@ export const GameProvider = ({ children }) => {
     setFlickeringBoarDeck(emptyFlickeringBoarDeck());
   };
 
+  const shuffleFlickeringBoarDeckNow = () => {
+    setFlickeringBoarDeck(prev => shuffleFlickeringBoarDeck(prev));
+  };
+
+  const resetFlickeringBoarDeckFull = (enemyUuid = null) => {
+    setFlickeringBoarDeck(prev => {
+      const targetUuid = enemyUuid || prev.enemyUuid;
+      if (!prev.active || !targetUuid) return prev;
+      return resetFlickeringBoarDeckState({ ...prev, enemyUuid: targetUuid });
+    });
+  };
+
   const addSiegeEvent = () => {
     setSiegeEvent({ active: true, deck: [...SIEGE_CARD_IDS], discarded: [], current: null });
   };
@@ -1785,6 +1797,7 @@ export const GameProvider = ({ children }) => {
         corruptShipEvent, addCorruptShipEvent, drawCorruptShipCard, resetCorruptShipEvent,
         swanShipEvent, addSwanShipEvent, drawSwanShipCard, resetSwanShipEvent,
         flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck,
+        shuffleFlickeringBoarDeckNow, resetFlickeringBoarDeckFull,
         siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent,
         paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent,
         gilGaroth, addGilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj,

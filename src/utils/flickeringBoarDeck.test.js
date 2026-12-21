@@ -3,6 +3,8 @@ import {
   createFlickeringBoarDeck,
   drawFlickeringBoarCard,
   emptyFlickeringBoarDeck,
+  resetFlickeringBoarDeckState,
+  shuffleFlickeringBoarDeck,
 } from '@/utils/flickeringBoarDeck';
 import { FLICKERING_BOAR_CARD_IDS, FLICKERING_BOAR_CARDS } from '@/data/flickeringBoarDeck';
 
@@ -42,5 +44,29 @@ describe('baraja Comportamiento Jabalí Parpadeante', () => {
 
   it('el estado vacío no está activo', () => {
     expect(emptyFlickeringBoarDeck()).toMatchObject({ active: false, deck: [], discarded: [] });
+  });
+
+  it('baraja el mazo restante sin perder cartas', () => {
+    let deck = createFlickeringBoarDeck('boar-1');
+    deck = drawFlickeringBoarCard(deck);
+    const shuffled = shuffleFlickeringBoarDeck(deck, () => 0);
+    expect(shuffled.deck).toHaveLength(7);
+    expect(new Set(shuffled.deck)).toEqual(new Set(deck.deck));
+    expect(shuffled.discarded).toEqual(deck.discarded);
+  });
+
+  it('reinicia el mazo completo conservando el enemigo asociado', () => {
+    let deck = createFlickeringBoarDeck('boar-1');
+    for (let index = 0; index < 3; index += 1) deck = drawFlickeringBoarCard(deck);
+    const reset = resetFlickeringBoarDeckState(deck);
+    expect(reset).toMatchObject({
+      active: true,
+      enemyUuid: 'boar-1',
+      discarded: [],
+      current: null,
+      cycles: 0,
+    });
+    expect(reset.deck).toHaveLength(8);
+    expect(new Set(reset.deck)).toEqual(new Set(FLICKERING_BOAR_CARD_IDS));
   });
 });
