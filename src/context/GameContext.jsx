@@ -10,6 +10,7 @@ import { appendGenerationPoint } from '@/utils/generationPoints';
 import { appNotify } from '@/utils/appDialogs';
 import { ERRADEN_CARDS, CORRUPT_SHIP_CARDS, SWAN_SHIP_CARDS } from '@/data/eventosEspeciales';
 import { createFlickeringBoarDeck, drawFlickeringBoarCard, emptyFlickeringBoarDeck, resetFlickeringBoarDeckState, shuffleFlickeringBoarDeck } from '@/utils/flickeringBoarDeck';
+import { createPolymorphMonsterDeck, drawPolymorphMonsterCard, normalizePolymorphMonsterDeck, resetPolymorphMonsterDeckState, shufflePolymorphMonsterDeck } from '@/utils/polymorphMonsterDeck';
 import { SIEGE_CARD_IDS } from '@/data/siegeOfEveredge';
 import { PALE_DEATH_CARD_COUNT } from '@/data/paleDeath';
 import { GIL_GAROTH_CARD_COUNT } from '@/data/gilGaroth';
@@ -22,6 +23,8 @@ const createInitialTiles = () => FICHAS.map((f) => ({ ...f, uuid: createId() }))
 const createEmptyGilGaroth = () => ({ active: false, deck: [], current: null, pnjs: [] });
 const CALL_TO_ARMS_PNJ_KINDS = ['surcadora', 'condotiero'];
 const createEmptyCallToArms = () => ({ active: false, pnjs: [] });
+const createEmptyUnawareMonsters = () => ({ active: false, face: 'unaware', takeDown: false });
+const createEmptySharedLifeline = () => ({ active: false, enemyUuids: [] });
 const CAMP_LIMIT = 30;
 
 const normalizeCamp = (raw) => (
@@ -119,6 +122,33 @@ export const GameProvider = ({ children }) => {
   });
   const callToArmsRef = useRef(callToArms);
   callToArmsRef.current = callToArms;
+  const [unawareMonsters, setUnawareMonsters] = useState(() => {
+    const saved = persisted.unawareMonsters;
+    if (!saved?.active) return createEmptyUnawareMonsters();
+    return {
+      active: true,
+      face: saved.face === 'aware' ? 'aware' : 'unaware',
+      takeDown: Boolean(saved.takeDown),
+    };
+  });
+  const unawareMonstersRef = useRef(unawareMonsters);
+  unawareMonstersRef.current = unawareMonsters;
+  const [polymorphDeckMechanicActive, setPolymorphDeckMechanicActive] = useState(Boolean(persisted.polymorphDeckMechanicActive));
+  const [polymorphMonsterDeck, setPolymorphMonsterDeck] = useState(() => normalizePolymorphMonsterDeck(persisted.polymorphMonsterDeck));
+  const polymorphMonsterDeckRef = useRef(polymorphMonsterDeck);
+  polymorphMonsterDeckRef.current = polymorphMonsterDeck;
+  const [sharedLifeline, setSharedLifeline] = useState(() => {
+    const saved = persisted.sharedLifeline;
+    if (!saved?.active) return createEmptySharedLifeline();
+    return {
+      active: true,
+      enemyUuids: Array.isArray(saved.enemyUuids)
+        ? [...new Set(saved.enemyUuids.filter((uuid) => typeof uuid === 'string' && uuid))]
+        : [],
+    };
+  });
+  const sharedLifelineRef = useRef(sharedLifeline);
+  sharedLifelineRef.current = sharedLifeline;
   const [visionClaraActive, setVisionClaraActive] = useState(Boolean(persisted.visionClaraActive));
   const [eternalDarknessActive, setEternalDarknessActive] = useState(Boolean(persisted.eternalDarknessActive));
   const [deathCloudActive, setDeathCloudActive] = useState(Boolean(persisted.deathCloudActive));
@@ -177,6 +207,10 @@ export const GameProvider = ({ children }) => {
       paleDeathEvent,
       gilGaroth,
       callToArms,
+      unawareMonsters,
+      polymorphDeckMechanicActive,
+      polymorphMonsterDeck,
+      sharedLifeline,
       visionClaraActive,
       eternalDarknessActive,
       deathCloudActive,
@@ -191,7 +225,9 @@ export const GameProvider = ({ children }) => {
     aldeanos, aldeanosRescatados,
     aldeanoDeck, errantesDeck, codigosPilas, campamento, erradenEvent,
     sorpresaEvent,
-    corruptShipEvent, swanShipEvent, flickeringBoarDeck, siegeEvent, paleDeathEvent, gilGaroth, callToArms, visionClaraActive, eternalDarknessActive, deathCloudActive, bodyBlockActive, barredDoor, terribleCannons,
+    corruptShipEvent, swanShipEvent, flickeringBoarDeck, siegeEvent, paleDeathEvent, gilGaroth, callToArms,
+    unawareMonsters, polymorphDeckMechanicActive, polymorphMonsterDeck, sharedLifeline,
+    visionClaraActive, eternalDarknessActive, deathCloudActive, bodyBlockActive, barredDoor, terribleCannons,
   ]);
 
   const handleCodigoChange = (pilaId, nuevoCodigo) => {
@@ -377,6 +413,14 @@ export const GameProvider = ({ children }) => {
     setPaleDeathEvent({ active: false, deck: [], current: null });
     setGilGaroth(createEmptyGilGaroth());
     setCallToArms(createEmptyCallToArms());
+    setUnawareMonsters(createEmptyUnawareMonsters());
+    unawareMonstersRef.current = createEmptyUnawareMonsters();
+    setPolymorphDeckMechanicActive(false);
+    const freshPolymorphDeck = createPolymorphMonsterDeck();
+    polymorphMonsterDeckRef.current = freshPolymorphDeck;
+    setPolymorphMonsterDeck(freshPolymorphDeck);
+    setSharedLifeline(createEmptySharedLifeline());
+    sharedLifelineRef.current = createEmptySharedLifeline();
     setVisionClaraActive(false);
     setEternalDarknessActive(false);
     setDeathCloudActive(false);
@@ -1388,6 +1432,90 @@ export const GameProvider = ({ children }) => {
     });
   };
 
+  const ensurePolymorphMonsterDeck = () => {
+    setPolymorphMonsterDeck((previous) => {
+      if ((previous?.deck?.length || 0) + (previous?.discarded?.length || 0) > 0) return previous;
+      const next = createPolymorphMonsterDeck();
+      polymorphMonsterDeckRef.current = next;
+      return next;
+    });
+  };
+
+  const activateUnawareMonsters = () => {
+    const next = { active: true, face: 'unaware', takeDown: false };
+    unawareMonstersRef.current = next;
+    setUnawareMonsters(next);
+    ensurePolymorphMonsterDeck();
+  };
+
+  const resetUnawareMonsters = () => {
+    const next = createEmptyUnawareMonsters();
+    unawareMonstersRef.current = next;
+    setUnawareMonsters(next);
+  };
+
+  const setUnawareFace = (face) => {
+    const current = unawareMonstersRef.current || createEmptyUnawareMonsters();
+    const next = { ...current, face: face === 'aware' ? 'aware' : 'unaware' };
+    unawareMonstersRef.current = next;
+    setUnawareMonsters(next);
+  };
+
+  const toggleUnawareFace = () => {
+    setUnawareFace((unawareMonstersRef.current?.face || 'unaware') === 'aware' ? 'unaware' : 'aware');
+  };
+
+  const setUnawareTakeDown = (value) => {
+    const current = unawareMonstersRef.current || createEmptyUnawareMonsters();
+    const next = { ...current, takeDown: Boolean(value) };
+    unawareMonstersRef.current = next;
+    setUnawareMonsters(next);
+  };
+
+  const activatePolymorphDeckMechanic = () => {
+    setPolymorphDeckMechanicActive(true);
+    ensurePolymorphMonsterDeck();
+  };
+
+  const resetPolymorphDeckMechanic = () => {
+    setPolymorphDeckMechanicActive(false);
+  };
+
+  const drawPolymorphMonsterCardNow = () => {
+    const next = drawPolymorphMonsterCard(polymorphMonsterDeckRef.current || createPolymorphMonsterDeck());
+    polymorphMonsterDeckRef.current = next;
+    setPolymorphMonsterDeck(next);
+    return next?.current || null;
+  };
+
+  const shufflePolymorphMonsterDeckNow = () => {
+    const next = shufflePolymorphMonsterDeck(polymorphMonsterDeckRef.current || createPolymorphMonsterDeck());
+    polymorphMonsterDeckRef.current = next;
+    setPolymorphMonsterDeck(next);
+  };
+
+  const resetPolymorphMonsterDeckFull = () => {
+    const next = resetPolymorphMonsterDeckState(polymorphMonsterDeckRef.current);
+    polymorphMonsterDeckRef.current = next;
+    setPolymorphMonsterDeck(next);
+  };
+
+  const activateSharedLifeline = (enemyUuids = []) => {
+    const next = {
+      active: true,
+      enemyUuids: [...new Set((Array.isArray(enemyUuids) ? enemyUuids : [])
+        .filter((uuid) => typeof uuid === 'string' && uuid))],
+    };
+    sharedLifelineRef.current = next;
+    setSharedLifeline(next);
+  };
+
+  const resetSharedLifeline = () => {
+    const next = createEmptySharedLifeline();
+    sharedLifelineRef.current = next;
+    setSharedLifeline(next);
+  };
+
   const activateVisionClara = () => setVisionClaraActive(true);
   const deactivateVisionClara = () => setVisionClaraActive(false);
 
@@ -1802,6 +1930,10 @@ export const GameProvider = ({ children }) => {
         paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent,
         gilGaroth, addGilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj,
         callToArms, activateCallToArms, resetCallToArms, addCallToArmsPnj, removeCallToArmsPnj,
+        unawareMonsters, activateUnawareMonsters, resetUnawareMonsters, setUnawareFace, toggleUnawareFace, setUnawareTakeDown,
+        polymorphDeckMechanicActive, activatePolymorphDeckMechanic, resetPolymorphDeckMechanic,
+        polymorphMonsterDeck, drawPolymorphMonsterCardNow, shufflePolymorphMonsterDeckNow, resetPolymorphMonsterDeckFull,
+        sharedLifeline, activateSharedLifeline, resetSharedLifeline,
         visionClaraActive, activateVisionClara, deactivateVisionClara,
         eternalDarknessActive, setEternalDarknessActive,
         deathCloudActive, setDeathCloudActive,

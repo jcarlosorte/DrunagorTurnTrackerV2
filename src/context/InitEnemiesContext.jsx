@@ -13,11 +13,29 @@ import { appNotify } from '@/utils/appDialogs';
 
 const InitEnemiesContext = createContext();
 
+const normalizePlacedEnemies = (entries) => (
+  Array.isArray(entries)
+    ? entries.map((entry) => (
+      entry?.enemy
+        ? {
+          ...entry,
+          enemy: {
+            ...entry.enemy,
+            estadosAlterados: Array.isArray(entry.enemy.estadosAlterados)
+              ? entry.enemy.estadosAlterados
+              : [],
+          },
+        }
+        : entry
+    ))
+    : []
+);
+
 export const InitEnemiesProvider = ({ children }) => {
   const { translations } = useLanguage();
   const ti = translations.trackerInit || {};
   const persisted = readJsonStorage('initEnemiesState', {}, isPlainObject);
-  const [placedEnemies, setPlacedEnemies] = useState(() => persisted.placedEnemies || []);
+  const [placedEnemies, setPlacedEnemies] = useState(() => normalizePlacedEnemies(persisted.placedEnemies));
   const [huespedActivo, setHuespedActivo] = useState(() => persisted.huespedActivo || false);
   const [acechoActivo, setAcechoActivo] = useState(() => persisted.acechoActivo || false);
   const [invadidosActivo, setInvadidosActivo] = useState(() => persisted.invadidosActivo || false);
@@ -135,29 +153,39 @@ export const InitEnemiesProvider = ({ children }) => {
     });
   };
 
-  const removeEnemyByUUID = (uuid) => {
-    const target = placedEnemies.find((entry) => entry.enemy.uuid === uuid);
-    if (!target) return;
-
-    const { categoria } = target.enemy;
-    const isCommander = categoria === 'comandante';
-    const isOverlord = categoria === 'overlord';
-    const isFallenHero = categoria === 'hero';
-    const isBoss = categoria === 'jefe';
-    const updated = discardCommanderCard(placedEnemies, uuid).filter((entry) => {
-      const enemy = entry.enemy;
-      if (enemy.uuid === uuid) return false;
-      if (isCommander && enemy.tipo === 'especial' && enemy.sourceEnemyUUID === uuid) return false;
-      if (isOverlord && enemy.tipo === 'especial' && enemy.sourceEnemyUUID === uuid) return false;
-      if (isFallenHero && (enemy.tipo === 'especial' || enemy.tipo === 'fallenHero') && enemy.sourceEnemyUUID === uuid) return false;
-      if (isBoss && enemy.tipo === 'especial' && enemy.sourceEnemyUUID === uuid) return false;
-      return true;
-    });
+  const removeEnemiesByUUIDs = (uuids) => {
+    const ids = Array.isArray(uuids) ? [...new Set(uuids.filter(Boolean))] : [];
+    if (ids.length === 0) return;
+    const targets = placedEnemies.filter((entry) => ids.includes(entry.enemy.uuid));
+    if (targets.length === 0) return;
 
     // Keep the state updater pure. React may invoke it more than once in StrictMode.
-    setPlacedEnemies(updated);
+    setPlacedEnemies((prev) => {
+      let updated = prev;
+      for (const target of targets) {
+        const { categoria, uuid } = target.enemy;
+        const isCommander = categoria === 'comandante';
+        const isOverlord = categoria === 'overlord';
+        const isFallenHero = categoria === 'hero';
+        const isBoss = categoria === 'jefe';
+        updated = discardCommanderCard(updated, uuid).filter((entry) => {
+          const enemy = entry.enemy;
+          if (enemy.uuid === uuid) return false;
+          if (isCommander && enemy.tipo === 'especial' && enemy.sourceEnemyUUID === uuid) return false;
+          if (isOverlord && enemy.tipo === 'especial' && enemy.sourceEnemyUUID === uuid) return false;
+          if (isFallenHero && (enemy.tipo === 'especial' || enemy.tipo === 'fallenHero') && enemy.sourceEnemyUUID === uuid) return false;
+          if (isBoss && enemy.tipo === 'especial' && enemy.sourceEnemyUUID === uuid) return false;
+          return true;
+        });
+      }
+      return updated;
+    });
+
     if (huespedActivo) {
-      const cantidad = isEnemyLarge(target.enemy) ? 2 : 1;
+      const cantidad = targets.reduce(
+        (total, target) => total + (isEnemyLarge(target.enemy) ? 2 : 1),
+        0,
+      );
       const tiles = drawMultipleTiles(cantidad);
       if (tiles && tiles.length > 0) {
         tiles.forEach(tile => handleTileDraw(tile));
@@ -168,6 +196,8 @@ export const InitEnemiesProvider = ({ children }) => {
     }
     if (acechoActivo) desactivaAcecho();
   };
+
+  const removeEnemyByUUID = (uuid) => removeEnemiesByUUIDs([uuid]);
   
   const resetPlacedEnemies = () => {
     setPlacedEnemies([]);
@@ -188,7 +218,7 @@ export const InitEnemiesProvider = ({ children }) => {
 
   return (
     <InitEnemiesContext.Provider value={{ placedEnemies, setPlacedEnemies, placeEnemy, 
-                                         removeEnemyAt, removeEnemyByUUID, resetPlacedEnemies, resetEnemySession, 
+                                         removeEnemyAt, removeEnemyByUUID, removeEnemiesByUUIDs, resetPlacedEnemies, resetEnemySession,
                                          assignColorToEnemy, releaseColor, usedColors, setUsedColors, 
                                          usedColorsBig, setUsedColorsBig, enemyColorMap, setEnemyColorMap, 
                                          huespedActivo, activaHuesped, desactivaHuesped, 
@@ -209,4 +239,3 @@ export const useInitEnemies = () => {
   }
   return context;
 };
-

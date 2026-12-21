@@ -58,6 +58,9 @@ import CompanionPicker from '@/components/track/CompanionPicker';
 import RiskZone from '@/components/track/RiskZone';
 import CompendiumPanel from '@/components/CompendiumPanel';
 import EffectsPanel from '@/components/EffectsPanel';
+import distraidoIcon from '@/assets/assets_logo/distraido.png';
+import alertaIcon from '@/assets/assets_logo/alerta.png';
+import polimorfismoIcon from '@/assets/assets_logo/polimorfismo.png';
 
 
 const RuneStackIcon = ({ size = 20 }) => (
@@ -247,7 +250,7 @@ const TopMenu = ({
   const t = translations?.trackerInit || {};
   const compendiumLabel = translations?.compendium?.title || 'Compendio';
   const effectsLabel = t.effectsMenu || 'Efectos';
-  const { resetPlacedEnemies, activaHuesped, desactivaHuesped, huespedActivo, activaAcecho, desactivaAcecho, acechoActivo, activaInvadidos, desactivaInvadidos, invadidosActivo, oscuridadActivo, activaOscuridad, desactivaOscuridad, asaltoActivo, activaAsalto, desactivaAsalto } = useInitEnemies();
+  const { placedEnemies, resetPlacedEnemies, activaHuesped, desactivaHuesped, huespedActivo, activaAcecho, desactivaAcecho, acechoActivo, activaInvadidos, desactivaInvadidos, invadidosActivo, oscuridadActivo, activaOscuridad, desactivaOscuridad, asaltoActivo, activaAsalto, desactivaAsalto } = useInitEnemies();
   const [enemySelect, setEnemySelect] = useState('');
   const [randomExpansionIds, setRandomExpansionIds] = useState([]);
   const [randomBehaviors, setRandomBehaviors] = useState(['estandar', 'alternativo', 'complejo']);
@@ -260,7 +263,7 @@ const TopMenu = ({
   const [showEmbrujoOptions, setShowEmbrujoOptions] = useState(false);
   const [showScenarioFaceOptions, setShowScenarioFaceOptions] = useState({ incursion: false, defensa: false });
   const [pendingRuneAction, setPendingRuneAction] = useState(null);
-  const { removeRune, availableTiles, usedTiles, showTileToast, drawTileByColor, addRunesCascade, resetTiles, resetNodeMechanics, deleteAvailableTileByColor, scenarioMonster, setScenarioMonster, manifestTile, pilas, pilasConcentrada, spawnPoints, generationPoints, addGenerationPoint, removeGenerationPoint, magicCannons, addMagicCannon, toggleMagicCannon, removeMagicCannon, controlPoints, runeKeys, rescue, erradenEvent, addErradenEvent, resetErradenEvent, sorpresaEvent, addSorpresaEvent, resetSorpresaEvent, corruptShipEvent, addCorruptShipEvent, resetCorruptShipEvent, swanShipEvent, addSwanShipEvent, resetSwanShipEvent, siegeEvent, addSiegeEvent, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, resetPaleDeathEvent, gilGaroth, addGilGaroth, resetGilGaroth, callToArms, activateCallToArms, resetCallToArms, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, addBarredDoor } = useGame();
+  const { removeRune, availableTiles, usedTiles, showTileToast, drawTileByColor, addRunesCascade, resetTiles, resetNodeMechanics, deleteAvailableTileByColor, scenarioMonster, setScenarioMonster, manifestTile, pilas, pilasConcentrada, spawnPoints, generationPoints, addGenerationPoint, removeGenerationPoint, magicCannons, addMagicCannon, toggleMagicCannon, removeMagicCannon, controlPoints, runeKeys, rescue, erradenEvent, addErradenEvent, resetErradenEvent, sorpresaEvent, addSorpresaEvent, resetSorpresaEvent, corruptShipEvent, addCorruptShipEvent, resetCorruptShipEvent, swanShipEvent, addSwanShipEvent, resetSwanShipEvent, siegeEvent, addSiegeEvent, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, resetPaleDeathEvent, gilGaroth, addGilGaroth, resetGilGaroth, callToArms, activateCallToArms, resetCallToArms, unawareMonsters, activateUnawareMonsters, resetUnawareMonsters, polymorphDeckMechanicActive, activatePolymorphDeckMechanic, resetPolymorphDeckMechanic, resetPolymorphMonsterDeckFull, sharedLifeline, activateSharedLifeline, resetSharedLifeline, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, addBarredDoor } = useGame();
   const { trackerData, setTrackerData } = useTracker();
   const { placedRunes, setPlacedRunes, resetPlacedRunes } = useInitRunes();
   const [gameMenuOpen, setGameMenuOpen] = useState(false);
@@ -2550,6 +2553,112 @@ const TopMenu = ({
               </div>
             )}
 
+            {mainBox === 'apocalypse' && (
+              <div
+                data-testid="unaware-monsters-event"
+                className="rounded-xl border border-orange-700/60 bg-orange-950/30 p-2"
+              >
+                <div className="flex items-center gap-1.5">
+                  <img src={distraidoIcon} alt="" className="h-5 w-5 object-contain" draggable="false" />
+                  <img src={alertaIcon} alt="" className="h-5 w-5 object-contain" draggable="false" />
+                  <p className="text-xs font-bold text-orange-100">
+                    {t.unawareTitle || 'Monstruos Distraídos'}
+                  </p>
+                </div>
+                <p className="mt-1 line-clamp-2 text-[0.6rem] text-orange-200/80">
+                  {t.unawareDescription || 'Activa la mecánica de Monstruos Distraídos para alternar entre Distraído y Alerta.'}
+                </p>
+                {!unawareMonsters?.active ? (
+                  <button
+                    type="button"
+                    data-testid="unaware-monsters-add"
+                    onClick={activateUnawareMonsters}
+                    className="mt-3 min-h-9 rounded-lg bg-orange-700 px-3 text-xs font-bold text-white hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
+                  >
+                    {t.unawareActivate || '➕ Añadir Monstruos Distraídos'}
+                  </button>
+                ) : (
+                  <span
+                    data-testid="unaware-monsters-active"
+                    className="mt-3 inline-flex rounded-full border border-orange-700 bg-slate-950/50 px-2 py-1 text-[0.65rem] text-orange-100"
+                  >
+                    {t.unawareActive || 'Mecánica activa'} · {
+                      unawareMonsters.face === 'aware'
+                        ? (t.unawareFaceAware || 'Alerta')
+                        : (t.unawareFaceUnaware || 'Distraído')
+                    }
+                  </span>
+                )}
+              </div>
+            )}
+
+            {mainBox === 'apocalypse' && (
+              <div
+                data-testid="polymorph-deck-event"
+                className="rounded-xl border border-lime-700/60 bg-lime-950/30 p-2"
+              >
+                <div className="flex items-center gap-1.5">
+                  <img src={polimorfismoIcon} alt="" className="h-5 w-5 rounded-full object-cover" draggable="false" />
+                  <p className="text-xs font-bold text-lime-100">
+                    {t.polymorphDeckMechanicTitle || 'Mazo Monstruos Polimorfos'}
+                  </p>
+                </div>
+                <p className="mt-1 line-clamp-2 text-[0.6rem] text-lime-200/80">
+                  {t.polymorphDeckMechanicDescription || 'Permite usar el mazo de Monstruos Polimorfos como mecánica independiente. Comparte el mismo mazo con Monstruos Distraídos.'}
+                </p>
+                {!polymorphDeckMechanicActive ? (
+                  <button
+                    type="button"
+                    data-testid="polymorph-deck-add"
+                    onClick={activatePolymorphDeckMechanic}
+                    className="mt-3 min-h-9 rounded-lg bg-lime-700 px-3 text-xs font-bold text-white hover:bg-lime-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300"
+                  >
+                    {t.polymorphDeckMechanicActivate || '➕ Añadir Mazo Monstruos Polimorfos'}
+                  </button>
+                ) : (
+                  <span
+                    data-testid="polymorph-deck-active"
+                    className="mt-3 inline-flex rounded-full border border-lime-700 bg-slate-950/50 px-2 py-1 text-[0.65rem] text-lime-100"
+                  >
+                    {t.unawareActive || 'Mecánica activa'}
+                  </span>
+                )}
+              </div>
+            )}
+
+            {mainBox === 'apocalypse' && (
+              <div
+                data-testid="shared-lifeline-event"
+                className="rounded-xl border border-red-700/60 bg-red-950/30 p-2"
+              >
+                <p className="text-xs font-bold text-red-100">
+                  {t.sharedLifelineTitle || 'Vida Compartida'}
+                </p>
+                <p className="mt-1 line-clamp-2 text-[0.6rem] text-red-200/80">
+                  {t.sharedLifelineDescription || 'Marca a los enemigos que estén en el track para que no sean derrotados hasta que todos los marcados lleguen a 0 de Vida.'}
+                </p>
+                {!sharedLifeline?.active ? (
+                  <button
+                    type="button"
+                    data-testid="shared-lifeline-add"
+                    onClick={() => activateSharedLifeline(
+                      (placedEnemies || []).map((entry) => entry?.enemy?.uuid).filter(Boolean),
+                    )}
+                    className="mt-3 min-h-9 rounded-lg bg-red-700 px-3 text-xs font-bold text-white hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
+                  >
+                    {t.sharedLifelineActivate || '➕ Añadir Vida Compartida'}
+                  </button>
+                ) : (
+                  <span
+                    data-testid="shared-lifeline-active"
+                    className="mt-3 inline-flex rounded-full border border-red-700 bg-slate-950/50 px-2 py-1 text-[0.65rem] text-red-100"
+                  >
+                    {t.unawareActive || 'Mecánica activa'} · {(sharedLifeline.enemyUuids || []).length}
+                  </span>
+                )}
+              </div>
+            )}
+
             {showCoreContent && (
               <div data-testid="buried-surprise-event" className="rounded-xl border border-fuchsia-800/60 bg-fuchsia-950/30 p-2">
                 <p className="text-xs font-bold text-fuchsia-100">{t.buriedSurpriseTitle || 'Sorpresa Enterrada'}</p>
@@ -2746,6 +2855,82 @@ const TopMenu = ({
                         type="button"
                         data-testid="call-to-arms-remove"
                         onClick={resetCallToArms}
+                        className="min-h-8 rounded bg-red-900 px-2 text-[0.65rem] font-bold text-white hover:bg-red-800"
+                      >
+                        {t.removeDeck || 'Quitar'}
+                      </button>
+                    </div>
+                  </div>
+                )}
+                {unawareMonsters?.active && (
+                  <div
+                    data-testid="unaware-monsters-risk"
+                    className="rounded-xl border border-red-900/60 bg-slate-950/50 p-2"
+                  >
+                    <p className="mb-1 text-xs font-semibold text-red-200">
+                      {t.unawareTitle || 'Monstruos Distraídos'}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        data-testid="unaware-monsters-deck-reset"
+                        onClick={resetPolymorphMonsterDeckFull}
+                        className="min-h-8 rounded bg-slate-700 px-2 text-[0.65rem] font-bold text-white hover:bg-slate-600"
+                      >
+                        {t.resetDeck || 'Reiniciar mazo'}
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="unaware-monsters-remove"
+                        onClick={resetUnawareMonsters}
+                        className="min-h-8 rounded bg-red-900 px-2 text-[0.65rem] font-bold text-white hover:bg-red-800"
+                      >
+                        {t.removeDeck || 'Quitar'}
+                      </button>
+                    </div>
+                  </div>
+                )}
+                {polymorphDeckMechanicActive && (
+                  <div
+                    data-testid="polymorph-deck-risk"
+                    className="rounded-xl border border-red-900/60 bg-slate-950/50 p-2"
+                  >
+                    <p className="mb-1 text-xs font-semibold text-red-200">
+                      {t.polymorphDeckMechanicTitle || 'Mazo Monstruos Polimorfos'}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        data-testid="polymorph-deck-reset"
+                        onClick={resetPolymorphMonsterDeckFull}
+                        className="min-h-8 rounded bg-slate-700 px-2 text-[0.65rem] font-bold text-white hover:bg-slate-600"
+                      >
+                        {t.resetDeck || 'Reiniciar mazo'}
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="polymorph-deck-remove"
+                        onClick={resetPolymorphDeckMechanic}
+                        className="min-h-8 rounded bg-red-900 px-2 text-[0.65rem] font-bold text-white hover:bg-red-800"
+                      >
+                        {t.removeDeck || 'Quitar'}
+                      </button>
+                    </div>
+                  </div>
+                )}
+                {sharedLifeline?.active && (
+                  <div
+                    data-testid="shared-lifeline-risk"
+                    className="rounded-xl border border-red-900/60 bg-slate-950/50 p-2"
+                  >
+                    <p className="mb-1 text-xs font-semibold text-red-200">
+                      {t.sharedLifelineTitle || 'Vida Compartida'}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        data-testid="shared-lifeline-remove"
+                        onClick={resetSharedLifeline}
                         className="min-h-8 rounded bg-red-900 px-2 text-[0.65rem] font-bold text-white hover:bg-red-800"
                       >
                         {t.removeDeck || 'Quitar'}

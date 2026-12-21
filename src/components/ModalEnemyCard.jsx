@@ -25,11 +25,13 @@ import BossRunesColumn from '@/components/track/BossRunesColumn';
 import CommanderDeckPanel from '@/components/track/CommanderDeckPanel';
 import RulesText from '@/components/RulesText';
 import boarBackground from '@/assets/interactions/runic.avif';
+import distraidoIcon from '@/assets/assets_logo/distraido.png';
+import alertaIcon from '@/assets/assets_logo/alerta.png';
 import { GiHealthPotion, GiRunningNinja, GiSwordClash, GiShieldReflect, GiSteeltoeBoots, GiBloodySword, GiArcheryTarget, GiMoebiusTrefoil } from "react-icons/gi";
 import { MdLooksOne,  MdLooksTwo,  MdLooks3,  MdLooks4,  MdLooks5,  MdLooks6,} from 'react-icons/md';
 
 
-export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, overhealedEnemies, setOverhealedEnemies, onEstadoChange, getEffectiveStats, onFlip, commanderDrawCount = 1, onDrawCommanderCard, onShuffleCommanderDeck, boarDeck, onDrawBoarCard, onShuffleBoarDeck, onResetBoarDeck }) => {
+export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, overhealedEnemies, setOverhealedEnemies, onEstadoChange, getEffectiveStats, onFlip, commanderDrawCount = 1, onDrawCommanderCard, onShuffleCommanderDeck, boarDeck, onDrawBoarCard, onShuffleBoarDeck, onResetBoarDeck, onDrawPolymorphCard }) => {
   const [vidaLocal, setVidaLocal] = useState(enemy?.vida || 0);
   const [vidaMaxLocal, setVidaMaxLocal] = useState(enemy?.vidaMax || 0);
   const [estadosLocal, setEstadosLocal] = useState(enemy?.estadosAlterados || []);
@@ -45,7 +47,15 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
   const tea = translations.estadosAlterados || {};
   const tca = translations.cartas_ataque || {};
   const ttr = translations.defensaCard.cartas_trad || {};
-  const { getRuneCount, deathCloudActive } = useGame();
+  const {
+    getRuneCount,
+    deathCloudActive,
+    unawareMonsters,
+    sharedLifeline,
+    polymorphMonsterDeck,
+    shufflePolymorphMonsterDeckNow,
+    resetPolymorphMonsterDeckFull,
+  } = useGame();
   const { setPlacedEnemies } = useInitEnemies();
   const closeRef = useRef(null);
   const dialogRef = useRef(null);
@@ -90,6 +100,18 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
   const hasBoarDeck = isBoar && Boolean(boarDeck?.active);
   const hasDeckPanel = hasCommanderDeck || hasBoarDeck;
   const boarCardSide = isBoar && enemy.cara === 'B';
+  const unawareActive = Boolean(unawareMonsters?.active);
+  const unawareFace = unawareMonsters?.face === 'aware' ? 'aware' : 'unaware';
+  const unawareMode = unawareActive && unawareFace === 'unaware';
+  const unawareFaceLabel = unawareFace === 'aware'
+    ? (ti.unawareFaceAware || 'Alerta')
+    : (ti.unawareFaceUnaware || 'Distraído');
+  const unawareFaceIcon = unawareFace === 'aware' ? alertaIcon : distraidoIcon;
+  const sharedLifelineMarked = Boolean(
+    sharedLifeline?.active
+    && Array.isArray(sharedLifeline.enemyUuids)
+    && sharedLifeline.enemyUuids.includes(uuid),
+  );
   const enemyAuraIds = [...new Set([...(enemy.auras || []), ...getEnemyAuraIds(enemy.id)])];
   const apocalypseBossTheme = getApocalypseBossTheme(id);
 
@@ -251,7 +273,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
   
     if (delta < 0) {
       // 🔍 Buscar ESCUDO
-      const estadoEscudo = enemy.estadosAlterados.find(e => e.id === "ESCUDO");
+      const estadoEscudo = (enemy.estadosAlterados || []).find(e => e.id === "ESCUDO");
       let escudosConsumidos = 0;
   
       if (estadoEscudo && estadoEscudo.count > 0) {
@@ -266,7 +288,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
         }
   
         // Generamos nuevo array de estados
-        const nuevosEstados = enemy.estadosAlterados.map(e =>
+        const nuevosEstados = (enemy.estadosAlterados || []).map(e =>
           e.id === "ESCUDO" ? { ...e, count: remainingShields } : e
         );
   
@@ -516,6 +538,35 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
     </div>
   ) : null;
 
+  const polymorphDeckPanel = (
+    <section
+      data-testid="enemy-unaware-panel"
+      className="rounded-xl border border-orange-700/60 bg-orange-950/40 p-2 text-orange-50"
+    >
+      <p className="mb-1 text-[0.62rem] font-bold uppercase tracking-wide text-orange-200">
+        {ti.unawareDeckTitle || 'Comportamiento Errático'}
+      </p>
+      <CommanderDeckPanel
+        testIdPrefix="enemy-polymorph-deck"
+        remaining={polymorphMonsterDeck?.deck?.length || 0}
+        discardCount={polymorphMonsterDeck?.discarded?.length || 0}
+        drawCount={1}
+        labels={{
+          ...ti,
+          commanderDeckTitle: ti.unawareDeckTitle || 'Comportamiento Errático',
+          commanderDeckRemaining: ti.unawareDeckRemaining || 'Cartas restantes',
+          commanderDeckDiscarded: ti.unawareDeckDiscarded || 'Descartadas',
+          commanderDeckDraw: ti.unawareDeckDraw || 'Robar carta',
+          commanderDeckShuffle: ti.unawareDeckShuffle || 'Barajar',
+          commanderDeckReset: ti.unawareDeckReset || 'Reiniciar',
+        }}
+        onDraw={() => onDrawPolymorphCard?.(uuid)}
+        onShuffle={shufflePolymorphMonsterDeckNow}
+        onReset={resetPolymorphMonsterDeckFull}
+      />
+    </section>
+  );
+
   return (
     <div className="layer-modal fixed inset-0 flex items-center justify-center bg-black/70 p-4" role="presentation">
       <div
@@ -558,6 +609,27 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                 </span>
               )}
             </div>
+            {(unawareActive || sharedLifelineMarked) && (
+              <div className="mt-1 flex flex-wrap items-center justify-center gap-1.5">
+                {unawareActive && (
+                  <span
+                    data-testid="enemy-unaware-indicator"
+                    className="inline-flex items-center gap-1 rounded-full border border-orange-500/60 bg-slate-950/70 px-2 py-0.5 text-[0.65rem] font-bold text-orange-100"
+                  >
+                    <img src={unawareFaceIcon} alt="" className="h-4 w-4 object-contain" draggable="false" />
+                    {unawareFaceLabel}
+                  </span>
+                )}
+                {sharedLifelineMarked && (
+                  <span
+                    data-testid="enemy-shared-lifeline-indicator"
+                    className="inline-flex items-center rounded-full border border-red-500/60 bg-red-950/80 px-2 py-0.5 text-[0.65rem] font-bold text-red-100"
+                  >
+                    {ti.sharedLifelineMarkedBadge || 'Vida Compartida'}
+                  </span>
+                )}
+              </div>
+            )}
           </header>
 
           {/* Imagen y panel lateral */}
@@ -656,7 +728,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
 
                 {enemyAuraPanel}
 
-                {mostrarAccionesCapacidad(capacidadesAjustadas, tt, tte, ti)}
+                {unawareMode ? polymorphDeckPanel : mostrarAccionesCapacidad(capacidadesAjustadas, tt, tte, ti)}
 
                 <div data-testid="enemy-states-panel" className="flex min-w-0 flex-1 flex-col rounded-xl border border-slate-700 bg-slate-900/60 p-2">
                   <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-slate-300">{ti.estados || 'Estados alterados'}</p>
@@ -807,7 +879,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                   {enemyAuraPanel}
 
                   <div className="min-h-0">
-                    {mostrarAccionesCapacidad(capacidadesAjustadas, tt, tte, ti)}
+                    {unawareMode ? polymorphDeckPanel : mostrarAccionesCapacidad(capacidadesAjustadas, tt, tte, ti)}
                   </div>
                 </section>
 

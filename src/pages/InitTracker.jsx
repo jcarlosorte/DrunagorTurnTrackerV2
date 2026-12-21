@@ -17,6 +17,7 @@ import { INCURSION } from '@/data/incursion';
 import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
 import { INCURSION_APOCALIPSIS } from '@/data/incursionApocalipsis';
 import { FLICKERING_BOAR_CARDS } from '@/data/flickeringBoarDeck';
+import { POLYMORPH_MONSTER_CARDS } from '@/data/polymorphMonsterDeck';
 import { SIEGE_CARDS } from '@/data/siegeOfEveredge';
 import { DEFENSA } from '@/data/defensa';
 import {
@@ -82,6 +83,10 @@ import SpecialEventBar from '@/components/track/SpecialEventBar';
 import StoryDeckBar from '@/components/track/StoryDeckBar';
 import TerribleCannonsBar from '@/components/track/TerribleCannonsBar';
 import FlickeringBoarCardModal from '@/components/track/FlickeringBoarCardModal';
+import PolymorphMonsterCardModal from '@/components/track/PolymorphMonsterCardModal';
+import UnawareMonstersPanel from '@/components/track/UnawareMonstersPanel';
+import PolymorphDeckPanel from '@/components/track/PolymorphDeckPanel';
+import SharedLifelineNotice from '@/components/track/SharedLifelineNotice';
 import SiegeCardModal from '@/components/track/SiegeCardModal';
 import SiegeDeckModal from '@/components/track/SiegeDeckModal';
 import PaleDeathBar from '@/components/track/PaleDeathBar';
@@ -114,6 +119,12 @@ import { createId } from '@/utils/id';
 import { appNotify, appConfirm, appPrompt } from '@/utils/appDialogs';
 import { isPlainObject, createStorageSnapshot, readJsonStorage, removeStorage, writeJsonStorage } from '@/utils/storage';
 import { healSurvivors } from '@/utils/hiloDeVida';
+import {
+  areAllMarkedSharedLifelineEnemiesAtZero,
+  getMarkedSharedLifelineEntries,
+  hasOtherLivingSharedLifelineEnemy,
+  isSharedLifelineMarked,
+} from '@/utils/sharedLifeline';
 import { formatCardText } from '@/utils/cardText';
 import { appendGameLog, clearGameLog, replaceLastGameLog } from '@/utils/gameLog';
 import { shouldResetSceneBoard } from '@/utils/sceneReset';
@@ -292,7 +303,7 @@ const InitTracker = () => {
     () => buildTurnOrder(TURN_ORDER, trackerData.companions || [], trackerData.placedHeroes || [], trackerData.followers || []),
     [trackerData.companions, trackerData.placedHeroes, trackerData.followers],
   );
-  const { placedEnemies, setPlacedEnemies, placeEnemy, removeEnemyByUUID, resetEnemySession, resetPlacedEnemies, assignColorToEnemy, releaseColor, usedColors, usedColorsBig, avisos, removeAviso, huespedActivo, activaHuesped, acechoActivo, activaAcecho, invadidosActivo, desactivaAcecho, desactivaHuesped, desactivaOscuridad, desactivaAsalto, desactivaInvadidos } = useInitEnemies();
+  const { placedEnemies, setPlacedEnemies, placeEnemy, removeEnemyByUUID, removeEnemiesByUUIDs, resetEnemySession, resetPlacedEnemies, assignColorToEnemy, releaseColor, usedColors, usedColorsBig, avisos, removeAviso, huespedActivo, activaHuesped, acechoActivo, activaAcecho, invadidosActivo, desactivaAcecho, desactivaHuesped, desactivaOscuridad, desactivaAsalto, desactivaInvadidos } = useInitEnemies();
   const { language, translations } = useLanguage();
   const { selectedExpansions, mainBox, previewOtherBoxes } = useExpansions();
   const showCoreContent = mainBox === 'core' || previewOtherBoxes;
@@ -334,8 +345,10 @@ const InitTracker = () => {
   const processedSiegeTurnRef = useRef(new Set());
   const paleDeathActiveRef = useRef(false);
   const processedPaleDeathTurnRef = useRef(new Set());
+  const sharedLifelineMarkedRef = useRef([]);
   const [selectedEnemyUuid, setSelectedEnemyUuid] = useState(null);
   const [pendingBoarCard, setPendingBoarCard] = useState(null);
+  const [pendingPolymorphCard, setPendingPolymorphCard] = useState(null);
   const [pendingResolutionCard, setPendingResolutionCard] = useState(null);
   const [pendingResolutionQuestion, setPendingResolutionQuestion] = useState(false);
   const [incursionPlacement, setIncursionPlacement] = useState(null);
@@ -371,7 +384,7 @@ const InitTracker = () => {
     ...pilasConcentrada.filter((pila) => pila.estado === 'activa'),
     ...nodosOscuridad.filter((nodo) => nodo.estado === 'activa'),
   ];
-  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, addEmptyDarknessNodes, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, shuffleFlickeringBoarDeckNow, resetFlickeringBoarDeckFull, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, addGilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, callToArms, activateCallToArms, resetCallToArms, addCallToArmsPnj, removeCallToArmsPnj, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
+  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, addEmptyDarknessNodes, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, shuffleFlickeringBoarDeckNow, resetFlickeringBoarDeckFull, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, addGilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, callToArms, activateCallToArms, resetCallToArms, addCallToArmsPnj, removeCallToArmsPnj, unawareMonsters, setUnawareFace, resetUnawareMonsters, polymorphDeckMechanicActive, drawPolymorphMonsterCardNow, resetPolymorphDeckMechanic, resetPolymorphMonsterDeckFull, sharedLifeline, resetSharedLifeline, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
   siegeActiveRef.current = siegeEvent.active;
   paleDeathActiveRef.current = paleDeathEvent.active;
 
@@ -431,6 +444,46 @@ const InitTracker = () => {
     // Las funciones del contexto se recrean en cada render; el estado evita bucles.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [placedEnemies, flickeringBoarDeck.active, flickeringBoarDeck.enemyUuid]);
+
+  useEffect(() => {
+    if (!unawareMonsters?.active) return;
+    if (unawareMonsters.face !== 'aware') return;
+    if (placedEnemies.length > 0) return;
+    setUnawareFace('unaware');
+    // Las funciones del contexto se recrean en cada render; el estado evita bucles.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unawareMonsters?.active, unawareMonsters?.face, placedEnemies.length]);
+
+  useEffect(() => {
+    if (!sharedLifeline?.active) return;
+    if (!areAllMarkedSharedLifelineEnemiesAtZero(placedEnemies, sharedLifeline)) return;
+    const uuids = getMarkedSharedLifelineEntries(placedEnemies, sharedLifeline)
+      .map((entry) => entry.enemy.uuid);
+    if (uuids.length === 0) return;
+    removeEnemiesByUUIDs(uuids);
+    showScenarioToast(ti.sharedLifelineDefeatToast || '☠ Todos los Monstruos de Vida Compartida son derrotados.');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [placedEnemies, sharedLifeline]);
+
+  useEffect(() => {
+    if (sharedLifeline?.active) {
+      sharedLifelineMarkedRef.current = Array.isArray(sharedLifeline.enemyUuids)
+        ? sharedLifeline.enemyUuids
+        : [];
+      return;
+    }
+    const markedUuids = sharedLifelineMarkedRef.current;
+    if (markedUuids.length === 0) return;
+    sharedLifelineMarkedRef.current = [];
+    const marked = new Set(markedUuids);
+    const deadUuids = placedEnemies
+      .filter((entry) => marked.has(entry.enemy.uuid) && Number(entry.enemy.vida) <= 0)
+      .map((entry) => entry.enemy.uuid);
+    if (deadUuids.length === 0) return;
+    removeEnemiesByUUIDs(deadUuids);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sharedLifeline?.active, sharedLifeline?.enemyUuids, placedEnemies]);
+
   const [warningMessage, setWarningMessage] = useState(null);
   const [overhealedEnemies, setOverhealedEnemies] = useState(() => new Set(persistedSession.overhealedEnemies || []));
   const [slotExtents, setSlotExtents] = useState({});
@@ -2128,6 +2181,11 @@ const InitTracker = () => {
     setGilGarothCardNumber(null);
     resetCallToArms();
     resetFlickeringBoarDeck();
+    resetUnawareMonsters();
+    resetPolymorphDeckMechanic();
+    resetPolymorphMonsterDeckFull();
+    resetSharedLifeline();
+    setPendingPolymorphCard(null);
     resetGenerationPoints();
     resetMagicCannons();
     resetTerribleCannons();
@@ -2765,6 +2823,46 @@ const InitTracker = () => {
     }
     showScenarioToast(`⚡ ${ti.boarActivate || 'El Jabalí Parpadeante se ACTIVA y ataca'}`);
     setPendingBoarCard(null);
+  };
+
+  const handleDrawPolymorphCard = (enemyUuid = null) => {
+    const drawnId = drawPolymorphMonsterCardNow();
+    const drawnCard = POLYMORPH_MONSTER_CARDS.find((card) => card.id === drawnId);
+    if (!drawnCard) {
+      showScenarioToast(`🌀 ${ti.unawareDeckEmpty || 'No hay cartas disponibles en el mazo de Monstruos Polimorfos.'}`);
+      return;
+    }
+    setPendingPolymorphCard({ card: drawnCard, enemyUuid });
+  };
+
+  const resolvePendingPolymorphCard = () => {
+    const pending = pendingPolymorphCard;
+    if (!pending) return;
+    if (pending.enemyUuid && pending.card.fury) {
+      setEnemyEvolutions(prev => {
+        const existing = prev.find((entry) => entry.uuid === pending.enemyUuid);
+        return existing
+          ? prev.map((entry) => entry.uuid === pending.enemyUuid ? { ...entry, count: entry.count + 1 } : entry)
+          : [...prev, { uuid: pending.enemyUuid, count: 1 }];
+      });
+      setPlacedEnemies(prev => prev.map(entry => (
+        entry.enemy.uuid === pending.enemyUuid
+          ? {
+            ...entry,
+            enemy: {
+              ...entry.enemy,
+              ataque: Number(entry.enemy.ataque || 0) + 2,
+              movimiento: Number(entry.enemy.movimiento || 0) + 1,
+            },
+          }
+          : entry
+      )));
+      showScenarioToast(`🧬 ${ti.polymorphMonsterEvolution || 'EVOLUCIÓN: +2 Ataque y +1 Movimiento'}`);
+    }
+    if (pending.enemyUuid) {
+      showScenarioToast(`⚡ ${ti.polymorphMonsterActivate || 'El Monstruo se ACTIVA y ataca'}`);
+    }
+    setPendingPolymorphCard(null);
   };
 
   const resolveSiegeCard = async () => {
@@ -3558,8 +3656,7 @@ const InitTracker = () => {
       
         // ☠️ Si ya está muerto aquí → eliminar y cortar
         if (enemigoFinal.vida <= 0) {
-          showScenarioToast(`☠ ${tee[enemigoFinal.id]} ${ti.muere_1}`);
-          removeEnemyByUUID(enemigoFinal.uuid);
+          finalizeEnemyDeath(enemigoFinal, `☠ ${tee[enemigoFinal.id]} ${ti.muere_1}`);
           return;
         }
       
@@ -3953,8 +4050,7 @@ const InitTracker = () => {
       processedStartEffectsRef.current.add(enemy.uuid);
   
       if (enemy.vida <= 0) {
-        showScenarioToast(`☠ ${tee[enemy.id]} ${ti.muere_1}`);
-        removeEnemyByUUID(enemy.uuid);
+        finalizeEnemyDeath(enemy, `☠ ${tee[enemy.id]} ${ti.muere_1}`);
         return false;
       }
 
@@ -3982,8 +4078,7 @@ const InitTracker = () => {
       );
   
       if (enemigoFinal.vida <= 0) {
-        showScenarioToast(`☠ ${tee[enemigoFinal.id]} ${ti.muere_1}`);
-        removeEnemyByUUID(enemigoFinal.uuid);
+        finalizeEnemyDeath(enemigoFinal, `☠ ${tee[enemigoFinal.id]} ${ti.muere_1}`);
         return false;
       }
     }
@@ -4580,9 +4675,8 @@ const InitTracker = () => {
             processedStartEffectsRef.current.add(current.uuid);
 
             if (current.vida <= 0) {
-              showScenarioToast(`☠ ${tee[current.id]} ${ti.muere_1}`);
               //setPlacedEnemies(prev => prev.filter(e => e.enemy.uuid !== current.uuid));
-              removeEnemyByUUID(current.uuid);
+              finalizeEnemyDeath(current, `☠ ${tee[current.id]} ${ti.muere_1}`);
               setTimeout(() => {
                 //handleNextTurn();
               }, 900); 
@@ -4613,9 +4707,8 @@ const InitTracker = () => {
           
             // ❌ Si muere tras aplicar efectos → saltar turno
             if (enemigoFinal.vida <= 0) {
-              showScenarioToast(`☠ ${tee[enemigoFinal.id]} ${ti.muere_1}`);
               //setPlacedEnemies(prev => prev.filter(e => e.enemy.uuid !== enemigoFinal.uuid));
-              removeEnemyByUUID(enemigoFinal.uuid);
+              finalizeEnemyDeath(enemigoFinal, `☠ ${tee[enemigoFinal.id]} ${ti.muere_1}`);
               setTimeout(() => {
                 //handleNextTurn();
               }, 900); 
@@ -5277,8 +5370,7 @@ const InitTracker = () => {
       ));
     
       if (actualizado.vida <= 0) {
-        showScenarioToast(`☠ ${tee[actualizado.id]} ${ti.muere_2}`);
-        setPlacedEnemies(prev => prev.filter(e => e.enemy.uuid !== actualizado.uuid));
+        finalizeEnemyDeath(actualizado, `☠ ${tee[actualizado.id]} ${ti.muere_2}`);
       }
     }
         
@@ -5703,6 +5795,31 @@ const InitTracker = () => {
       type: context?.type,
       entityId: context?.entityId ?? (currentTurnEntity?.uuid || currentTurnEntity?.id),
     });
+  };
+
+  const finalizeEnemyDeath = (enemy, defeatMessage) => {
+    if (!enemy?.uuid) return false;
+    if (isSharedLifelineMarked(enemy.uuid, sharedLifeline)) {
+      if (hasOtherLivingSharedLifelineEnemy(enemy.uuid, placedEnemies, sharedLifeline)) {
+        setPlacedEnemies((prev) => prev.map((entry) => (
+          entry.enemy.uuid === enemy.uuid ? { ...entry, enemy } : entry
+        )));
+        const name = tee?.[enemy.id] || enemy.nombre || enemy.id;
+        const holdMessage = ti.sharedLifelineHoldToast
+          || '☠ {name} llega a 0 de Vida, pero Vida Compartida lo mantiene en el track hasta que todos los marcados lleguen a 0.';
+        showScenarioToast(holdMessage.replace('{name}', name));
+        return false;
+      }
+      const markedUuids = getMarkedSharedLifelineEntries(placedEnemies, sharedLifeline)
+        .map((entry) => entry.enemy.uuid);
+      if (!markedUuids.includes(enemy.uuid)) markedUuids.push(enemy.uuid);
+      showScenarioToast(ti.sharedLifelineDefeatToast || '☠ Todos los Monstruos de Vida Compartida son derrotados.');
+      removeEnemiesByUUIDs(markedUuids);
+      return true;
+    }
+    showScenarioToast(defeatMessage);
+    removeEnemyByUUID(enemy.uuid);
+    return true;
   };
 
   useEffect(() => {
@@ -7031,6 +7148,7 @@ const InitTracker = () => {
                       labels={{ details: ti.details || 'Detalles' }}
                     />
                   )}
+                  <SharedLifelineNotice getEnemyName={getEnemyName} />
                 </div>
                 <PassiveCardsPanel
                   cards={passiveCards}
@@ -7168,7 +7286,8 @@ const InitTracker = () => {
                 || spawnPoints.length > 0 || controlPoints.length > 0 || runeKeys.length > 0 || rescue.length > 0
                 || aldeanos.length > 0 || aldeanosRescatados > 0
                 || corruptShipEvent?.active || swanShipEvent.active || erradenEvent?.active || sorpresaEvent?.active
-                || gilGaroth?.active || callToArms?.active) && (
+                || gilGaroth?.active || callToArms?.active
+                || unawareMonsters?.active || polymorphDeckMechanicActive) && (
                 <aside className={panelsBelow
                   ? 'grid w-full grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3'
                   : 'flex min-h-0 w-full max-h-[70dvh] flex-col gap-3 overflow-y-auto lg:max-h-none lg:w-64 lg:shrink-0'}>
@@ -7227,6 +7346,8 @@ const InitTracker = () => {
                     onOpen={() => setGilGarothCardNumber(gilGaroth?.current ?? null)}
                   />
                   <CallToArmsPanel onRescuePnj={handleRescueCallToArmsPnj} />
+                  <UnawareMonstersPanel onDrawCard={handleDrawPolymorphCard} />
+                  <PolymorphDeckPanel onDrawCard={handleDrawPolymorphCard} />
 
                   <BarredDoorPanel />
 
@@ -7694,6 +7815,7 @@ const InitTracker = () => {
             onDrawBoarCard={handleDrawBoarCard}
             onShuffleBoarDeck={shuffleFlickeringBoarDeckNow}
             onResetBoarDeck={handleResetBoarDeck}
+            onDrawPolymorphCard={handleDrawPolymorphCard}
           />
           )}
         {selectedHeroId && (
@@ -7864,6 +7986,12 @@ const InitTracker = () => {
             boarResolve: ti.boarResolve || 'Aceptar',
           }}
           onResolve={resolvePendingBoarCard}
+        />
+        <PolymorphMonsterCardModal
+          open={Boolean(pendingPolymorphCard)}
+          card={pendingPolymorphCard?.card || null}
+          labels={ti}
+          onResolve={resolvePendingPolymorphCard}
         />
         <SiegeCardModal
           card={pendingSiegeCard}

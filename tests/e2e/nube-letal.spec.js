@@ -27,6 +27,7 @@ test.describe('Nube Letal', () => {
     await event.getByRole('button', { name: 'Activar Nube Letal' }).click();
     await expect(page.getByTestId('death-cloud-notice')).toBeVisible();
 
+    await page.getByRole('button', { name: 'Eventos' }).click();
     modal = await openEnemy(page);
     await expect(modal.getByTestId('enemy-immunity-VENENO_I')).toHaveCount(0);
     await modal.getByRole('button', { name: 'Cerrar' }).last().click();

@@ -32,6 +32,9 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **La Muerte se Acerca**: mazo de 6 cartas de Apocalipsis que se revela en orden al final de la ronda, tras la Carta de Runa, con su texto completo en espaÃ±ol e inglÃ©s y panel lateral con el arte de la carta como fondo para consultar la carta actual.
 - **Batalla por Gil Garoth** (Apocalipsis): mazo de 9 cartas propio de una carta de runa activa. Se activa desde **Eventos** solo si hay runas activas y se desactiva automáticamente al retirarlas. Cada carta de runa resuelve la siguiente carta del mazo; las cartas 2/4/6/8 colocan PNJ heridos en columna bajo su ficha de generación (con acción **Rescatar** ligada a las consecuencias Aliada Avernal / Aliado Umbraliano), las cartas 3/5/7 invocan batallones de Campeones y la carta 9 permanece activa invocando Tiradores y Espectros de Garoth. Todas las invocaciones del mazo respetan los límites de 4 por enemigo y 12 en total. Sus dos esbirros de escenario excluyen del aleatorio a los Arqueros y Caballeros Esqueleto base, aviso que también se muestra en el menú **Escenario**.
 - **Llamada a las Armas** (Apocalipsis): mecánica especial activable desde **Eventos** que abre un panel lateral con fondo de barricada y dos columnas, **PNJ Herido Avernal** y **PNJ Herido Umbraliano**. Cada columna tiene su icono y botón de añadir PNJ, que se apilan debajo. El botón **Rescatar** elimina el PNJ y comprueba la consecuencia compartida correspondiente (**Aliada Avernal** / **Aliado Umbraliano**); si no consta, pregunta si el grupo la tiene y, al confirmarla, invoca el acompañante Cohort (Surcadora Avernal / Condotierro Umbraliano) y añade la consecuencia. Si se rechaza, solo se retira el PNJ.
+- **Monstruos Distraídos** (Apocalipsis): mecánica activable desde **Eventos** con un panel lateral, dos caras con sus iconos (**Distraído** y **Alerta**) y botón para voltearlas. En **Distraído** los enemigos ocultan sus capacidades en la ficha ampliada y ofrecen robar una carta del mazo de **Comportamiento Errático**; en **Alerta** muestran sus capacidades con normalidad. Si estando en Alerta no quedan enemigos en el track, vuelve automáticamente a Distraído. Incluye la opción interna **Abatir** (desactivada por defecto) y el mazo se baraja de nuevo al agotarse.
+- **Mazo Monstruos Polimorfos** (Apocalipsis): mecánica independiente activable desde **Eventos** que comparte el mazo de 8 cartas con Monstruos Distraídos. Si la carta robada desde la ficha de un enemigo es FURIA, ese Monstruo se activa y gana +2 de Ataque y +1 de Movimiento; desde el panel lateral la carta se muestra sin objetivo asociado. Permite barajar, reiniciar y quitar el mazo.
+- **Vida Compartida** (Apocalipsis): marca a los enemigos presentes en el track al activarse. Mientras quede alguno de ellos con vida, los marcados que lleguen a 0 de Vida permanecen en el track; cuando todos los marcados presentes están a 0, se retiran simultáneamente. Los enemigos invocados después no se marcan. Al desactivar la mecánica, los marcados retenidos a 0 se retiran y vuelven las reglas normales; los eliminados por otras causas pueden desaparecer antes.
 - **Mazo del Jinete de la Peste**: las cartas Enlazar/Desenlazar y Carga con Montura muestran el nodo activo como *Nodo 1, Nodo 2…*, curan al jefe al desenlazar o absorber y resuelven los estados alterados del jefe cuando llega su turno.
 - **Mazo del Jinete de la Guerra**: sus cinco cartas resaltan las palabras clave, calculan las X según las runas de su color, reutilizan Enlazar/Desenlazar Nodo y Absorber Nodo en las cartas correspondientes y permiten invocar los Espectros de Garoth de *Orden de la Señora de la Guerra* con los límites habituales de invocación. El Encuentro Final comparte el mismo mazo.
 - **Jefes de los jinetes de Apocalipsis**: incluye los Encuentros Iniciales y Finales del Jinete de la Guerra y del Jinete de la Peste, los Encuentros Inicial, Final y La Revancha del Jinete del Hambre y el Encuentro Final del Jinete de la Muerte, con sus retratos, auras, vida y tema de acto correspondientes. La bandera de su acto se usa también como fondo estilizado de la imagen del jefe en el banner, el track y la ficha ampliada.
@@ -131,6 +134,8 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Vista previa para enlaces** con tarjeta social 1200Ã—630, metadatos Open Graph y
   Twitter/X, y URL absoluta de producciÃ³n.
 - **Tutorial integrado** con el manual completo, capturas y diagramas en ambos idiomas.
+- **Registro de cambios**: botón en el pie de la portada que abre un modal bilingüe con
+  los hitos importantes de cada versión.
 - **MenÃº Efectos**: reÃºne auras, consecuencias y estados activos con detalles, altas y
   bajas, catÃ¡logos por campaÃ±a/expansiÃ³n y reinicio propio en la zona de riesgo.
 - **Compendio de palabras clave** con 187 tÃ©rminos bilingÃ¼es, bÃºsqueda, filtros, iconos y descripciones.
@@ -254,8 +259,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      372 tests
-e2e       299 tests
+unit      386 tests
+e2e       306 tests
 build     OK
 ```
 
@@ -271,7 +276,7 @@ El workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) publi
 1. **Settings â†’ Pages â†’ Source: GitHub Actions**.
 2. Push a `main` y esperar los jobs de build y deploy.
 3. Comprobar que la barra de portada muestra el commit desplegado
-   (`v1.0.0 Â· <hash>`); si no cambia, el deploy no se aplicÃ³.
+   (`v1.1.0 Â· <hash>`); si no cambia, el deploy no se aplicÃ³.
 4. Verificar `/`, `/tracker`, `/init` y una recarga directa.
 
 `VITE_BASE_PATH` se normaliza en `vite.config.js` y se comparte con el router y el

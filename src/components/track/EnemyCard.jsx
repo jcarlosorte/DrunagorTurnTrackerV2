@@ -3,11 +3,14 @@ import { ESTADOS_ALTERADOS, INMUNIDADES } from '@/data/estadosAlterados';
 import { ENEMY_RING_COLORS } from '@/data/enemyRings';
 import { ENEMY_RING_COLORS_BIG } from '@/data/enemyRingsBig';
 import { useLanguage } from '@/context/LanguageContext';
+import { useGame } from '@/context/GameContext';
 import { borderColorMap, categoryTextGlowMap, textBgColorMap } from './enemyVisuals';
 import FitText from './FitText';
 import ResponsiveImage from './ResponsiveImage';
 import EnemyPortraitBackdrop from './EnemyPortraitBackdrop';
 import boarBackground from '@/assets/interactions/runic.avif';
+import distraidoIcon from '@/assets/assets_logo/distraido.png';
+import alertaIcon from '@/assets/assets_logo/alerta.png';
 
 // Los ayudas usan `title` nativo: el tablero tiene scroll y `overflow`, así que
 // cualquier tooltip absoluto quedaría recortado o tapado por otras tarjetas.
@@ -65,6 +68,7 @@ export default function EnemyCard({
   cara,
 }) {
   const { translations } = useLanguage();
+  const { unawareMonsters, sharedLifeline } = useGame();
   const conditions = translations.condiciones_t || {};
   const immunityLabels = translations.condiciones_d || {};
   const behaviors = translations.trackerSelect?.comportamientos || {};
@@ -72,6 +76,17 @@ export default function EnemyCard({
   const boarCardSide = isBoar && cara === 'B';
 
   const isBoss = categoria === 'jefe';
+  const unawareActive = Boolean(unawareMonsters?.active);
+  const unawareFace = unawareMonsters?.face === 'aware' ? 'aware' : 'unaware';
+  const faceIcon = unawareFace === 'aware' ? alertaIcon : distraidoIcon;
+  const faceLabel = unawareFace === 'aware'
+    ? (translations.trackerInit?.unawareFaceAware || 'Alerta')
+    : (translations.trackerInit?.unawareFaceUnaware || 'Distraído');
+  const isSharedLifelineMarked = Boolean(
+    sharedLifeline?.active
+    && Array.isArray(sharedLifeline.enemyUuids)
+    && sharedLifeline.enemyUuids.includes(uuid),
+  );
   const ringClass = ENEMY_RING_COLORS.find((ring) => ring.id === ringColor)?.className
     || ENEMY_RING_COLORS_BIG.find((ring) => ring.id === ringColor)?.className
     || '';
@@ -154,6 +169,34 @@ export default function EnemyCard({
             />
           ))}
         </div>
+
+        {(unawareActive || isSharedLifelineMarked) && (
+          <div className="pointer-events-none absolute left-1/2 top-1 z-10 flex -translate-x-1/2 items-center gap-1">
+            {unawareActive && (
+              <img
+                data-testid="enemy-card-face-badge"
+                src={faceIcon}
+                alt={faceLabel}
+                title={faceLabel}
+                aria-label={faceLabel}
+                className={`${isBoss ? 'h-7 w-7' : 'h-5 w-5'} object-contain drop-shadow`}
+                draggable="false"
+              />
+            )}
+            {isSharedLifelineMarked && (
+              <span
+                data-testid="enemy-card-shared-lifeline-badge"
+                title={translations.trackerInit?.sharedLifelineMarkedBadge || 'Vida Compartida'}
+                aria-label={translations.trackerInit?.sharedLifelineMarkedBadge || 'Vida Compartida'}
+                className={`flex items-center justify-center rounded-full border border-red-200 bg-red-700/90 font-black text-white ${
+                  isBoss ? 'h-6 min-w-6 px-1 text-[0.6rem]' : 'h-4 min-w-4 px-0.5 text-[0.45rem]'
+                }`}
+              >
+                VC
+              </span>
+            )}
+          </div>
+        )}
 
         <button
           type="button"

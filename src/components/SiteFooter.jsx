@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { FaDiscord, FaGithub, FaInstagram } from 'react-icons/fa';
 import { useLanguage } from '@/context/LanguageContext';
 import BuildBadge from '@/components/BuildBadge';
+import ChangelogModal from '@/components/ChangelogModal';
 import fido from '@/assets/assets_logo/darkfidodido.png';
 
 /**
@@ -14,6 +15,7 @@ export default function SiteFooter() {
   const { translations } = useLanguage();
   const home = translations.home || {};
   const [discordCopied, setDiscordCopied] = useState(false);
+  const [changelogOpen, setChangelogOpen] = useState(false);
 
   const copyDiscordUser = () => {
     if (!navigator.clipboard) return;
@@ -40,7 +42,15 @@ export default function SiteFooter() {
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            data-testid="changelog-open"
+            onClick={() => setChangelogOpen(true)}
+            className="min-h-9 rounded-full border border-slate-700 bg-slate-900 px-3 text-xs font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+          >
+            {home.changelog?.button || 'Registro de cambios'}
+          </button>
           <BuildBadge alwaysVisible />
           <a
             href="https://github.com/jcarlosorte"
@@ -78,6 +88,7 @@ export default function SiteFooter() {
           </span>
         </div>
       </div>
+      <ChangelogModal open={changelogOpen} onClose={() => setChangelogOpen(false)} />
     </footer>
   );
 }

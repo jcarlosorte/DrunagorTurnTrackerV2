@@ -1,0 +1,182 @@
+/**
+ * Registro de los cambios importantes de la aplicación, en español e inglés.
+ *
+ * Se muestran en el modal «Registro de cambios» del pie de la portada. Las
+ * entradas se ordenan de la versión más reciente a la más antigua. Solo se
+ * incluyen hitos relevantes para quien usa la aplicación, no ajustes menores.
+ */
+export const CHANGELOG_ENTRIES = [
+  {
+    version: '1.1.0',
+    title: {
+      es: 'Monstruos Distraídos, Mazo de Monstruos Polimorfos y Vida Compartida',
+      en: 'Unaware Monsters, Polymorph Monster Deck and Shared Lifeline',
+    },
+    groups: [
+      {
+        heading: {
+          es: 'Monstruos Distraídos',
+          en: 'Unaware Monsters',
+        },
+        items: [
+          {
+            es: 'Nueva mecánica de Apocalipsis con panel propio y un icono de dos caras, Distraído y Alerta, que se puede cambiar pulsando el icono o el botón del panel. Cada tarjeta de enemigo indica su cara actual.',
+            en: 'New Apocalypse mechanic with its own panel and a two-sided icon, Unaware and Aware, which can be switched by clicking the icon or the panel button. Every enemy card shows its current face.',
+          },
+          {
+            es: 'En Distraído los enemigos ocultan sus capacidades especiales y muestran el botón para robar una carta de comportamiento del mazo de Monstruos Polimorfos. En Alerta recuperan su ficha habitual. Si no queda ningún enemigo en el track, la mecánica vuelve automáticamente a Distraído.',
+            en: 'While Unaware, enemies hide their special abilities and show a button to draw a behavior card from the Polymorph Monster Deck. While Aware, their usual card returns. If no enemies remain on the track, the mechanic automatically returns to Unaware.',
+          },
+          {
+            es: 'Incluye la opción Abatir (Take Down), desactivada por defecto, con su texto de ayuda completo para eliminar Monstruos Distraídos y resolver el Comportamiento Errático de los monstruos cercanos.',
+            en: 'Includes the optional Take Down toggle, disabled by default, with its full help text for slaying Unaware Monsters and resolving the Erratic Behavior of nearby monsters.',
+          },
+        ],
+      },
+      {
+        heading: {
+          es: 'Mazo de Monstruos Polimorfos',
+          en: 'Polymorph Monster Deck',
+        },
+        items: [
+          {
+            es: 'Mazo de ocho cartas de comportamiento con barajado automático al agotarse. Se puede activar como mecánica independiente desde Eventos y, si coincide con Monstruos Distraídos, ambas comparten el mismo mazo.',
+            en: 'An eight-card behavior deck that automatically reshuffles when exhausted. It can be enabled as a standalone mechanic from Events and shares the same deck when Monstruos Distraídos is also active.',
+          },
+        ],
+      },
+      {
+        heading: {
+          es: 'Vida Compartida',
+          en: 'Shared Lifeline',
+        },
+        items: [
+          {
+            es: 'Nueva pasiva sobre el track: al activarla se marcan los enemigos presentes en ese momento, que no son derrotados al bajar a 0 de Vida hasta que todos los marcados llegan a 0. Entonces se eliminan todos a la vez. Al desactivarla vuelven las reglas normales.',
+            en: 'New passive shown above the track: activating it marks the enemies present at that moment, which are not defeated at 0 Health until all marked enemies reach 0. They are then all defeated together. Deactivating it restores the normal rules.',
+          },
+        ],
+      },
+      {
+        heading: {
+          es: 'Versión y registro de cambios',
+          en: 'Version and changelog',
+        },
+        items: [
+          {
+            es: 'El pie de la portada muestra la versión y el commit actuales y abre este registro de cambios, bilingüe, con los hitos más importantes desde el origen de la aplicación.',
+            en: 'The home page footer now shows the current version and commit and opens this bilingual changelog with the most important milestones since the beginning of the application.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    version: '1.0.0',
+    title: {
+      es: 'Base del control de turnos',
+      en: 'Turn tracker foundation',
+    },
+    groups: [
+      {
+        heading: {
+          es: 'Tablero y partida',
+          en: 'Board and session',
+        },
+        items: [
+          {
+            es: 'Tablero de iniciativa con vista de tablero o lista, zoom, ajuste al ancho, modo presentación y densidad de cartas. Turnos de héroes, enemigos y runas con ronda, cronómetro, acciones Siguiente/Deshacer y carrusel de turnos.',
+            en: 'Initiative board with board and list views, zoom, fit-to-width, presentation mode and configurable card density. Hero, enemy and rune turns with round, timer, Next/Undo actions and a turn carousel.',
+          },
+          {
+            es: 'Historial de eventos y tiempo por héroe, guardado local-first de partidas, exportación e importación de JSON y reinicio total de la partida.',
+            en: 'Event history and per-hero time, local-first session saving, JSON export/import and full session reset.',
+          },
+        ],
+      },
+      {
+        heading: {
+          es: 'Héroes, runas y estados',
+          en: 'Heroes, runes and statuses',
+        },
+        items: [
+          {
+            es: 'Gestión de héroes, clases, cubos de acción de trauma y maldición, bolsa de runas, estados alterados, auras, consecuencias compartidas, compañeros y aliados.',
+            en: 'Heroes, classes, action, trauma and curse cubes, rune bag, statuses, auras, shared consequences, companions and allies.',
+          },
+          {
+            es: 'Consecuencias del grupo, medidores de campaña, habilidades de héroe y seguimiento de recursos durante la partida.',
+            en: 'Party consequences, campaign meters, hero abilities and resource tracking during play.',
+          },
+        ],
+      },
+      {
+        heading: {
+          es: 'Enemigos y combate',
+          en: 'Enemies and combat',
+        },
+        items: [
+          {
+            es: 'Alta aleatoria y manual de enemigos con filtros por campaña, color y expansión; jefes, comandantes, esbirros, monstruos de escenario y variantes; inmunidades, estados, auras pasivas y ficha ampliada con estadísticas.',
+            en: 'Random and manual enemy placement with filters by campaign, color and expansion; bosses, commanders, minions, scenario monsters and variants; immunities, statuses, passive auras and an expanded stats card.',
+          },
+          {
+            es: 'Mazos de ataque de comandantes y jefes, vida con botones de ±10 en jefes, medidor de iniciativa de enemigos y gestión de cartas de comandante.',
+            en: 'Commander and boss attack decks, ±10 health buttons on bosses, enemy initiative meter and commander card management.',
+          },
+        ],
+      },
+      {
+        heading: {
+          es: 'Campañas, escenas y mecánicas especiales',
+          en: 'Campaigns, scenes and special mechanics',
+        },
+        items: [
+          {
+            es: 'Contenido de las expansiones y campañas, escenas organizadas por actos y capítulos secuenciales, con invocación de enemigos y limpieza entre escenas.',
+            en: 'Expansion and campaign content, scenes organized by acts and sequential chapters, with enemy summoning and cleanup between scenes.',
+          },
+          {
+            es: 'Mecánicas especiales de Apocalipsis y Despertar: Nube Letal, La Muerte se Acerca, La Oscuridad se Extiende, Incursión Atroz, Batalla por Gil Garoth, Llamada a las Armas, Jinete de la Guerra Final, Jinete de la Peste, Jinete de la Guerra, Bloqueo, Puerta con Rejas y fichas de mecánica especial.',
+            en: 'Apocalypse and Awakening special mechanics: Lethal Cloud, Death Approaches, Darkness Spreads, Atrocious Incursion, Battle for Gil Garoth, Call to Arms, Final War Rider, Pestilence Rider, War Rider, Blockade, Barred Door and special mechanic sheets.',
+          },
+          {
+            es: 'Zona de riesgo para consultar y retirar mecánicas activas, y controles para reiniciar cada una desde Eventos.',
+            en: 'Risk zone to review and remove active mechanics, with controls to reset each one from Events.',
+          },
+        ],
+      },
+      {
+        heading: {
+          es: 'Contenido y utilidades',
+          en: 'Content and tools',
+        },
+        items: [
+          {
+            es: 'Aplicación bilingüe español/inglés, tutorial completo, compendio de palabras clave, glosario y reglamento integrados.',
+            en: 'Bilingual Spanish/English application with a full tutorial, keyword compendium, glossary and integrated rulebook.',
+          },
+          {
+            es: 'Portada renovada, vista previa social, iconos y fuentes propios de las expansiones, y diseño adaptable a móvil y escritorio.',
+            en: 'Updated home page, social preview, expansion icons and fonts, and a responsive design for mobile and desktop.',
+          },
+        ],
+      },
+    ],
+  },
+];
+
+/**
+ * Devuelve las entradas del registro en el idioma indicado.
+ */
+export function getChangelogEntries(language) {
+  const key = language === 'en' ? 'en' : 'es';
+  return CHANGELOG_ENTRIES.map((entry) => ({
+    version: entry.version,
+    title: entry.title[key] || entry.title.es,
+    groups: entry.groups.map((group) => ({
+      heading: group.heading[key] || group.heading.es,
+      items: group.items.map((item) => item[key] || item.es),
+    })),
+  }));
+}
