@@ -28,8 +28,8 @@ export const CHANGELOG_ENTRIES = [
             en: 'While Unaware, enemies hide their special abilities and show a button to draw a behavior card from the Polymorph Monster Deck. While Aware, their usual card returns. If no enemies remain on the track, the mechanic automatically returns to Unaware.',
           },
           {
-            es: 'Incluye la opción Abatir, desactivada por defecto, con su texto de ayuda completo para eliminar Monstruos Distraídos y resolver el Comportamiento Errático de los monstruos cercanos.',
-            en: 'Includes the optional Take Down toggle, disabled by default, with its full help text for slaying Unaware Monsters and resolving the Erratic Behavior of nearby monsters.',
+            es: 'Incluye la opción Abatir, desactivada por defecto, con su explicación completa disponible desde un icono de información para eliminar Monstruos Distraídos y resolver el Comportamiento Errático de los monstruos cercanos.',
+            en: 'Includes the optional Take Down toggle, disabled by default, with its full explanation available from an information icon for slaying Unaware Monsters and resolving the Erratic Behavior of nearby monsters.',
           },
         ],
       },

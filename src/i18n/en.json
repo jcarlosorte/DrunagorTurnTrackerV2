@@ -1583,6 +1583,7 @@
     "unawareNoEnemies": "There are no enemies on the track.",
     "unawareTakeDownTitle": "Take Down",
     "unawareTakeDownToggle": "Enable Take Down",
+    "unawareTakeDownInfo": "What Take Down does",
     "unawareTakeDownText": "From now on, instead of taking their two Cube Actions in a turn, a Hero may choose to slay an Unaware Monster that has its back to them, without triggering Battle Frenzy. Whenever one of them is killed in this way, each Monster within Range 1 of that one draws an Errant Behavior card. A Hero can’t choose to do this if they have already taken one of their allowed Cube Actions that turn.",
     "unawareDeckTitle": "Errant Behavior",
     "unawareDeckDraw": "Draw card",

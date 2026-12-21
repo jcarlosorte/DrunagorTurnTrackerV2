@@ -8053,3 +8053,15 @@ E2E        307 tests
 Unit       388 tests
 E2E        310 tests
 ```
+
+## Iteración 484 — Ayuda contextual de Abatir
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Ayuda contextual** | El texto completo de Abatir deja de mostrarse en el panel y se abre desde un pequeño icono de información: al pasar el puntero, al enfocarlo o al pulsarlo. Un clic lo fija y otro clic, Escape o un clic fuera lo cierran. | `src/components/track/UnawareMonstersPanel.jsx`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Pruebas y manual** | 1 prueba E2E nueva para la ayuda al pasar el puntero y fijarla con clic. Registro de cambios, README y tutoriales ES/EN actualizados. | `tests/e2e/monstruos-polimorfos.spec.js`, `src/data/changelog.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       388 tests
+E2E        311 tests
+```

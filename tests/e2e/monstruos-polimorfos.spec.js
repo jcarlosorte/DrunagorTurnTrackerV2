@@ -184,6 +184,36 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
     await expect(page.getByTestId('unaware-deck-panel')).toBeVisible();
   });
 
+  test('Abatir muestra su explicación desde el icono de información', async ({ page }) => {
+    await openApocalypse(page);
+
+    await toggleEvents(page);
+    await page.getByTestId('unaware-monsters-add').click();
+
+    const info = page.getByTestId('unaware-take-down-info');
+    const help = page.getByTestId('unaware-take-down-text');
+
+    await expect(info).toBeVisible();
+    await expect(help).toBeHidden();
+    await expect(info).toHaveAttribute('aria-expanded', 'false');
+
+    await info.hover();
+    await expect(help).toBeVisible();
+    await expect(help).toContainText('Monstruo Distraído');
+
+    await page.mouse.move(0, 0);
+    await expect(help).toBeHidden();
+
+    await info.click();
+    await page.mouse.move(0, 0);
+    await expect(help).toBeVisible();
+    await expect(info).toHaveAttribute('aria-expanded', 'true');
+
+    await info.click();
+    await expect(help).toBeHidden();
+    await expect(info).toHaveAttribute('aria-expanded', 'false');
+  });
+
   test('la cara se puede cambiar manualmente aunque el track esté vacío', async ({ page }) => {
     await openApocalypse(page);
 
