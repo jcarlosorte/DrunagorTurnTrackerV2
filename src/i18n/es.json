@@ -1583,7 +1583,7 @@
     "unawareFlip": "Voltear cara",
     "unawareActive": "Mecánica activa",
     "unawareNoEnemies": "No hay enemigos en el track.",
-    "unawareTakeDownTitle": "Abatir (TAKE DOWN)",
+    "unawareTakeDownTitle": "Abatir",
     "unawareTakeDownToggle": "Activar Abatir",
     "unawareTakeDownText": "A partir de ahora, en lugar de realizar sus dos Acciones de Cubo durante un turno, un Héroe puede elegir matar a un Monstruo Distraído que esté de espaldas a él, sin activar el Frenesí de Batalla. Cada vez que uno de estos monstruos sea eliminado de esta manera, cada Monstruo que se encuentre a Alcance 1 de él robará una carta de Comportamiento Errático. Un Héroe no puede elegir realizar esta acción si ya ha llevado a cabo una de las Acciones de Cubo que tiene permitidas durante ese turno.",
     "unawareDeckTitle": "Comportamiento Errático",

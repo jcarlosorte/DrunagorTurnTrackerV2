@@ -5,9 +5,12 @@ import {
   getSharedLifelineUuids,
   hasOtherLivingSharedLifelineEnemy,
   isSharedLifelineMarked,
+  isSharedLifelineMonster,
 } from '@/utils/sharedLifeline';
 
 const entry = (uuid, vida) => ({ uuid, enemy: { uuid, vida } });
+const special = { uuid: 's', enemy: { uuid: 's', tipo: 'especial' } };
+const fallen = { uuid: 'f', enemy: { uuid: 'f', tipo: 'fallenHero' } };
 const placed = [
   entry('a', 0),
   entry('b', 3),
@@ -54,5 +57,30 @@ describe('Vida Compartida', () => {
     expect(areAllMarkedSharedLifelineEnemiesAtZero(placed, { ...shared, enemyUuids: ['x'] }))
       .toBe(false);
     expect(getMarkedSharedLifelineEntries([entry('x', 0)], shared)).toEqual([]);
+  });
+
+  it('solo considera monstruos con Vida real', () => {
+    expect(isSharedLifelineMonster({ uuid: 'monster', vida: 2 })).toBe(true);
+    expect(isSharedLifelineMonster({ uuid: 'monster', vida: 0 })).toBe(true);
+    expect(isSharedLifelineMonster({ uuid: 'special', tipo: 'especial', vida: 2 })).toBe(false);
+    expect(isSharedLifelineMonster({ uuid: 'fallen', tipo: 'fallenHero' })).toBe(false);
+    expect(isSharedLifelineMonster({ uuid: 'no-health' })).toBe(false);
+    expect(isSharedLifelineMonster(null)).toBe(false);
+  });
+
+  it('ignora cartas especiales y héroes caídos aunque estén marcados', () => {
+    const mixed = [...placed, special, fallen];
+    const mixedShared = { ...shared, enemyUuids: ['a', 'b', 's', 'f'] };
+
+    expect(getMarkedSharedLifelineEntries(mixed, mixedShared).map((e) => e.enemy.uuid))
+      .toEqual(['a', 'b']);
+    expect(areAllMarkedSharedLifelineEnemiesAtZero(mixed, {
+      ...shared,
+      enemyUuids: ['a', 's', 'f'],
+    })).toBe(true);
+    expect(hasOtherLivingSharedLifelineEnemy('a', mixed, {
+      ...shared,
+      enemyUuids: ['a', 's', 'f'],
+    })).toBe(false);
   });
 });

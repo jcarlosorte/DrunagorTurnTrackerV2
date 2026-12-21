@@ -43,6 +43,28 @@ function enemyEntry(uuid, overrides = {}) {
   };
 }
 
+function specialEntry(uuid, overrides = {}) {
+  const position = overrides.position ?? 3;
+  const runeByPosition = { 1: 'naranja', 3: 'verde', 5: 'azul', 7: 'rojo', 9: 'gris' };
+  return {
+    enemy: {
+      uuid,
+      id: 'e2e-special-card',
+      nombre: 'Carta especial E2E',
+      name: 'Carta especial E2E',
+      tipo: 'especial',
+      bocaAbajo: true,
+      color: 'blanco',
+      categoria: 'comandante',
+      rune: runeByPosition[position] || 'verde',
+      runePosition: 'arriba',
+      position,
+      estadosAlterados: [],
+      ...overrides,
+    },
+  };
+}
+
 function enemiesState(entries) {
   return JSON.stringify({
     placedEnemies: entries,
@@ -330,6 +352,122 @@ test.describe('Monstruos Distraídos, Mazo Monstruos Polimorfos y Vida Compartid
       const game = await readStorage(page, 'gameState', {});
       return game.sharedLifeline?.active;
     }).toBe(false);
+  });
+
+  test('Vida Compartida mantiene a 0 a un enemigo marcado cuando llega su turno', async ({ page }) => {
+    await openApocalypse(page, [
+      enemyEntry('e2e-life-turn-a', { position: 1, id: 'rotten_flesh' }),
+      enemyEntry('e2e-life-turn-b', { position: 3 }),
+    ]);
+
+    await toggleEvents(page);
+    await page.getByTestId('shared-lifeline-add').click();
+
+    const dialog = await reduceByOne(page, 'e2e-life-turn-a');
+    await expect.poll(async () => {
+      const state = await readStorage(page, 'initEnemiesState', {});
+      const entry = state.placedEnemies?.find((item) => item.enemy.uuid === 'e2e-life-turn-a');
+      return entry?.enemy?.vida;
+    }).toBe(0);
+    await dialog.getByRole('button', { name: 'Cerrar' }).click();
+
+    let reachedATurn = false;
+    for (let index = 0; index < 12; index += 1) {
+      await page.getByTestId('next-turn').click();
+      await page.waitForTimeout(400);
+      await expect(page.locator('[data-enemy-card="e2e-life-turn-a"]')).toBeVisible();
+      if (await page.locator(
+        '[data-current-turn="true"] [data-enemy-card="e2e-life-turn-a"]',
+      ).count() > 0) {
+        reachedATurn = true;
+        break;
+      }
+    }
+    expect(reachedATurn).toBe(true);
+
+    await page.getByTestId('next-turn').click();
+    await page.waitForTimeout(400);
+    await expect(page.locator('[data-enemy-card="e2e-life-turn-a"]')).toBeVisible();
+    await expect(page.locator('[data-enemy-card="e2e-life-turn-b"]')).toBeVisible();
+    await expect.poll(async () => {
+      const state = await readStorage(page, 'initEnemiesState', {});
+      return state.placedEnemies?.map((entry) => entry.enemy.vida);
+    }).toEqual([0, 1]);
+  });
+
+  test('Vida Compartida mantiene al marcado tras el daño de estado al inicio del turno', async ({ page }) => {
+    await openApocalypse(page, [
+      enemyEntry('e2e-life-status-a', {
+        position: 1,
+        id: 'skeleton_archer',
+        estadosAlterados: [{ id: 'VENENO_I', count: 1 }],
+      }),
+      enemyEntry('e2e-life-status-b', { position: 3 }),
+    ]);
+
+    await toggleEvents(page);
+    await page.getByTestId('shared-lifeline-add').click();
+
+    let reachedATurn = false;
+    for (let index = 0; index < 12; index += 1) {
+      await page.getByTestId('next-turn').click();
+      await page.waitForTimeout(400);
+      await expect(page.locator('[data-enemy-card="e2e-life-status-a"]')).toBeVisible();
+      if (await page.locator(
+        '[data-current-turn="true"] [data-enemy-card="e2e-life-status-a"]',
+      ).count() > 0) {
+        reachedATurn = true;
+        break;
+      }
+    }
+    expect(reachedATurn).toBe(true);
+
+    await expect(page.locator('[data-enemy-card="e2e-life-status-a"]')).toBeVisible();
+    await expect(page.locator('[data-enemy-card="e2e-life-status-b"]')).toBeVisible();
+    await expect.poll(async () => {
+      const state = await readStorage(page, 'initEnemiesState', {});
+      return state.placedEnemies?.map((entry) => entry.enemy.vida);
+    }).toEqual([0, 1]);
+  });
+
+  test('Vida Compartida excluye cartas especiales sin Vida al marcar y al eliminar', async ({ page }) => {
+    await openApocalypse(page, [
+      enemyEntry('e2e-life-special-a', { position: 1 }),
+      specialEntry('e2e-life-special-card', { position: 3 }),
+    ]);
+
+    await toggleEvents(page);
+    await page.getByTestId('shared-lifeline-add').click();
+
+    const notice = page.getByTestId('shared-lifeline-notice');
+    await expect(notice).toBeVisible();
+    await expect(notice.getByTestId('shared-lifeline-enemy')).toHaveCount(1);
+    await expect(notice).not.toContainText('Carta especial E2E');
+    await expect.poll(async () => {
+      const game = await readStorage(page, 'gameState', {});
+      return game.sharedLifeline?.enemyUuids;
+    }).toEqual(['e2e-life-special-a']);
+
+    // Estado antiguo: la carta especial quedó guardada en el snapshot de marcados.
+    await page.evaluate(() => {
+      const game = JSON.parse(localStorage.getItem('gameState') || '{}');
+      game.sharedLifeline = {
+        active: true,
+        enemyUuids: ['e2e-life-special-a', 'e2e-life-special-card'],
+      };
+      localStorage.setItem('gameState', JSON.stringify(game));
+    });
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForSelector('.track-slot');
+    await expect(page.getByTestId('shared-lifeline-enemy')).toHaveCount(1);
+
+    await reduceByOne(page, 'e2e-life-special-a');
+    await expect(page.locator('[data-enemy-card="e2e-life-special-a"]')).toHaveCount(0);
+    await expect.poll(async () => {
+      const state = await readStorage(page, 'initEnemiesState', {});
+      return state.placedEnemies?.map((entry) => entry.enemy.uuid);
+    }).toEqual(['e2e-life-special-card']);
+    await expect(page.getByTestId('shared-lifeline-enemy')).toHaveCount(0);
   });
 
   test('la portada muestra la versión 1.1.0 y abre el registro de cambios', async ({ page }) => {

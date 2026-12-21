@@ -8039,3 +8039,17 @@ E2E        299 tests
 Unit       386 tests
 E2E        307 tests
 ```
+
+## Iteración 483 — Ajustes de Abatir y Vida Compartida
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Abatir en español** | La etiqueta de la opción interna de Monstruos Distraídos retira el aclarado inglés y queda como Abatir; Take Down se conserva en la interfaz inglesa. | `src/i18n/es.json`, `src/components/track/UnawareMonstersPanel.jsx`, `src/data/changelog.js` |
+| **Vida Compartida y turnos** | Las muertes automáticas de un marcado ya no dependen de que otro marcado siga vivo: el marcado a 0 se retiene siempre, incluso al llegar su turno o al resolver estados de inicio, y solo la retirada conjunta cuando todos los marcados presentes están a 0 puede eliminarlo. | `src/utils/sharedLifeline.js`, `src/pages/InitTracker.jsx`, `src/components/track/SharedLifelineNotice.jsx`, `src/components/ModalEnemyCard.jsx` |
+| **Cartas especiales** | Se excluyen de la marca las cartas especiales sin Vida y los héroes caídos, tanto al activar como al leer insignias, listas, contadores y eliminaciones; los snapshots antiguos con esos UUID tampoco los cuentan. | `src/utils/sharedLifeline.js`, `src/components/TopMenu.jsx`, `src/components/track/SharedLifelineNotice.jsx`, `src/components/ModalEnemyCard.jsx`, `src/pages/InitTracker.jsx` |
+| **Pruebas y manual** | 2 pruebas unitarias nuevas y 3 E2E nuevas sobre la retención al inicio del turno, la retención tras estados de inicio y la exclusión de cartas especiales. README y tutoriales ES/EN actualizados con la regla. | `src/utils/sharedLifeline.test.js`, `tests/e2e/monstruos-polimorfos.spec.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       388 tests
+E2E        310 tests
+```

@@ -119,7 +119,7 @@ export default function UnawareMonstersPanel({ onDrawCard }) {
             className="mt-0.5 h-4 w-4 shrink-0 accent-orange-500"
           />
           <span>
-            {t.unawareTakeDownTitle || 'Abatir (TAKE DOWN)'}
+            {t.unawareTakeDownTitle || 'Abatir'}
             <span className="block text-[0.55rem] font-normal text-orange-100/70">
               {t.unawareTakeDownToggle || 'Activar Abatir'}
             </span>

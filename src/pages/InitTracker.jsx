@@ -122,8 +122,8 @@ import { healSurvivors } from '@/utils/hiloDeVida';
 import {
   areAllMarkedSharedLifelineEnemiesAtZero,
   getMarkedSharedLifelineEntries,
-  hasOtherLivingSharedLifelineEnemy,
   isSharedLifelineMarked,
+  isSharedLifelineMonster,
 } from '@/utils/sharedLifeline';
 import { formatCardText } from '@/utils/cardText';
 import { appendGameLog, clearGameLog, replaceLastGameLog } from '@/utils/gameLog';
@@ -5805,23 +5805,23 @@ const InitTracker = () => {
 
   const finalizeEnemyDeath = (enemy, defeatMessage) => {
     if (!enemy?.uuid) return false;
-    if (isSharedLifelineMarked(enemy.uuid, sharedLifeline)) {
-      if (hasOtherLivingSharedLifelineEnemy(enemy.uuid, placedEnemies, sharedLifeline)) {
-        setPlacedEnemies((prev) => prev.map((entry) => (
-          entry.enemy.uuid === enemy.uuid ? { ...entry, enemy } : entry
-        )));
+    if (
+      isSharedLifelineMarked(enemy.uuid, sharedLifeline)
+      && isSharedLifelineMonster(enemy)
+    ) {
+      // Un enemigo marcado nunca se elimina por una comprobación individual
+      // (inicio/fin de turno, estados o daño). Queda retenido a 0 hasta que el
+      // efecto colectivo de Vida Compartida retire a todos los marcados.
+      setPlacedEnemies((prev) => prev.map((entry) => (
+        entry.enemy.uuid === enemy.uuid ? { ...entry, enemy } : entry
+      )));
+      if (!areAllMarkedSharedLifelineEnemiesAtZero(placedEnemies, sharedLifeline)) {
         const name = tee?.[enemy.id] || enemy.nombre || enemy.id;
         const holdMessage = ti.sharedLifelineHoldToast
           || '☠ {name} llega a 0 de Vida, pero Vida Compartida lo mantiene en el track hasta que todos los marcados lleguen a 0.';
         showScenarioToast(holdMessage.replace('{name}', name));
-        return false;
       }
-      const markedUuids = getMarkedSharedLifelineEntries(placedEnemies, sharedLifeline)
-        .map((entry) => entry.enemy.uuid);
-      if (!markedUuids.includes(enemy.uuid)) markedUuids.push(enemy.uuid);
-      showScenarioToast(ti.sharedLifelineDefeatToast || '☠ Todos los Monstruos de Vida Compartida son derrotados.');
-      removeEnemiesByUUIDs(markedUuids);
-      return true;
+      return false;
     }
     showScenarioToast(defeatMessage);
     removeEnemyByUUID(enemy.uuid);

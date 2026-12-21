@@ -61,6 +61,10 @@ import EffectsPanel from '@/components/EffectsPanel';
 import distraidoIcon from '@/assets/assets_logo/distraido.png';
 import alertaIcon from '@/assets/assets_logo/alerta.png';
 import polimorfismoIcon from '@/assets/assets_logo/polimorfismo.png';
+import {
+  getMarkedSharedLifelineEntries,
+  isSharedLifelineMonster,
+} from '@/utils/sharedLifeline';
 
 
 const RuneStackIcon = ({ size = 20 }) => (
@@ -2649,7 +2653,9 @@ const TopMenu = ({
                     data-testid="shared-lifeline-add"
                     onClick={() => {
                       activateSharedLifeline(
-                        (placedEnemies || []).map((entry) => entry?.enemy?.uuid).filter(Boolean),
+                        (placedEnemies || [])
+                          .filter((entry) => isSharedLifelineMonster(entry?.enemy))
+                          .map((entry) => entry.enemy.uuid),
                       );
                       setActiveMenu(null);
                     }}
@@ -2662,7 +2668,7 @@ const TopMenu = ({
                     data-testid="shared-lifeline-active"
                     className="mt-3 inline-flex rounded-full border border-red-700 bg-slate-950/50 px-2 py-1 text-[0.65rem] text-red-100"
                   >
-                    {t.unawareActive || 'Mecánica activa'} · {(sharedLifeline.enemyUuids || []).length}
+                    {t.unawareActive || 'Mecánica activa'} · {getMarkedSharedLifelineEntries(placedEnemies, sharedLifeline).length}
                   </span>
                 )}
               </div>

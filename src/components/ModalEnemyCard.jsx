@@ -27,6 +27,7 @@ import RulesText from '@/components/RulesText';
 import boarBackground from '@/assets/interactions/runic.avif';
 import distraidoIcon from '@/assets/assets_logo/distraido.png';
 import alertaIcon from '@/assets/assets_logo/alerta.png';
+import { isSharedLifelineMonster } from '@/utils/sharedLifeline';
 import { GiHealthPotion, GiRunningNinja, GiSwordClash, GiShieldReflect, GiSteeltoeBoots, GiBloodySword, GiArcheryTarget, GiMoebiusTrefoil } from "react-icons/gi";
 import { MdLooksOne,  MdLooksTwo,  MdLooks3,  MdLooks4,  MdLooks5,  MdLooks6,} from 'react-icons/md';
 
@@ -108,7 +109,8 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
   const sharedLifelineMarked = Boolean(
     sharedLifeline?.active
     && Array.isArray(sharedLifeline.enemyUuids)
-    && sharedLifeline.enemyUuids.includes(uuid),
+    && sharedLifeline.enemyUuids.includes(uuid)
+    && isSharedLifelineMonster(enemy),
   );
   const enemyAuraIds = [...new Set([...(enemy.auras || []), ...getEnemyAuraIds(enemy.id)])];
   const apocalypseBossTheme = getApocalypseBossTheme(id);

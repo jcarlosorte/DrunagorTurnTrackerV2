@@ -1,3 +1,17 @@
+const SHARED_LIFELINE_NON_MONSTER_TYPES = new Set(['especial', 'fallenHero']);
+
+/**
+ * True solo para enemigos con Vida real. Las cartas especiales (ataques de
+ * jefes, comandantes u overlords) y los héroes caídos no tienen Vida y no
+ * deben entrar en la Vida Compartida.
+ */
+export function isSharedLifelineMonster(enemy) {
+  if (!enemy?.uuid) return false;
+  if (SHARED_LIFELINE_NON_MONSTER_TYPES.has(enemy.tipo)) return false;
+  if (enemy.vida === null || enemy.vida === undefined || enemy.vida === '') return false;
+  return Number.isFinite(Number(enemy.vida));
+}
+
 export function getSharedLifelineUuids(sharedLifeline) {
   return Array.isArray(sharedLifeline?.enemyUuids) ? sharedLifeline.enemyUuids : [];
 }
@@ -10,7 +24,9 @@ export function isSharedLifelineMarked(uuid, sharedLifeline) {
 export function getMarkedSharedLifelineEntries(placedEnemies, sharedLifeline) {
   if (!sharedLifeline?.active || !Array.isArray(placedEnemies)) return [];
   const marked = new Set(getSharedLifelineUuids(sharedLifeline));
-  return placedEnemies.filter((entry) => marked.has(entry?.enemy?.uuid));
+  return placedEnemies.filter(
+    (entry) => marked.has(entry?.enemy?.uuid) && isSharedLifelineMonster(entry.enemy),
+  );
 }
 
 /** True while at least one other marked enemy on the track still has Health. */

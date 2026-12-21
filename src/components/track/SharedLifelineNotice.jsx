@@ -2,7 +2,7 @@ import { useGame } from '@/context/GameContext';
 import { useInitEnemies } from '@/context/InitEnemiesContext';
 import { useLanguage } from '@/context/LanguageContext';
 import TrackWarningBanner from '@/components/track/TrackWarningBanner';
-import { getSharedLifelineUuids } from '@/utils/sharedLifeline';
+import { getMarkedSharedLifelineEntries } from '@/utils/sharedLifeline';
 
 export default function SharedLifelineNotice({ getEnemyName }) {
   const { sharedLifeline } = useGame();
@@ -12,8 +12,7 @@ export default function SharedLifelineNotice({ getEnemyName }) {
 
   if (!sharedLifeline?.active) return null;
 
-  const markedUuids = new Set(getSharedLifelineUuids(sharedLifeline));
-  const marked = (placedEnemies || []).filter((entry) => markedUuids.has(entry?.enemy?.uuid));
+  const marked = getMarkedSharedLifelineEntries(placedEnemies, sharedLifeline);
 
   return (
     <div data-testid="shared-lifeline-notice" className="mb-2">

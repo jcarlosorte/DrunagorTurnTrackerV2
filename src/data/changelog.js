@@ -28,7 +28,7 @@ export const CHANGELOG_ENTRIES = [
             en: 'While Unaware, enemies hide their special abilities and show a button to draw a behavior card from the Polymorph Monster Deck. While Aware, their usual card returns. If no enemies remain on the track, the mechanic automatically returns to Unaware.',
           },
           {
-            es: 'Incluye la opción Abatir (Take Down), desactivada por defecto, con su texto de ayuda completo para eliminar Monstruos Distraídos y resolver el Comportamiento Errático de los monstruos cercanos.',
+            es: 'Incluye la opción Abatir, desactivada por defecto, con su texto de ayuda completo para eliminar Monstruos Distraídos y resolver el Comportamiento Errático de los monstruos cercanos.',
             en: 'Includes the optional Take Down toggle, disabled by default, with its full help text for slaying Unaware Monsters and resolving the Erratic Behavior of nearby monsters.',
           },
         ],
@@ -52,8 +52,8 @@ export const CHANGELOG_ENTRIES = [
         },
         items: [
           {
-            es: 'Nueva pasiva sobre el track: al activarla se marcan los enemigos presentes en ese momento, que no son derrotados al bajar a 0 de Vida hasta que todos los marcados llegan a 0. Entonces se eliminan todos a la vez. Al desactivarla vuelven las reglas normales.',
-            en: 'New passive shown above the track: activating it marks the enemies present at that moment, which are not defeated at 0 Health until all marked enemies reach 0. They are then all defeated together. Deactivating it restores the normal rules.',
+            es: 'Nueva pasiva sobre el track: al activarla se marcan los monstruos con Vida presentes en ese momento; las cartas especiales sin Vida y los héroes caídos quedan fuera. Los marcados no son derrotados al bajar a 0 de Vida, tampoco al llegar su turno, hasta que todos los marcados presentes llegan a 0. Entonces se eliminan todos a la vez. Al desactivarla vuelven las reglas normales.',
+            en: 'New passive shown above the track: activating it marks the monsters with Health present at that moment; special cards without Health and fallen heroes are excluded. Marked enemies are not defeated at 0 Health, including when their turn arrives, until all marked enemies present reach 0. They are then all defeated together. Deactivating it restores the normal rules.',
           },
         ],
       },
