@@ -12,6 +12,26 @@ export const COMMANDER_RUNE_POSITION = {
   gris: 9,
 };
 
+/**
+ * Hermanos que se invocan como un único comandante de escenario. Comparten
+ * mazo de ataque y cada mitad del track pertenece a uno de ellos.
+ */
+export const COMMANDER_PAIR_SIBLINGS = {
+  hero_lorennor: 'hero_uldannor',
+  hero_uldannor: 'hero_lorennor',
+};
+
+export const COMMANDER_PAIR_OWNER_BY_POSITION = {
+  arriba: 'hero_lorennor',
+  abajo: 'hero_uldannor',
+};
+
+export const isPairedCommanderId = (id) => (
+  Object.prototype.hasOwnProperty.call(COMMANDER_PAIR_SIBLINGS, id)
+);
+
+export const getCommanderSiblingId = (id) => COMMANDER_PAIR_SIBLINGS[id] || null;
+
 const ATTACK_CARD_POOLS = [
   CARTAS_COMANDANTE,
   CARTAS_OVERLORD,
@@ -105,23 +125,41 @@ const getCommanderEntry = (placedEnemies, commanderUUID) => placedEnemies.find(
   (entry) => entry.enemy.uuid === commanderUUID,
 );
 
+const getCommanderGroupEntries = (placedEnemies, commanderUUID) => {
+  const commanderEntry = getCommanderEntry(placedEnemies, commanderUUID);
+  if (!commanderEntry) return [];
+  const siblingId = getCommanderSiblingId(commanderEntry.enemy.id);
+  if (!siblingId) return [commanderEntry];
+  const siblingEntry = placedEnemies.find((entry) => (
+    entry.enemy.id === siblingId && entry.enemy.categoria === 'comandante'
+  ));
+  return siblingEntry ? [commanderEntry, siblingEntry] : [commanderEntry];
+};
+
+const getCardOwner = (groupEntries, card, fallback) => {
+  if (!isPairedCommanderId(fallback?.id)) return fallback;
+  const ownerId = COMMANDER_PAIR_OWNER_BY_POSITION[card?.runePosition];
+  return groupEntries.find((entry) => entry.enemy.id === ownerId)?.enemy || fallback;
+};
+
 const getDeckCards = (ids = []) => ids
   .map((id) => getAttackCardById(id))
   .filter(Boolean);
 
 /** Roba una carta del mazo restante y la coloca como ataque del enemigo. */
 export function drawCommanderCard(placedEnemies, commanderUUID, random = Math.random) {
-  const commander = getCommanderEntry(placedEnemies, commanderUUID)?.enemy;
+  const groupEntries = getCommanderGroupEntries(placedEnemies, commanderUUID);
+  const commander = groupEntries[0]?.enemy;
   const deck = commander?.commanderDeck;
   if (!commander || !Array.isArray(deck) || deck.length === 0) return placedEnemies;
   const index = Math.floor(random() * deck.length);
   const card = getAttackCardById(deck[index]);
-  const nextEntry = buildCommanderAttackEntry(card, commander);
+  const nextEntry = buildCommanderAttackEntry(card, getCardOwner(groupEntries, card, commander));
   if (!nextEntry) return placedEnemies;
   const nextDeck = deck.filter((_, deckIndex) => deckIndex !== index);
   return placedEnemies
     .map((entry) => (
-      entry.enemy.uuid === commanderUUID
+      groupEntries.some((groupEntry) => groupEntry.enemy.uuid === entry.enemy.uuid)
         ? { ...entry, enemy: { ...entry.enemy, commanderDeck: nextDeck } }
         : entry
     ))
@@ -138,8 +176,10 @@ export function reshuffleCommanderDeck(
   drawCount,
   random = Math.random,
 ) {
-  const commander = getCommanderEntry(placedEnemies, commanderUUID)?.enemy;
+  const groupEntries = getCommanderGroupEntries(placedEnemies, commanderUUID);
+  const commander = groupEntries[0]?.enemy;
   if (!commander) return placedEnemies;
+  const groupUUIDs = new Set(groupEntries.map((entry) => entry.enemy.uuid));
   const origin = Array.isArray(commander.commanderDeckOrigin)
     ? commander.commanderDeckOrigin
     : commander.commanderDeck;
@@ -151,10 +191,10 @@ export function reshuffleCommanderDeck(
   const drawn = shuffled.slice(0, count);
   const remaining = shuffled.slice(count).map((card) => card.id);
   const withoutAttacks = placedEnemies.filter((entry) => !(
-    entry.enemy.sourceEnemyUUID === commanderUUID && entry.enemy.uuid !== commanderUUID
+    groupUUIDs.has(entry.enemy.sourceEnemyUUID) && !groupUUIDs.has(entry.enemy.uuid)
   ));
   const withDeck = withoutAttacks.map((entry) => (
-    entry.enemy.uuid === commanderUUID
+    groupUUIDs.has(entry.enemy.uuid)
       ? {
         ...entry,
         enemy: {
@@ -165,7 +205,9 @@ export function reshuffleCommanderDeck(
       }
       : entry
   ));
-  return withDeck.concat(drawn.map((card) => buildCommanderAttackEntry(card, commander)));
+  return withDeck.concat(drawn.map((card) => (
+    buildCommanderAttackEntry(card, getCardOwner(groupEntries, card, commander))
+  )));
 }
 
 /** Marca como descartada una carta de ataque que se retira del track. */
@@ -173,8 +215,11 @@ export function discardCommanderCard(placedEnemies, attackUUID) {
   const attack = placedEnemies.find((entry) => entry.enemy.uuid === attackUUID)?.enemy;
   const commanderUUID = attack?.sourceEnemyUUID;
   if (!commanderUUID || attack?.uuid === commanderUUID) return placedEnemies;
+  const groupUUIDs = new Set(
+    getCommanderGroupEntries(placedEnemies, commanderUUID).map((entry) => entry.enemy.uuid),
+  );
   return placedEnemies.map((entry) => {
-    if (entry.enemy.uuid !== commanderUUID) return entry;
+    if (!groupUUIDs.has(entry.enemy.uuid)) return entry;
     const discard = entry.enemy.commanderDiscard || [];
     return {
       ...entry,

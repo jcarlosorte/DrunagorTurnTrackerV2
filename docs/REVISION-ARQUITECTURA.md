@@ -8105,3 +8105,17 @@ E2E        311 tests
 Unit       399 tests
 E2E        319 tests
 ```
+
+## Iteración 488 — Hermanos Lorennor y Uldannor
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Invocación conjunta** | Los comandantes de escenario Héroe Lorennor y Héroe Uldannor se añaden a la vez: basta seleccionar a uno en el alta manual para que aparezca el otro, el modal de PC muestra ambos nombres, comparten el mismo valor de PC y multiplicador, y si alguno ya está en el track no se vuelven a colocar. Cada Hermano recibe su propio color. | `src/pages/InitTracker.jsx`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Mazo de ataque compartido** | Ambos Hermanos mantienen sincronizados el mazo, el origen y el descarte, de modo que robar, barajar o descartar desde cualquiera de las dos fichas actualiza a los dos. Las cartas colocadas en la mitad superior pertenecen a Lorennor y las de la inferior a Uldannor; el `sourceEnemyUUID` de cada carta se asigna según `runePosition`, para que las consecuencias y efectos recaigan en el Hermano correcto. | `src/utils/commanderDeck.js`, `src/pages/InitTracker.jsx` |
+| **Hilo de Vida Compartido automático** | Al invocar a los Hermanos se activa el Hilo de Vida Compartido y ambos UUID se añaden a la marca. Si la mecánica ya estaba activa, se suman a los marcados existentes en lugar de sustituirlos. | `src/pages/InitTracker.jsx` |
+| **Pruebas y manual** | 1 prueba unitaria nueva para el mazo compartido y 3 E2E nuevas para invocación conjunta, sincronización al robar e incorporación a un Hilo ya activo; se actualiza la prueba existente de comandantes nuevos. README, tutoriales ES/EN y registro de cambios actualizados. | `src/utils/commanderDeck.test.js`, `tests/e2e/hermanos-lorennor-uldannor.spec.js`, `tests/e2e/enemigos-nuevos.spec.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md`, `src/data/changelog.js` |
+
+```text
+Unit       400 tests
+E2E        322 tests
+```

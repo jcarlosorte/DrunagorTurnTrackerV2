@@ -1638,7 +1638,9 @@
     "sharedLifelineHoldToast": "☠ {name} llega a 0 de Vida, pero el Hilo de Vida Compartido lo mantiene en el track hasta que todos los marcados lleguen a 0.",
     "sharedLifelineDefeatToast": "☠ Todos los Monstruos marcados por el Hilo de Vida Compartido son derrotados.",
     "sharedLifelineHealth": "Vida",
-    "sharedLifelineMarkedBadge": "Hilo de Vida Compartido"
+    "sharedLifelineMarkedBadge": "Hilo de Vida Compartido",
+    "commanderBrothersAlreadyPresent": "Los Hermanos ya están en el track.",
+    "commanderBrothersSharedLifeline": "🕸️ Los Hermanos se unen al Hilo de Vida Compartido."
   },
   "scenarioCard": {
     "Manifiesta": "Manifiesta",

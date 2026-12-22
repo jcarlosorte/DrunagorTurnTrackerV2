@@ -44,7 +44,9 @@ test.describe('Nuevos enemigos de Apocalipsis', () => {
     await expect(page.getByRole('dialog', { name: 'Seleccionar enemigo manualmente' })).toHaveCount(0);
     await expect.poll(async () => page.evaluate(() => {
       const state = JSON.parse(localStorage.getItem('initEnemiesState') || '{}');
-      return (state.placedEnemies || []).some((entry) => entry.enemy.id === 'hero_lorennor');
+      const ids = (state.placedEnemies || []).map((entry) => entry.enemy.id);
+      return ids.filter((id) => id === 'hero_lorennor').length === 1
+        && ids.filter((id) => id === 'hero_uldannor').length === 1;
     })).toBe(true);
   });
 

@@ -63,6 +63,22 @@ export const CHANGELOG_ENTRIES = [
       },
       {
         heading: {
+          es: 'Hermanos Lorennor y Uldannor',
+          en: 'Lorennor and Uldannor Brothers',
+        },
+        items: [
+          {
+            es: 'Los comandantes de escenario Héroe Lorennor y Héroe Uldannor se invocan juntos con un único valor de PC. Comparten una sola baraja de ataque: las cartas de la mitad superior pertenecen a Lorennor y las de la inferior a Uldannor, de modo que las consecuencias y efectos de cada carta se aplican al Hermano de esa mitad. Si uno ya está en el track, no se vuelven a añadir.',
+            en: 'The scenario commanders Hero Lorennor and Hero Uldannor are summoned together with a single PC value. They share one attack deck: cards on the upper half belong to Lorennor and those on the lower half to Uldannor, so the consequences and effects of each card apply to the brother on that side. If either is already on the track, they are not added again.',
+          },
+          {
+            es: 'Al invocarlos se activa automáticamente el Hilo de Vida Compartido y ambos quedan marcados; si la mecánica ya está activa, se añaden a los marcados existentes sin sustituirlos.',
+            en: 'Summoning them automatically activates Shared Lifeline and marks both; if the mechanic is already active, they are added to the existing marked enemies without replacing them.',
+          },
+        ],
+      },
+      {
+        heading: {
           es: 'Jinete del Hambre',
           en: 'Famine Horseman',
         },

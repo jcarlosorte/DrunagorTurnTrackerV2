@@ -43,7 +43,15 @@ import EnemyPortraitBackdrop from '@/components/track/EnemyPortraitBackdrop';
 import ResponsiveImage from '@/components/track/ResponsiveImage';
 import PageTransition from "@/components/PageTransition";
 import ModalCommanderPC from '@/components/ModalCommanderPC';
-import { buildCommanderAttackEntry, drawCommanderCard, reshuffleCommanderDeck, shuffleCards } from '@/utils/commanderDeck';
+import {
+  buildCommanderAttackEntry,
+  COMMANDER_PAIR_OWNER_BY_POSITION,
+  drawCommanderCard,
+  getCommanderSiblingId,
+  isPairedCommanderId,
+  reshuffleCommanderDeck,
+  shuffleCards,
+} from '@/utils/commanderDeck';
 import { ModalEnemyCard } from '@/components/ModalEnemyCard';
 import { adjustCapabilitiesByRunes } from '@/components/adjustCapabilitiesByRunes';
 
@@ -395,7 +403,7 @@ const InitTracker = () => {
     ...pilasConcentrada.filter((pila) => pila.estado === 'activa'),
     ...nodosOscuridad.filter((nodo) => nodo.estado === 'activa'),
   ];
-  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, addEmptyDarknessNodes, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, shuffleFlickeringBoarDeckNow, resetFlickeringBoarDeckFull, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, addGilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, callToArms, activateCallToArms, resetCallToArms, addCallToArmsPnj, removeCallToArmsPnj, unawareMonsters, setUnawareFace, resetUnawareMonsters, polymorphDeckMechanicActive, drawPolymorphMonsterCardNow, resetPolymorphDeckMechanic, resetPolymorphMonsterDeckFull, sharedLifeline, resetSharedLifeline, resetFamineHorseman, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
+  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, addEmptyDarknessNodes, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, shuffleFlickeringBoarDeckNow, resetFlickeringBoarDeckFull, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, addGilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, callToArms, activateCallToArms, resetCallToArms, addCallToArmsPnj, removeCallToArmsPnj, unawareMonsters, setUnawareFace, resetUnawareMonsters, polymorphDeckMechanicActive, drawPolymorphMonsterCardNow, resetPolymorphDeckMechanic, resetPolymorphMonsterDeckFull, sharedLifeline, activateSharedLifeline, resetSharedLifeline, resetFamineHorseman, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
   siegeActiveRef.current = siegeEvent.active;
   paleDeathActiveRef.current = paleDeathEvent.active;
 
@@ -1461,6 +1469,30 @@ const InitTracker = () => {
     if (selected.id === 'ravenous_abomination' && !silentSummon) {
       showScenarioToast(ti.manualRavenousAbominationHint);
     }
+    const pairedSiblingId = selected.categoria === 'comandante'
+      ? getCommanderSiblingId(selected.id)
+      : null;
+    if (
+      pairedSiblingId
+      && placedEnemies.some((entry) => (
+        entry.enemy.id === selected.id || entry.enemy.id === pairedSiblingId
+      ))
+    ) {
+      showScenarioToast(ti.commanderBrothersAlreadyPresent || 'Los Hermanos ya están en el track.');
+      return;
+    }
+    const pairedSibling = pairedSiblingId
+      ? findEnemyVariant(ENEMIES, {
+        id: pairedSiblingId,
+        categoria: 'comandante',
+        comportamiento: behaviorType,
+        enemies: [...(enemies || []), ...enemiesInSelectedExpansions.map((entry) => entry.id)],
+      })
+      : null;
+    if (pairedSiblingId && !pairedSibling) {
+      showScenarioToast(`${ti.noSePudoColocar || 'No se pudo colocar'}: ${tee?.[pairedSiblingId] || pairedSiblingId}`);
+      return;
+    }
     const uuid = forcedUUID || createId();
     const isBig = selected.size === 'grande';
     const colorId = forcedColorId === 'noColor' ? undefined : assignColorToEnemy(uuid, isBig, forcedColorId);
@@ -1504,8 +1536,71 @@ const InitTracker = () => {
         };  
         if (ver === 'show') showToast(selected);
         placeEnemyWithDarkness({ enemy });
+        let siblingTarget = null;
+        if (pairedSibling) {
+          const siblingUuid = createId();
+          const siblingIsBig = pairedSibling.size === 'grande';
+          const used = new Set(siblingIsBig ? usedColorsBig : usedColors);
+          if (siblingIsBig === isBig && colorId) used.add(colorId);
+          const colorSource = siblingIsBig ? ENEMY_RING_COLORS_BIG : ENEMY_RING_COLORS;
+          const siblingColorId = colorSource.find((color) => !used.has(color.id))?.id;
+          const siblingColor = assignColorToEnemy(siblingUuid, siblingIsBig, siblingColorId || false);
+          const siblingTotalVida = commanderNoPc.includes(pairedSibling.id)
+            ? pairedSibling.vida
+            : pairedSibling.vida * (
+              (Number.isFinite(pcValue) ? pcValue : 0) + multiplier * numHeroes
+            );
+          const siblingRuneIndex = runesColorMap[pairedSibling.rune];
+          const siblingCaps = adjustCapabilitiesByRunes(
+            pairedSibling.capacidades,
+            pairedSibling.rune,
+            getRuneCount,
+          );
+          const siblingStates = getEnemyStatusCatalog().map(estado => ({ id: estado.id, count: 0 }));
+          if (pairedSibling.tiempo > 0) {
+            const tiempoState = siblingStates.find(estado => estado.id === 'TIEMPO');
+            if (tiempoState) tiempoState.count = pairedSibling.tiempo;
+          }
+          const siblingEnemy = {
+            uuid: siblingUuid,
+            name: pairedSibling.nombre,
+            id: pairedSibling.id,
+            rune: pairedSibling.rune,
+            imagen: pairedSibling.imagen,
+            runePosition: pairedSibling.runePosition,
+            position: siblingRuneIndex,
+            categoria: category,
+            comportamiento: behaviorType,
+            vida: siblingTotalVida,
+            vidaMax: siblingTotalVida,
+            movimiento: pairedSibling.movimiento,
+            ataque: pairedSibling.ataque,
+            color: pairedSibling.color,
+            inmunidad: pairedSibling.inmunidad,
+            tipo_ataque: pairedSibling.tipo_ataque,
+            capacidades: siblingCaps,
+            capacidadesOriginales: pairedSibling.capacidades,
+            auras: pairedSibling.auras,
+            size: pairedSibling.size,
+            ringColor: siblingColor,
+            cara: pairedSibling.cara,
+            estadosAlterados: siblingStates
+          };
+          placeEnemyWithDarkness({ enemy: siblingEnemy });
+          siblingTarget = { enemy: pairedSibling, uuid: siblingUuid };
+          const currentSharedUuids = sharedLifeline?.active && Array.isArray(sharedLifeline.enemyUuids)
+            ? sharedLifeline.enemyUuids
+            : [];
+          activateSharedLifeline([...currentSharedUuids, uuid, siblingUuid]);
+          if (!silentSummon) {
+            showScenarioToast(
+              ti.commanderBrothersSharedLifeline
+                || '🕸️ Los Hermanos se unen al Hilo de Vida Compartido.',
+            );
+          }
+        }
         // 👉 Añadir cartas de ataque del comandante:
-        placeCommanderCards(selected, uuid, false, deckOverride);
+        placeCommanderCards(selected, uuid, false, deckOverride, siblingTarget);
       };
       // ⚙️ Si está en lista de exclusión → saltamos el modal
       if (commanderNoPc.includes(selected.id)) {
@@ -1527,13 +1622,19 @@ const InitTracker = () => {
       }
       // ⚙️ Si no, abrir modal como antes
       else {
+        const pcModalCommander = pairedSibling
+          ? {
+            ...selected,
+            nombre: `${getEnemyName(selected.id, selected.color)} + ${getEnemyName(pairedSibling.id, pairedSibling.color)}`,
+          }
+          : selected;
         openCommanderPCModal((result) => {
           const nextPc = typeof result === 'number' ? result : result?.pcValue;
           const deck = typeof result === 'object' ? result?.deck : null;
           const rawMultiplier = typeof result === 'object' ? Number(result?.multiplier) : 1;
           const nextMultiplier = Number.isFinite(rawMultiplier) && rawMultiplier >= 0 ? rawMultiplier : 1;
           createAndPlaceCommander(nextPc, deck, nextMultiplier);
-        }, selected);
+        }, pcModalCommander);
       }
       return uuid;
     } else if (selected.categoria === 'overlord') {      
@@ -1895,7 +1996,15 @@ const InitTracker = () => {
     openCommanderPCModal(placeRandomCommander);
   };
 
-  const placeCommanderCards = (enemy, commanderUUID, isTurnActivation = false, deckOverride = null) => {
+  const placeCommanderCards = (
+    enemy,
+    commanderUUID,
+    isTurnActivation = false,
+    deckOverride = null,
+    pairedEnemyTarget = null,
+  ) => {
+    const targets = [{ enemy, uuid: commanderUUID }];
+    if (pairedEnemyTarget?.enemy && pairedEnemyTarget?.uuid) targets.push(pairedEnemyTarget);
     const enemyId = enemy.id;
     const enemyColor = enemy.color;
     const defaultDeck = CARTAS_COMANDANTE.filter((card) => (
@@ -1916,16 +2025,29 @@ const InitTracker = () => {
     const selected = shuffled.slice(0, numHeroes);
     const remaining = shuffled.slice(numHeroes).map((card) => card.id);
     const nombreCommander = getEnemyName(enemyId, enemyColor);
-    const commanderData = { ...enemy, uuid: commanderUUID, displayName: nombreCommander };
-    const nuevas = selected.map((carta) => buildCommanderAttackEntry(carta, commanderData));
+    const commanderDatas = targets.map(({ enemy: targetEnemy, uuid: targetUUID }) => ({
+      ...targetEnemy,
+      uuid: targetUUID,
+      displayName: getEnemyName(targetEnemy.id, targetEnemy.color),
+    }));
+    const nuevas = selected.map((carta) => {
+      const ownerByPosition = commanderDatas.find((data) => (
+        data.id === COMMANDER_PAIR_OWNER_BY_POSITION[carta.runePosition]
+      ));
+      const owner = targets.length > 1 && isPairedCommanderId(enemyId)
+        ? ownerByPosition || commanderDatas[0]
+        : commanderDatas[0];
+      return buildCommanderAttackEntry(carta, owner);
+    });
     const msgWar = ti.voragineWarning.replace('{name}', nombreCommander);
     if (isTurnActivation) {
       setWarningMessage(msgWar);
       setTimeout(() => setWarningMessage(null), 3000);
     }
     setPlacedEnemies((prev) => {
+      const targetUUIDs = new Set(targets.map(({ uuid: targetUUID }) => targetUUID));
       const withDeck = prev.map((entry) => (
-        entry.enemy.uuid === commanderUUID
+        targetUUIDs.has(entry.enemy.uuid)
           ? {
             ...entry,
             enemy: {

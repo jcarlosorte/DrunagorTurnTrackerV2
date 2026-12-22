@@ -1636,7 +1636,9 @@
     "sharedLifelineHoldToast": "☠ {name} reaches 0 Health, but Shared Lifeline keeps it on the track until all marked enemies reach 0.",
     "sharedLifelineDefeatToast": "☠ All Shared Lifeline Monsters are defeated.",
     "sharedLifelineHealth": "Health",
-    "sharedLifelineMarkedBadge": "Shared Lifeline"
+    "sharedLifelineMarkedBadge": "Shared Lifeline",
+    "commanderBrothersAlreadyPresent": "The Brothers are already on the track.",
+    "commanderBrothersSharedLifeline": "🕸️ The Brothers join Shared Lifeline."
   },
   "scenarioCard": {
     "Manifiesta": "Manifest",

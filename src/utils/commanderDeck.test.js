@@ -6,7 +6,9 @@ import {
   discardCommanderCard,
   drawCommanderCard,
   generateRandomCommanderDeck,
+  getCommanderSiblingId,
   getCommanderDeckForExpansion,
+  isPairedCommanderId,
   isCommanderDeckValid,
   reshuffleCommanderDeck,
 } from '@/utils/commanderDeck';
@@ -64,5 +66,68 @@ describe('barajas de comandante', () => {
     expect(afterShuffle.commanderDeck).toHaveLength(8);
     expect(afterShuffle.commanderDiscard).toEqual([]);
     expect(shuffled.filter((entry) => entry.enemy.sourceEnemyUUID === commander.uuid)).toHaveLength(2);
+  });
+
+  it('los hermanos comparten el mazo y cada carta pertenece al lado de su posición', () => {
+    expect(isPairedCommanderId('hero_lorennor')).toBe(true);
+    expect(isPairedCommanderId('hero_uldannor')).toBe(true);
+    expect(getCommanderSiblingId('hero_lorennor')).toBe('hero_uldannor');
+    expect(getCommanderSiblingId('hero_uldannor')).toBe('hero_lorennor');
+
+    const deck = getCommanderDeckForExpansion('base');
+    const deckIds = deck.map((card) => card.id);
+    const makeCommander = (id, uuid) => ({
+      enemy: {
+        uuid,
+        id,
+        nombre: id,
+        displayName: id,
+        categoria: 'comandante',
+        commanderDeck: [...deckIds],
+        commanderDeckOrigin: [...deckIds],
+        commanderDiscard: [],
+      },
+    });
+    const initial = [makeCommander('hero_lorennor', 'lore'), makeCommander('hero_uldannor', 'uld')];
+    const above = deck.find((card) => card.runePosition === 'arriba');
+    const below = deck.find((card) => card.runePosition === 'abajo');
+    const randomFor = (placed, cardId) => {
+      const remaining = placed.find((entry) => entry.enemy.uuid === 'lore').enemy.commanderDeck;
+      const index = remaining.indexOf(cardId);
+      return () => (index + 0.5) / remaining.length;
+    };
+
+    const afterAbove = drawCommanderCard(initial, 'uld', randomFor(initial, above.id));
+    const aboveCard = afterAbove.find((entry) => (
+      entry.enemy.tipo === 'especial' && entry.enemy.uuid !== 'lore' && entry.enemy.uuid !== 'uld'
+    ));
+    expect(aboveCard.enemy.sourceEnemyUUID).toBe('lore');
+    expect(afterAbove.find((entry) => entry.enemy.uuid === 'lore').enemy.commanderDeck)
+      .toEqual(afterAbove.find((entry) => entry.enemy.uuid === 'uld').enemy.commanderDeck);
+
+    const afterBelow = drawCommanderCard(afterAbove, 'lore', randomFor(afterAbove, below.id));
+    const belowCard = afterBelow.find((entry) => (
+      entry.enemy.tipo === 'especial'
+      && entry.enemy.uuid !== 'lore'
+      && entry.enemy.uuid !== 'uld'
+      && entry.enemy.sourceEnemyUUID === 'uld'
+    ));
+    expect(belowCard.enemy.sourceEnemyUUID).toBe('uld');
+    expect(afterBelow.find((entry) => entry.enemy.uuid === 'lore').enemy.commanderDeck)
+      .toHaveLength(deck.length - 2);
+
+    const discarded = discardCommanderCard(afterBelow, aboveCard.enemy.uuid);
+    expect(discarded.find((entry) => entry.enemy.uuid === 'lore').enemy.commanderDiscard)
+      .toContain(above.id);
+    expect(discarded.find((entry) => entry.enemy.uuid === 'uld').enemy.commanderDiscard)
+      .toContain(above.id);
+
+    const reshuffled = reshuffleCommanderDeck(discarded, 'uld', 1, () => 0);
+    expect(reshuffled.find((entry) => entry.enemy.uuid === 'lore').enemy.commanderDiscard).toEqual([]);
+    expect(reshuffled.find((entry) => entry.enemy.uuid === 'uld').enemy.commanderDeck)
+      .toHaveLength(deck.length - 1);
+    expect(reshuffled.filter((entry) => (
+      entry.enemy.tipo === 'especial' && (entry.enemy.uuid !== 'lore' && entry.enemy.uuid !== 'uld')
+    ))).toHaveLength(1);
   });
 });
