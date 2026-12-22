@@ -14,25 +14,13 @@ import attackCardBoss from '@/assets/attack-cards/card-boss.webp';
 import attackCardFallenHero from '@/assets/attack-cards/card-fallen-hero.webp';
 import attackCardPlagueHorsemen from '@/assets/attack-cards/card-plague-horsemen.webp';
 import attackCardWarHorseman from '@/assets/attack-cards/card-war-horseman.webp';
-import attackCardFamineSubyugacion from '@/assets/attack-cards/card-famine-subyugacion.webp';
-import attackCardFamineMalDeOjo from '@/assets/attack-cards/card-famine-mal-de-ojo.webp';
-import attackCardFamineCargaTorrencial from '@/assets/attack-cards/card-famine-carga-torrencial.webp';
-import attackCardFamineGolpeDemoledor from '@/assets/attack-cards/card-famine-golpe-demoledor.webp';
-import attackCardFamineMatarDeHambre from '@/assets/attack-cards/card-famine-matar-de-hambre.webp';
+import attackCardFamineHorseman from '@/assets/attack-cards/card-famine-horseman.webp';
 
 const ATTACK_CARD_BACKGROUNDS = {
   comandante: attackCardCommander,
   overlord: attackCardOverlord,
   jefe: attackCardBoss,
   hero: attackCardFallenHero,
-};
-
-const FAMINE_CARD_FACES = {
-  boss_41: attackCardFamineSubyugacion,
-  boss_42: attackCardFamineMalDeOjo,
-  boss_43: attackCardFamineCargaTorrencial,
-  boss_44: attackCardFamineGolpeDemoledor,
-  boss_45: attackCardFamineMatarDeHambre,
 };
 
 const CommanderCard = ({ carta, onSummonRevenants, onDrawPolymorphCard }) => {
@@ -52,12 +40,14 @@ const CommanderCard = ({ carta, onSummonRevenants, onDrawPolymorphCard }) => {
   const tone = getEnemyTone(carta.color, carta.categoria);
   const isPlagueHorsemenCard = carta.idJefe === 'plague_horsemen';
   const isWarHorsemenCard = carta.idJefe === 'war_horsemen';
-  const famineCardFace = FAMINE_CARD_FACES[carta.id];
-  const attackCardBackground = famineCardFace || (isPlagueHorsemenCard
-    ? attackCardPlagueHorsemen
-    : isWarHorsemenCard
-      ? attackCardWarHorseman
-      : ATTACK_CARD_BACKGROUNDS[carta.categoria]);
+  const isFamineHorsemanCard = carta.idJefe === 'famine_horsemen';
+  const attackCardBackground = isFamineHorsemanCard
+    ? attackCardFamineHorseman
+    : isPlagueHorsemenCard
+      ? attackCardPlagueHorsemen
+      : isWarHorsemenCard
+        ? attackCardWarHorseman
+        : ATTACK_CARD_BACKGROUNDS[carta.categoria];
   // 🎨 Clases visuales condicionales por tipo
   const ringClass =
     carta.categoria === "overlord"
@@ -183,12 +173,12 @@ const CommanderCard = ({ carta, onSummonRevenants, onDrawPolymorphCard }) => {
               <>
                 <img
                   src={attackCardBackground}
-                  alt={famineCardFace ? nombre : ''}
+                  alt=""
                   data-testid="attack-card-background"
                   className="absolute inset-0 h-full w-full object-cover"
                   style={{
-                    objectPosition: famineCardFace
-                      ? 'center center'
+                    objectPosition: isFamineHorsemanCard
+                      ? 'center 38%'
                       : isPlagueHorsemenCard
                         ? 'center 38%'
                         : isWarHorsemenCard
@@ -198,7 +188,7 @@ const CommanderCard = ({ carta, onSummonRevenants, onDrawPolymorphCard }) => {
                   loading="lazy"
                   decoding="async"
                 />
-                {!famineCardFace && <div className="absolute inset-0 bg-slate-950/20" />}
+                <div className="absolute inset-0 bg-slate-950/20" />
               </>
             ) : (
               <>
@@ -244,29 +234,25 @@ const CommanderCard = ({ carta, onSummonRevenants, onDrawPolymorphCard }) => {
               })}
             </div>
           
-            {!famineCardFace && (
-              <>
-                <div
-                  data-testid="attack-card-title"
-                  className={`absolute left-1/2 top-[5.5%] w-[82%] -translate-x-1/2 text-center leading-[1.05] drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)] ${titleTextClass}`}
-                >
-                  <FitText
-                    text={nombre}
-                    baseSize={13}
-                    minSize={8}
-                    style={{ fontFamily: 'Impact, Charcoal, sans-serif' }}
-                  />
-                </div>
-                <div
-                  data-testid="attack-card-footer"
-                  className="absolute bottom-[17%] left-1/2 w-[74%] -translate-x-1/2 text-center text-[0.43rem] italic leading-tight text-slate-100 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]"
-                  style={{ fontFamily: 'Impact, Charcoal, sans-serif' }}
-                >
-                  <div className="whitespace-nowrap">-{enemyClass}-</div>
-                  <div className="truncate">{nombreEnemy}</div>
-                </div>
-              </>
-            )}
+            <div
+              data-testid="attack-card-title"
+              className={`absolute left-1/2 top-[5.5%] w-[82%] -translate-x-1/2 text-center leading-[1.05] drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)] ${titleTextClass}`}
+            >
+              <FitText
+                text={nombre}
+                baseSize={13}
+                minSize={8}
+                style={{ fontFamily: 'Impact, Charcoal, sans-serif' }}
+              />
+            </div>
+            <div
+              data-testid="attack-card-footer"
+              className="absolute bottom-[17%] left-1/2 w-[74%] -translate-x-1/2 text-center text-[0.43rem] italic leading-tight text-slate-100 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]"
+              style={{ fontFamily: 'Impact, Charcoal, sans-serif' }}
+            >
+              <div className="whitespace-nowrap">-{enemyClass}-</div>
+              <div className="truncate">{nombreEnemy}</div>
+            </div>
           </div>
         </div>
       </div>

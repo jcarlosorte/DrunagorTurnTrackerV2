@@ -157,10 +157,10 @@ test.describe('Jinete del Hambre', () => {
     await seedStorage(page, seed, { keepGameState: true });
     await openTracker(page);
 
-    await expect(
-      page.getByTestId('commander-attack-card').first().getByTestId('attack-card-background'),
-    ).toHaveAttribute('src', /card-famine-subyugacion/);
-    await page.getByTestId('commander-attack-card').first().click({ force: true });
+    const attackCardEl = page.getByTestId('commander-attack-card').first();
+    await expect(attackCardEl.getByTestId('attack-card-background')).toHaveAttribute('src', /card-famine-horseman/);
+    await expect(attackCardEl.getByTestId('attack-card-title')).toContainText('SUBYUGACIÓN');
+    await attackCardEl.click({ force: true });
     const dialog = page.getByRole('dialog');
     await expect(dialog).toContainText('SUBYUGACIÓN');
     await expect(dialog).toContainText('DAÑO 6');

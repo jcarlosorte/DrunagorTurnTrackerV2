@@ -76,8 +76,8 @@ export const CHANGELOG_ENTRIES = [
             en: 'When any Famine Horseman variant is summoned, the app checks the shared Head Start status and asks about it if it is not recorded. If active, a panel counts the group evasive maneuvers during the encounter; the counter is saved with the game.',
           },
           {
-            es: 'Su mazo de cinco cartas (Subyugación, Mal de Ojo, Carga Torrencial, Golpe Demoledor y Matar de Hambre) muestra la cara original de cada carta en el track, resalta las palabras clave, calcula las X según las runas y reutiliza Absorber Nodo en Subyugación y Carga Torrencial; Matar de Hambre resuelve las condiciones del jefe y permite indicar las Fichas de Recurso descartadas a Alcance 1 para ganar 2 de Salud por ficha.',
-            en: 'Its five-card deck (Subjugation, Evil Eye, Torrential Charge, Crushing Blow and Starve to Death) shows each card\'s original face on the track, highlights keywords, calculates X from the runes and reuses Absorb Node on Subjugation and Torrential Charge; Starve to Death resolves the boss conditions and lets you report the Resource Tokens discarded at Range 1 to gain 2 Health per token.',
+            es: 'Su mazo de cinco cartas (Subyugación, Mal de Ojo, Carga Torrencial, Golpe Demoledor y Matar de Hambre) usa la ilustración del Jinete del Hambre como fondo en el track, resalta las palabras clave, calcula las X según las runas y reutiliza Absorber Nodo en Subyugación y Carga Torrencial; Matar de Hambre resuelve las condiciones del jefe y permite indicar las Fichas de Recurso descartadas a Alcance 1 para ganar 2 de Salud por ficha.',
+            en: 'Its five-card deck (Subjugation, Evil Eye, Torrential Charge, Crushing Blow and Starve to Death) uses the Famine Horseman artwork as the card background on the track, highlights keywords, calculates X from the runes and reuses Absorb Node on Subjugation and Torrential Charge; Starve to Death resolves the boss conditions and lets you report the Resource Tokens discarded at Range 1 to gain 2 Health per token.',
           },
         ],
       },
