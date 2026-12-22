@@ -37,6 +37,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Hilo de Vida Compartido** (Apocalipsis): marca a los monstruos con Vida presentes en el track al activarse; las cartas especiales sin Vida y los héroes caídos quedan fuera. Mientras quede alguno de ellos con vida, los marcados que lleguen a 0 de Vida permanecen en el track, incluso al llegar su turno; cuando todos los marcados presentes están a 0, se retiran simultáneamente. Los enemigos invocados después no se marcan. Al desactivar la mecánica, los marcados retenidos a 0 se retiran y vuelven las reglas normales; los eliminados por otras causas pueden desaparecer antes.
 - **Mazo del Jinete de la Peste**: las cartas Enlazar/Desenlazar y Carga con Montura muestran el nodo activo como *Nodo 1, Nodo 2…*, curan al jefe al desenlazar o absorber y resuelven los estados alterados del jefe cuando llega su turno.
 - **Mazo del Jinete de la Guerra**: sus cinco cartas resaltan las palabras clave, calculan las X según las runas de su color, reutilizan Enlazar/Desenlazar Nodo y Absorber Nodo en las cartas correspondientes y permiten invocar los Espectros de Garoth de *Orden de la Señora de la Guerra* con los límites habituales de invocación. El Encuentro Final comparte el mismo mazo.
+- **Jinete del Hambre** (Apocalipsis): sus variantes muestran el aura **Aura Debilitada** en el panel de auras, con un botón **Manifestar** para manifestar 1 runa; además, cada vez que un héroe Recobra, el aura manifiesta 1 runa y avisa en el track. Al invocar cualquiera de sus variantes comprueba el estado compartido **Ventaja** y pregunta por él si no consta; si está activo, aparece un panel para contar las maniobras evasivas del encuentro. Su mazo de cinco cartas muestra la cara original de cada carta en el track, resalta las palabras clave, calcula las X según las runas y reutiliza Absorber Nodo en Subyugación y Carga Torrencial; Matar de Hambre resuelve las condiciones del jefe y pregunta cuántas Fichas de Recurso se descartan a Alcance 1 para ganar 2 de Salud por ficha.
 - **Jefes de los jinetes de Apocalipsis**: incluye los Encuentros Iniciales y Finales del Jinete de la Guerra y del Jinete de la Peste, los Encuentros Inicial, Final y La Revancha del Jinete del Hambre y el Encuentro Final del Jinete de la Muerte, con sus retratos, auras, vida y tema de acto correspondientes. La bandera de su acto se usa también como fondo estilizado de la imagen del jefe en el banner, el track y la ficha ampliada.
 - **Jinete de la Guerra - Encuentro Final** (Apocalipsis): al invocarlo comprueba las consecuencias compartidas **Ojo Herido** y **Pata Herida** (preguntando si no constan). Si se confirman, deja elegir un color para devolver a la bolsa sus runas del medidor: azul o verde por Ojo Herido, o naranja o rojo por Pata Herida. Solo se retiran las runas del color elegido y se elimina la consecuencia; cada opción es independiente y se puede rechazar.
 - **Escenas de Apocalipsis**: las escenas de la campaña Apocalipsis se agrupan por **actos** con la bandera de cada Jinete como icono y tema del jefe correspondiente. Incluye el **Acto 1: Peste** completo (capítulos 1, 2, 3, 4A, 4B y 5) y el **Acto 2: Guerra** completo (capítulos 6 a 9 y sus cutscenes 7B y 8B), con runas de Oscuridad de Caza o Influencia Creciente, 5 o 6 runas de cada color, Nodos de Oscuridad activos, Incursión Atroz, Batalla por Gil Garoth, Llamada a las Armas, enemigos acumulativos por número de héroes y capítulos secuenciales.
@@ -259,8 +260,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      392 tests
-e2e       315 tests
+unit      399 tests
+e2e       319 tests
 build     OK
 ```
 

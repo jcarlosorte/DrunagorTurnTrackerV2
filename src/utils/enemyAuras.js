@@ -1,6 +1,7 @@
 import { getEnemyAuraIds } from '@/data/enemies';
 
 export const AURA_IMPONENTE_ID = 'aura_imponente';
+export const AURA_DEBILITADA_ID = 'aura_debilitada';
 
 /** Comprueba si un jefe colocado tiene un aura concreta. */
 export function enemyHasAura(enemy, auraId) {

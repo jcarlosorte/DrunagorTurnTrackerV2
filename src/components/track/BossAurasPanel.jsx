@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { getEnemyAuraIds } from '@/data/enemies';
 import { getEnemyAuraName, getEnemyAuraDescription } from '@/data/enemies/auras';
+import { AURA_DEBILITADA_ID } from '@/utils/enemyAuras';
 import RulesText from '@/components/RulesText';
 
 /** Aviso de auras pasivas de los jefes colocados, encima del track. */
-export default function BossAurasPanel({ enemies = [], getEnemyName, labels = {} }) {
+export default function BossAurasPanel({ enemies = [], getEnemyName, labels = {}, onManifestAura }) {
   const { language } = useLanguage();
   const [open, setOpen] = useState(false);
 
@@ -71,6 +72,18 @@ export default function BossAurasPanel({ enemies = [], getEnemyName, labels = {}
                 <p className="mt-0.5 text-[0.7rem] leading-snug text-amber-100/90">
                   <RulesText text={entry.description} />
                 </p>
+              )}
+              {entry.auraId === AURA_DEBILITADA_ID && onManifestAura && (
+                <div className="mt-1.5 flex justify-end">
+                  <button
+                    type="button"
+                    data-testid="boss-aura-manifest-debilitada"
+                    onClick={() => onManifestAura(entry.auraId)}
+                    className="rounded-lg border border-amber-500/60 bg-amber-800/50 px-2.5 py-1 text-[0.68rem] font-bold text-amber-50 transition hover:bg-amber-700/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+                  >
+                    {labels.manifest || 'Manifestar'}
+                  </button>
+                </div>
               )}
             </li>
           ))}

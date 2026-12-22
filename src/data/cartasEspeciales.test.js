@@ -151,3 +151,43 @@ describe('cartas del Jinete de la Guerra', () => {
       .toContain('garothian_revenant');
   });
 });
+
+describe('cartas del Jinete del Hambre', () => {
+  it('incluye las cinco cartas con sus runas y posiciones', () => {
+    const deck = CARTAS_JEFE.filter((carta) => carta.idJefe === 'famine_horsemen');
+    expect(deck.map((carta) => carta.id)).toEqual([
+      'boss_41', 'boss_42', 'boss_43', 'boss_44', 'boss_45',
+    ]);
+    expect(deck.map((carta) => `${carta.rune}-${carta.runePosition}`)).toEqual([
+      'gris-abajo',
+      'rojo-arriba',
+      'azul-abajo',
+      'verde-arriba',
+      'naranja-abajo',
+    ]);
+  });
+
+  it('traduce sus cinco acciones y usa los valores X del Hambre', () => {
+    const deck = CARTAS_JEFE.filter((carta) => carta.idJefe === 'famine_horsemen');
+    for (const carta of deck) {
+      expect(es.cartas_ataque.nombre[carta.id]).toBeTruthy();
+      expect(en.cartas_ataque.nombre[carta.id]).toBeTruthy();
+      expect(es.cartas_ataque.capacidad[carta.id]).toBeTruthy();
+      expect(en.cartas_ataque.capacidad[carta.id]).toBeTruthy();
+    }
+    expect(es.cartas_ataque.capacidad.boss_41).toContain('{X+4}');
+    expect(es.cartas_ataque.capacidad.boss_42).toContain('{X_HALF_UP}');
+    expect(es.cartas_ataque.capacidad.boss_43).toContain('{X+4}');
+    expect(en.cartas_ataque.capacidad.boss_45).toContain('{X}');
+    expect(en.cartas_ataque.nombre.boss_42).toBe('EVIL EYE');
+  });
+
+  it('marca Absorber en Subyugación y Carga Torrencial y resuelve Matar de Hambre', () => {
+    const deck = CARTAS_JEFE.filter((carta) => carta.idJefe === 'famine_horsemen');
+    expect(deck.find((carta) => carta.id === 'boss_41')?.lista_capacidad).toContain('ABSORBE');
+    expect(deck.find((carta) => carta.id === 'boss_43')?.lista_capacidad).toContain('ABSORBE');
+    const matar = deck.find((carta) => carta.id === 'boss_45');
+    expect(matar?.lista_capacidad).toContain('CONDICIONES');
+    expect(matar?.lista_capacidad).toContain('RECUPERA_2_RECURSO_DESCARTADO');
+  });
+});

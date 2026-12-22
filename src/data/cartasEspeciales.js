@@ -648,6 +648,51 @@ export const CARTAS_JEFE = [
     lista_capacidad: ['DAÑO_X', 'ARRASTRA']
   },
   {
+    id: 'boss_41',
+    nombre: 'boss_41',
+    rune: 'gris',
+    runePosition: 'abajo',
+    idJefe: 'famine_horsemen',
+    capacidades: 'boss_41',
+    lista_capacidad: ['DAÑO_X', 'ASALTA', 'ABSORBE']
+  },
+  {
+    id: 'boss_42',
+    nombre: 'boss_42',
+    rune: 'rojo',
+    runePosition: 'arriba',
+    idJefe: 'famine_horsemen',
+    capacidades: 'boss_42',
+    lista_capacidad: ['DAÑO_X', 'INTIMIDAR_X']
+  },
+  {
+    id: 'boss_43',
+    nombre: 'boss_43',
+    rune: 'azul',
+    runePosition: 'abajo',
+    idJefe: 'famine_horsemen',
+    capacidades: 'boss_43',
+    lista_capacidad: ['DAÑO_X', 'ASALTA', 'ABSORBE']
+  },
+  {
+    id: 'boss_44',
+    nombre: 'boss_44',
+    rune: 'verde',
+    runePosition: 'arriba',
+    idJefe: 'famine_horsemen',
+    capacidades: 'boss_44',
+    lista_capacidad: ['DAÑO_X']
+  },
+  {
+    id: 'boss_45',
+    nombre: 'boss_45',
+    rune: 'naranja',
+    runePosition: 'abajo',
+    idJefe: 'famine_horsemen',
+    capacidades: 'boss_45',
+    lista_capacidad: ['CONDICIONES', 'RECUPERA_2_RECURSO_DESCARTADO']
+  },
+  {
     id: 'boss_21',
     nombre: 'boss_21',
     rune: 'naranja',

@@ -48,14 +48,22 @@ const WAKENED_KEYWORD_PATTERN = new RegExp(
 const PLAGUE_KEYWORDS = [
   'héroe más débil',
   'héroe más fuerte',
+  'héroe más corrupto',
+  'héroe más corrompido',
+  'héroe más cansado',
   'héroe agarrado',
+  'marcas oscuras',
+  'marca oscura',
   'nodo de oscuridad',
   'ficha de generación',
   'espectros de garoth',
+  'fichas de recurso',
+  'ficha de recurso',
   'pilas de runas',
   'pila de runas',
   'condiciones',
   'condición',
+  'no prevenible',
   'daño',
   'veneno',
   'intimidar',
@@ -70,18 +78,28 @@ const PLAGUE_KEYWORDS = [
   'alcance',
   'arpones',
   'manifiesta',
+  'invocan',
+  'invoca',
+  'salud',
   'runas',
   'runa',
   'weakest hero',
   'strongest hero',
+  'most corrupted hero',
+  'most tired hero',
   'grabbed hero',
+  'dark marks',
+  'dark mark',
   'darkness node',
   'generation tile',
   'garoth specters',
+  'resource tokens',
+  'resource token',
   'rune piles',
   'rune pile',
   'conditions',
   'condition',
+  'unpreventable',
   'damage',
   'venom',
   'intimidate',
@@ -98,6 +116,9 @@ const PLAGUE_KEYWORDS = [
   'range',
   'harpoons',
   'manifest',
+  'invokes',
+  'invoke',
+  'health',
   'runes',
   'rune',
 ];
@@ -177,7 +198,8 @@ const CommanderCardModal = ({ carta, onClose, onDelete, onSummonRevenants, onDra
   const isWakenedCard = ['boss_26', 'boss_27', 'boss_28', 'boss_29', 'boss_30'].includes(carta.id);
   const isPlagueHorsemenCard = carta.idJefe === 'plague_horsemen';
   const isWarHorsemenCard = carta.idJefe === 'war_horsemen';
-  const isHorsemenCard = isPlagueHorsemenCard || isWarHorsemenCard;
+  const isFamineHorsemanCard = carta.idJefe === 'famine_horsemen';
+  const isHorsemenCard = isPlagueHorsemenCard || isWarHorsemenCard || isFamineHorsemanCard;
   const plagueNodeMode = carta.id === 'boss_34'
     ? 'link'
     : carta.id === 'boss_35'
@@ -186,7 +208,9 @@ const CommanderCardModal = ({ carta, onClose, onDelete, onSummonRevenants, onDra
         ? 'link'
         : carta.id === 'boss_37'
           ? 'absorb'
-          : null;
+          : ['boss_41', 'boss_43'].includes(carta.id)
+            ? 'absorb'
+            : null;
   const warRevenantCount = Math.floor(numRunasColor / 2);
   const timeCount = (carta.estadosAlterados || []).find((estado) => estado.id === 'TIEMPO')?.count || 0;
   const setTime = (next) => {
@@ -300,7 +324,9 @@ const CommanderCardModal = ({ carta, onClose, onDelete, onSummonRevenants, onDra
     // 1. Sustituimos valores numéricos dinámicos
     capacidad = capacidad
       .replaceAll('{X_H}', numHeroes)
+      .replaceAll('{X_HALF_UP}', Math.ceil(numRunasColor / 2))
       .replaceAll('{X_HALF}', Math.floor(numRunasColor / 2))
+      .replaceAll('{X+4}', numRunasColor + 4)
       .replaceAll('{X+3}', numRunasColor + 3)
       .replaceAll('{X+2}', numRunasColor + 2)
       .replaceAll('{X}', numRunasColor)

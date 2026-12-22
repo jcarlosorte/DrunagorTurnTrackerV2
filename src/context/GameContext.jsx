@@ -25,6 +25,7 @@ const CALL_TO_ARMS_PNJ_KINDS = ['surcadora', 'condotiero'];
 const createEmptyCallToArms = () => ({ active: false, pnjs: [] });
 const createEmptyUnawareMonsters = () => ({ active: false, face: 'unaware', takeDown: false });
 const createEmptySharedLifeline = () => ({ active: false, enemyUuids: [] });
+const createEmptyFamineHorseman = () => ({ evasiveManeuvers: 0 });
 const CAMP_LIMIT = 30;
 
 const normalizeCamp = (raw) => (
@@ -149,6 +150,12 @@ export const GameProvider = ({ children }) => {
   });
   const sharedLifelineRef = useRef(sharedLifeline);
   sharedLifelineRef.current = sharedLifeline;
+  const [famineHorseman, setFamineHorseman] = useState(() => {
+    const saved = persisted.famineHorseman;
+    return {
+      evasiveManeuvers: Math.max(0, Number(saved?.evasiveManeuvers) || 0),
+    };
+  });
   const [visionClaraActive, setVisionClaraActive] = useState(Boolean(persisted.visionClaraActive));
   const [eternalDarknessActive, setEternalDarknessActive] = useState(Boolean(persisted.eternalDarknessActive));
   const [deathCloudActive, setDeathCloudActive] = useState(Boolean(persisted.deathCloudActive));
@@ -211,6 +218,7 @@ export const GameProvider = ({ children }) => {
       polymorphDeckMechanicActive,
       polymorphMonsterDeck,
       sharedLifeline,
+      famineHorseman,
       visionClaraActive,
       eternalDarknessActive,
       deathCloudActive,
@@ -227,6 +235,7 @@ export const GameProvider = ({ children }) => {
     sorpresaEvent,
     corruptShipEvent, swanShipEvent, flickeringBoarDeck, siegeEvent, paleDeathEvent, gilGaroth, callToArms,
     unawareMonsters, polymorphDeckMechanicActive, polymorphMonsterDeck, sharedLifeline,
+    famineHorseman,
     visionClaraActive, eternalDarknessActive, deathCloudActive, bodyBlockActive, barredDoor, terribleCannons,
   ]);
 
@@ -421,6 +430,7 @@ export const GameProvider = ({ children }) => {
     setPolymorphMonsterDeck(freshPolymorphDeck);
     setSharedLifeline(createEmptySharedLifeline());
     sharedLifelineRef.current = createEmptySharedLifeline();
+    setFamineHorseman(createEmptyFamineHorseman());
     setVisionClaraActive(false);
     setEternalDarknessActive(false);
     setDeathCloudActive(false);
@@ -1516,6 +1526,17 @@ export const GameProvider = ({ children }) => {
     setSharedLifeline(next);
   };
 
+  const resetFamineHorseman = () => {
+    setFamineHorseman(createEmptyFamineHorseman());
+  };
+
+  const changeFamineEvasiveManeuvers = (delta) => {
+    setFamineHorseman((prev) => ({
+      ...prev,
+      evasiveManeuvers: Math.max(0, (Number(prev?.evasiveManeuvers) || 0) + (Number(delta) || 0)),
+    }));
+  };
+
   const activateVisionClara = () => setVisionClaraActive(true);
   const deactivateVisionClara = () => setVisionClaraActive(false);
 
@@ -1934,6 +1955,7 @@ export const GameProvider = ({ children }) => {
         polymorphDeckMechanicActive, activatePolymorphDeckMechanic, resetPolymorphDeckMechanic,
         polymorphMonsterDeck, drawPolymorphMonsterCardNow, shufflePolymorphMonsterDeckNow, resetPolymorphMonsterDeckFull,
         sharedLifeline, activateSharedLifeline, resetSharedLifeline,
+        famineHorseman, resetFamineHorseman, changeFamineEvasiveManeuvers,
         visionClaraActive, activateVisionClara, deactivateVisionClara,
         eternalDarknessActive, setEternalDarknessActive,
         deathCloudActive, setDeathCloudActive,

@@ -63,6 +63,26 @@ export const CHANGELOG_ENTRIES = [
       },
       {
         heading: {
+          es: 'Jinete del Hambre',
+          en: 'Famine Horseman',
+        },
+        items: [
+          {
+            es: 'Las variantes del Jinete del Hambre muestran el aura Aura Debilitada en el panel de auras del jefe, con un botón Manifestar para manifestar 1 runa; además, cada vez que un héroe Recobra, el aura manifiesta 1 runa y avisa en el track.',
+            en: 'The Famine Horseman variants show the Debilitating Aura in the boss auras panel, with a Manifest button to manifest 1 Rune; in addition, whenever a hero Recovers, the aura manifests 1 Rune and a notice appears on the track.',
+          },
+          {
+            es: 'Al invocar cualquiera de las variantes del Jinete del Hambre, la app comprueba el estado compartido Ventaja y pregunta por él si no consta. Si está activo, aparece un panel para contar las maniobras evasivas del grupo durante el encuentro; el contador se guarda con la partida.',
+            en: 'When any Famine Horseman variant is summoned, the app checks the shared Head Start status and asks about it if it is not recorded. If active, a panel counts the group evasive maneuvers during the encounter; the counter is saved with the game.',
+          },
+          {
+            es: 'Su mazo de cinco cartas (Subyugación, Mal de Ojo, Carga Torrencial, Golpe Demoledor y Matar de Hambre) muestra la cara original de cada carta en el track, resalta las palabras clave, calcula las X según las runas y reutiliza Absorber Nodo en Subyugación y Carga Torrencial; Matar de Hambre resuelve las condiciones del jefe y permite indicar las Fichas de Recurso descartadas a Alcance 1 para ganar 2 de Salud por ficha.',
+            en: 'Its five-card deck (Subjugation, Evil Eye, Torrential Charge, Crushing Blow and Starve to Death) shows each card\'s original face on the track, highlights keywords, calculates X from the runes and reuses Absorb Node on Subjugation and Torrential Charge; Starve to Death resolves the boss conditions and lets you report the Resource Tokens discarded at Range 1 to gain 2 Health per token.',
+          },
+        ],
+      },
+      {
+        heading: {
           es: 'Versión y registro de cambios',
           en: 'Version and changelog',
         },

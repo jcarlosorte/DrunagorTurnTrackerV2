@@ -102,7 +102,13 @@ describe('enemigos de Apocalipsis', () => {
     expect(imposing?.name.en).toBe('Imposing Aura');
     expect(getEnemyAuraDescription('aura_imponente', 'es')).toContain('Esbirro más Fuerte');
     expect(getEnemyAuraDescription('aura_imponente', 'en')).toContain('Strongest Minion');
-    expect(getEnemyAurasForCampaign('apocalypse', ['apocalypse_adventures'])).toHaveLength(2);
+    const debilitated = getEnemyAura('aura_debilitada');
+    expect(debilitated).not.toBeNull();
+    expect(debilitated?.name.es).toBe('Aura Debilitada');
+    expect(debilitated?.name.en).toBe('Debilitating Aura');
+    expect(getEnemyAuraDescription('aura_debilitada', 'es')).toContain('manifiesta 1 runa');
+    expect(getEnemyAuraDescription('aura_debilitada', 'en')).toContain('manifest 1 Rune');
+    expect(getEnemyAurasForCampaign('apocalypse', ['apocalypse_adventures'])).toHaveLength(3);
     expect(getEnemyAurasForCampaign('apocalypse', [])).toHaveLength(0);
     expect(getEnemyAurasForCampaign('core')).toHaveLength(0);
   });

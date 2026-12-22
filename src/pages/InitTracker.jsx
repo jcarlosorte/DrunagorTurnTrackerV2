@@ -8,7 +8,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { HEROES } from '@/data/heroes';
 import { getHeroClass } from '@/data/heroClasses';
 import { ENEMIES } from '@/data/enemies';
-import { AURA_IMPONENTE_ID, getStrongestMinionCandidates, hasActiveEnemyAura } from '@/utils/enemyAuras';
+import { AURA_DEBILITADA_ID, AURA_IMPONENTE_ID, getStrongestMinionCandidates, hasActiveEnemyAura } from '@/utils/enemyAuras';
 import { EXPANSIONS } from '@/data/expansions';
 import { RUNAS, ASALTO } from '@/data/runas';
 import { RUNAS_DESPERTAR } from '@/data/runasDespertar';
@@ -139,7 +139,13 @@ import { getCompanion, getCompanionName, getCompanionBackground, createCompanion
 import { FOLLOWERS, getFollower, getFollowerState, isCohortFollower } from '@/data/followers';
 import { ROLE_POSITIONS, ROLES_ON_TOP as rolesOnTop, ROLES_ON_BOTTOM as rolesOnBottom, getRoleSide } from '@/data/roles';
 import { readCampFollowers } from '@/utils/campFollowers';
-import { normalizeCampRecord, withConsecuencia } from '@/utils/campRecord';
+import { normalizeCampRecord, withConsecuencia, withEstadoCompartido } from '@/utils/campRecord';
+import {
+  VENTAJA_ESTADO_ID,
+  getFamineHorsemanDeckId,
+  hasVentajaStatus,
+  isFamineHorsemanEnemy,
+} from '@/utils/famineHorseman';
 import { applyCompanionTurnEffects } from '@/utils/companionAbilities';
 import { findEnemyVariant } from '@/utils/enemyVariant';
 import { resolveEntityLabel } from '@/utils/entityLabel';
@@ -157,6 +163,7 @@ import RuneCard from '@/components/track/RuneCard';
 import TurnCarousel from '@/components/track/TurnCarousel';
 import TurnControlPanel from '@/components/track/TurnControlPanel';
 import BossBanner from '@/components/track/BossBanner';
+import FamineHorsemanPanel from '@/components/track/FamineHorsemanPanel';
 import CampDialog from '@/components/track/CampDialog';
 import RestartGameDialog from '@/components/track/RestartGameDialog';
 import { boardSlotHeightFrom, simplifiedSlotHeightFrom } from '@/components/track/trackLayout';
@@ -388,7 +395,7 @@ const InitTracker = () => {
     ...pilasConcentrada.filter((pila) => pila.estado === 'activa'),
     ...nodosOscuridad.filter((nodo) => nodo.estado === 'activa'),
   ];
-  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, addEmptyDarknessNodes, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, shuffleFlickeringBoarDeckNow, resetFlickeringBoarDeckFull, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, addGilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, callToArms, activateCallToArms, resetCallToArms, addCallToArmsPnj, removeCallToArmsPnj, unawareMonsters, setUnawareFace, resetUnawareMonsters, polymorphDeckMechanicActive, drawPolymorphMonsterCardNow, resetPolymorphDeckMechanic, resetPolymorphMonsterDeckFull, sharedLifeline, resetSharedLifeline, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
+  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, addEmptyDarknessNodes, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, shuffleFlickeringBoarDeckNow, resetFlickeringBoarDeckFull, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, addGilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, callToArms, activateCallToArms, resetCallToArms, addCallToArmsPnj, removeCallToArmsPnj, unawareMonsters, setUnawareFace, resetUnawareMonsters, polymorphDeckMechanicActive, drawPolymorphMonsterCardNow, resetPolymorphDeckMechanic, resetPolymorphMonsterDeckFull, sharedLifeline, resetSharedLifeline, resetFamineHorseman, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
   siegeActiveRef.current = siegeEvent.active;
   paleDeathActiveRef.current = paleDeathEvent.active;
 
@@ -1402,6 +1409,26 @@ const InitTracker = () => {
     return Number.isFinite(parsed) ? parsed : 0;
   };
 
+  const handleFamineHorsemanEntry = async (selected) => {
+    if (!isFamineHorsemanEnemy(selected)) return;
+    resetFamineHorseman();
+    if (hasVentajaStatus(trackerData.campRecord)) return;
+    const tieneVentaja = await appConfirm(
+      ti.famineVentajaQuestion || '¿El grupo tiene anotado el estado «Ventaja»? Si es así, se mostrará el contador de maniobras evasivas.',
+      {
+        title: ti.famineVentajaTitle || 'Jinete del Hambre',
+        confirmLabel: ti.si || 'Sí',
+        cancelLabel: ti.no || 'No',
+      },
+    );
+    if (!tieneVentaja) return;
+    setTrackerData((prev) => ({
+      ...prev,
+      campRecord: withEstadoCompartido(normalizeCampRecord(prev.campRecord), VENTAJA_ESTADO_ID, true),
+    }));
+    showScenarioToast(ti.famineVentajaRecorded || 'Ventaja anotada para este grupo.');
+  };
+
   const handleManualEnemyAdd = async (enemyId, behaviorType, category, ver = 'show', forcedColorId = null, forcedUUID = null, forcedPcValue = null, silentSummon = false) => {
     setManualSelector({ open: false, color: null });
     if (bodyBlockActive && enemyId.startsWith('skeleton_archer')) {
@@ -1615,6 +1642,7 @@ const InitTracker = () => {
           };
 
           placeEnemyWithDarkness({ enemy });
+          await handleFamineHorsemanEntry(selected);
        
           return;
           
@@ -1680,6 +1708,7 @@ const InitTracker = () => {
           placeEnemyWithDarkness({ enemy });
           // 👉 Añadir cartas de ataque del jefe:
           placeBossCards(selected, uuid);
+          await handleFamineHorsemanEntry(selected);
           // 4- Esbirros
           spawnBossEnemies(selected.numInvoca, selected.invoca, selected.catInvoca);
           // 5- Colocar Runas
@@ -2012,7 +2041,7 @@ const InitTracker = () => {
       ? 'plague_horsemen'
       : enemyId === 'war_horsemen_final'
         ? 'war_horsemen'
-        : enemyId;
+        : getFamineHorsemanDeckId(enemyId);
   
     // 🔍 Filtrar cartas de este jefe según su id
     const cartasJefe = CARTAS_JEFE.filter(c => c.idJefe === deckEnemyId && (!c.cara || c.cara === 'A'));
@@ -3396,7 +3425,7 @@ const InitTracker = () => {
     let tile = null;
     const targetUUID = cartaEspecial.sourceEnemyUUID;
     const entry = placedEnemies.find(e => e.enemy.uuid === targetUUID);
-    const enemigo = entry?.enemy;
+    let enemigo = entry?.enemy;
 
     let curacionTotal = 0;
     let hemorragiaAplicada = false;
@@ -3604,6 +3633,26 @@ const InitTracker = () => {
         logs.push(`⚔ ${nombreCarta} +${bonus} ${ti.ataque || 'ataque'} ${ti.temporal || 'temporal'}`);
       }
 
+      // ✅ --- MATAR DE HAMBRE: recursos descartados a alcance 1 ---
+      else if (cap === "RECUPERA_2_RECURSO_DESCARTADO") {
+        const cantidadRecurso = parseInt(await appPrompt(
+          ti.famineDiscardQuestion || '¿Cuántas Fichas de Recurso se han descartado a alcance 1 del Jinete del Hambre?',
+          '0',
+          { title: ti.famineDiscardTitle || 'Matar de Hambre' },
+        ), 10);
+        if (!Number.isFinite(cantidadRecurso) || cantidadRecurso <= 0) return;
+
+        const vidaActual = Number(enemigo.vida) || 0;
+        const curacion = cantidadRecurso * 2;
+        const nuevaVida = vidaActual + curacion;
+        const nuevoMax = Math.max(Number(enemigo.vidaMax) || 0, nuevaVida);
+        enemigo = { ...enemigo, vida: nuevaVida, vidaMax: nuevoMax };
+        updateEnemyVida(targetUUID, nuevaVida, nuevoMax);
+        curacionTotal += nuevaVida - vidaActual;
+        const nombreCarta = ta?.nombre?.[cartaEspecial.id] || cartaEspecial.nombre || cartaEspecial.id;
+        logs.push(`💚 ${nombreCarta} ${ti.regenera} ${nuevaVida - vidaActual} ${ti.vida_i}`);
+      }
+
       // ✅ --- RECUPERA ---
       else if (cap.startsWith("RECUPERA")) {
         const partes = cap.split("_"); // ["RECUPERA", "2", "MALDICION", "SI"]
@@ -3694,6 +3743,7 @@ const InitTracker = () => {
             e.enemy.uuid === actualizado.uuid ? { ...e, enemy: actualizado } : e
           )
         );
+        enemigo = actualizado;
       }
       
       // ✅ --- TIEMPO ---
@@ -5213,7 +5263,29 @@ const InitTracker = () => {
     });
   };
 
-  const handleHeroRecover = async () => {
+  const manifestAuraDebilitada = (heroId = null) => {
+    const tile = manifestTile();
+    if (!tile) {
+      showScenarioToast(ti.aviso4 || 'No se ha podido manifestar la runa.');
+      return null;
+    }
+    const message = heroId
+      ? (ti.auraDebilitadaManifest || 'Aura Debilitada: {name} manifiesta 1 runa.')
+        .replace('{name}', getHeroName(heroId))
+      : (ti.auraDebilitadaManifestManual || 'Aura Debilitada: se manifiesta 1 runa.');
+    showScenarioToast(message);
+    return tile;
+  };
+
+  const handleManifestAura = (auraId) => {
+    if (auraId !== AURA_DEBILITADA_ID) return;
+    manifestAuraDebilitada();
+  };
+
+  const handleHeroRecover = async (heroId) => {
+    if (hasActiveEnemyAura(placedEnemies, AURA_DEBILITADA_ID)) {
+      manifestAuraDebilitada(heroId);
+    }
     if (!hasActiveEnemyAura(placedEnemies, AURA_IMPONENTE_ID)) return;
     const candidates = getStrongestMinionCandidates(placedEnemies);
     if (candidates.length === 0) return;
@@ -7261,8 +7333,13 @@ const InitTracker = () => {
                       <BossAurasPanel
                         enemies={placedEnemies}
                         getEnemyName={getEnemyName}
-                        labels={{ title: ti.bossAuras || 'Auras de jefes' }}
+                        labels={{
+                          title: ti.bossAuras || 'Auras de jefes',
+                          manifest: ti.manifestar || 'Manifestar',
+                        }}
+                        onManifestAura={handleManifestAura}
                       />
+                      <FamineHorsemanPanel />
                     </>
                   )}
                   carousel={(
