@@ -557,7 +557,10 @@ const TopMenu = ({
   };
 
   const activateScene = (scene) => {
-    onActivateScene?.(scene);
+    onActivateScene?.(scene, {
+      expansionIds: randomExpansionIds,
+      behaviors: randomBehaviors,
+    });
     const followers = trackerData.followers || [];
     const missing = {
       vorn: !followers.some((entry) => entry.id === 'vorn_guerrero'),

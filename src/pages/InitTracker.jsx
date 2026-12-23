@@ -10,9 +10,7 @@ import { getHeroClass } from '@/data/heroClasses';
 import { ENEMIES } from '@/data/enemies';
 import { AURA_DEBILITADA_ID, AURA_IMPONENTE_ID, getStrongestMinionCandidates, hasActiveEnemyAura } from '@/utils/enemyAuras';
 import { EXPANSIONS } from '@/data/expansions';
-import { RUNAS, ASALTO } from '@/data/runas';
-import { RUNAS_DESPERTAR } from '@/data/runasDespertar';
-import { RUNAS_APOCALIPSIS } from '@/data/runasApocalipsis';
+import { ASALTO } from '@/data/runas';
 import { INCURSION } from '@/data/incursion';
 import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
 import { INCURSION_APOCALIPSIS } from '@/data/incursionApocalipsis';
@@ -133,6 +131,7 @@ import {
   isSharedLifelineMarked,
   isSharedLifelineMonster,
 } from '@/utils/sharedLifeline';
+import { findOppositeRuneCardFace, findRuneCardFace, findTurnRuneCardFace } from '@/utils/runeCards';
 import { shouldSkipAtrozTurn } from '@/utils/unawareMonsters';
 import { formatCardText } from '@/utils/cardText';
 import { appendGameLog, clearGameLog, replaceLastGameLog } from '@/utils/gameLog';
@@ -301,8 +300,7 @@ const resolveSceneRuneCard = (scene) => {
   if (scene.runeCard) return scene.runeCard;
   if (!scene.runeId) return null;
   const face = scene.runeFace || 'A';
-  return [...RUNAS, ...RUNAS_DESPERTAR, ...RUNAS_APOCALIPSIS]
-    .find((card) => card.id === scene.runeId && card.cara === face) || null;
+  return findRuneCardFace({ id: scene.runeId }, face);
 };
 
 const resolveSceneIncursion = (scene) => {
@@ -2266,7 +2264,13 @@ const InitTracker = () => {
     señor: 'M', morado: 'M',
   };
 
-  const getSceneEnemyPool = (group) => {
+  const getSceneEnemyPool = (group, randomFilters = {}) => {
+    const expansionFilter = !group.enemyId && Array.isArray(randomFilters.expansionIds)
+      ? new Set(randomFilters.expansionIds)
+      : null;
+    const behaviorFilter = !group.enemyId && !group.behavior && Array.isArray(randomFilters.behaviors)
+      ? new Set(randomFilters.behaviors)
+      : null;
     const allowed = new Set([
       ...(enemies || []),
       ...enemiesInSelectedExpansions.map((entry) => entry.id),
@@ -2281,12 +2285,14 @@ const InitTracker = () => {
       && !(bodyBlockActive && entry.id.startsWith('skeleton_archer'))
       && (!group.enemyId || entry.id === group.enemyId)
       && (!group.behavior || (entry.comportamiento || 'estandar') === group.behavior)
+      && (!expansionFilter || expansionFilter.has(entry.expansionId))
+      && (!behaviorFilter || behaviorFilter.has(entry.comportamiento || 'estandar'))
     ));
   };
 
-  const spawnSceneEnemies = async (scene) => {
+  const spawnSceneEnemies = async (scene, randomFilters = {}) => {
     const totalHeroes = Math.max(1, Math.min(5, numHeroes || 1));
-    let order = 0;
+    const orderByColor = {};
     // Simulamos los anillos ya ocupados para que cada invocación de la misma
     // escena reciba un color distinto y el siguiente pueda seguir asignando.
     const simulatedSmall = [...usedColors];
@@ -2296,11 +2302,13 @@ const InitTracker = () => {
       : Array.from({ length: totalHeroes }, (_, index) => scene.enemiesByHeroes?.[index + 1] || []);
     for (const groups of groupSets) {
       for (const group of groups) {
-        const pool = getSceneEnemyPool(group);
+        const pool = getSceneEnemyPool(group, randomFilters);
         for (let copy = 0; copy < (group.quantity || 1); copy += 1) {
           if (pool.length === 0) continue;
           const selected = pool[Math.floor(Math.random() * pool.length)];
-          order += 1;
+          const colorKey = selected.color || 'unknown';
+          orderByColor[colorKey] = (orderByColor[colorKey] || 0) + 1;
+          const colorOrder = orderByColor[colorKey];
           const isBig = selected.size === 'grande';
           const ringColor = getNextAvailableColorSimulated(isBig, simulatedSmall, simulatedBig) || 'noColor';
           if (ringColor !== 'noColor') {
@@ -2319,11 +2327,11 @@ const InitTracker = () => {
           const displayName = group.label || tee?.[selected.id] || selected.nombre || selected.id;
           const categoryLabel = tc?.[selected.categoria] || selected.categoria;
           const message = group.label
-            ? `${displayName} · ${categoryLabel} · orden ${order}`
-            : `${colorCode || displayName} · ${categoryLabel} · orden ${order}`;
+            ? `${displayName} · ${categoryLabel} · orden ${colorOrder}`
+            : `${colorCode || displayName} · ${categoryLabel} · orden ${colorOrder}`;
           const meta = {
             badge: {
-              label: `${initial}${order}`,
+              label: `${initial}${colorOrder}`,
               color,
               title: `${displayName} · ${categoryLabel}`,
             },
@@ -2425,7 +2433,7 @@ const InitTracker = () => {
     return prepared;
   };
 
-  const activateScene = async (scene) => {
+  const activateScene = async (scene, randomFilters = {}) => {
     const sequentialHandled = Boolean(scene.sequential);
     const needsSceneReset = !sequentialHandled && (
       scene.forceSceneReset
@@ -2500,7 +2508,7 @@ const InitTracker = () => {
     // En el enfrentamiento final el jefe limpia runas y monstruos al colocarse;
     // por eso su preparación se hace después de invocar a los enemigos.
     if (scene.setupAfterEnemies) {
-      await spawnSceneEnemies(scene);
+      await spawnSceneEnemies(scene, randomFilters);
 
       const runeCard = resolveSceneRuneCard(scene);
       if (runeCard) {
@@ -2778,7 +2786,7 @@ const InitTracker = () => {
       refreshHeroExtras();
     }
 
-    await spawnSceneEnemies(scene);
+    await spawnSceneEnemies(scene, randomFilters);
 
     if (scene.finalBossId) {
       await handleManualEnemyAdd(scene.finalBossId, 'jefe', 'jefe', 'NoShow');
@@ -5468,10 +5476,9 @@ const InitTracker = () => {
   const flipRuneAtTurnEnd = (runeCard) => {
     if (!runeCard?.flipAtTurnEnd) return;
     if (runeCard?.preventTurnFlip) return;
-    const source = [...RUNAS, ...RUNAS_DESPERTAR, ...RUNAS_APOCALIPSIS];
-    const nextFace = runeCard.cara === 'A' ? 'B' : 'A';
-    const nextCard = source.find((card) => card.id === runeCard.id && card.cara === nextFace);
+    const nextCard = findOppositeRuneCardFace(runeCard);
     if (!nextCard) return;
+    const nextFace = nextCard.cara;
     setPlacedRunes((prev) => prev.map((entry) => (
       entry.rune.uuid === runeCard.uuid
         ? {
@@ -5701,7 +5708,7 @@ const InitTracker = () => {
   
       if (currentTurnEntity.type === 'rune') {
         // Detectamos la lista de origen según su tipo
-        let dataSource = [...RUNAS, ...RUNAS_DESPERTAR];
+        let dataSource = null;
         if (currentTurnEntity.tipo === 'defensa') dataSource = DEFENSA;
         if (currentTurnEntity.tipo === 'incursion') dataSource = [...INCURSION, ...INCURSION_DESPERTAR, ...INCURSION_APOCALIPSIS];
         if (currentTurnEntity.tipo === 'asalto') dataSource = ASALTO;
@@ -5715,7 +5722,9 @@ const InitTracker = () => {
           const caraRuna = runaEnTablero?.cara || currentTurnEntity.cara;
           const caraDestinoRuna = caraRuna === 'A' ? 'B' : 'A';
           // Buscar la misma carta pero en la cara opuesta
-          const nueva = dataSource.find(r => r.id === currentTurnEntity.id && r.cara === caraDestinoRuna);
+          const nueva = currentTurnEntity.tipo === 'runa'
+            ? findTurnRuneCardFace(runaEnTablero || currentTurnEntity, caraDestinoRuna)
+            : dataSource.find(r => r.id === currentTurnEntity.id && r.cara === caraDestinoRuna);
 
           if (nueva) {
             setPlacedRunes(prev => prev.map(item =>

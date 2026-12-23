@@ -107,6 +107,10 @@ export const CHANGELOG_ENTRIES = [
             es: 'Las inmunidades ganadas con cartas de ataque con capacidad PASIVA, como la inmunidad a Quemadura de Infierno, se muestran ahora también en la carta del track y en el banner del jefe.',
             en: 'Immunities gained from attack cards with a PASSIVE ability, such as immunity to Burn from Inferno, are now also shown on the track card and in the boss banner.',
           },
+          {
+            es: 'Las cartas de runa añadidas desde escenas y capítulos se voltean entre sus caras A y B; los enemigos aleatorios de un capítulo respetan las expansiones y los comportamientos elegidos en el menú de enemigos aleatorios; el anillo de color coincide entre el track y la ficha ampliada; y el historial numera los enemigos invocados por color (N1, G1) en lugar de usar un contador global.',
+            en: 'Rune cards added from scenes and chapters flip between faces A and B; chapter random enemies respect the expansions and behaviors selected in the random enemies menu; the ring color matches between the track and the expanded enemy sheet; and the history numbers summoned enemies per color (N1, G1) instead of using a global counter.',
+          },
         ],
       },
       {

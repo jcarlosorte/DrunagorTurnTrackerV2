@@ -1,7 +1,6 @@
 import classNames from 'classnames';
 import { ESTADOS_ALTERADOS, INMUNIDADES } from '@/data/estadosAlterados';
-import { ENEMY_RING_COLORS } from '@/data/enemyRings';
-import { ENEMY_RING_COLORS_BIG } from '@/data/enemyRingsBig';
+import { getEnemyRingClass } from '@/utils/enemyRings';
 import { useLanguage } from '@/context/LanguageContext';
 import { useGame } from '@/context/GameContext';
 import { borderColorMap, categoryTextGlowMap, textBgColorMap } from './enemyVisuals';
@@ -87,9 +86,7 @@ export default function EnemyCard({
     && Array.isArray(sharedLifeline.enemyUuids)
     && sharedLifeline.enemyUuids.includes(uuid),
   );
-  const ringClass = ENEMY_RING_COLORS.find((ring) => ring.id === ringColor)?.className
-    || ENEMY_RING_COLORS_BIG.find((ring) => ring.id === ringColor)?.className
-    || '';
+  const ringClass = getEnemyRingClass(ringColor);
 
 
 

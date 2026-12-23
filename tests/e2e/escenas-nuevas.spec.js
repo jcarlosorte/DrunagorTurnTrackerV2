@@ -114,7 +114,7 @@ test.describe('Escenas de Despertar', () => {
       monster: 'nightmare',
       erraden: true,
       enemies: 2,
-      summons: ['G1', 'B2'],
+      summons: ['G1', 'B1'],
     });
   });
 
@@ -172,7 +172,7 @@ test.describe('Escenas de Despertar', () => {
     })).toEqual({
       used: 25,
       enemies: 3,
-      summons: ['G1', 'G2', 'B3'],
+      summons: ['G1', 'G2', 'B1'],
       uniqueRings: 3,
     });
   });
@@ -208,7 +208,7 @@ test.describe('Escenas de Despertar', () => {
       boar: 1,
       enemies: 4,
       boarDeck: true,
-      summons: ['B1', 'B2', 'G3'],
+      summons: ['B1', 'B2', 'G1'],
     });
   });
 
@@ -235,7 +235,7 @@ test.describe('Escenas de Despertar', () => {
       cards: ['runa_despertar_influencia'],
       used: 25,
       enemies: 2,
-      summons: ['B1', 'G2'],
+      summons: ['B1', 'G1'],
       cannons: 0,
     });
   });

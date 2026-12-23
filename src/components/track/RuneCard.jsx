@@ -14,9 +14,7 @@ import { resolveSoulHarvesterTimeZero, getSoulHarvesterTime, formatEstadoAlterad
 import { ESTADOS_ALTERADOS } from '@/data/estadosAlterados';
 import { ENEMIES } from '@/data/enemies';
 import { getScenarioMonsterName, getScenarioMonstersForCampaign } from '@/utils/scenarioCampaign';
-import { RUNAS } from '@/data/runas';
-import { RUNAS_DESPERTAR } from '@/data/runasDespertar';
-import { RUNAS_APOCALIPSIS } from '@/data/runasApocalipsis';
+import { findOppositeRuneCardFace } from '@/utils/runeCards';
 import { INCURSION } from '@/data/incursion';
 import { INCURSION_DESPERTAR } from '@/data/incursionDespertar';
 import { INCURSION_APOCALIPSIS } from '@/data/incursionApocalipsis';
@@ -187,15 +185,15 @@ export default function RuneCard({ rune, onRemove, onWarriorSummon, flipped = fa
 
   const canFlip = tipo === 'runa' || tipo === 'incursion';
   const flipCard = () => {
-    const source = tipo === 'runa'
-      ? [...RUNAS, ...RUNAS_DESPERTAR, ...RUNAS_APOCALIPSIS]
-      : [...INCURSION, ...INCURSION_DESPERTAR, ...INCURSION_APOCALIPSIS];
+    const source = [...INCURSION, ...INCURSION_DESPERTAR, ...INCURSION_APOCALIPSIS];
     const caraDestino = rune.cara === 'A' ? 'B' : 'A';
-    const nueva = source.find((card) => card.id === rune.id && card.cara === caraDestino);
+    const nueva = tipo === 'runa'
+      ? findOppositeRuneCardFace(rune)
+      : source.find((card) => card.id === rune.id && card.cara === caraDestino);
     if (!nueva) return;
     setPlacedRunes(prev => prev.map(item => (
       item.rune.uuid === rune.uuid
-        ? { ...item, rune: { ...item.rune, ...nueva, cara: caraDestino, lastDrawnColors: [] } }
+        ? { ...item, rune: { ...item.rune, ...nueva, cara: nueva.cara, lastDrawnColors: [] } }
         : item
     )));
   };

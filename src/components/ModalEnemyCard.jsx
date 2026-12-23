@@ -28,6 +28,7 @@ import boarBackground from '@/assets/interactions/runic.avif';
 import distraidoIcon from '@/assets/assets_logo/distraido.png';
 import alertaIcon from '@/assets/assets_logo/alerta.png';
 import { isSharedLifelineMonster } from '@/utils/sharedLifeline';
+import { getEnemyRingClass } from '@/utils/enemyRings';
 import { GiHealthPotion, GiRunningNinja, GiSwordClash, GiShieldReflect, GiSteeltoeBoots, GiBloodySword, GiArcheryTarget, GiMoebiusTrefoil } from "react-icons/gi";
 import { MdLooksOne,  MdLooksTwo,  MdLooks3,  MdLooks4,  MdLooks5,  MdLooks6,} from 'react-icons/md';
 
@@ -91,6 +92,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
   }
 
   const { id, name, rune, imagen, vidaMax, movimiento, ataque, color, comportamiento, categoria, inmunidad, tipo_ataque, capacidadesOriginales } = enemy;
+  const ringClass = getEnemyRingClass(enemy.ringColor);
   const hasCommanderDeck = Array.isArray(enemy.commanderDeckOrigin)
     && enemy.commanderDeckOrigin.length > 0;
   const isSoulHarvester = enemy.id === 'soul_harvester_boss';
@@ -644,7 +646,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
               color={color}
               categoria={categoria}
               enemyId={id}
-              className={`relative min-h-[18rem] w-full flex-1 shrink-0 rounded-lg border-2 ${
+              className={`relative min-h-[18rem] w-full flex-1 shrink-0 rounded-lg border-2 ${ringClass} ${
                 borderColorMap[color] || 'border-slate-600'
               }`}
             >

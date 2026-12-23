@@ -4,6 +4,7 @@ import { ENEMY_RING_COLORS } from '@/data/enemyRings';
 import { ENEMY_RING_COLORS_BIG } from '@/data/enemyRingsBig';
 import { isEnemyLarge } from '@/data/enemies';
 import { useInitEnemies } from '@/context/InitEnemiesContext';
+import { findEnemyRingColor } from '@/utils/enemyRings';
 
 export default function EnemyRingControl({ enemy, labels = {} }) {
   const {
@@ -31,6 +32,7 @@ export default function EnemyRingControl({ enemy, labels = {} }) {
   const colors = isBig ? ENEMY_RING_COLORS_BIG : ENEMY_RING_COLORS;
   const used = new Set(isBig ? usedColorsBig : usedColors);
   const available = colors.filter((color) => color.id !== currentColor && !used.has(color.id));
+  const currentRing = findEnemyRingColor(currentColor);
   const otherEnemies = placedEnemies.filter((entry) => (
     entry.enemy.uuid !== enemy.uuid
     && entry.enemy.ringColor
@@ -111,8 +113,8 @@ export default function EnemyRingControl({ enemy, labels = {} }) {
           {isBig ? (labels.ringBig || 'Grande') : (labels.ringSmall || 'Pequeño')}
         </span>
         <span className="ml-auto flex items-center gap-1 text-[0.7rem] font-semibold text-sky-100">
-          <span className={`h-4 w-4 rounded-full border-2 border-white/70 ${colors.find((color) => color.id === currentColor)?.className || ''}`} />
-          {colors.find((color) => color.id === currentColor)?.name || currentColor}
+          <span className={`h-4 w-4 rounded-full border-2 border-white/70 ${currentRing?.className || ''}`} />
+          {currentRing?.name || currentColor}
         </span>
         <span className="text-xs text-sky-200" aria-hidden="true">{open ? '▴' : '▾'}</span>
       </button>
@@ -172,7 +174,7 @@ export default function EnemyRingControl({ enemy, labels = {} }) {
                   || entry.enemy.nombre
                   || entry.enemy.id}
               </span>
-              <span className={`h-3.5 w-3.5 rounded-full border border-white/70 ${colors.find((color) => color.id === entry.enemy.ringColor)?.className || ''}`} />
+              <span className={`h-3.5 w-3.5 rounded-full border border-white/70 ${findEnemyRingColor(entry.enemy.ringColor)?.className || ''}`} />
             </button>
           ))}
         </div>

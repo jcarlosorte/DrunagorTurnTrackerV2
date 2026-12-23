@@ -11,9 +11,8 @@ import FollowerCard from '@/components/track/FollowerCard';
 import CannonShotControl from '@/components/track/CannonShotControl';
 import ResponsiveImage from '@/components/track/ResponsiveImage';
 import { isCommanderAttackCardHidden } from '@/utils/unawareMonsters';
-import { ENEMY_RING_COLORS } from '@/data/enemyRings';
 import { getEnemyTone } from '@/components/track/enemyVisuals';
-import { ENEMY_RING_COLORS_BIG } from '@/data/enemyRingsBig';
+import { getEnemyRingClass } from '@/utils/enemyRings';
 import { BASE_GAP, cardDistance, compactSlotHeight } from '@/components/track/trackLayout';
 
 /**
@@ -218,9 +217,7 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
         const vida = Number(enemy.vida) || 0;
         const vidaMax = Number(enemy.vidaMax) || 0;
         const hasHealth = !hiddenAttackCard && vidaMax > 0;
-        const ringClass = ENEMY_RING_COLORS.find((ring) => ring.id === enemy.ringColor)?.className
-          || ENEMY_RING_COLORS_BIG.find((ring) => ring.id === enemy.ringColor)?.className
-          || '';
+        const ringClass = getEnemyRingClass(enemy.ringColor);
         return (
           <div
             key={enemy.uuid}

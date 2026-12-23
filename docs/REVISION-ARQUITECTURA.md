@@ -8131,3 +8131,18 @@ E2E        322 tests
 Unit       400 tests
 E2E        323 tests
 ```
+
+## Iteración 490 — Volteo de runas de capítulo, filtros de escenas y anillos del track
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Cartas de runa de escenas** | Un helper común reúne las cartas de runa de todas las fuentes (`RUNAS`, `RUNAS_F`, `RUNAS_DESPERTAR`, `RUNAS_APOCALIPSIS` y las cartas de escena) y reconoce el alias entre `runa_base_oscuridad_caza` y `runa2`. Así el volteo manual, el de escenas, el de fin de turno y el automático pueden encontrar la cara opuesta aunque el capítulo empiece en cara A; el volteo automático de turno no incluye las runas de Apocalipsis sin `flipAtTurnEnd` (como Corriente u Ola Devoradora), que no giran. | `src/utils/runeCards.js`, `src/pages/InitTracker.jsx`, `src/components/track/RuneCard.jsx` |
+| **Enemigos aleatorios y filtros** | El menú de Eventos transmite al activar una escena las expansiones y los comportamientos seleccionados en el pool aleatorio. En los capítulos, esos filtros se aplican solo a los grupos aleatorios y no a los enemigos fijos de la escena. | `src/components/TopMenu.jsx`, `src/pages/InitTracker.jsx` |
+| **Historial por color** | Los enemigos invocados desde una escena reciben ahora un número independiente por color e inicial (N1, G1) en lugar de compartir un contador global. | `src/pages/InitTracker.jsx` |
+| **Anillos en la vista ampliada** | El track y la ficha resuelven el color del anillo con la misma utilidad, que acepta los catálogos pequeño y grande para partidas guardadas. La ficha ampliada pinta el anillo en el retrato y el control muestra el color y su nombre aunque provenga del catálogo pequeño. | `src/utils/enemyRings.js`, `src/components/track/EnemyCard.jsx`, `src/components/track/TrackSlot.jsx`, `src/components/ModalEnemyCard.jsx`, `src/components/EnemyRingControl.jsx` |
+| **Pruebas y manual** | 6 pruebas unitarias nuevas para cartas de runa y 5 E2E nuevas (volteo manual, volteo al terminar el turno, filtros de expansiones, numeración por color y anillo coincidente en track y ficha), además de expectativas actualizadas del historial. README actualizado. | `src/utils/runeCards.test.js`, `tests/e2e/escenas-runas-filtros.spec.js`, `tests/e2e/escenas-nuevas.spec.js`, `tests/e2e/anillos-grandes.spec.js`, `README.md` |
+
+```text
+Unit       406 tests
+E2E        328 tests
+```
