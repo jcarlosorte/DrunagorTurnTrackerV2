@@ -15,13 +15,6 @@ import EnemyPortraitBackdrop from './EnemyPortraitBackdrop';
 import boarBackground from '@/assets/interactions/runic.avif';
 import distraidoIcon from '@/assets/assets_logo/distraido.png';
 import alertaIcon from '@/assets/assets_logo/alerta.png';
-import { GiCardAceSpades, GiCycle, GiStarSwirl } from 'react-icons/gi';
-
-const BEHAVIOR_ICONS = {
-  estandar: GiCardAceSpades,
-  alternativo: GiCycle,
-  complejo: GiStarSwirl,
-};
 
 // Los ayudas usan `title` nativo: el tablero tiene scroll y `overflow`, así que
 // cualquier tooltip absoluto quedaría recortado o tapado por otras tarjetas.
@@ -84,7 +77,7 @@ export default function EnemyCard({
   const immunityLabels = translations.condiciones_d || {};
   const behaviors = translations.trackerSelect?.comportamientos || {};
   const behaviorLabel = comportamiento ? (behaviors[comportamiento] || comportamiento) : '';
-  const BehaviorIcon = BEHAVIOR_ICONS[comportamiento] || GiCardAceSpades;
+  const nameTextColorClass = color === 'blanco' ? 'text-white' : '';
   const isBoar = specialBehavior === 'flickering_boar' || id === 'flickering_boar';
   const boarCardSide = isBoar && cara === 'B';
 
@@ -218,27 +211,22 @@ export default function EnemyCard({
           } ${textBgColorMap[color] || 'bg-black/60'} ${getTextOnBgColorClass(color)}`}
         >
           <span className="flex w-full flex-col items-center leading-none">
-            <span className="flex w-full min-w-0 items-center justify-center gap-1">
-              <FitText
-                text={name}
-                max={12}
-                min={6.5}
-                className={`enemy-text min-w-0 flex-1 text-center font-semibold leading-none ${categoryTextGlowMap[categoria] || ''}`}
-              />
-              {!isBoss && comportamiento && (
-                <span
-                  data-testid="enemy-behavior-icon"
-                  data-behavior={comportamiento}
-                  title={behaviorLabel}
-                  className="shrink-0 opacity-90"
-                >
-                  <BehaviorIcon className="h-3 w-3" aria-hidden="true" />
-                  <span className="sr-only">{behaviorLabel}</span>
-                </span>
-              )}
-            </span>
+            <FitText
+              text={name}
+              max={12}
+              min={6.5}
+              className={`enemy-text w-full text-center font-semibold leading-none ${categoryTextGlowMap[categoria] || ''} ${nameTextColorClass}`}
+            />
+            {!isBoss && comportamiento && (
+              <span
+                data-testid="enemy-behavior-label"
+                className="mt-0.5 text-center font-sans text-[0.6rem] font-medium leading-none"
+              >
+                {behaviorLabel}
+              </span>
+            )}
             <span className="relative mt-1.5 h-4 w-full">
-              <span className="absolute inset-0 z-10 flex items-center justify-center font-sans text-[0.68rem] font-semibold leading-none tabular-nums text-white">
+              <span className="absolute inset-0 z-10 flex items-center justify-center font-sans text-[0.8rem] font-semibold leading-none tabular-nums text-white">
                 {vida} / {vidaMax}
               </span>
               <span className="block h-full w-full rounded-md bg-red-900">

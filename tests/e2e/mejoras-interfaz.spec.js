@@ -10,7 +10,7 @@ function luminance([r, g, b]) {
   return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 }
 
-test('la tarjeta del track usa un icono de comportamiento y una vida más legible', async ({ page }) => {
+test('la tarjeta del track muestra el comportamiento y una vida más legible', async ({ page }) => {
   const enemyState = JSON.parse(buildEnemyState());
   enemyState.placedEnemies[0].enemy.comportamiento = 'alternativo';
   await seedStorage(page, {
@@ -20,26 +20,39 @@ test('la tarjeta del track usa un icono de comportamiento y una vida más legibl
   await openTracker(page);
 
   const card = page.locator('[data-enemy-card="e2e-enemy"]');
-  const icon = card.getByTestId('enemy-behavior-icon');
-  await expect(icon).toHaveAttribute('data-behavior', 'alternativo');
-  await expect(icon).toHaveAttribute('title', 'Alternativo');
+  const behavior = card.getByTestId('enemy-behavior-label');
+  await expect(behavior).toHaveText('Alternativo');
+  await expect(card.getByTestId('enemy-behavior-icon')).toHaveCount(0);
 
   const cardInfo = await card.evaluate((element) => {
     const wrapper = element.querySelector('.enemy-text-wrapper');
     const style = getComputedStyle(wrapper);
+    const name = wrapper.querySelector('.enemy-text');
+    const behaviorLabel = wrapper.querySelector('[data-testid="enemy-behavior-label"]');
+    const healthNumber = wrapper.querySelector('.tabular-nums');
     const healthBar = wrapper.querySelector('span.relative.mt-1\\.5');
     return {
       backgroundColor: style.backgroundColor,
       color: style.color,
+      nameColor: name ? getComputedStyle(name).color : '',
+      nameFontSize: name ? parseFloat(getComputedStyle(name).fontSize) : 0,
+      behaviorFontSize: behaviorLabel ? parseFloat(getComputedStyle(behaviorLabel).fontSize) : 0,
+      behaviorFontStyle: behaviorLabel ? getComputedStyle(behaviorLabel).fontStyle : '',
+      healthFontSize: healthNumber ? parseFloat(getComputedStyle(healthNumber).fontSize) : 0,
       healthBarHeight: healthBar ? healthBar.getBoundingClientRect().height : 0,
       text: wrapper.textContent,
     };
   });
   expect(cardInfo.text).toContain('12 / 12');
+  expect(cardInfo.text).toContain('Alternativo');
   // La barra mide 16 px antes del zoom de la vista (76 % por defecto).
   expect(cardInfo.healthBarHeight).toBeGreaterThanOrEqual(10);
   expect(luminance(parseRgb(cardInfo.backgroundColor))).toBeGreaterThan(0.8);
   expect(luminance(parseRgb(cardInfo.color))).toBeLessThan(0.25);
+  expect(cardInfo.nameColor).toBe('rgb(255, 255, 255)');
+  expect(cardInfo.behaviorFontStyle).toBe('normal');
+  expect(cardInfo.behaviorFontSize).toBeLessThan(cardInfo.nameFontSize);
+  expect(cardInfo.healthFontSize).toBeGreaterThan(11);
 });
 
 test('la ficha ampliada del enemigo usa fondo oscuro y textos claros', async ({ page }) => {
