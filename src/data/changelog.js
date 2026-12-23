@@ -111,6 +111,10 @@ export const CHANGELOG_ENTRIES = [
             es: 'Las cartas de runa añadidas desde escenas y capítulos se voltean entre sus caras A y B; los enemigos aleatorios de un capítulo respetan las expansiones y los comportamientos elegidos en el menú de enemigos aleatorios; el anillo de color coincide entre el track y la ficha ampliada; y el historial numera los enemigos invocados por color (N1, G1) en lugar de usar un contador global.',
             en: 'Rune cards added from scenes and chapters flip between faces A and B; chapter random enemies respect the expansions and behaviors selected in the random enemies menu; the ring color matches between the track and the expanded enemy sheet; and the history numbers summoned enemies per color (N1, G1) instead of using a global counter.',
           },
+          {
+            es: 'La ficha ampliada del enemigo usa fondo oscuro y textos con contraste, también en los enemigos de facción clara; las tarjetas del track sustituyen la etiqueta de versión por un icono de comportamiento y muestran una barra de vida más alta con un número más legible; y las selecciones de expansiones y versiones del menú de enemigos aleatorios se conservan entre partidas respetando los enemigos configurados en la partida.',
+            en: 'The expanded enemy sheet uses a dark background and high-contrast text, including for light-faction enemies; track cards replace the behavior version label with a behavior icon and show a taller health bar with a clearer health number; and the expansion and behavior selections in the random enemy menu persist between games while respecting the enemies configured for the game.',
+          },
         ],
       },
       {

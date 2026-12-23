@@ -32,6 +32,21 @@ export const textBgColorMap = {
   jefe: 'bg-purple-700',
 };
 
+/** Color de texto con contraste suficiente para cada fondo de facción. */
+export const textOnBgColorMap = {
+  esbirro: 'text-slate-950',
+  escenario: 'text-slate-950',
+  blanco: 'text-slate-950',
+  gris: 'text-white',
+  negro: 'text-white',
+  comandante: 'text-slate-950',
+  hero: 'text-slate-950',
+  overlord: 'text-white',
+  jefe: 'text-white',
+};
+
+export const getTextOnBgColorClass = (color) => textOnBgColorMap[color] || 'text-white';
+
 const PINK_ABILITIES = [
   'ESCUDO_X',
   'REGENERACION_X',

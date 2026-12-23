@@ -8146,3 +8146,17 @@ E2E        323 tests
 Unit       406 tests
 E2E        328 tests
 ```
+
+## Iteración 491 — Contraste de la ficha, tarjetas del track y filtros persistentes
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Ficha ampliada legible** | La ficha del enemigo pasa a fondo oscuro con paneles de estadísticas, inmunidades y estados en tonos slate; los textos e iconos pasan a colores claros y el chip de categoría elige texto oscuro o claro según el fondo de facción. Los enemigos de facción clara ya no dejan textos negros sobre el fondo oscuro ni fondos claros sobre el modal. | `src/components/ModalEnemyCard.jsx`, `src/components/track/enemyVisuals.js` |
+| **Tarjetas del track** | Se elimina la etiqueta textual de versión y se muestra un icono informativo del comportamiento con `title` y texto accesible; el color del texto se adapta al fondo de facción. La barra de vida pasa a `h-4` y el número usa sans-serif, seminegrita, cifras tabulares y sin el brillo decorativo del nombre. | `src/components/track/EnemyCard.jsx`, `src/components/track/enemyVisuals.js` |
+| **Filtros aleatorios persistentes** | El panel de «Expansiones incluidas» y el de versiones se filtran por los enemigos y comportamientos de la partida; el pool aleatorio queda limitado a los enemigos configurados. Las selecciones se guardan en `randomEnemyFilters` (fuera del estado de partida) y se cruzan con lo permitido al cargar y al cambiar la configuración. | `src/utils/randomEnemyFilters.js`, `src/components/TopMenu.jsx` |
+| **Pruebas y manual** | 8 pruebas unitarias nuevas para filtros persistentes y 3 E2E nuevas (persistencia del panel y dos de la tarjeta/ficha), además de actualizar semillas y expectativas del selector aleatorio. Registro de cambios actualizado; recuentos del README actualizados. | `src/utils/randomEnemyFilters.test.js`, `tests/e2e/aleatorios-filtros.spec.js`, `tests/e2e/mejoras-interfaz.spec.js`, `tests/e2e/escenas-runas-filtros.spec.js`, `src/data/changelog.js`, `README.md` |
+
+```text
+Unit       414 tests
+E2E        331 tests
+```

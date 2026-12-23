@@ -9,7 +9,7 @@ import { ESTADOS_ALTERADOS, INMUNIDADES, getEnemyStatusCatalog } from '@/data/es
 import { appConfirm } from '@/utils/appDialogs';
 import { adjustCapabilitiesByRunes } from '@/components/adjustCapabilitiesByRunes';
 import { resolveCapabilityLabel } from '@/utils/enemyCapability';
-import { getAbilityColor } from '@/components/track/enemyVisuals';
+import { getAbilityColor, getTextOnBgColorClass } from '@/components/track/enemyVisuals';
 import { useGame } from '@/context/GameContext';
 import { useInitEnemies } from '@/context/InitEnemiesContext';
 import EnemyRingControl from '@/components/EnemyRingControl';
@@ -372,11 +372,11 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
     
     return (
       <div className="mt-0.5 flex items-start gap-1.5">
-        <GiRunningNinja className="mt-0.5 shrink-0 cursor-help text-lg text-green-700" title={ti.capacidades || ''} />
+        <GiRunningNinja className="mt-0.5 shrink-0 cursor-help text-lg text-green-400" title={ti.capacidades || ''} />
         <div className="flex min-w-0 flex-col gap-0.5">
           {acciones.map((accion, index) => (
             <div key={`accion-${index}`} className="flex items-start gap-1">
-              <span className="text-sm leading-none text-gray-600">{numeroIconos[index] || `${index + 1}.`}</span>
+              <span className="text-sm leading-none text-slate-400">{numeroIconos[index] || `${index + 1}.`}</span>
               <div className="flex flex-wrap gap-x-1 gap-y-0.5">
                 {accion.map((clave, idx) => {
                   const { claveGeneral, texto, detalle } = traducirClaveConNumero(clave, tt, tte);
@@ -388,7 +388,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                       {detalle && (
                         <FiInfo
                           title={detalle}
-                          className="cursor-help text-[0.65rem] text-gray-500 hover:text-gray-800"
+                          className="cursor-help text-[0.65rem] text-slate-400 hover:text-slate-200"
                         />
                       )}
                     </span>
@@ -585,7 +585,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
           borderColor: apocalypseBossTheme.accent,
           boxShadow: `0 0 28px ${apocalypseBossTheme.glow}`,
         } : undefined}
-        className={`${bgColorMap[color] || ''} modal-enter relative flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border-4 shadow-2xl ${borderColorMap[color] || ''} ${boarFlipping ? 'card-flip' : ''}`}
+        className={`modal-enter relative flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border-4 bg-slate-950 text-slate-100 shadow-2xl ${borderColorMap[color] || ''} ${boarFlipping ? 'card-flip' : ''}`}
       >
         
         {/* Franja superior con el color de facción */}
@@ -601,7 +601,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
 
             <div className="mt-1 flex flex-wrap items-center justify-center gap-1 text-xs">
               {categoria && categoria !== 'jefe' && (
-                <span className={`rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide text-slate-900 ${bgColorMap[color] || 'bg-slate-500'}`}>
+                <span className={`rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide ${getTextOnBgColorClass(color)} ${bgColorMap[color] || 'bg-slate-500'}`}>
                   {tc[categoria] || categoria}
                 </span>
               )}
@@ -699,14 +699,14 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
             </div>
 
             {categoria === 'jefe' ? (
-              <div className="flex h-full flex-1 flex-col gap-2 p-0 text-gray-800 font-semibold text-sm">
-                <p className="mb-0.5 text-xs font-bold uppercase tracking-wide text-slate-700">
+              <div className="flex h-full flex-1 flex-col gap-2 p-0 text-slate-100 font-semibold text-sm">
+                <p className="mb-0.5 text-xs font-bold uppercase tracking-wide text-slate-300">
                   {ti.enemyStats || 'Estadísticas'}
                 </p>
-                <div className="flex items-start gap-2 rounded-xl border border-slate-300 bg-gray-100 p-2">
-                  <GiShieldReflect className="text-purple-700 mt-1 text-2xl cursor-help" title={ti.inmunidad || ''} />
+                <div className="flex items-start gap-2 rounded-xl border border-slate-700 bg-slate-900/70 p-2">
+                  <GiShieldReflect className="text-purple-300 mt-1 text-2xl cursor-help" title={ti.inmunidad || ''} />
                   <div className="min-w-0 flex-1">
-                    <p className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-700">
+                    <p className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-300">
                       {ti.inmunidades || 'Inmunidades'}
                     </p>
                     <div className="flex flex-col gap-1 text-[0.68rem] leading-tight">
@@ -817,25 +817,25 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                 <section
                   data-testid="enemy-stats-panel"
                   aria-label={ti.enemyStats || 'Estadísticas'}
-                  className="flex flex-col gap-1 rounded-lg border border-slate-600/60 bg-gray-200 p-1.5 text-gray-800"
+                  className="flex flex-col gap-1 rounded-lg border border-slate-700/80 bg-slate-900/70 p-1.5 text-slate-100"
                 >
-                  <p className="text-[0.62rem] font-bold uppercase tracking-wide text-slate-700">
+                  <p className="text-[0.62rem] font-bold uppercase tracking-wide text-slate-300">
                     {ti.enemyStats || 'Estadísticas'}
                   </p>
 
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold">
                     <span className="flex items-center gap-1" title={ti.health || ''}>
-                      <GiHealthPotion className="text-red-600 text-xl cursor-help" />
+                      <GiHealthPotion className="text-red-400 text-xl cursor-help" />
                       {vidaMaxLocal}
                     </span>
                     <span className="flex items-center gap-1" title={typeof movimiento === 'string' && movimiento.includes('X') ? `${ti.runeBasedValue}: ${valorMovimiento}` : ti.movement}>
-                      <GiSteeltoeBoots className="text-blue-600 text-xl cursor-help" />
+                      <GiSteeltoeBoots className="text-blue-400 text-xl cursor-help" />
                       {valorMovimiento}
                     </span>
                     <span className="flex items-center gap-1">
                       <span
                         className={`flex h-5 w-5 items-center justify-center rounded-full border border-white ${
-                          tipoAtaqueCircleClass[tipo_ataque] || 'bg-gray-500'
+                          tipoAtaqueCircleClass[tipo_ataque] || 'bg-slate-500'
                         }`}
                         title={typeof ataque === 'string' && ataque.includes('X') ? `${ti.runeBasedValue}: ${valorAtaque}` : ti.tipo_ataque?.label}
                       >
@@ -843,14 +843,14 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                       </span>
                       {valorAtaque}
                       {Number(enemy.ataqueOscuridad) > 0 && Number.isFinite(Number(valorAtaque)) && (
-                        <span className="font-bold text-violet-600" title={ti.eternalDarknessAttack || 'Ataque modificado por Ocuridad Eterna'}>
+                        <span className="font-bold text-violet-300" title={ti.eternalDarknessAttack || 'Ataque modificado por Ocuridad Eterna'}>
                           /{Number(valorAtaque) + Number(enemy.ataqueOscuridad)}
                         </span>
                       )}
                       {effectiveStats.ataqueModificado !== valorAtaque && effectiveStats.categoria !== 'esbirro' && (
                         <span>
                           /
-                          <span className="text-blue-500 font-bold cursor-help" title={traducirCapacidad(effectiveStats.idCartaEspecial, rune, getRuneCount)}>
+                          <span className="text-blue-400 font-bold cursor-help" title={traducirCapacidad(effectiveStats.idCartaEspecial, rune, getRuneCount)}>
                             {effectiveStats.ataqueModificado}
                           </span>
                         </span>
@@ -859,7 +859,7 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
                   </div>
 
                   <div className="flex items-start gap-1">
-                    <GiShieldReflect className="mt-0.5 text-purple-700 text-lg cursor-help" title={ti.inmunidad || ''} />
+                    <GiShieldReflect className="mt-0.5 text-purple-300 text-lg cursor-help" title={ti.inmunidad || ''} />
                     <div className="grid min-w-0 flex-1 grid-cols-1 gap-1 text-[0.62rem] leading-tight sm:grid-cols-2">
                       {Array.isArray(todasInmunidades) && todasInmunidades.length > 0
                         ? todasInmunidades.map((clave) => (

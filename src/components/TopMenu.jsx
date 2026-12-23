@@ -65,6 +65,12 @@ import {
   getMarkedSharedLifelineEntries,
   isSharedLifelineMonster,
 } from '@/utils/sharedLifeline';
+import {
+  RANDOM_ENEMY_BEHAVIORS,
+  readStoredRandomEnemyFilters,
+  resolveRandomEnemyFilterSelection,
+  writeStoredRandomEnemyFilters,
+} from '@/utils/randomEnemyFilters';
 
 
 const RuneStackIcon = ({ size = 20 }) => (
@@ -256,8 +262,13 @@ const TopMenu = ({
   const effectsLabel = t.effectsMenu || 'Efectos';
   const { placedEnemies, resetPlacedEnemies, activaHuesped, desactivaHuesped, huespedActivo, activaAcecho, desactivaAcecho, acechoActivo, activaInvadidos, desactivaInvadidos, invadidosActivo, oscuridadActivo, activaOscuridad, desactivaOscuridad, asaltoActivo, activaAsalto, desactivaAsalto } = useInitEnemies();
   const [enemySelect, setEnemySelect] = useState('');
-  const [randomExpansionIds, setRandomExpansionIds] = useState([]);
-  const [randomBehaviors, setRandomBehaviors] = useState(['estandar', 'alternativo', 'complejo']);
+  const [storedRandomFilters] = useState(() => readStoredRandomEnemyFilters());
+  const [randomExpansionIds, setRandomExpansionIds] = useState(
+    () => storedRandomFilters.expansionIds ?? [],
+  );
+  const [randomBehaviors, setRandomBehaviors] = useState(
+    () => storedRandomFilters.behaviors ?? [...RANDOM_ENEMY_BEHAVIORS],
+  );
   const [manualSelect, setManualSelect] = useState('');
   const [showRuneFaceOptions, setShowRuneFaceOptions] = useState(false);
   const [showAssaultFaceOptions, setshowAssaultFaceOptions] = useState(false);
@@ -325,17 +336,39 @@ const TopMenu = ({
       })
       .sort((a, b) => groupOrder(a) - groupOrder(b));
   }, [mainBox, previewOtherBoxes, selectedExpansions]);
+  const selectedEnemyIds = new Set(Array.isArray(trackerData?.enemies) ? trackerData.enemies : []);
+  const allowedRandomBehaviors = RANDOM_ENEMY_BEHAVIORS.filter((behavior) => (
+    Array.isArray(trackerData?.behaviors)
+      ? trackerData.behaviors.includes(behavior)
+      : true
+  ));
   const activeEnemyExpansions = selectedExpansions.filter((expansionId) => (
-    ENEMIES.some((enemy) => enemy.expansionId === expansionId)
+    ENEMIES.some((enemy) => (
+      enemy.expansionId === expansionId
+      && selectedEnemyIds.has(enemy.id)
+    ))
   ));
   const activeEnemyExpansionKey = activeEnemyExpansions.join('|');
+  const allowedRandomBehaviorKey = allowedRandomBehaviors.join('|');
+  const randomFiltersHydratedRef = useRef(false);
   useEffect(() => {
-    const active = activeEnemyExpansionKey.split('|').filter(Boolean);
-    setRandomExpansionIds((prev) => {
-      const stillActive = prev.filter((id) => active.includes(id));
-      return stillActive.length > 0 ? stillActive : active;
-    });
-  }, [activeEnemyExpansionKey]);
+    const allowedExpansions = activeEnemyExpansionKey
+      ? activeEnemyExpansionKey.split('|').filter(Boolean)
+      : [];
+    const allowedBehaviors = allowedRandomBehaviorKey
+      ? allowedRandomBehaviorKey.split('|').filter(Boolean)
+      : [];
+    const isFirstHydration = !randomFiltersHydratedRef.current;
+    setRandomExpansionIds((prev) => resolveRandomEnemyFilterSelection(
+      isFirstHydration ? storedRandomFilters.expansionIds : prev,
+      allowedExpansions,
+    ));
+    setRandomBehaviors((prev) => resolveRandomEnemyFilterSelection(
+      isFirstHydration ? storedRandomFilters.behaviors : prev,
+      allowedBehaviors,
+    ));
+    randomFiltersHydratedRef.current = true;
+  }, [activeEnemyExpansionKey, allowedRandomBehaviorKey, storedRandomFilters]);
   const gilGarothLinkedIds = useMemo(() => {
     if (!gilGaroth?.active) return new Set();
     const linked = new Set();
@@ -364,6 +397,7 @@ const TopMenu = ({
   const randomPool = Array.from(new Map(ENEMIES
     .filter((enemy) => (
       randomExpansionIds.includes(enemy.expansionId)
+      && selectedEnemyIds.has(enemy.id)
       && enemy.tipo === 'enemigo'
       && randomBehaviors.includes(enemy.comportamiento || 'estandar')
       && !['comandante', 'jefe', 'overlord', 'hero', 'escenario'].includes(enemy.categoria)
@@ -971,11 +1005,16 @@ const TopMenu = ({
                           key={expansionId}
                           type="button"
                           aria-pressed={active}
-                          onClick={() => setRandomExpansionIds((prev) => (
-                            prev.includes(expansionId)
+                          onClick={() => setRandomExpansionIds((prev) => {
+                            const next = prev.includes(expansionId)
                               ? prev.filter((id) => id !== expansionId)
-                              : [...prev, expansionId]
-                          ))}
+                              : [...prev, expansionId];
+                            writeStoredRandomEnemyFilters({
+                              expansionIds: next,
+                              behaviors: randomBehaviors,
+                            });
+                            return next;
+                          })}
                           className={`rounded-full border px-2 py-1 text-[0.6rem] font-semibold transition ${
                             active
                               ? 'border-sky-400 bg-sky-800 text-sky-100'
@@ -996,18 +1035,25 @@ const TopMenu = ({
                       { key: 'estandar', label: t.behaviorStandard || 'Estándar' },
                       { key: 'alternativo', label: t.behaviorAlternative || 'Alternativo' },
                       { key: 'complejo', label: t.behaviorComplex || 'Complejo' },
-                    ].map(({ key, label }) => {
+                    ]
+                      .filter(({ key }) => allowedRandomBehaviors.includes(key))
+                      .map(({ key, label }) => {
                       const active = randomBehaviors.includes(key);
                       return (
                         <button
                           key={key}
                           type="button"
                           aria-pressed={active}
-                          onClick={() => setRandomBehaviors((prev) => (
-                            prev.includes(key)
+                          onClick={() => setRandomBehaviors((prev) => {
+                            const next = prev.includes(key)
                               ? prev.filter((value) => value !== key)
-                              : [...prev, key]
-                          ))}
+                              : [...prev, key];
+                            writeStoredRandomEnemyFilters({
+                              expansionIds: randomExpansionIds,
+                              behaviors: next,
+                            });
+                            return next;
+                          })}
                           className={`rounded-full border px-2 py-1 text-[0.6rem] font-semibold transition ${
                             active
                               ? 'border-emerald-400 bg-emerald-800 text-emerald-100'

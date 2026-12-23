@@ -3,13 +3,25 @@ import { ESTADOS_ALTERADOS, INMUNIDADES } from '@/data/estadosAlterados';
 import { getEnemyRingClass } from '@/utils/enemyRings';
 import { useLanguage } from '@/context/LanguageContext';
 import { useGame } from '@/context/GameContext';
-import { borderColorMap, categoryTextGlowMap, textBgColorMap } from './enemyVisuals';
+import {
+  borderColorMap,
+  categoryTextGlowMap,
+  getTextOnBgColorClass,
+  textBgColorMap,
+} from './enemyVisuals';
 import FitText from './FitText';
 import ResponsiveImage from './ResponsiveImage';
 import EnemyPortraitBackdrop from './EnemyPortraitBackdrop';
 import boarBackground from '@/assets/interactions/runic.avif';
 import distraidoIcon from '@/assets/assets_logo/distraido.png';
 import alertaIcon from '@/assets/assets_logo/alerta.png';
+import { GiCardAceSpades, GiCycle, GiStarSwirl } from 'react-icons/gi';
+
+const BEHAVIOR_ICONS = {
+  estandar: GiCardAceSpades,
+  alternativo: GiCycle,
+  complejo: GiStarSwirl,
+};
 
 // Los ayudas usan `title` nativo: el tablero tiene scroll y `overflow`, así que
 // cualquier tooltip absoluto quedaría recortado o tapado por otras tarjetas.
@@ -71,6 +83,8 @@ export default function EnemyCard({
   const conditions = translations.condiciones_t || {};
   const immunityLabels = translations.condiciones_d || {};
   const behaviors = translations.trackerSelect?.comportamientos || {};
+  const behaviorLabel = comportamiento ? (behaviors[comportamiento] || comportamiento) : '';
+  const BehaviorIcon = BEHAVIOR_ICONS[comportamiento] || GiCardAceSpades;
   const isBoar = specialBehavior === 'flickering_boar' || id === 'flickering_boar';
   const boarCardSide = isBoar && cara === 'B';
 
@@ -199,22 +213,35 @@ export default function EnemyCard({
           type="button"
           onClick={() => openEnemyModal(uuid)}
           aria-label={name}
-          className={`enemy-text-wrapper absolute bottom-0 left-1/2 w-[94%] -translate-x-1/2 cursor-pointer rounded-lg border-2 px-1 py-0.5 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+          className={`enemy-text-wrapper absolute bottom-0 left-1/2 w-[94%] -translate-x-1/2 cursor-pointer rounded-lg border-2 px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
             borderColorMap[color] || ''
-          } ${textBgColorMap[color] || 'bg-black/60'} ${categoryTextGlowMap[categoria] || ''}`}
+          } ${textBgColorMap[color] || 'bg-black/60'} ${getTextOnBgColorClass(color)}`}
         >
           <span className="flex w-full flex-col items-center leading-none">
-            <FitText text={name} max={12} min={6.5} className="enemy-text w-full text-center font-semibold leading-none" />
-            {!isBoss && comportamiento && (
-              <span className="mt-0.5 text-[0.5rem] italic leading-none opacity-90">
-                {behaviors[comportamiento] || comportamiento}
-              </span>
-            )}
-            <span className="relative mt-2 h-2 w-full">
-              <span className="absolute inset-0 z-10 flex items-center justify-center text-[0.6rem] font-bold text-white">
+            <span className="flex w-full min-w-0 items-center justify-center gap-1">
+              <FitText
+                text={name}
+                max={12}
+                min={6.5}
+                className={`enemy-text min-w-0 flex-1 text-center font-semibold leading-none ${categoryTextGlowMap[categoria] || ''}`}
+              />
+              {!isBoss && comportamiento && (
+                <span
+                  data-testid="enemy-behavior-icon"
+                  data-behavior={comportamiento}
+                  title={behaviorLabel}
+                  className="shrink-0 opacity-90"
+                >
+                  <BehaviorIcon className="h-3 w-3" aria-hidden="true" />
+                  <span className="sr-only">{behaviorLabel}</span>
+                </span>
+              )}
+            </span>
+            <span className="relative mt-1.5 h-4 w-full">
+              <span className="absolute inset-0 z-10 flex items-center justify-center font-sans text-[0.68rem] font-semibold leading-none tabular-nums text-white">
                 {vida} / {vidaMax}
               </span>
-              <span className="block h-full w-full rounded bg-red-900">
+              <span className="block h-full w-full rounded-md bg-red-900">
                 <span
                   className="block h-full rounded bg-red-500"
                   style={{ width: `${Math.max(0, Math.min(100, (vida / vidaMax) * 100))}%` }}

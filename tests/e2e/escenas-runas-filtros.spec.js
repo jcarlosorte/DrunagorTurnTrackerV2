@@ -58,6 +58,13 @@ test.describe('Cartas de runa de capítulos y filtros de escenas', () => {
     await seedStorage(page, buildSeed({
       mainBox: JSON.stringify('core'),
       expansions: JSON.stringify(['base', 'apocalypse_awakenings']),
+      trackerData: JSON.stringify({
+        heroes: ['vorn'],
+        roles: { vorn: 'defensor' },
+        enemies: ['skeleton_archer', 'gorgoness_witch'],
+        behaviors: ['estandar'],
+        placedHeroes: [{ id: 'vorn', role: 'defensor', position: 0, image: '' }],
+      }),
     }));
     await openTracker(page);
 
