@@ -49,6 +49,7 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
     getHeroProf,
     getHeroExtras,
     getEnemyName,
+    getEffectiveStats,
     heroManagementEnabled,
     onRemove,
     openEnemyModal,
@@ -392,7 +393,7 @@ export default function TrackSlot({ index, compact = false, density = 'normal', 
                 movimiento={item.enemy.movimiento}
                 ataque={item.enemy.ataque}
                 openEnemyModal={openEnemyModal}
-                inmunidad={item.enemy.inmunidad}
+                inmunidad={[...new Set(getEffectiveStats?.(item.enemy.uuid)?.inmunidades || item.enemy.inmunidad || [])]}
                 tipo_ataque={item.enemy.tipo_ataque}
                 capacidades={item.enemy.capacidades}
                 ringColor={item.enemy.ringColor}

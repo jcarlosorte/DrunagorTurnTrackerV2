@@ -99,6 +99,18 @@ export const CHANGELOG_ENTRIES = [
       },
       {
         heading: {
+          es: 'Correcciones',
+          en: 'Fixes',
+        },
+        items: [
+          {
+            es: 'Las inmunidades ganadas con cartas de ataque con capacidad PASIVA, como la inmunidad a Quemadura de Infierno, se muestran ahora también en la carta del track y en el banner del jefe.',
+            en: 'Immunities gained from attack cards with a PASSIVE ability, such as immunity to Burn from Inferno, are now also shown on the track card and in the boss banner.',
+          },
+        ],
+      },
+      {
+        heading: {
           es: 'Versión y registro de cambios',
           en: 'Version and changelog',
         },

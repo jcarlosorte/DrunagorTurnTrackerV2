@@ -127,3 +127,63 @@ test('el panel de estadísticas se traduce al inglés', async ({ page }) => {
     await expect(dialog.getByTestId('enemy-stats-panel')).toContainText('Stats');
     await expect(dialog.getByTestId('enemy-states-panel')).toContainText('Statuses');
 });
+
+test('la inmunidad ganada por una carta de ataque se muestra en la tarjeta del track', async ({ page }) => {
+  await seedStorage(page, {
+    ...buildSeed({
+      mainBox: JSON.stringify('apocalypse'),
+      expansions: JSON.stringify(['base', 'apocalypse_adventures']),
+    }),
+    initEnemiesState: JSON.stringify({
+      placedEnemies: [
+        {
+          enemy: {
+            uuid: 'e2e-immune-commander',
+            id: 'hero_lorennor',
+            nombre: 'Hero Lorennor',
+            color: 'escenario',
+            categoria: 'comandante',
+            tipo: 'enemigo',
+            comportamiento: 'estandar',
+            rune: 'gris',
+            runePosition: 'arriba',
+            position: 9,
+            vida: 10,
+            vidaMax: 10,
+            movimiento: 5,
+            ataque: 5,
+            tipo_ataque: 'cuerpo',
+            capacidades: [],
+            capacidadesOriginales: [],
+            inmunidad: ['GRANDE', 'LENTITUD_I', 'SIGILO_I'],
+            estadosAlterados: [],
+            imagen: '',
+          },
+        },
+        {
+          enemy: {
+            uuid: 'e2e-immune-attack',
+            id: 'cmd_6',
+            nombre: 'cmd_6',
+            capacidades: 'cmd_6',
+            lista_capacidad: ['PASIVA', ':', 'QUEMADURA_I', ';', 'QUEMADURA_X', ',', 'LENTITUD'],
+            color: 'comandante',
+            categoria: 'comandante',
+            tipo: 'especial',
+            sourceEnemyUUID: 'e2e-immune-commander',
+            rune: 'naranja',
+            runePosition: 'arriba',
+            position: 1,
+            estadosAlterados: [],
+          },
+        },
+      ],
+    }),
+  });
+  await openTracker(page);
+
+  const commanderCard = page.locator('[data-enemy-card="e2e-immune-commander"]');
+  await expect(commanderCard).toBeVisible();
+  await expect(commanderCard.locator('[title*="QUEMADURA"]')).toHaveCount(1);
+  await expect(commanderCard.locator('[title*="LENTITUD"]')).toHaveCount(1);
+});

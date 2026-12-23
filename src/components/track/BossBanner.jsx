@@ -15,7 +15,7 @@ import { getApocalypseBossTheme } from '@/data/apocalypseActs';
  * Muestra la carta a tamaño grande, su vida y estadísticas, y late suavemente
  * para que no pase desapercibida.
  */
-export default function BossBanner({ enemies = [], getEnemyName, onOpen, labels = {} }) {
+export default function BossBanner({ enemies = [], getEnemyName, getEffectiveStats, onOpen, labels = {} }) {
   const { translations } = useLanguage();
   const { setPlacedEnemies } = useInitEnemies();
   const [compact, setCompact] = useState(false);
@@ -60,6 +60,9 @@ export default function BossBanner({ enemies = [], getEnemyName, onOpen, labels 
           const visibleStatuses = (enemy.estadosAlterados || []).filter(
             (estado) => (estado.count || 0) > 0,
           );
+          const effectiveImmunities = [...new Set(
+            getEffectiveStats?.(enemy.uuid)?.inmunidades || enemy.inmunidad || [],
+          )];
 
           if (compact) {
             return (
@@ -169,9 +172,9 @@ export default function BossBanner({ enemies = [], getEnemyName, onOpen, labels 
                   </span>
                 </span>
 
-                {(enemy.inmunidad || []).length > 0 && (
+                {effectiveImmunities.length > 0 && (
                   <span className="flex flex-wrap items-center gap-1">
-                    {(enemy.inmunidad || []).map((immunityId) => {
+                    {effectiveImmunities.map((immunityId) => {
                       const config = INMUNIDADES.find((item) => item.id === immunityId);
                       if (!config) return null;
                       const text = immunityLabels[immunityId] || immunityId;

@@ -798,6 +798,8 @@ Haz clic en una carta de enemigo para abrir su ficha. Desde ella puedes:
 
 La ficha ampliada coloca a la derecha de la imagen el panel **Estadísticas** (vida, ataque, movimiento, inmunidades y capacidades) y, debajo, **Estados**. Los estados no tienen scroll interno: se muestran todos y la imagen crece hasta igualar el alto de los paneles. Las inmunidades van en chips oscuros con su icono y descripción, las capacidades se compactan en una columna y la vida usa botones más pequeños. El **Anillo del enemigo** es desplegable: su cabecera muestra el anillo actual y, al pulsarla, aparecen los colores, quitar e intercambiar. En inglés se muestran como **Stats** y **Statuses**.
 
+Las inmunidades ganadas mediante cartas de ataque con capacidad **PASIVA** (por ejemplo, la inmunidad a Quemadura de **Infierno**) se muestran también en la carta del track y en el banner del jefe, no solo en la ficha ampliada.
+
 ### Diferencia entre categorías
 
 | Categoría | Comportamiento en la app |

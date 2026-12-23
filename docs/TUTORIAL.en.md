@@ -794,6 +794,8 @@ Click an enemy card to open its sheet. There you can:
 
 The expanded sheet places **Stats** (health, attack, movement, immunities and abilities) to the right of the portrait and **Statuses** below it. The status panels never scroll: everything is shown and the portrait grows until it matches their height. Immunities use dark chips with their icon and description, abilities are compacted into one column, and the health controls are smaller. The **Enemy ring** menu is collapsible: its header shows the current ring and expands to reveal colours, remove and swap actions.
 
+Immunities gained from attack cards with a **PASSIVE** ability (for example, immunity to Burn from **Inferno**) are also shown on the track card and in the boss banner, not only on the expanded sheet.
+
 ### Categories
 
 | Category | App behavior |

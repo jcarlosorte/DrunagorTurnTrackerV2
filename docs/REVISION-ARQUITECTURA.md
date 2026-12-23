@@ -8119,3 +8119,15 @@ E2E        319 tests
 Unit       400 tests
 E2E        322 tests
 ```
+
+## Iteración 489 — Inmunidades efectivas en el track
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Inmunidades derivadas de cartas PASIVA** | La tarjeta del track consume las inmunidades efectivas del enemigo, de modo que las ganadas por cartas de ataque con capacidad PASIVA (por ejemplo, la inmunidad a Quemadura de Infierno) se muestran igual que en la ficha ampliada. Se aplica también al banner del jefe y se deduplican las inmunidades. | `src/components/track/TrackSlot.jsx`, `src/components/track/BossBanner.jsx`, `src/pages/InitTracker.jsx` |
+| **Pruebas y manual** | Nueva prueba E2E que verifica la inmunidad a Quemadura en la tarjeta del track a partir de una carta de ataque PASIVA. README y tutoriales ES/EN actualizados; el registro de cambios incorpora la corrección. | `tests/e2e/estados.spec.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md`, `src/data/changelog.js` |
+
+```text
+Unit       400 tests
+E2E        323 tests
+```

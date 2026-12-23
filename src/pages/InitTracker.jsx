@@ -6279,6 +6279,7 @@ const InitTracker = () => {
     getHeroProf,
     getHeroExtras,
     getEnemyName,
+    getEffectiveStats: getEnemyEffectiveStats,
     heroManagementEnabled,
     onRemove,
     openEnemyModal,
@@ -7441,6 +7442,7 @@ const InitTracker = () => {
                       <BossBanner
                         enemies={placedEnemies}
                         getEnemyName={getEnemyName}
+                        getEffectiveStats={getEnemyEffectiveStats}
                         onOpen={(uuid) => openEnemyModal?.(uuid)}
                         labels={{
                           boss: ti.jefe || 'Jefe',
