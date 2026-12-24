@@ -137,15 +137,30 @@ test.describe('Escenas de Despertar', () => {
         used: (game.usedTiles || []).length,
         nodes: (game.nodosOscuridad || []).filter((node) => node.estado === 'activa').length,
         enemies: (enemiesState.placedEnemies || []).length,
-        summons: log.filter((entry) => entry.kind === 'summon').map((entry) => entry.badge?.label),
+        fixedSummons: log
+          .filter((entry) => entry.kind === 'summon' && entry.summon?.fixed)
+          .map((entry) => ({
+            enemyId: entry.summon.enemyId,
+            count: entry.summon.count,
+            badge: entry.badge?.label ?? null,
+          })),
+        randomSummons: log
+          .filter((entry) => entry.kind === 'summon' && !entry.summon?.fixed)
+          .map((entry) => entry.badge?.label),
       };
     })).toEqual({
       time: 3,
       used: 25,
       nodes: 1,
       enemies: 1,
-      summons: ['N1'],
+      fixedSummons: [{ enemyId: 'shadow_knight', count: 1, badge: null }],
+      randomSummons: [],
     });
+    await page.getByTestId('history-toggle').click();
+    await expect(page.getByTestId('history-summon-fixed')).toHaveCount(1);
+    await expect(page.getByTestId('history-summon-fixed').first()).toHaveAttribute('data-enemy-id', 'shadow_knight');
+    await expect(page.getByTestId('history-summon-fixed').first()).toHaveAttribute('data-count', '1');
+    await expect(page.getByTestId('history-summon-fixed').first().locator('svg')).toBeVisible();
   });
 
   test('Capítulo 4 añade runas al track y sus enemigos', async ({ page }) => {
@@ -166,15 +181,34 @@ test.describe('Escenas de Despertar', () => {
       return {
         used: (game.usedTiles || []).length,
         enemies: (enemiesState.placedEnemies || []).length,
-        summons: log.filter((entry) => entry.kind === 'summon').map((entry) => entry.badge?.label),
+        fixedSummons: log
+          .filter((entry) => entry.kind === 'summon' && entry.summon?.fixed)
+          .map((entry) => ({
+            enemyId: entry.summon.enemyId,
+            count: entry.summon.count,
+            badge: entry.badge?.label ?? null,
+          })),
+        randomSummons: log
+          .filter((entry) => entry.kind === 'summon' && !entry.summon?.fixed)
+          .map((entry) => entry.badge?.label),
         uniqueRings: new Set(rings).size,
       };
     })).toEqual({
       used: 25,
       enemies: 3,
-      summons: ['G1', 'G2', 'B1'],
+      fixedSummons: [
+        { enemyId: 'dark_vampire', count: 1, badge: null },
+        { enemyId: 'dark_vampire', count: 2, badge: null },
+      ],
+      randomSummons: ['B1'],
       uniqueRings: 3,
     });
+    await page.getByTestId('history-toggle').click();
+    await expect(page.getByTestId('history-summon-fixed')).toHaveCount(2);
+    await expect(page.getByTestId('history-summon-fixed').nth(0)).toHaveAttribute('data-enemy-id', 'dark_vampire');
+    await expect(page.getByTestId('history-summon-fixed').nth(0)).toHaveAttribute('data-count', '1');
+    await expect(page.getByTestId('history-summon-fixed').nth(1)).toHaveAttribute('data-count', '2');
+    await expect(page.getByTestId('history-summon-fixed').nth(1).getByTestId('history-summon-count')).toHaveText('2');
   });
 
   test('Capítulo 5 coloca el Jabalí sin historial y añade sus enemigos', async ({ page }) => {

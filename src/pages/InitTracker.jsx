@@ -2339,6 +2339,7 @@ const InitTracker = () => {
     // escena reciba un color distinto y el siguiente pueda seguir asignando.
     const simulatedSmall = [...usedColors];
     const simulatedBig = [...usedColorsBig];
+    const fixedEnemyCounts = {};
     const groupSets = Array.isArray(scene.fixedEnemies) && scene.fixedEnemies.length > 0
       ? [scene.fixedEnemies]
       : Array.from({ length: totalHeroes }, (_, index) => scene.enemiesByHeroes?.[index + 1] || []);
@@ -2351,6 +2352,12 @@ const InitTracker = () => {
           const colorKey = selected.color || 'unknown';
           orderByColor[colorKey] = (orderByColor[colorKey] || 0) + 1;
           const colorOrder = orderByColor[colorKey];
+          const isFixed = Boolean(group.enemyId);
+          let fixedCount = null;
+          if (isFixed) {
+            fixedEnemyCounts[selected.id] = (fixedEnemyCounts[selected.id] || 0) + 1;
+            fixedCount = fixedEnemyCounts[selected.id];
+          }
           const isBig = selected.size === 'grande';
           const ringColor = getNextAvailableColorSimulated(isBig, simulatedSmall, simulatedBig) || 'noColor';
           if (ringColor !== 'noColor') {
@@ -2369,7 +2376,7 @@ const InitTracker = () => {
           const categoryLabel = tc?.[selected.categoria] || selected.categoria;
           const message = `${enemyName} · ${categoryLabel}`;
           const meta = {
-            badge: {
+            badge: isFixed ? null : {
               label: `${initial}${colorOrder}`,
               color,
               title: `${enemyName} · ${categoryLabel}`,
@@ -2378,6 +2385,7 @@ const InitTracker = () => {
               name: enemyName,
               ringColor: ringColor === 'noColor' ? null : ringColor,
               category: categoryLabel,
+              ...(isFixed ? { fixed: true, enemyId: selected.id, count: fixedCount } : {}),
             },
             round: roundRef.current,
             turn: turnIndex,

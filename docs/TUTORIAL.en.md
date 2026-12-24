@@ -402,6 +402,8 @@ History stores up to **300 events**:
 - Relevant changes.
 - Scenario events.
 
+Fixed enemy summons show their icon and counter; random summons keep the per-color badge and name.
+
 You can filter by type or search text.
 
 > **Suggested screenshot:** three shots: current turn, next turn and new round, with arrows to the board cursor and timer.

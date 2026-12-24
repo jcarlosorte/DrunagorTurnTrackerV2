@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GAME_LOG_EVENT, readGameLog } from '@/utils/gameLog';
 import { getEnemyRingChipClass } from '@/utils/enemyRings';
+import FixedEnemySummonBadge from './FixedEnemySummonBadge';
 
 // Los colores viven en tokens CSS (`--event-*` en index.css).
 const KIND_CLASSES = {
@@ -199,12 +200,13 @@ export default function HistoryPanel({ limit = 60, labels = {}, refreshKey = 0 }
                   <ol className="space-y-1 px-1 pb-1">
                     {group.items.map((entry) => {
                       const summon = entry.summon;
+                      const isFixedSummon = Boolean(summon?.fixed);
                       return (
                         <li
                           key={`${entry.at}-${entry.message}`}
                           className={`flex items-start gap-1 rounded-md border px-1.5 py-1 text-[0.65rem] leading-snug ${KIND_CLASSES[entry.kind] || KIND_CLASSES.event}`}
                         >
-                          {entry.badge?.label && (
+                          {!isFixedSummon && entry.badge?.label && (
                             <span
                               title={entry.badge.title || ''}
                               aria-label={entry.badge.title || entry.badge.label}
@@ -213,8 +215,19 @@ export default function HistoryPanel({ limit = 60, labels = {}, refreshKey = 0 }
                               {entry.badge.label}
                             </span>
                           )}
-                          <span aria-hidden="true" className="mt-px shrink-0">{KIND_ICONS[entry.kind] || '✦'}</span>
-                          {summon?.name ? (
+                          {!isFixedSummon && (
+                            <span aria-hidden="true" className="mt-px shrink-0">{KIND_ICONS[entry.kind] || '✦'}</span>
+                          )}
+                          {isFixedSummon ? (
+                            <span className="min-w-0 flex-1">
+                              <FixedEnemySummonBadge
+                                enemyId={summon.enemyId}
+                                count={summon.count}
+                                name={summon.name}
+                                category={summon.category}
+                              />
+                            </span>
+                          ) : summon?.name ? (
                             <span className="min-w-0 flex-1 break-words">
                               <span
                                 data-testid="history-summon-name"

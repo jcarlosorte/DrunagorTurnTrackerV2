@@ -406,6 +406,8 @@ El historial guarda hasta **300 eventos**:
 - Cambios relevantes.
 - Eventos de escenario.
 
+Las invocaciones de enemigos fijos muestran su icono y su contador; las invocaciones aleatorias conservan la insignia por color y el nombre.
+
 Puedes filtrar por tipo o buscar texto.
 
 > **Captura sugerida:** secuencia de tres capturas: turno actual, siguiente turno y ronda nueva. Añadir flechas al cursor del track y al cronómetro.

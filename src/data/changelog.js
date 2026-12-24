@@ -136,6 +136,10 @@ export const CHANGELOG_ENTRIES = [
             en: 'The scene history shows the summoned enemy’s name on the background color of its ring instead of “order N”; the per-color badge (N1, G1) is preserved.',
           },
           {
+            es: 'Las invocaciones de enemigos fijos de las escenas muestran en el historial un icono por tipo de enemigo seguido de su contador, con un icono y un color distintivos para cada tipo (y un icono genérico para los tipos sin icono propio), en lugar de la insignia por color y el nombre; las invocaciones aleatorias conservan la insignia y el nombre.',
+            en: 'Fixed enemy summons from scenes now show a per-enemy-type icon followed by its counter in the history, with a distinctive icon and color for each type (and a generic icon for types without a dedicated one), instead of the per-color badge and name; random summons keep the badge and name.',
+          },
+          {
             es: 'El jefe Jinete del Hambre - Encuentro Inicial pasa a llamarse Jinete del Hambre - Herido. En inglés, las cartas de runa Ola Devoradora, Caída del Dominio, Corriente, Guarida de la Guerrera y Guarida del Hambre se llaman Consuming Tide, Fell Dominance, Flowing, Warrior’s Den y Famine\'s Den, respectivamente.',
             en: 'Rune card English names are updated: Devouring Wave → Consuming Tide, Fall of the Dominion → Fell Dominance, Current → Flowing, Den of the Warrior → Warrior’s Den and Den of Hunger → Famine\'s Den; the Famine Horsemen - Initial Encounter boss is now Famine Horsemen - Injured.',
           },

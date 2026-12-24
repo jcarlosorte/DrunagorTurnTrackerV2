@@ -8214,3 +8214,17 @@ E2E        333 tests
 Unit       426 tests
 E2E        338 tests
 ```
+
+## Iteración 496 — Iconos y contadores para enemigos fijos en el historial
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Iconos y contadores** | Las invocaciones de enemigos fijos desde escenas muestran en el historial un icono por tipo de enemigo seguido de su contador, con un color distintivo para cada tipo; las invocaciones aleatorias conservan la insignia por color y el nombre. | `src/pages/InitTracker.jsx`, `src/components/track/HistoryPanel.jsx` |
+| **Metadatos del historial** | `spawnSceneEnemies` cuenta por tipo las invocaciones fijas y guarda `summon.fixed`, `summon.enemyId` y `summon.count` en el evento; para estos enemigos no se genera insignia por color. El contador se reinicia en cada activación de escena. | `src/pages/InitTracker.jsx` |
+| **Iconografía y color** | `fixedEnemyVisuals` asigna un icono y un tono propio a cada uno de los tipos fijos conocidos y usa un icono genérico con color estable derivado del identificador para los tipos sin icono específico. El componente `FixedEnemySummonBadge` renderiza icono y contador con nombre accesible. | `src/utils/fixedEnemyVisuals.js`, `src/components/track/FixedEnemySummonBadge.jsx` |
+| **Pruebas y manual** | Dos pruebas unitarias nuevas sobre colores únicos y fallback; actualizadas las expectativas E2E de los capítulos 3 y 4; actualizados el registro de cambios y los tutoriales ES/EN. | `src/utils/fixedEnemyVisuals.test.js`, `tests/e2e/escenas-nuevas.spec.js`, `src/data/changelog.js`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       428 tests
+E2E        338 tests
+```
