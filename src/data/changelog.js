@@ -99,6 +99,22 @@ export const CHANGELOG_ENTRIES = [
       },
       {
         heading: {
+          es: 'Acto 3: Hambre',
+          en: 'Act 3: Famine',
+        },
+        items: [
+          {
+            es: 'Se añade el Acto 3: Hambre con los capítulos 10 «Sorpresa Arruinada», 11 «La Fortaleza Hambrienta» y 12 «La Liberación de Rionegro», incluidas las escenas especiales Una Sorpresa Arruinada, El Ascenso Final, Un Giro de los Acontecimientos, Tragarse el Orgullo y Los Últimos en Pie. El capítulo 10 activa Monstruos Distraídos, el 11 la runa Ola Devoradora y el 12 la runa Guarida del Hambre y el enfrentamiento contra el Jinete del Hambre - Encuentro Final.',
+            en: 'Act 3: Famine is added with Chapters 10 “Spoiled Surprise”, 11 “The Hungry Fortress” and 12 “Blackriver’s Liberation”, including the special scenes A Spoiled Surprise, The Final Ascent, Plot Twist, Swallowed Pride and The Last Stand. Chapter 10 activates Unaware Monsters, Chapter 11 the Consuming Tide rune, and Chapter 12 the Famine’s Den rune and the encounter against the Famine Horsemen - Final Encounter.',
+          },
+          {
+            es: 'La escena de la Sorpresa Arruinada pregunta por cada enemigo y cada Nodo de Oscuridad activo si se retiran, devuelve al track las runas restantes y añade al Jinete del Hambre - Herido conservando el medidor. El Acontecimiento del capítulo 12 hace sufrir 15 de daño por Héroe al Jinete del Hambre - Encuentro Final y le aplica HEMORRAGIA 4 permanente.',
+            en: 'The Spoiled Surprise scene asks whether each enemy and each active Darkness Node is removed, returns remaining runes to the track and adds the Famine Horsemen - Injured while preserving the meter. The Chapter 12 event makes the Famine Horsemen - Final Encounter suffer 15 damage per Hero and applies permanent BLEED 4.',
+          },
+        ],
+      },
+      {
+        heading: {
           es: 'Correcciones',
           en: 'Fixes',
         },
