@@ -115,6 +115,10 @@ export const CHANGELOG_ENTRIES = [
             es: 'La ficha ampliada del enemigo usa fondo oscuro y textos con contraste, también en los enemigos de facción clara; las tarjetas del track muestran el comportamiento debajo del nombre con una tipografía sencilla y más pequeña, conservan en blanco el nombre de los enemigos blancos y presentan una barra de vida más alta con un número más grande y legible; y las selecciones de expansiones y versiones del menú de enemigos aleatorios se conservan entre partidas respetando los enemigos configurados en la partida.',
             en: 'The expanded enemy sheet uses a dark background and high-contrast text, including for light-faction enemies; track cards show the behavior below the name in simple, smaller type, keep white the names of white enemies, and feature a taller health bar with a larger, clearer health number; and the expansion and behavior selections in the random enemy menu persist between games while respecting the enemies configured for the game.',
           },
+          {
+            es: 'El historial de las escenas muestra el nombre del enemigo invocado sobre el color de fondo de su anillo en lugar de «orden N»; la insignia por color (N1, G1) se mantiene.',
+            en: 'The scene history shows the summoned enemy’s name on the background color of its ring instead of “order N”; the per-color badge (N1, G1) is preserved.',
+          },
         ],
       },
       {

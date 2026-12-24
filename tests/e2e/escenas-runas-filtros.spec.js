@@ -104,4 +104,50 @@ test.describe('Cartas de runa de capítulos y filtros de escenas', () => {
         .map((entry) => entry.badge?.label);
     }).toEqual(['G1', 'N1']);
   });
+
+  test('el historial de una escena muestra el nombre y el anillo de cada enemigo', async ({ page }) => {
+    await seedStorage(page, baseSeed());
+    await openTracker(page);
+    await activateScene(page, 'base_chapter3');
+
+    await expect.poll(async () => {
+      const log = await readStorage(page, 'gameLog', []);
+      return log.filter((entry) => entry.kind === 'summon').length;
+    }).toBe(2);
+
+    const snapshot = await page.evaluate(() => {
+      const log = JSON.parse(localStorage.getItem('gameLog') || '[]');
+      const enemies = JSON.parse(localStorage.getItem('initEnemiesState') || '{}');
+      return {
+        summons: log.filter((entry) => entry.kind === 'summon').map((entry) => ({
+          message: entry.message,
+          badge: entry.badge?.label,
+          name: entry.summon?.name,
+          ringColor: entry.summon?.ringColor,
+          category: entry.summon?.category,
+        })),
+        enemies: (enemies.placedEnemies || []).map((entry) => entry.enemy.ringColor),
+      };
+    });
+
+    expect(snapshot.summons.map((entry) => entry.badge)).toEqual(['G1', 'N1']);
+    expect(snapshot.summons.every((entry) => !entry.message.includes('orden'))).toBe(true);
+    expect(snapshot.summons.every((entry) => entry.name && !/^(MB|MG|MN)$/.test(entry.name))).toBe(true);
+    expect(snapshot.summons.map((entry) => entry.ringColor)).toEqual(snapshot.enemies);
+
+    await page.getByTestId('history-toggle').click();
+    const chips = page.getByTestId('history-summon-name');
+    await expect(chips).toHaveCount(2);
+    const chipInfo = await chips.evaluateAll((nodes) => nodes.map((node) => ({
+      text: node.textContent.trim(),
+      ringColor: node.getAttribute('data-ring-color'),
+      className: node.className,
+      backgroundColor: getComputedStyle(node).backgroundColor,
+    })));
+
+    expect(new Set(chipInfo.map((chip) => chip.text))).toEqual(new Set(snapshot.summons.map((entry) => entry.name)));
+    expect(new Set(chipInfo.map((chip) => chip.ringColor))).toEqual(new Set(snapshot.enemies));
+    expect(chipInfo.every((chip) => /\bbg-/.test(chip.className))).toBe(true);
+    expect(chipInfo.every((chip) => chip.backgroundColor !== 'rgba(0, 0, 0, 0)')).toBe(true);
+  });
 });

@@ -2323,17 +2323,19 @@ const InitTracker = () => {
           );
           const color = SCENE_BADGE_COLORS[selected.color] || selected.color;
           const initial = SCENE_BADGE_INITIALS[selected.color] || '?';
-          const colorCode = selected.color === 'blanco' ? 'MB' : selected.color === 'gris' ? 'MG' : selected.color === 'negro' ? 'MN' : '';
-          const displayName = group.label || tee?.[selected.id] || selected.nombre || selected.id;
+          const enemyName = getEnemyName(selected.id, selected.color, selected.nombre);
           const categoryLabel = tc?.[selected.categoria] || selected.categoria;
-          const message = group.label
-            ? `${displayName} · ${categoryLabel} · orden ${colorOrder}`
-            : `${colorCode || displayName} · ${categoryLabel} · orden ${colorOrder}`;
+          const message = `${enemyName} · ${categoryLabel}`;
           const meta = {
             badge: {
               label: `${initial}${colorOrder}`,
               color,
-              title: `${displayName} · ${categoryLabel}`,
+              title: `${enemyName} · ${categoryLabel}`,
+            },
+            summon: {
+              name: enemyName,
+              ringColor: ringColor === 'noColor' ? null : ringColor,
+              category: categoryLabel,
             },
             round: roundRef.current,
             turn: turnIndex,

@@ -8160,3 +8160,16 @@ E2E        328 tests
 Unit       414 tests
 E2E        331 tests
 ```
+
+## Iteración 492 — Nombre y anillo de los enemigos invocados en el historial
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Historial de escenas** | Las invocaciones de enemigos desde capítulos y escenas muestran ahora el nombre localizado del enemigo en un chip con el color de fondo de su anillo, seguido de su categoría, en lugar del texto «orden N». Se conserva la insignia de orden por color (N1, G1). El registro guarda el nombre, la categoría y el anillo en metadatos `summon` para poder renderizarlos y buscarlos. | `src/pages/InitTracker.jsx`, `src/components/track/HistoryPanel.jsx`, `src/utils/enemyRings.js` |
+| **Chip de anillo** | `getEnemyRingChipClass` define las clases de fondo, borde y texto de los 12 anillos, con contraste oscuro o claro según el color; si un anillo no existe se usa el estilo de facción anterior. | `src/utils/enemyRings.js` |
+| **Pruebas y registro** | 3 pruebas unitarias nuevas para los anillos y la nueva expectativa E2E del historial de una escena; registro de cambios y recuentos actualizados. | `src/utils/enemyRings.test.js`, `tests/e2e/escenas-runas-filtros.spec.js`, `src/data/changelog.js`, `README.md` |
+
+```text
+Unit       417 tests
+E2E        332 tests
+```

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GAME_LOG_EVENT, readGameLog } from '@/utils/gameLog';
+import { getEnemyRingChipClass } from '@/utils/enemyRings';
 
 // Los colores viven en tokens CSS (`--event-*` en index.css).
 const KIND_CLASSES = {
@@ -29,6 +30,10 @@ const BADGE_CLASSES = {
 };
 
 const getBadgeClass = (color) => BADGE_CLASSES[color] || 'border-slate-500 bg-slate-700 text-white';
+
+const getSummonChipClass = (summon, badgeColor) => (
+  getEnemyRingChipClass(summon?.ringColor) || getBadgeClass(badgeColor)
+);
 
 const FILTERS = [
   { id: 'all', label: 'Todo', icon: '≡' },
@@ -192,27 +197,46 @@ export default function HistoryPanel({ limit = 60, labels = {}, refreshKey = 0 }
 
                 {!isCollapsed && (
                   <ol className="space-y-1 px-1 pb-1">
-                    {group.items.map((entry) => (
-                      <li
-                        key={`${entry.at}-${entry.message}`}
-                        className={`flex items-start gap-1 rounded-md border px-1.5 py-1 text-[0.65rem] leading-snug ${KIND_CLASSES[entry.kind] || KIND_CLASSES.event}`}
-                      >
-                        {entry.badge?.label && (
-                          <span
-                            title={entry.badge.title || ''}
-                            aria-label={entry.badge.title || entry.badge.label}
-                            className={`mt-px inline-flex min-h-4 min-w-4 shrink-0 items-center justify-center rounded border px-1 text-[0.55rem] font-black leading-none ${getBadgeClass(entry.badge.color)}`}
-                          >
-                            {entry.badge.label}
+                    {group.items.map((entry) => {
+                      const summon = entry.summon;
+                      return (
+                        <li
+                          key={`${entry.at}-${entry.message}`}
+                          className={`flex items-start gap-1 rounded-md border px-1.5 py-1 text-[0.65rem] leading-snug ${KIND_CLASSES[entry.kind] || KIND_CLASSES.event}`}
+                        >
+                          {entry.badge?.label && (
+                            <span
+                              title={entry.badge.title || ''}
+                              aria-label={entry.badge.title || entry.badge.label}
+                              className={`mt-px inline-flex min-h-4 min-w-4 shrink-0 items-center justify-center rounded border px-1 text-[0.55rem] font-black leading-none ${getBadgeClass(entry.badge.color)}`}
+                            >
+                              {entry.badge.label}
+                            </span>
+                          )}
+                          <span aria-hidden="true" className="mt-px shrink-0">{KIND_ICONS[entry.kind] || '✦'}</span>
+                          {summon?.name ? (
+                            <span className="min-w-0 flex-1 break-words">
+                              <span
+                                data-testid="history-summon-name"
+                                data-ring-color={summon.ringColor || ''}
+                                title={summon.name}
+                                className={`mr-1 inline-block max-w-full break-words rounded border px-1 py-0.5 align-baseline text-[0.6rem] font-bold leading-none ${getSummonChipClass(summon, entry.badge?.color)}`}
+                              >
+                                {summon.name}
+                              </span>
+                              {summon.category && (
+                                <span className="text-slate-300">· {summon.category}</span>
+                              )}
+                            </span>
+                          ) : (
+                            <span className="min-w-0 flex-1 break-words">{entry.message}</span>
+                          )}
+                          <span className="shrink-0 font-mono text-[0.55rem] opacity-60">
+                            {String(entry.at).slice(11, 16)}
                           </span>
-                        )}
-                        <span aria-hidden="true" className="mt-px shrink-0">{KIND_ICONS[entry.kind] || '✦'}</span>
-                        <span className="min-w-0 flex-1 break-words">{entry.message}</span>
-                        <span className="shrink-0 font-mono text-[0.55rem] opacity-60">
-                          {String(entry.at).slice(11, 16)}
-                        </span>
-                      </li>
-                    ))}
+                        </li>
+                      );
+                    })}
                   </ol>
                 )}
               </div>
