@@ -8173,3 +8173,16 @@ E2E        331 tests
 Unit       417 tests
 E2E        332 tests
 ```
+
+## Iteración 493 — Renombres del Jinete del Hambre y cartas de runa en inglés
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Jefe del Hambre** | El `famine_horsemen` pasa a llamarse «Jinete del Hambre - Herido» en español y «Famine Horsemen - Injured» en inglés, incluido el `nombre` base del catálogo, las traducciones del selector de jefe y las pruebas relacionadas. | `src/data/enemies.js`, `src/i18n/es.json`, `src/i18n/en.json`, `src/data/enemiesApocalypse.test.js`, `tests/e2e/jefes-jinetes.spec.js`, `tests/e2e/jinete-hambre.spec.js` |
+| **Runas de Apocalipsis en inglés** | Se actualizan los nombres ingleses de las cinco cartas en `nameEn` y en el diccionario `scenarioCard`: Caída del Dominio → Fell Dominance; Guarida del Hambre → Famine's Den; Guarida de la Guerrera → Warrior’s Den; Ola Devoradora → Consuming Tide; Corriente → Flowing. También se actualizan el título de consecuencias de la Guarida de la Guerrera, la descripción del capítulo 9 y la guía en inglés. | `src/data/runasApocalipsis.js`, `src/i18n/en.json`, `src/pages/InitTracker.jsx`, `docs/TUTORIAL.en.md` |
+| **Pruebas y manual** | Nueva prueba unitaria para los nombres ingleses de las runas y expectativas actualizadas de los jinetes; README y registro de cambios actualizados. | `src/data/runasApocalipsis.test.js`, `src/data/enemiesApocalypse.test.js`, `src/data/changelog.js`, `README.md` |
+
+```text
+Unit       418 tests
+E2E        332 tests
+```

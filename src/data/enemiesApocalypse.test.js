@@ -71,12 +71,14 @@ describe('enemigos de Apocalipsis', () => {
     expect(es.enemies.war_horsemen).toBe('Jinete de la Guerra - Encuentro Inicial');
     expect(es.enemies.war_horsemen_final).toBe('Jinete de la Guerra - Encuentro Final');
     expect(es.enemies.death_horsemen_final).toBe('Jinete de la Muerte - Encuentro Final');
-    expect(es.enemies.famine_horsemen).toBe('Jinete del Hambre - Encuentro Inicial');
+    expect(es.enemies.famine_horsemen).toBe('Jinete del Hambre - Herido');
     expect(es.enemies.famine_horsemen_final).toBe('Jinete del Hambre - Encuentro Final');
     expect(es.enemies.famine_horsemen_rematch).toBe('Jinete del Hambre - La Revancha');
     expect(en.enemies.war_horsemen).toBe('War Horseman - Initial Encounter');
     expect(en.enemies.war_horsemen_final).toBe('War Horseman - Final Encounter');
     expect(en.enemies.death_horsemen_final).toBe('Death Horsemen - Final Encounter');
+    expect(en.enemies.famine_horsemen).toBe('Famine Horsemen - Injured');
+    expect(ENEMIES.find((enemy) => enemy.id === 'famine_horsemen')?.nombre).toBe('Famine Horsemen - Injured');
   });
 
   it('mantiene únicos los jefes de los jinetes y su tema de acto', () => {

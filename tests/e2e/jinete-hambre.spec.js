@@ -13,7 +13,7 @@ function famineBoss({ uuid = 'famine-boss', id = 'famine_horsemen' } = {}) {
     enemy: {
       uuid,
       id,
-      nombre: 'Jinete del Hambre - Encuentro Inicial',
+      nombre: 'Jinete del Hambre - Herido',
       color: 'jefe',
       categoria: 'jefe',
       tipo: 'enemigo',
@@ -51,7 +51,7 @@ function attackCard(id, bossUUID) {
       categoria: 'jefe',
       tipo: 'especial',
       sourceEnemyUUID: bossUUID,
-      nombreEnemy: 'Jinete del Hambre - Encuentro Inicial',
+      nombreEnemy: 'Jinete del Hambre - Herido',
       vida: 0,
       vidaMax: 0,
       movimiento: 0,
@@ -107,7 +107,7 @@ test.describe('Jinete del Hambre', () => {
     const selector = page.getByRole('dialog', { name: 'Seleccionar enemigo manualmente' });
     await selector.getByRole('searchbox').fill('Jinete del Hambre');
     await selector.locator('.state-chip')
-      .filter({ hasText: 'Jinete del Hambre - Encuentro Inicial' })
+      .filter({ hasText: 'Jinete del Hambre - Herido' })
       .getByRole('button', { name: /^Añadir$|^Add$/ })
       .first()
       .click();

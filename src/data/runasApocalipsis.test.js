@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { RUNAS_APOCALIPSIS } from './runasApocalipsis';
 import { RUNAS_DESPERTAR } from './runasDespertar';
+import en from '@/i18n/en.json';
 
 describe('RUNAS_APOCALIPSIS', () => {
   it('contiene las cinco cartas con sus dos caras', () => {
@@ -32,5 +33,21 @@ describe('RUNAS_APOCALIPSIS', () => {
   it('no reutiliza identificadores de las runas de Despertar', () => {
     const despertarIds = new Set(RUNAS_DESPERTAR.map((card) => card.id));
     expect(RUNAS_APOCALIPSIS.every((card) => !despertarIds.has(card.id))).toBe(true);
+  });
+
+  it('usa los nombres ingleses actualizados', () => {
+    const names = {
+      runa_apocalipsis_caida_dominio: 'Fell Dominance',
+      runa_apocalipsis_guarida_hambre: "Famine's Den",
+      runa_apocalipsis_guarida_guerrera: 'Warrior’s Den',
+      runa_apocalipsis_ola_devoradora: 'Consuming Tide',
+      runa_apocalipsis_corriente: 'Flowing',
+    };
+    for (const [id, name] of Object.entries(names)) {
+      for (const card of RUNAS_APOCALIPSIS.filter((item) => item.id === id)) {
+        expect(card.nameEn).toBe(name);
+      }
+      expect(en.scenarioCard[id]).toBe(name);
+    }
   });
 });

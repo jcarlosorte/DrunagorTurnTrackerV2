@@ -7,7 +7,7 @@ const HORSEMEN_BOSSES = [
   'Jinete de la Muerte - Encuentro Final',
   'Jinete de la Peste - Encuentro Inicial',
   'Jinete de la Peste - Encuentro Final',
-  'Jinete del Hambre - Encuentro Inicial',
+  'Jinete del Hambre - Herido',
   'Jinete del Hambre - Encuentro Final',
   'Jinete del Hambre - La Revancha',
 ];

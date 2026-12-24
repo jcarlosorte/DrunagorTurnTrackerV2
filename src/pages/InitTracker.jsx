@@ -6844,7 +6844,7 @@ const InitTracker = () => {
               ? 'Does the party have the Outcome “{name}”?'
               : '¿El grupo tiene la Consecuencia «{name}»?');
           const title = ti.warriorConsequencesTitle
-            || (language === 'en' ? 'Den of the Warrior' : 'Guarida de la Guerrera');
+            || (language === 'en' ? 'Warrior’s Den' : 'Guarida de la Guerrera');
           const enemyName = getConsecuenciaLabel(enemyId, language);
           const hasEnemy = await appConfirm(questionTemplate.replace('{name}', enemyName), {
             title,
