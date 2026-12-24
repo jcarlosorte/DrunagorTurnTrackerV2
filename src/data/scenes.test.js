@@ -264,10 +264,118 @@ describe('escenas de Apocalipsis — Acto 2', () => {
   });
 });
 
+describe('escenas de Apocalipsis — Acto 3', () => {
+  const act3 = SCENES.filter((scene) => scene.campaign === 'apocalypse' && scene.act === 3);
+  const byId = (id) => act3.find((scene) => scene.id === id);
+
+  const countForHeroes = (scene, heroes) => {
+    const counts = {};
+    for (let current = 1; current <= heroes; current += 1) {
+      (scene.enemiesByHeroes?.[current] || []).forEach((group) => {
+        const key = group.enemyId || `${group.color}:${group.category}`;
+        counts[key] = (counts[key] || 0) + (group.quantity || 1);
+      });
+    }
+    return counts;
+  };
+
+  it('incluye los capítulos y escenas del Acto 3', () => {
+    expect(act3.map((scene) => scene.id)).toEqual([
+      'apocalypse_act3_chapter10',
+      'apocalypse_act3_chapter10b',
+      'apocalypse_act3_chapter11',
+      'apocalypse_act3_chapter11b',
+      'apocalypse_act3_chapter12',
+      'apocalypse_act3_chapter12b',
+      'apocalypse_act3_chapter12c',
+      'apocalypse_act3_chapter12d',
+    ]);
+    expect(act3.every((scene) => scene.expansionId === 'apocalypse_adventures' && scene.act === 3)).toBe(true);
+    expect(byId('apocalypse_act3_chapter10b').parentId).toBe('apocalypse_act3_chapter10');
+    expect(byId('apocalypse_act3_chapter11b').parentId).toBe('apocalypse_act3_chapter11');
+    expect(byId('apocalypse_act3_chapter12b').parentId).toBe('apocalypse_act3_chapter12');
+    expect(byId('apocalypse_act3_chapter12c').parentId).toBe('apocalypse_act3_chapter12');
+    expect(byId('apocalypse_act3_chapter12d').parentId).toBe('apocalypse_act3_chapter12');
+  });
+
+  it('define las mecánicas y cutscenes del Acto 3', () => {
+    expect(byId('apocalypse_act3_chapter10')).toMatchObject({
+      runeCard: { id: 'runa_base_oscuridad_caza', cara: 'A' },
+      runesPerColor: 6,
+      activateUnaware: true,
+    });
+    expect(byId('apocalypse_act3_chapter10b')).toMatchObject({
+      famineAct3Cutscene: 'spoiledSurprise',
+      activateUnaware: true,
+      unawareFace: 'aware',
+    });
+    expect(byId('apocalypse_act3_chapter11')).toMatchObject({
+      sequential: true,
+      runeId: 'runa_apocalipsis_ola_devoradora',
+      runeFace: 'A',
+      activateUnaware: true,
+      unawareFace: 'aware',
+    });
+    expect(byId('apocalypse_act3_chapter11b')).toMatchObject({
+      famineAct3Cutscene: 'finalAscent',
+    });
+    expect(byId('apocalypse_act3_chapter12')).toMatchObject({
+      sequential: true,
+      runeId: 'runa_apocalipsis_guarida_hambre',
+      runeFace: 'A',
+      generationColors: ['naranja', 'verde', 'rojo', 'gris'],
+      fixedEnemies: [
+        { enemyId: 'famine_horsemen_final', color: 'jefe', category: 'jefe', quantity: 1 },
+      ],
+      enemiesByHeroes: {},
+    });
+    expect(byId('apocalypse_act3_chapter12b')).toMatchObject({ famineAct3Cutscene: 'plotTwist' });
+    expect(byId('apocalypse_act3_chapter12c')).toMatchObject({ famineAct3Cutscene: 'swallowedPride' });
+    expect(byId('apocalypse_act3_chapter12d')).toMatchObject({ famineAct3Cutscene: 'lastStand' });
+  });
+
+  it('acumula los enemigos del Acto 3 según el número de héroes', () => {
+    const chapter10 = byId('apocalypse_act3_chapter10');
+    expect(countForHeroes(chapter10, 1)).toEqual({
+      sower_cultist: 1,
+      faceless_conjurer: 2,
+    });
+    expect(countForHeroes(chapter10, 5)).toEqual({
+      sower_cultist: 3,
+      faceless_conjurer: 2,
+      'gris:campeon': 3,
+    });
+
+    const chapter11 = byId('apocalypse_act3_chapter11');
+    expect(countForHeroes(chapter11, 1)).toEqual({
+      faceless_conjurer: 1,
+      'gris:campeon': 1,
+    });
+    expect(countForHeroes(chapter11, 5)).toEqual({
+      faceless_conjurer: 3,
+      'gris:campeon': 1,
+      'negro:campeon': 2,
+    });
+  });
+
+  it('tiene traducciones ES/EN para el Acto 3 y sus escenas', () => {
+    act3.forEach((scene) => {
+      expect(es.trackerInit[scene.titleKey]).toBeTruthy();
+      expect(en.trackerInit[scene.titleKey]).toBeTruthy();
+      expect(es.trackerInit[scene.descriptionKey]).toBeTruthy();
+      expect(en.trackerInit[scene.descriptionKey]).toBeTruthy();
+    });
+    expect(en.trackerInit.sceneApocAct3Chapter10).toBe('Chapter 10: Spoiled Surprise');
+    expect(en.trackerInit.sceneApocAct3Chapter11).toBe('Chapter 11: The Hungry Fortress');
+    expect(en.trackerInit.sceneApocAct3Chapter12).toBe('Chapter 12: Blackriver’s Liberation');
+    expect(en.trackerInit.sceneApocAct3Chapter12b).toBe('Cutscene: Plot Twist');
+  });
+});
+
 describe('terminología inglesa de escenas', () => {
   it('usa Cutscene en títulos, contadores y acciones', () => {
     const titles = SCENES.filter((scene) => /^Cutscene:/i.test(scene.titleEn || ''));
-    expect(titles).toHaveLength(13);
+    expect(titles).toHaveLength(18);
     expect(SCENES.some((scene) => /^Scene:/i.test(scene.titleEn || ''))).toBe(false);
     expect(en.trackerInit.sceneGroupsScenes).toBe('cutscenes');
     expect(en.trackerInit.sceneGroupScene).toBe('cutscene');

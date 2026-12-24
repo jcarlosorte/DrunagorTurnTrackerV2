@@ -42,7 +42,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Jefes de los jinetes de Apocalipsis**: incluye los Encuentros Iniciales y Finales del Jinete de la Guerra y del Jinete de la Peste, las variantes Herido, Final y La Revancha del Jinete del Hambre y el Encuentro Final del Jinete de la Muerte, con sus retratos, auras, vida y tema de acto correspondientes. La bandera de su acto se usa también como fondo estilizado de la imagen del jefe en el banner, el track y la ficha ampliada.
 - **Inmunidades efectivas en el track**: las inmunidades otorgadas por cartas de ataque con capacidad PASIVA, como la inmunidad a Quemadura de Infierno, se muestran tanto en la carta del track como en la ficha ampliada y en el banner del jefe.
 - **Jinete de la Guerra - Encuentro Final** (Apocalipsis): al invocarlo comprueba las consecuencias compartidas **Ojo Herido** y **Pata Herida** (preguntando si no constan). Si se confirman, deja elegir un color para devolver a la bolsa sus runas del medidor: azul o verde por Ojo Herido, o naranja o rojo por Pata Herida. Solo se retiran las runas del color elegido y se elimina la consecuencia; cada opción es independiente y se puede rechazar.
-- **Escenas de Apocalipsis**: las escenas de la campaña Apocalipsis se agrupan por **actos** con la bandera de cada Jinete como icono y tema del jefe correspondiente. Incluye el **Acto 1: Peste** completo (capítulos 1, 2, 3, 4A, 4B y 5) y el **Acto 2: Guerra** completo (capítulos 6 a 9 y sus cutscenes 7B y 8B), con runas de Oscuridad de Caza o Influencia Creciente, 5 o 6 runas de cada color, Nodos de Oscuridad activos, Incursión Atroz, Batalla por Gil Garoth, Llamada a las Armas, enemigos acumulativos por número de héroes y capítulos secuenciales.
+- **Escenas de Apocalipsis**: las escenas de la campaña Apocalipsis se agrupan por **actos** con la bandera de cada Jinete como icono y tema del jefe correspondiente. Incluye el **Acto 1: Peste** completo (capítulos 1, 2, 3, 4A, 4B y 5), el **Acto 2: Guerra** completo (capítulos 6 a 9 y sus cutscenes 7B y 8B) y el **Acto 3: Hambre** completo (capítulos 10 a 12 y sus cutscenes 10B, 11B, 12B, 12C y 12D), con runas de Oscuridad de Caza o Influencia Creciente, 5 o 6 runas de cada color, Nodos de Oscuridad activos, Incursión Atroz, Batalla por Gil Garoth, Llamada a las Armas, enemigos acumulativos por número de héroes y capítulos secuenciales. El Acto 3 añade además la retirada de enemigos y Nodos de Oscuridad en la cutscene 10B, los Hermanos Uldannor y Lorennor, el estado Fantasmas de Vidas Pasadas, HEMORRAGIA permanente y los estados compartidos «Tragarse el Orgullo».
 - **Jerarquía de capítulos y escenas**: el menú **Capítulos** organiza **Acto → Capítulo → Escena**. Solo Apocalipsis usa actos; en el resto, las escenas con letra (02b, 02c, 08b...) se anidan bajo su capítulo numérico. El capítulo principal y sus escenas hijas se activan por separado. Los capítulos secuenciales de cualquier expansión muestran un sello rojo con su explicación al pasar el ratón; las escenas hijas no lo muestran.
 - **Puerta con Rejas**: enemigo especial de Despertar con vida 6 × héroes, panel lateral bajo la bolsa de runas e inmune a todos los estados alterados.
 - **Menú Aliados**: el antiguo menú Compañeros se llama ahora **Aliados / Allies** y usa un icono de grupo para distinguirlo del tipo de unidad Compañero; reúne compañeros, mascotas, héroes de Daren, seguidores y Acompañantes (Cohort).
@@ -262,8 +262,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      421 tests
-e2e       333 tests
+unit      426 tests
+e2e       338 tests
 build     OK
 ```
 

@@ -401,7 +401,7 @@ const InitTracker = () => {
     ...pilasConcentrada.filter((pila) => pila.estado === 'activa'),
     ...nodosOscuridad.filter((nodo) => nodo.estado === 'activa'),
   ];
-  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, addEmptyDarknessNodes, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, shuffleFlickeringBoarDeckNow, resetFlickeringBoarDeckFull, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, addGilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, callToArms, activateCallToArms, resetCallToArms, addCallToArmsPnj, removeCallToArmsPnj, unawareMonsters, setUnawareFace, resetUnawareMonsters, polymorphDeckMechanicActive, drawPolymorphMonsterCardNow, resetPolymorphDeckMechanic, resetPolymorphMonsterDeckFull, sharedLifeline, activateSharedLifeline, resetSharedLifeline, resetFamineHorseman, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
+  const { availableTiles, usedTiles, manifestTile, tileToasts, setTileToasts, showTileToast, discardTileByColor, runes, getRuneCount, returnRunesToBag, drawMultipleTiles, tileWarning, setTileWarning, scenarioMonster, setScenarioMonster, spawnPoints, initializeSpawnPoints, controlPoints, initializeControlPoints, initializeDarknessPiles, runeKeys, initializeRuneKeys, reduceRuneBagTo, rescue, aldeanos, aldeanosRescatados, addAldeano, resetAldeanos, generationPoints, addGenerationPoint, pilas, pilasConcentrada, addActiveFogNode, nodosOscuridad, addNewNodoOscuridad, addEmptyDarknessNodes, activarNodoOscuridad, placeTilesFromNodoOscuridadToTrack, placeSceneRunes, initializeDecks, drawCardFromDeck, resetGameState, resetNodeMechanics, restoreRunesFromSequence, resetGenerationPoints, magicCannons, addMagicCannon, setMagicCannonLoaded, resetMagicCannons, rompenodoNotice, clearRompenodoNotice, addErradenEvent, drawErradenCard, resetErradenEvent, erradenEvent, sorpresaEvent, addSorpresaEvent, drawSorpresaCard, resetSorpresaEvent, addCorruptShipEvent, corruptShipEvent, resetCorruptShipEvent, addSwanShipEvent, swanShipEvent, resetSwanShipEvent, drawCorruptShipCard, drawSwanShipCard, flickeringBoarDeck, initializeFlickeringBoarDeck, drawFlickeringBoarCardNow, resetFlickeringBoarDeck, shuffleFlickeringBoarDeckNow, resetFlickeringBoarDeckFull, siegeEvent, addSiegeEvent, drawSiegeCard, resetSiegeEvent, paleDeathEvent, addPaleDeathEvent, drawPaleDeathCard, resetPaleDeathEvent, gilGaroth, addGilGaroth, advanceGilGarothCard, resetGilGaroth, addGilGarothPnj, removeGilGarothPnj, callToArms, activateCallToArms, resetCallToArms, addCallToArmsPnj, removeCallToArmsPnj, unawareMonsters, activateUnawareMonsters, setUnawareFace, resetUnawareMonsters, polymorphDeckMechanicActive, drawPolymorphMonsterCardNow, resetPolymorphDeckMechanic, resetPolymorphMonsterDeckFull, sharedLifeline, activateSharedLifeline, resetSharedLifeline, resetFamineHorseman, visionClaraActive, activateVisionClara, deactivateVisionClara, eternalDarknessActive, setEternalDarknessActive, deathCloudActive, setDeathCloudActive, bodyBlockActive, setBodyBlockActive, barredDoor, removeBarredDoor, terribleCannons, addTerribleCannonTime, tickTerribleCannons, resetTerribleCannons, terribleCannonNotice, clearTerribleCannonNotice } = useGame();
   siegeActiveRef.current = siegeEvent.active;
   paleDeathActiveRef.current = paleDeathEvent.active;
 
@@ -528,6 +528,7 @@ const InitTracker = () => {
   const [showPCModal, setShowPCModal] = useState(false);
   const [onPCConfirm, setOnPCConfirm] = useState(null);
   const [pcCommander, setPcCommander] = useState(null);
+  const pcModalResolverRef = useRef(null);
   const [enemyEvolutions, setEnemyEvolutions] = useState(() => persistedSession.enemyEvolutions || []);
   const [selectedHeroId, setSelectedHeroId] = useState(null);
   const [selectedCompanionUid, setSelectedCompanionUid] = useState(null);
@@ -728,16 +729,40 @@ const InitTracker = () => {
 
   
   const openCommanderPCModal = (callback, commander = null) => {
+    if (pcModalResolverRef.current) {
+      const resolvePending = pcModalResolverRef.current;
+      pcModalResolverRef.current = null;
+      resolvePending(null);
+    }
     setOnPCConfirm(() => callback);
     setPcCommander(commander);
     setShowPCModal(true);
   };
 
   const closePCModal = () => {
+    const resolvePending = pcModalResolverRef.current;
+    pcModalResolverRef.current = null;
     setShowPCModal(false);
     setOnPCConfirm(null);
     setPcCommander(null);
+    resolvePending?.(null);
   };
+
+  const openCommanderPCModalAsync = (commander = null) => new Promise((resolve) => {
+    if (pcModalResolverRef.current) {
+      const resolvePrevious = pcModalResolverRef.current;
+      pcModalResolverRef.current = null;
+      resolvePrevious(null);
+    }
+    pcModalResolverRef.current = resolve;
+    setOnPCConfirm(() => (result) => {
+      const resolvePending = pcModalResolverRef.current;
+      pcModalResolverRef.current = null;
+      resolvePending?.(result);
+    });
+    setPcCommander(commander);
+    setShowPCModal(true);
+  });
 
   const enemiesInSelectedExpansions = ENEMIES.filter(e => selectedExpansions.includes(e.expansionId) );
 
@@ -1435,7 +1460,7 @@ const InitTracker = () => {
     showScenarioToast(ti.famineVentajaRecorded || 'Ventaja anotada para este grupo.');
   };
 
-  const handleManualEnemyAdd = async (enemyId, behaviorType, category, ver = 'show', forcedColorId = null, forcedUUID = null, forcedPcValue = null, silentSummon = false) => {
+  const handleManualEnemyAdd = async (enemyId, behaviorType, category, ver = 'show', forcedColorId = null, forcedUUID = null, forcedPcValue = null, silentSummon = false, options = {}) => {
     setManualSelector({ open: false, color: null });
     if (bodyBlockActive && enemyId.startsWith('skeleton_archer')) {
       showScenarioToast(ti.bodyBlockArcherBlocked || 'Bloqueo: no se puede invocar Arquero Esqueleto.');
@@ -1612,9 +1637,12 @@ const InitTracker = () => {
         const forcedMultiplier = typeof forcedPcValue === 'object'
           ? Number(forcedPcValue.multiplier)
           : 1;
+        const forcedDeck = typeof forcedPcValue === 'object'
+          ? forcedPcValue.deck || null
+          : null;
         createAndPlaceCommander(
           Number.isFinite(forcedPcNumber) ? forcedPcNumber : 1,
-          null,
+          forcedDeck,
           Number.isFinite(forcedMultiplier) && forcedMultiplier >= 0 ? forcedMultiplier : 1,
         );
       }
@@ -1626,13 +1654,26 @@ const InitTracker = () => {
             nombre: `${getEnemyName(selected.id, selected.color)} + ${getEnemyName(pairedSibling.id, pairedSibling.color)}`,
           }
           : selected;
-        openCommanderPCModal((result) => {
+        if (options.awaitPC) {
+          const result = await openCommanderPCModalAsync(pcModalCommander);
+          if (result == null) {
+            releaseColor(uuid);
+            return null;
+          }
           const nextPc = typeof result === 'number' ? result : result?.pcValue;
           const deck = typeof result === 'object' ? result?.deck : null;
           const rawMultiplier = typeof result === 'object' ? Number(result?.multiplier) : 1;
           const nextMultiplier = Number.isFinite(rawMultiplier) && rawMultiplier >= 0 ? rawMultiplier : 1;
           createAndPlaceCommander(nextPc, deck, nextMultiplier);
-        }, pcModalCommander);
+        } else {
+          openCommanderPCModal((result) => {
+            const nextPc = typeof result === 'number' ? result : result?.pcValue;
+            const deck = typeof result === 'object' ? result?.deck : null;
+            const rawMultiplier = typeof result === 'object' ? Number(result?.multiplier) : 1;
+            const nextMultiplier = Number.isFinite(rawMultiplier) && rawMultiplier >= 0 ? rawMultiplier : 1;
+            createAndPlaceCommander(nextPc, deck, nextMultiplier);
+          }, pcModalCommander);
+        }
       }
       return uuid;
     } else if (selected.categoria === 'overlord') {      
@@ -1748,11 +1789,12 @@ const InitTracker = () => {
         } else if (selected.rune === 'jefe'){
           // Al añadir un Jefe manualmente se pregunta si se limpia el medidor
           // de enemigos (y las runas colocadas) o se conserva el estado actual.
-          const clearEnemyTrack = ver !== 'show' || await appConfirm(`${ti.bossClearEnemiesQuestion}`, {
+          const preserveEnemyTrack = Boolean(options.preserveEnemyTrack);
+          const clearEnemyTrack = !preserveEnemyTrack && (ver !== 'show' || await appConfirm(`${ti.bossClearEnemiesQuestion}`, {
             title: ti.bossClearEnemiesTitle || 'Medidor de Iniciativa de Enemigos',
             confirmLabel: ti.bossClearEnemiesConfirm || 'Limpiar',
             cancelLabel: ti.bossClearEnemiesCancel || 'Dejar actual',
-          });
+          }));
           // Los jefes del juego base usan cubos de trauma/maldición; los de
           // campañas posteriores (Despertar) no pasan por esas preguntas.
           const useCubes = selected.expansionId === 'base'
@@ -1885,8 +1927,8 @@ const InitTracker = () => {
             await handleDeathHorsemanFinalConsequences();
           }
           // 7- Iniciar turno
-          restartTurnOrder();
-          return;
+          if (!options.skipTurnRestart) restartTurnOrder();
+          return uuid;
         }
    
     }
@@ -2426,6 +2468,12 @@ const InitTracker = () => {
       activateCallToArms();
       (scene.callToArmsPnjKinds || []).forEach((kind) => addCallToArmsPnj(kind));
     }
+    if (scene.activateUnaware) {
+      activateUnawareMonsters();
+      if (scene.unawareFace) setUnawareFace(scene.unawareFace);
+    } else if (scene.unawareFace) {
+      setUnawareFace(scene.unawareFace);
+    }
   };
 
   const ensureSceneNodeCount = (scene, prepared) => {
@@ -2824,6 +2872,9 @@ const InitTracker = () => {
     }
 
     applySceneMechanicActivations(scene);
+    if (scene.famineAct3Cutscene) {
+      await runFamineAct3Cutscene(scene);
+    }
 
     if (scene.resetInitiative) {
       endRoundAfterCannonShot();
@@ -7085,16 +7136,197 @@ const InitTracker = () => {
     const order = effectiveTurnOrder || [];
     if (order.length === 0) return;
     const start = Number.isInteger(turnIndex) && turnIndex >= 0 ? turnIndex : -1;
+    const heroes = trackerData.placedHeroes || [];
     for (let offset = 1; offset <= order.length; offset += 1) {
       const index = (start + offset + order.length) % order.length;
-      if (order[index]?.type === 'hero') {
+      const step = order[index];
+      if (step?.type !== 'hero') continue;
+      const hero = heroes.find((entry) => (
+        entry.role === step.role
+        && entry.position === step.index
+        && (!step.position || step.position === getRoleSide(entry.role))
+      ));
+      if (hero) {
         previousTurnIndexRef.current = turnIndex;
         setPreviousTurnIndex(turnIndex);
         setTurnIndex(index);
         setLastRealTurnIndex(index);
-        setCurrentTurnEntity(null);
+        setCurrentTurnEntity({ ...hero, type: 'hero' });
+        setGroupTurnTracker({ group: [], index: 0 });
         return;
       }
+    }
+  };
+
+  const runFamineAct3Cutscene = async (scene) => {
+    if (!scene?.famineAct3Cutscene) return;
+    const cutsceneTitle = scene.titleKey
+      ? (ti[scene.titleKey] || scene.titleEn)
+      : scene.titleEn;
+    const ask = (question, confirmLabel, cancelLabel) => appConfirm(question, {
+      title: cutsceneTitle,
+      confirmLabel,
+      cancelLabel,
+    });
+    const addSharedEstado = (estadoId) => {
+      setTrackerData((prev) => {
+        const record = normalizeCampRecord(prev.campRecord);
+        if (record.estadosCompartidos.includes(estadoId)) return prev;
+        return {
+          ...prev,
+          campRecord: withEstadoCompartido(record, estadoId, true),
+        };
+      });
+    };
+    const hitFamineFinal = (damagePerHero, { hemorrhage = false } = {}) => {
+      const targetEntry = placedEnemies.find((entry) => entry.enemy?.id === 'famine_horsemen_final');
+      if (!targetEntry) {
+        showScenarioToast(ti.famineAct3FinalBossNotInPlay || 'El Jinete del Hambre - Encuentro Final no está en el track.');
+        return;
+      }
+      const enemy = targetEntry.enemy;
+      const enemyName = getEnemyName(enemy.id, enemy.color, enemy.nombre);
+      const heroCount = Math.max(1, numHeroes || 1);
+      const damage = damagePerHero * heroCount;
+      setPlacedEnemies((prev) => prev.map((entry) => {
+        if (entry.enemy.uuid !== enemy.uuid) return entry;
+        let estadosAlterados = entry.enemy.estadosAlterados || [];
+        if (hemorrhage) {
+          const hemorragiaConfig = ESTADOS_ALTERADOS.find((estado) => estado.id === 'HEMORRAGIA_I');
+          const hemorragiaPermanente = {
+            id: 'HEMORRAGIA_I',
+            count: hemorragiaConfig?.max ?? 4,
+            max: hemorragiaConfig?.max ?? 4,
+            texto: hemorragiaConfig?.texto || 'hemorragia',
+            permanent: true,
+          };
+          estadosAlterados = [
+            ...estadosAlterados.filter((estado) => estado.id !== 'HEMORRAGIA_I'),
+            hemorragiaPermanente,
+          ];
+        }
+        return {
+          ...entry,
+          enemy: {
+            ...entry.enemy,
+            vida: Math.max(0, (Number(entry.enemy.vida) || 0) - damage),
+            estadosAlterados,
+          },
+        };
+      }));
+      showScenarioToast(
+        (ti.famineAct3BossDamage || '{name} sufre {damage} de daño ({perHero} por Héroe).')
+          .replace('{name}', enemyName)
+          .replace('{damage}', String(damage))
+          .replace('{perHero}', String(damagePerHero)),
+      );
+      if (hemorrhage) {
+        showScenarioToast(
+          (ti.famineAct3BossPermanentHemorrhage || '{name} recibe HEMORRAGIA 4 permanente.')
+            .replace('{name}', enemyName),
+        );
+      }
+    };
+
+    if (scene.famineAct3Cutscene === 'spoiledSurprise') {
+      const removableEnemies = placedEnemies.filter((entry) => (
+        entry.enemy
+        && entry.enemy.tipo !== 'especial'
+        && entry.enemy.tipo !== 'fallenHero'
+      ));
+      const uuidsToRemove = [];
+      for (const entry of removableEnemies) {
+        const enemy = entry.enemy;
+        const enemyName = getEnemyName(enemy.id, enemy.color, enemy.nombre);
+        const shouldRemove = await ask(
+          (ti.famineAct3RemoveEnemyQuestion || '¿Quieres retirar a {name} del track?')
+            .replace('{name}', enemyName),
+          ti.famineAct3RemoveEnemyConfirm || 'Retirar',
+          ti.famineAct3RemoveEnemyCancel || 'Conservar',
+        );
+        if (shouldRemove) uuidsToRemove.push(enemy.uuid);
+      }
+      if (uuidsToRemove.length > 0) {
+        removeEnemiesByUUIDs(uuidsToRemove);
+        uuidsToRemove.forEach((uuid) => releaseColor(uuid));
+      }
+
+      const activeNodes = nodosOscuridad.filter((nodo) => nodo.estado === 'activa');
+      for (const nodo of activeNodes) {
+        const shouldRetire = await ask(
+          ti.famineAct3RetireNodeQuestion || '¿Quieres retirar este Nodo de Oscuridad activo? Las fichas que queden volverán al track.',
+          ti.famineAct3RetireNodeConfirm || 'Retirar',
+          ti.famineAct3RetireNodeCancel || 'Conservar',
+        );
+        if (shouldRetire) {
+          placeTilesFromNodoOscuridadToTrack(nodo.id);
+        }
+      }
+
+      await handleManualEnemyAdd(
+        'famine_horsemen',
+        'jefe',
+        'jefe',
+        'NoShow',
+        null,
+        null,
+        null,
+        false,
+        { preserveEnemyTrack: true, skipTurnRestart: true },
+      );
+      advanceSceneToNextHero();
+      return;
+    }
+
+    if (scene.famineAct3Cutscene === 'finalAscent') {
+      resetPlacedRunes();
+      resetEnemySession();
+      resetSpecialMechanics();
+      const commanderUuid = await handleManualEnemyAdd(
+        'hero_lorennor',
+        'estandar',
+        'comandante',
+        'NoShow',
+        null,
+        null,
+        null,
+        false,
+        { awaitPC: true },
+      );
+      if (!commanderUuid) return;
+
+      const hasGhosts = await ask(
+        ti.famineAct3GhostsQuestion || '¿El grupo tiene el estado «Fantasmas de Vidas Pasadas»?',
+        ti.si || 'Sí',
+        ti.no || 'No',
+      );
+      if (!hasGhosts) {
+        const activateGhosts = await ask(
+          ti.famineAct3GhostsActivateQuestion || '¿Quieres activar el estado «Fantasmas de Vidas Pasadas» para el grupo?',
+          ti.si || 'Sí',
+          ti.no || 'No',
+        );
+        if (activateGhosts) {
+          addSharedEstado('fantasmas_de_vidas_pasadas');
+          showScenarioToast(ti.famineAct3GhostsActivated || 'Se ha activado «Fantasmas de Vidas Pasadas» para el grupo.');
+        }
+      }
+      return;
+    }
+
+    if (scene.famineAct3Cutscene === 'plotTwist') {
+      hitFamineFinal(15, { hemorrhage: true });
+      return;
+    }
+
+    if (scene.famineAct3Cutscene === 'swallowedPride') {
+      addSharedEstado('tragarse_el_orgullo');
+      showScenarioToast(ti.famineAct3SwallowedPrideActivated || 'Se ha anotado «Tragarse el Orgullo» para el grupo.');
+      return;
+    }
+
+    if (scene.famineAct3Cutscene === 'lastStand') {
+      hitFamineFinal(30);
     }
   };
 

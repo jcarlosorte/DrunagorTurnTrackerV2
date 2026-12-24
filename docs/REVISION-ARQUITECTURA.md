@@ -8200,3 +8200,17 @@ E2E        332 tests
 Unit       421 tests
 E2E        333 tests
 ```
+
+## Iteración 495 — Acto 3: Hambre
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Escenas del Acto 3** | Se añaden los capítulos 10 (Sorpresa Arruinada), 11 (La Fortaleza Hambrienta) y 12 (La Liberación de Rionegro), con las escenas 10B (Una Sorpresa Arruinada), 11B (El Ascenso Final), 12B (Un Giro de los Acontecimientos), 12C (Tragarse el Orgullo) y 12D (Los Últimos en Pie). El capítulo 10 activa Monstruos Distraídos en Distraído y coloca Oscuridad de Caza con 6 runas por color; los capítulos 11 y 12 son secuenciales y añaden Ola Devoradora y Guarida del Hambre, respectivamente, con el Jinete del Hambre - Encuentro Final y sus fichas de generación. | `src/data/scenes.js`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Cutscenes y estados** | La cutscene 10B pasa Monstruos Distraídos a Alerta, permite retirar enemigos y Nodos de Oscuridad activos y añade al Jinete del Hambre - Herido conservando el medidor. La 11B retira cartas, incursión, mecánicas y enemigos, invoca a los Hermanos Uldannor y Lorennor y comprueba «Fantasmas de Vidas Pasadas». La 12B aplica 15 de daño por Héroe y HEMORRAGIA 4 permanente; la 12C anota «Tragarse el Orgullo»; la 12D aplica 30 de daño por Héroe. | `src/pages/InitTracker.jsx`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Soporte de reglas** | La retirada de Nodos elimina el nodo del tablero aunque quede sin fichas; al añadir enemigos desde las cutscenes se conserva el medidor y se evita reiniciar el turno; la invocación conjunta espera al modal de PC; el motor de estados respeta el indicador `permanent` para no retirar HEMORRAGIA permanente; al avanzar de la cutscene 10B se busca el Héroe colocado según rol, posición y lado para no saltar a un hueco vacío. | `src/context/GameContext.jsx`, `src/pages/InitTracker.jsx`, `src/utils/statusEngine.js` |
+| **Pruebas y manual** | Cinco pruebas unitarias nuevas para el Acto 3 y la permanencia de estados, y cinco E2E nuevas para el grupo, los capítulos 10, 11 y 12 y sus cutscenes. README, tutoriales ES/EN y esta revisión actualizados. | `src/data/scenes.test.js`, `src/utils/statusEngine.test.js`, `tests/e2e/escenas-acto3.spec.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       426 tests
+E2E        338 tests
+```

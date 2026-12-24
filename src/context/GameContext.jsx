@@ -1112,8 +1112,8 @@ export const GameProvider = ({ children }) => {
 
   const placeTilesFromNodoOscuridadToTrack = (nodoId) => {
     const nodoActual = nodosOscuridad.find((nodo) => nodo.id === nodoId);
-    if (!nodoActual || !Array.isArray(nodoActual.tiles) || nodoActual.tiles.length === 0) return [];
-    const tilesRestantes = [...nodoActual.tiles];
+    if (!nodoActual) return [];
+    const tilesRestantes = Array.isArray(nodoActual.tiles) ? [...nodoActual.tiles] : [];
     setUsedTiles((prev) => [...prev, ...tilesRestantes]);
     const increments = tilesRestantes.reduce((acc, tile) => {
       acc[tile.runa] = (acc[tile.runa] || 0) + 1;

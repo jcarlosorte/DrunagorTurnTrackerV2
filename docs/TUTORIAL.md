@@ -649,6 +649,8 @@ El menú se llama **Capítulos**. La jerarquía es **Acto → Capítulo → Esce
 
 El **Acto 2: Guerra** incluye los capítulos 6 (El León y El Cordero), 7 (La Caída) con la cutscene 7B (Sepultura Desenterrada), 8 (Asaltando el Hogar de la Jinete) con la cutscene 8B (Un Momento Liberador) y 9 (El Festival Nefasto). Los capítulos 8 y 9 son secuenciales.
 
+El **Acto 3: Hambre** incluye los capítulos 10 (Sorpresa Arruinada) con la cutscene 10B (Una Sorpresa Arruinada), 11 (La Fortaleza Hambrienta) con la cutscene 11B (El Ascenso Final) y 12 (La Liberación de Rionegro) con las cutscenes 12B (Un Giro de los Acontecimientos), 12C (Tragarse el Orgullo) y 12D (Los Últimos en Pie). Los capítulos 11 y 12 son secuenciales. El capítulo 10 activa **Monstruos Distraídos** en Distraído y el capítulo 11 lo mantiene en Alerta. La cutscene 10B permite retirar enemigos y Nodos de Oscuridad, añade al Jinete del Hambre - Herido conservando el medidor y pasa el turno al siguiente Héroe; la 11B invoca a los Hermanos Uldannor y Lorennor y pregunta por «Fantasmas de Vidas Pasadas»; la 12B y la 12D aplican daño por Héroe al jefe y la 12C anota «Tragarse el Orgullo».
+
 Cada grupo:
 
 - Está **plegado por defecto**.

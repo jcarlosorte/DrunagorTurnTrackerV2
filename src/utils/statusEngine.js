@@ -68,7 +68,7 @@ export function applyStatusEffects({
     }
 
     let nuevoCount = estado.count;
-    if (config.reduce === 'si') {
+    if (config.reduce === 'si' && !estado.permanent) {
       nuevoCount = Math.max(0, estado.count - (config.numReduce || 1));
       const reducidos = estado.count - nuevoCount;
       if (reducidos > 0) mensaje += ` (${texts.reduce || 'reduce'} ${reducidos})`;

@@ -47,6 +47,18 @@ describe('applyStatusEffects', () => {
     expect(result.estados).toEqual([]);
   });
 
+  it('no reduce un estado permanente aunque su configuración indique reducir', () => {
+    const result = applyStatusEffects({
+      vida: 10,
+      estados: [{ id: 'QUEMADURA_I', count: 3, permanent: true }],
+      fase: 'inicio',
+      catalogo,
+    });
+
+    expect(result.vida).toBe(7);
+    expect(result.estados).toEqual([{ id: 'QUEMADURA_I', count: 3, permanent: true }]);
+  });
+
   it('ignora los estados de otra fase', () => {
     const result = applyStatusEffects({
       vida: 10,

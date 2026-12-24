@@ -645,6 +645,8 @@ The menu is called **Chapters**. The hierarchy is **Act → Chapter → Cutscene
 
 **Act 2: War** includes Chapter 6 (The Lion And The Lamb), Chapter 7 (The Fall) with cutscene 7B (Unearthed Entombment), Chapter 8 (Raiding The Rider's Home) with cutscene 8B (A Liberating Moment) and Chapter 9 (The Grim Carnival). Chapters 8 and 9 are sequential.
 
+**Act 3: Famine** includes Chapter 10 (Spoiled Surprise) with cutscene 10B (A Spoiled Surprise), Chapter 11 (The Hungry Fortress) with cutscene 11B (The Final Ascent) and Chapter 12 (Blackriver’s Liberation) with cutscenes 12B (Plot Twist), 12C (Swallowed Pride) and 12D (The Last Stand). Chapters 11 and 12 are sequential. Chapter 10 enables **Unaware Monsters** in Unaware and Chapter 11 keeps it Aware. Cutscene 10B lets you remove enemies and Darkness Nodes, adds Famine Horsemen - Injured while keeping the tracker and passes the turn to the next Hero; 11B summons the Uldannor and Lorennor Brothers and asks about Ghosts of Past Lives; 12B and 12D deal damage per Hero to the boss and 12C records Swallowed Pride.
+
 Each group:
 
 - Is **collapsed by default**.
