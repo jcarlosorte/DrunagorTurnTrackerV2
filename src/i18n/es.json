@@ -2032,6 +2032,7 @@
     "warRevenantAction": "Invocar {n} Espectro(s) de Garoth",
     "warRevenantHint": "Se invocan {n} (la mitad de X, redondeando hacia abajo), respetando los límites de invocación.",
     "warRevenantNone": "X es 0: no hay Espectros que invocar.",
+    "famineHungerBonusHint": "Bonificación de daño del Jinete del Hambre: +{value}. Se suma a la X de esta carta.",
     "nombre": {
       "cmd_1": "CAPARAZÓN SOBRENATURAL",
       "cmd_2": "AGUIJÓN ENVENENADO",

@@ -2014,6 +2014,7 @@
     "warRevenantAction": "Summon {n} Garoth Specter(s)",
     "warRevenantHint": "Summons {n} (half of X, rounded down), respecting summon limits.",
     "warRevenantNone": "X is 0: there are no Specters to summon.",
+    "famineHungerBonusHint": "Famine Horseman damage bonus: +{value}. Added to this card's X.",
     "nombre": {
       "cmd_1": "SUPERNATURAL SHELL",
       "cmd_2": "POISONOUS STINGER",

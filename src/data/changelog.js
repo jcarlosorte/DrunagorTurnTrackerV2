@@ -123,6 +123,10 @@ export const CHANGELOG_ENTRIES = [
             es: 'El jefe Jinete del Hambre - Encuentro Inicial pasa a llamarse Jinete del Hambre - Herido. En inglés, las cartas de runa Ola Devoradora, Caída del Dominio, Corriente, Guarida de la Guerrera y Guarida del Hambre se llaman Consuming Tide, Fell Dominance, Flowing, Warrior’s Den y Famine\'s Den, respectivamente.',
             en: 'Rune card English names are updated: Devouring Wave → Consuming Tide, Fall of the Dominion → Fell Dominance, Current → Flowing, Den of the Warrior → Warrior’s Den and Den of Hunger → Famine\'s Den; the Famine Horsemen - Initial Encounter boss is now Famine Horsemen - Injured.',
           },
+          {
+            es: 'El contador de daño de la Guarida del Hambre (cara B) se suma a la X de las cartas de ataque del Jinete del Hambre en el track, excepto en Matar de Hambre, que queda exenta; las cartas afectadas muestran una insignia informativa con el bonificador. Los datos del jefe de las cartas de ataque, incluido el fondo, se conservan al recargar la partida.',
+            en: 'The damage bonus counter from Famine\'s Den (side B) is added to X on the Famine Horseman attack cards on the track, except Starve to Death, which is exempt; affected cards show an informative badge with the bonus. Boss metadata on attack cards, including their artwork background, is preserved after reloading the game.',
+          },
         ],
       },
       {

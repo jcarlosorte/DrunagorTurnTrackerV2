@@ -8186,3 +8186,17 @@ E2E        332 tests
 Unit       418 tests
 E2E        332 tests
 ```
+
+## Iteración 494 — Bonificación de Guarida del Hambre en las cartas del Jinete
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Bonificación de daño** | El contador `hungerDamageBonus` de la cara B de Guarida del Hambre se suma al valor de X de las cartas de ataque del Jinete del Hambre en el track y en su ficha ampliada; Matar de Hambre (`boss_45`) queda exenta. El valor X ahora distingue el contador de runas base y la bonificación del Hambre. | `src/utils/famineHorseman.js`, `src/components/CommanderCardModal.jsx` |
+| **Icono informativo** | Las cartas afectadas muestran una insignia con icono y bonificador (+N), con texto de ayuda en la tarjeta del track y en la ficha ampliada. | `src/components/CommanderCard.jsx`, `src/components/CommanderCardModal.jsx`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Persistencia del jefe** | Se conserva `idJefe` al compactar enemigos para guardar la partida y se reconstruye desde el catálogo en partidas guardadas sin ese campo; sin él se perdían el fondo del Jinete del Hambre y su contexto tras recargar. | `src/utils/enemySanitize.js`, `src/context/InitEnemiesContext.jsx` |
+| **Pruebas y registro** | Tres pruebas unitarias nuevas (dos de bonificación y una de recuperación de `idJefe`), una aserción de persistencia y una E2E de la bonificación con y sin Matar de Hambre; README, tutoriales, registro de cambios y arquitectura actualizados. | `src/utils/famineHorseman.test.js`, `src/utils/enemySanitize.test.js`, `tests/e2e/jinete-hambre.spec.js`, `src/data/changelog.js`, `README.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       421 tests
+E2E        333 tests
+```

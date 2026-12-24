@@ -6,7 +6,7 @@ import { useGame } from '@/context/GameContext';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { discardCommanderCard } from '@/utils/commanderDeck';
 import { isPlainObject, readJsonStorage, writeJsonStorage } from '@/utils/storage';
-import { compactPlacedEnemies } from '@/utils/enemySanitize';
+import { compactPlacedEnemies, restoreEnemyIdJefe } from '@/utils/enemySanitize';
 import { resolveEntityLabel } from '@/utils/entityLabel';
 import { appendGameLog } from '@/utils/gameLog';
 import { appNotify } from '@/utils/appDialogs';
@@ -19,12 +19,12 @@ const normalizePlacedEnemies = (entries) => (
       entry?.enemy
         ? {
           ...entry,
-          enemy: {
+          enemy: restoreEnemyIdJefe({
             ...entry.enemy,
             estadosAlterados: Array.isArray(entry.enemy.estadosAlterados)
               ? entry.enemy.estadosAlterados
               : [],
-          },
+          }),
         }
         : entry
     ))

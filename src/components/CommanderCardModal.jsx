@@ -5,10 +5,13 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useGame } from '@/context/GameContext';
 import { useTracker } from '@/context/TrackerContext';
 import { useInitEnemies } from '@/context/InitEnemiesContext';
+import { useInitRunes } from '@/context/initRunesContext';
 import { CARTAS_COMANDANTE, CARTAS_JEFE } from '@/data/cartasEspeciales';
 import { formatCardText } from '@/utils/cardText';
 import { getAralAllAttackValues, isAralAllAttacksCard } from '@/utils/aralAttacks';
 import { isCommanderAttackCardHidden } from '@/utils/unawareMonsters';
+import { getFamineHungerDamageBonusForCard } from '@/utils/famineHorseman';
+import { GiSwordWound } from 'react-icons/gi';
 import PlagueNodeActions from '@/components/track/PlagueNodeActions';
 import CommanderDeckPanel from '@/components/track/CommanderDeckPanel';
 import RulesText from '@/components/RulesText';
@@ -186,6 +189,7 @@ const CommanderCardModal = ({ carta, onClose, onDelete, onSummonRevenants, onDra
   const ti = translations.trackerInit || {};
   const hiddenByUnaware = isCommanderAttackCardHidden(carta, unawareMonsters);
   const { placedEnemies, setPlacedEnemies } = useInitEnemies();
+  const { placedRunes } = useInitRunes();
   const commander = placedEnemies.find((entry) => entry.enemy.uuid === carta.sourceEnemyUUID)?.enemy;
   const baseAttack = Number(commander?.ataque) || 0;
   const selectedHeroes = trackerData.heroes;
@@ -200,6 +204,11 @@ const CommanderCardModal = ({ carta, onClose, onDelete, onSummonRevenants, onDra
   const isWarHorsemenCard = carta.idJefe === 'war_horsemen';
   const isFamineHorsemanCard = carta.idJefe === 'famine_horsemen';
   const isHorsemenCard = isPlagueHorsemenCard || isWarHorsemenCard || isFamineHorsemanCard;
+  const famineHungerBonus = getFamineHungerDamageBonusForCard(carta, placedRunes);
+  const famineHungerHint = (ta.famineHungerBonusHint
+    || 'Bonificación de daño del Jinete del Hambre: +{value}. Se suma a la X de esta carta.')
+    .replace('{value}', String(famineHungerBonus));
+  const xValue = numRunasColor + famineHungerBonus;
   const plagueNodeMode = carta.id === 'boss_34'
     ? 'link'
     : carta.id === 'boss_35'
@@ -324,15 +333,15 @@ const CommanderCardModal = ({ carta, onClose, onDelete, onSummonRevenants, onDra
     // 1. Sustituimos valores numéricos dinámicos
     capacidad = capacidad
       .replaceAll('{X_H}', numHeroes)
-      .replaceAll('{X_HALF_UP}', Math.ceil(numRunasColor / 2))
-      .replaceAll('{X_HALF}', Math.floor(numRunasColor / 2))
-      .replaceAll('{X+4}', numRunasColor + 4)
-      .replaceAll('{X+3}', numRunasColor + 3)
-      .replaceAll('{X+2}', numRunasColor + 2)
-      .replaceAll('{X}', numRunasColor)
-      .replaceAll('{2*X}', numRunasColor * 2)
-      .replaceAll('{3*X}', numRunasColor * 3)
-      .replaceAll('{4*X}', numRunasColor * 4);
+      .replaceAll('{X_HALF_UP}', Math.ceil(xValue / 2))
+      .replaceAll('{X_HALF}', Math.floor(xValue / 2))
+      .replaceAll('{X+4}', xValue + 4)
+      .replaceAll('{X+3}', xValue + 3)
+      .replaceAll('{X+2}', xValue + 2)
+      .replaceAll('{X}', xValue)
+      .replaceAll('{2*X}', xValue * 2)
+      .replaceAll('{3*X}', xValue * 3)
+      .replaceAll('{4*X}', xValue * 4);
     if (isWakenedCard) {
       capacidad = capacidad
         .replace(/\bX\b/g, String(numRunasColor))
@@ -463,6 +472,17 @@ const CommanderCardModal = ({ carta, onClose, onDelete, onSummonRevenants, onDra
         </div>
 
         <div className="flex-1 overflow-y-auto px-5 py-4">
+          {famineHungerBonus > 0 && (
+            <div
+              data-testid="famine-hunger-bonus-modal-badge"
+              title={famineHungerHint}
+              aria-label={famineHungerHint}
+              className="mb-3 flex items-center gap-2 rounded-xl border border-red-500/50 bg-red-950/40 px-3 py-2 text-xs text-red-100"
+            >
+              <GiSwordWound className="h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
+              <span>{famineHungerHint}</span>
+            </div>
+          )}
           <div className="rounded-xl border border-slate-700/80 bg-slate-950/60 p-4 text-sm leading-relaxed text-slate-200">
             {capacidad}
           </div>

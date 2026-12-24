@@ -168,6 +168,71 @@ test.describe('Jinete del Hambre', () => {
     await expect(dialog.getByTestId('plague-node-actions')).toBeVisible();
   });
 
+  test('Guarida del Hambre suma su bonificación a las cartas del Jinete excepto Matar de Hambre', async ({ page }) => {
+    const starve = attackCard('boss_45', 'famine-boss');
+    starve.enemy.rune = 'naranja';
+    const { seed } = buildSeedWithEnemies([
+      famineBoss(),
+      attackCard('boss_41', 'famine-boss'),
+      starve,
+    ], {
+      gameState: JSON.stringify({
+        runes: { naranja: 2, verde: 0, azul: 0, rojo: 0, gris: 2 },
+      }),
+    }, { keepGameState: true });
+    await seedStorage(page, seed, { keepGameState: true });
+    await openTracker(page);
+    await page.evaluate((state) => {
+      // Simula una partida guardada antes de que se conservara idJefe.
+      const enemies = JSON.parse(localStorage.getItem('initEnemiesState') || '{}');
+      enemies.placedEnemies = (enemies.placedEnemies || []).map((entry) => {
+        if (!entry?.enemy) return entry;
+        const enemy = { ...entry.enemy };
+        delete enemy.idJefe;
+        return { ...entry, enemy };
+      });
+      localStorage.setItem('initEnemiesState', JSON.stringify(enemies));
+      localStorage.setItem('initRunesState', state);
+    }, JSON.stringify({
+      placedRunes: [{
+        rune: {
+          uuid: 'hunger-bonus-rune',
+          id: 'runa_apocalipsis_guarida_hambre',
+          nombre: 'Guarida del Hambre',
+          cara: 'B',
+          tipo: 'runa',
+          colorIndex: 10,
+          posicion: 'abajo',
+          timeTokens: 1,
+          estadosAlterados: [],
+          hungerDamageBonus: 1,
+        },
+      }],
+    }));
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForSelector('.track-slot');
+
+    const cards = page.getByTestId('commander-attack-card');
+    const subjugation = cards.filter({ hasText: 'SUBYUGACIÓN' });
+    const starveCard = cards.filter({ hasText: 'MATAR DE HAMBRE' });
+    await expect(cards).toHaveCount(2);
+    await expect(subjugation.getByTestId('famine-hunger-bonus-badge')).toBeVisible();
+    await expect(subjugation.getByTestId('famine-hunger-bonus-badge')).toContainText('+1');
+    await expect(starveCard.getByTestId('famine-hunger-bonus-badge')).toHaveCount(0);
+
+    await subjugation.click({ force: true });
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toContainText('SUBYUGACIÓN');
+    await expect(dialog).toContainText('DAÑO 7');
+    await expect(dialog.getByTestId('famine-hunger-bonus-modal-badge')).toBeVisible();
+    await page.keyboard.press('Escape');
+
+    await starveCard.click({ force: true });
+    await expect(dialog).toContainText('MATAR DE HAMBRE');
+    await expect(dialog).toContainText('2 FICHAS DE RECURSO');
+    await expect(dialog.getByTestId('famine-hunger-bonus-modal-badge')).toHaveCount(0);
+  });
+
   test('Matar de Hambre resuelve condiciones y gana salud por fichas descartadas', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     const boss = famineBoss();

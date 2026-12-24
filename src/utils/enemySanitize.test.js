@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { compactEnemy, compactPlacedEnemies } from '@/utils/enemySanitize';
+import { CARTAS_JEFE } from '@/data/cartasEspeciales';
+import { compactEnemy, compactPlacedEnemies, restoreEnemyIdJefe } from '@/utils/enemySanitize';
 
 const completo = {
   enemy: {
     uuid: 'u1',
     id: 'shadow_cultist_scenario',
+    idJefe: 'shadow_cultist_scenario',
     vida: 6,
     ataque: 1,
     position: 9,
@@ -18,6 +20,7 @@ describe('compactEnemy', () => {
   it('conserva solo los campos conocidos', () => {
     const resultado = compactEnemy(completo);
     expect(resultado.enemy.id).toBe('shadow_cultist_scenario');
+    expect(resultado.enemy.idJefe).toBe('shadow_cultist_scenario');
     expect(resultado.enemy.vida).toBe(6);
     expect(resultado.enemy.grupoEnorme).toBeUndefined();
   });
@@ -30,6 +33,14 @@ describe('compactEnemy', () => {
   it('tolera entradas inválidas', () => {
     expect(compactEnemy(null)).toBeNull();
     expect(compactEnemy('texto')).toBeNull();
+  });
+
+  it('recupera el jefe de una carta guardada sin idJefe', () => {
+    const carta = CARTAS_JEFE.find((c) => c.idJefe === 'famine_horsemen' && c.id !== 'boss_45');
+    expect(carta).toBeTruthy();
+    expect(restoreEnemyIdJefe({ id: carta.id }).idJefe).toBe('famine_horsemen');
+    expect(restoreEnemyIdJefe({ id: 'desconocida' }).idJefe).toBeUndefined();
+    expect(restoreEnemyIdJefe({ id: carta.id, idJefe: 'otro' }).idJefe).toBe('otro');
   });
 });
 

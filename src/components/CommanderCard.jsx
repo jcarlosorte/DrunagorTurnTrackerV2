@@ -3,11 +3,14 @@ import React, { useState, useEffect } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useGame } from '@/context/GameContext';
 import { useInitEnemies } from '@/context/InitEnemiesContext';
+import { useInitRunes } from '@/context/initRunesContext';
 import { ESTADOS_ALTERADOS } from '@/data/estadosAlterados';
 import { getEnemyTone } from '@/components/track/enemyVisuals';
 import CommanderCardModal from '@/components/CommanderCardModal';
 import FitText from '@/components/track/FitText';
 import { isCommanderAttackCardHidden } from '@/utils/unawareMonsters';
+import { getFamineHungerDamageBonusForCard } from '@/utils/famineHorseman';
+import { GiSwordWound } from 'react-icons/gi';
 import attackCardCommander from '@/assets/attack-cards/card-commander.webp';
 import attackCardOverlord from '@/assets/attack-cards/card-overlord.webp';
 import attackCardBoss from '@/assets/attack-cards/card-boss.webp';
@@ -27,6 +30,7 @@ const CommanderCard = ({ carta, onSummonRevenants, onDrawPolymorphCard }) => {
   const { translations } = useLanguage();
   const { unawareMonsters } = useGame();
   const { removeEnemyByUUID, setPlacedEnemies } = useInitEnemies();
+  const { placedRunes } = useInitRunes();
   const [showModal, setShowModal] = useState(false);
   const [estadosLocal, setEstadosLocal] = useState(carta?.estadosAlterados || []);
   const ta = translations.cartas_ataque || {};
@@ -37,6 +41,10 @@ const CommanderCard = ({ carta, onSummonRevenants, onDrawPolymorphCard }) => {
   const nombre = ta.nombre?.[carta.capacidades] || ta.nombre?.[`${carta.id}_${carta.cara}`] || ta.nombre?.[carta.id] || carta.nombre;
   const nombreEnemy = carta.nombreEnemy;
   const tiempoCount = (carta.estadosAlterados || []).find((estado) => estado.id === 'TIEMPO')?.count || 0;
+  const famineHungerBonus = getFamineHungerDamageBonusForCard(carta, placedRunes);
+  const famineHungerHint = (ta.famineHungerBonusHint
+    || 'Bonificación de daño del Jinete del Hambre: +{value}. Se suma a la X de esta carta.')
+    .replace('{value}', String(famineHungerBonus));
   const tone = getEnemyTone(carta.color, carta.categoria);
   const isPlagueHorsemenCard = carta.idJefe === 'plague_horsemen';
   const isWarHorsemenCard = carta.idJefe === 'war_horsemen';
@@ -161,10 +169,25 @@ const CommanderCard = ({ carta, onSummonRevenants, onDrawPolymorphCard }) => {
           className={`cursor-custom relative w-full overflow-hidden p-2 rounded-lg border-2 shadow-md hover:scale-105 transition
             ${carta.highlight ? ringClass : borderClass}`}
         >
-          {tiempoCount > 0 && carta.id !== 'boss_26' && (
-            <span className="absolute right-1 top-1 z-10 flex items-center gap-0.5 rounded-full bg-slate-950/90 px-1 py-0.5 text-[0.55rem] font-bold text-amber-100">
-              ⏳ {tiempoCount}
-            </span>
+          {(famineHungerBonus > 0 || (tiempoCount > 0 && carta.id !== 'boss_26')) && (
+            <div className="absolute right-1 top-1 z-10 flex flex-col items-end gap-1">
+              {famineHungerBonus > 0 && (
+                <span
+                  data-testid="famine-hunger-bonus-badge"
+                  title={famineHungerHint}
+                  aria-label={famineHungerHint}
+                  className="flex items-center gap-0.5 rounded-full border border-red-300/60 bg-red-950/90 px-1 py-0.5 text-[0.55rem] font-bold text-red-100 shadow"
+                >
+                  <GiSwordWound className="h-2.5 w-2.5 text-red-300" aria-hidden="true" />
+                  +{famineHungerBonus}
+                </span>
+              )}
+              {tiempoCount > 0 && carta.id !== 'boss_26' && (
+                <span className="flex items-center gap-0.5 rounded-full bg-slate-950/90 px-1 py-0.5 text-[0.55rem] font-bold text-amber-100">
+                  ⏳ {tiempoCount}
+                </span>
+              )}
+            </div>
           )}
 
           {/* Fondo de carta de ataque: misma base que runas e incursiones */}
