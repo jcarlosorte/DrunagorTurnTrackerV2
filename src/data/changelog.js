@@ -115,6 +115,22 @@ export const CHANGELOG_ENTRIES = [
       },
       {
         heading: {
+          es: 'Turnos adicionales y carrusel',
+          en: 'Extra Turns and Carousel',
+        },
+        items: [
+          {
+            es: 'La ficha ampliada de un enemigo incorpora el botón «Añadir Activación» para encolar una activación adicional de ese monstruo, como las de la carta Aceleración. Cada pulsación añade una activación al final de la cola y la ficha permanece abierta.',
+            en: 'The expanded enemy sheet includes an “Add Activation” button to queue an extra activation for that monster, like those of the Acceleration card. Each click adds an activation to the end of the queue and the sheet stays open.',
+          },
+          {
+            es: 'El carrusel inferior permite elegir cuántos turnos futuros se muestran (3 por defecto, de 3 a 8), se amplía automáticamente cuando hay turnos adicionales en cola y los marca como «Adicional», respetando el orden en que se añadieron.',
+            en: 'The bottom carousel lets you choose how many future turns are shown (3 by default, from 3 to 8), expands automatically when extra turns are queued and marks them as “Additional”, preserving the order in which they were added.',
+          },
+        ],
+      },
+      {
+        heading: {
           es: 'Correcciones',
           en: 'Fixes',
         },

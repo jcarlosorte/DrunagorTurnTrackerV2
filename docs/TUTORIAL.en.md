@@ -339,6 +339,9 @@ On narrow screens, the top-bar buttons scroll horizontally inside their own cont
 - Carousel with **Previous**, **Current turn** and **Next**.
 - Each card shows the entity **thumbnail**, type and name.
 - The carousel can be hidden from **Track controls**.
+- The **Visible turns** selector lets you show 3 to 8 cards (previous, current and future).
+- When extra turns are queued, the carousel expands automatically to show them all and labels them **Additional**.
+- From an enemy expanded sheet, the **Add Activation** button queues one extra activation of that monster, like those of the **Acceleration** card, in the order you press it; the sheet stays open.
 
 > **Suggested screenshot:** board with one hero, two enemies, one rune and the boss banner; number menus, toolbar, stacks, bag and carousel.
 
@@ -383,6 +386,7 @@ Press **Next Turn**:
 
 - The marker advances to the next active entity.
 - Extra turns in the queue are respected.
+- The **Add Activation** button on the enemy sheet queues those extra turns; the carousel shows them marked as **Additional** and respects the order in which they were added.
 - After the last entity, a new round begins.
 
 ### 8.4 Undo

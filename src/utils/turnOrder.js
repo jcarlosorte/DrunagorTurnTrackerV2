@@ -139,3 +139,47 @@ export function findNextActiveEntity({ order, startIndex = 0, heroes = [], enemi
 
   return null;
 }
+
+/**
+ * Varias entidades activas consecutivas a partir de un índice.
+ *
+ * Repite `findNextActiveEntity` avanzando el cursor tras cada entidad. Sirve
+ * para previsualizar el orden de turnos sin alterar el cursor real.
+ */
+export function findUpcomingActiveEntities({
+  order,
+  startIndex = 0,
+  count = 1,
+  heroes = [],
+  enemies = [],
+  runes = [],
+  companions = [],
+  followers = [],
+  events = [],
+}) {
+  const limit = Math.max(0, Math.floor(Number(count) || 0));
+  if (!Array.isArray(order) || order.length === 0 || limit === 0) return [];
+
+  const upcoming = [];
+  let cursor = startIndex;
+
+  for (let i = 0; i < limit; i += 1) {
+    const entity = findNextActiveEntity({
+      order,
+      startIndex: cursor,
+      heroes,
+      enemies,
+      runes,
+      companions,
+      followers,
+      events,
+    });
+    if (!entity) break;
+    upcoming.push(entity);
+    const entityIndex = indexOfEntityInOrder(order, entity);
+    if (entityIndex < 0) break;
+    cursor = entityIndex + 1;
+  }
+
+  return upcoming;
+}

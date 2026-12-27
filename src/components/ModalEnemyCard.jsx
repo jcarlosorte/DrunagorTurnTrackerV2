@@ -33,7 +33,7 @@ import { GiHealthPotion, GiRunningNinja, GiSwordClash, GiShieldReflect, GiSteelt
 import { MdLooksOne,  MdLooksTwo,  MdLooks3,  MdLooks4,  MdLooks5,  MdLooks6,} from 'react-icons/md';
 
 
-export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, overhealedEnemies, setOverhealedEnemies, onEstadoChange, getEffectiveStats, onFlip, commanderDrawCount = 1, onDrawCommanderCard, onShuffleCommanderDeck, boarDeck, onDrawBoarCard, onShuffleBoarDeck, onResetBoarDeck, onDrawPolymorphCard }) => {
+export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, overhealedEnemies, setOverhealedEnemies, onEstadoChange, getEffectiveStats, onFlip, commanderDrawCount = 1, onDrawCommanderCard, onShuffleCommanderDeck, boarDeck, onDrawBoarCard, onShuffleBoarDeck, onResetBoarDeck, onDrawPolymorphCard, onAddActivation }) => {
   const [vidaLocal, setVidaLocal] = useState(enemy?.vida || 0);
   const [vidaMaxLocal, setVidaMaxLocal] = useState(enemy?.vidaMax || 0);
   const [estadosLocal, setEstadosLocal] = useState(enemy?.estadosAlterados || []);
@@ -1023,46 +1023,63 @@ export const ModalEnemyCard = ({ uuid, enemy, onClose, onDelete, onVidaChange, o
         </div>
 
         {/* Pie fijo de acciones */}
-        <footer className="flex shrink-0 items-center justify-between gap-2 border-t border-slate-700/60 bg-slate-950/70 px-3 py-2">
-          {onDelete ? (
+        <footer className="grid shrink-0 grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)_minmax(0,1fr)] items-center gap-2 border-t border-slate-700/60 bg-slate-950/70 px-3 py-2">
+          <div className="flex justify-start">
+            {onDelete ? (
+              <button
+                type="button"
+                onClick={() => {
+                  onDelete(uuid);
+                  onClose();
+                }}
+                className="min-h-11 rounded-xl border border-red-700 bg-red-900/60 px-4 text-sm font-semibold text-red-100 hover:bg-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
+              >
+                🗑 {ti.remove || 'Eliminar'}
+              </button>
+            ) : null}
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {onAddActivation && (
+              <button
+                type="button"
+                data-testid="enemy-add-activation"
+                title={ti.addActivationInfo || 'Añade este enemigo a la secuencia de turnos adicionales.'}
+                onClick={() => onAddActivation(uuid)}
+                className="min-h-11 rounded-xl border border-sky-500/70 bg-sky-900/70 px-2 text-center text-xs font-bold leading-tight text-sky-100 hover:bg-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:px-4 sm:text-sm"
+              >
+                {ti.addActivation || 'Añadir Activación'}
+              </button>
+            )}
+            {phaseTarget && (
+              <button
+                type="button"
+                data-testid="change-phase-button"
+                onClick={handleChangePhase}
+                className="min-h-11 rounded-xl border border-fuchsia-500/70 bg-fuchsia-900/70 px-4 text-sm font-bold text-fuchsia-100 hover:bg-fuchsia-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-300"
+              >
+                {ti.changePhase || 'Cambiar fase'}
+              </button>
+            )}
+            {isBoar && onFlip && (
+              <button
+                type="button"
+                onClick={flipBoar}
+                className="min-h-11 rounded-xl border border-purple-500/60 bg-purple-900/70 px-4 text-sm font-bold text-purple-100 hover:bg-purple-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-300"
+              >
+                🔄 {ti.boarCardFlip || 'Voltear carta'}
+              </button>
+            )}
+          </div>
+          <div className="flex justify-end">
             <button
+              ref={closeRef}
               type="button"
-              onClick={() => {
-                onDelete(uuid);
-                onClose();
-              }}
-              className="min-h-11 rounded-xl border border-red-700 bg-red-900/60 px-4 text-sm font-semibold text-red-100 hover:bg-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
+              onClick={onClose}
+              className="min-h-11 rounded-xl bg-slate-700 px-5 text-sm font-bold text-white hover:bg-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
             >
-              🗑 {ti.remove || 'Eliminar'}
+              {ti.close || 'Cerrar'}
             </button>
-          ) : <span />}
-          {phaseTarget && (
-            <button
-              type="button"
-              data-testid="change-phase-button"
-              onClick={handleChangePhase}
-              className="min-h-11 rounded-xl border border-fuchsia-500/70 bg-fuchsia-900/70 px-4 text-sm font-bold text-fuchsia-100 hover:bg-fuchsia-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-300"
-            >
-              {ti.changePhase || 'Cambiar fase'}
-            </button>
-          )}
-          {isBoar && onFlip && (
-            <button
-              type="button"
-              onClick={flipBoar}
-              className="min-h-11 rounded-xl border border-purple-500/60 bg-purple-900/70 px-4 text-sm font-bold text-purple-100 hover:bg-purple-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-300"
-            >
-              🔄 {ti.boarCardFlip || 'Voltear carta'}
-            </button>
-          )}
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            className="min-h-11 rounded-xl bg-slate-700 px-5 text-sm font-bold text-white hover:bg-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
-          >
-            {ti.close || 'Cerrar'}
-          </button>
+          </div>
         </footer>
       </div>
 

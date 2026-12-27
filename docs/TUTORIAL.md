@@ -343,6 +343,9 @@ En pantallas estrechas, los botones de la barra superior se pueden desplazar hor
 - Carrusel con **Anterior**, **Turno actual** y **Siguiente**.
 - Cada tarjeta muestra la **miniatura**, el tipo de entidad y su nombre.
 - El carrusel puede ocultarse desde **Controles del track**.
+- El selector **Turnos visibles** permite mostrar de 3 a 8 tarjetas (anterior, actual y futuras).
+- Si hay turnos adicionales en cola, el carrusel se amplía automáticamente para mostrarlos todos y los etiqueta como **Adicional**.
+- Desde la ficha ampliada de un enemigo, el botón **Añadir Activación** encola una activación adicional de ese monstruo, como las de la carta **Aceleración**, en el orden en que pulses el botón; la ficha permanece abierta.
 
 > **Captura sugerida:** tablero con un héroe, dos enemigos, una runa y el banner del jefe; numerar menús, barra, pilas, bolsa y carrusel.
 
@@ -387,6 +390,7 @@ Pulsa **Siguiente Turno**:
 
 - El marcador avanza a la siguiente entidad activa.
 - Si hay turnos extra en cola, se respetan.
+- El botón **Añadir Activación** de la ficha del enemigo encola esos turnos extra; el carrusel los muestra marcados como **Adicional** y respeta el orden en que se añadieron.
 - Al terminar la vuelta, comienza una nueva ronda.
 
 ### 8.4 Deshacer

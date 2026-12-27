@@ -141,7 +141,7 @@ import { saveGame } from '@/utils/saves';
 import { isHeroManagementEnabled } from '@/utils/heroSettings';
 import { addHeroTurnTime, resetHeroForNewGame, stepHeroEstadoAlterado } from '@/utils/heroExtras';
 import { formatClock } from '@/utils/turnTimer';
-import { findNextActiveEntity, buildTurnOrder, indexOfEntityInOrder } from '@/utils/turnOrder';
+import { findNextActiveEntity, findUpcomingActiveEntities, buildTurnOrder, indexOfEntityInOrder } from '@/utils/turnOrder';
 import { getCompanion, getCompanionName, getCompanionBackground, createCompanionEntry, getCompanionGroup, getCompanionsForExpansions, getInteractionBackgroundAt } from '@/data/companions';
 import { getFollower, getFollowerState, isCohortFollower } from '@/data/followers';
 import { ROLE_POSITIONS, ROLES_ON_TOP as rolesOnTop, ROLES_ON_BOTTOM as rolesOnBottom, getRoleSide } from '@/data/roles';
@@ -4444,6 +4444,7 @@ const InitTracker = () => {
     typeof window === 'undefined' ? true : window.innerWidth >= 1024
   ));
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [carouselVisibleCount, setCarouselVisibleCount] = useState(3);
   // Rastro de los últimos turnos para el carrusel (anterior / actual / siguiente).
   const turnTrailRef = useRef([]);
   // Cronómetro: segundos del turno actual y marca de inicio del turno.
@@ -5460,6 +5461,11 @@ const InitTracker = () => {
     });
   };
 
+  const handleAddEnemyActivation = (enemyUUID) => {
+    if (!placedEnemies.some((entry) => entry.enemy.uuid === enemyUUID)) return;
+    addExtraTurn(enemyUUID);
+  };
+
   const manifestAuraDebilitada = (heroId = null) => {
     const tile = manifestTile();
     if (!tile) {
@@ -6404,7 +6410,9 @@ const InitTracker = () => {
     }
     if (entity.type === 'enemy') {
       const entry = placedEnemies.find((item) => (
-        item.enemy.uuid === entity.id || item.enemy.id === entity.id
+        (entity.uuid && item.enemy.uuid === entity.uuid)
+        || item.enemy.uuid === entity.id
+        || item.enemy.id === entity.id
       ));
       return {
         image: entry?.enemy?.image || entity.image,
@@ -6430,7 +6438,7 @@ const InitTracker = () => {
     entity ? { ...entity, ...resolveTurnVisual(entity) } : null
   );
 
-  // Carrusel: anterior (rastro), actual y siguiente (orden de iniciativa).
+  // Carrusel: anterior (rastro), actual y próximos turnos (adicionales + orden normal).
   const carouselPrev = (() => {
     const trail = turnTrailRef.current;
     return withTurnVisual(trail.length >= 2 ? trail[trail.length - 2] : null);
@@ -6438,17 +6446,75 @@ const InitTracker = () => {
   const carouselCurrent = currentTurnEntity
     ? withTurnVisual({
       id: currentTurnEntity.id || currentTurnEntity.uuid,
+      uuid: currentTurnEntity.uuid,
       name: currentEntityName,
       type: currentTurnEntity.type,
     })
     : null;
-  const carouselNext = (() => {
-    if (turnIndex < 0) return null;
-    const next = getNextActiveEntity((turnIndex + 1) % effectiveTurnOrder.length);
-    if (!next) return null;
-    const name = resolveEntityLabel({ id: next.id, name: next.name, capacidades: next.capacidades, cara: next.cara, translations });
-    return withTurnVisual({ name, type: next.type, id: next.id, image: next.image, color: next.color });
+  const carouselRequestedFutureCount = Math.max(0, carouselVisibleCount - 2);
+  const carouselExtraTurns = extraTurnsQueue
+    .map((enemyUUID) => {
+      const entry = placedEnemies.find((item) => item.enemy.uuid === enemyUUID);
+      if (!entry) return null;
+      const enemy = entry.enemy;
+      const name = resolveEntityLabel({
+        id: enemy.id,
+        name: enemy.name,
+        capacidades: enemy.capacidades,
+        cara: enemy.cara,
+        translations,
+      });
+      return withTurnVisual({
+        ...enemy,
+        type: 'enemy',
+        id: enemy.id,
+        uuid: enemy.uuid,
+        name,
+        group: [enemy],
+        isExtraTurn: true,
+      });
+    })
+    .filter(Boolean);
+  const carouselFutureSlotCount = Math.max(carouselRequestedFutureCount, carouselExtraTurns.length);
+  const carouselNormalFutureCount = Math.max(0, carouselFutureSlotCount - carouselExtraTurns.length);
+  const carouselFuture = (() => {
+    if (turnIndex < 0 || carouselNormalFutureCount === 0) return carouselExtraTurns;
+    const upcoming = findUpcomingActiveEntities({
+      order: effectiveTurnOrder,
+      startIndex: turnIndex + 1,
+      count: carouselNormalFutureCount,
+      heroes: trackerData.placedHeroes || [],
+      enemies: placedEnemies,
+      runes: placedRunes,
+      companions: trackerData.companions || [],
+      followers: trackerData.followers || [],
+      events: [
+        ...(siegeEvent.active ? ['siege'] : []),
+        ...(paleDeathEvent.active && paleDeathEvent.deck.length > 0 ? ['pale_death'] : []),
+      ],
+    }).map((next) => {
+      const name = resolveEntityLabel({
+        id: next.id,
+        name: next.name,
+        capacidades: next.capacidades,
+        cara: next.cara,
+        translations,
+      });
+      return withTurnVisual({
+        name,
+        type: next.type,
+        id: next.id,
+        uuid: next.uuid,
+        image: next.image,
+        color: next.color,
+      });
+    });
+    return [...carouselExtraTurns, ...upcoming];
   })();
+  const carouselExpandedForExtras = carouselExtraTurns.length > carouselRequestedFutureCount;
+  const handleCarouselVisibleCountChange = (next) => {
+    setCarouselVisibleCount(Math.min(8, Math.max(3, Number(next) || 3)));
+  };
 
   const turnTypeLabels = {
     hero: ti.typeHero || 'Héroe',
@@ -7727,12 +7793,18 @@ const InitTracker = () => {
                     <TurnCarousel
                       prev={carouselPrev}
                       current={carouselCurrent}
-                      next={carouselNext}
+                      future={carouselFuture}
+                      visibleCount={carouselVisibleCount}
+                      expandedForExtras={carouselExpandedForExtras}
+                      onVisibleCountChange={handleCarouselVisibleCountChange}
                       labels={{
                         title: ti.carousel || 'Turnos',
                         prev: ti.previousTurn || 'Anterior',
                         current: ti.currentTurn || 'Turno actual',
                         next: ti.nextTurnShort || 'Siguiente',
+                        extraTurn: ti.extraTurnShort || 'Adicional',
+                        visibleCount: ti.carouselVisibleCount || 'Turnos visibles',
+                        expandedByExtras: ti.carouselExpandedByExtras || 'Ampliado por turnos adicionales',
                         none: ti.noTurn || '—',
                         types: turnTypeLabels,
                       }}
@@ -8316,6 +8388,7 @@ const InitTracker = () => {
             onShuffleBoarDeck={shuffleFlickeringBoarDeckNow}
             onResetBoarDeck={handleResetBoarDeck}
             onDrawPolymorphCard={handleDrawPolymorphCard}
+            onAddActivation={handleAddEnemyActivation}
           />
           )}
         {selectedCommanderAttackUuid && (() => {

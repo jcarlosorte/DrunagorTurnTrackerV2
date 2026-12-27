@@ -8267,3 +8267,17 @@ E2E        344 tests
 Unit       428 tests
 E2E        345 tests
 ```
+
+## Iteración 500 — Turnos adicionales en el carrusel y botón Añadir Activación
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Añadir Activación** | El pie de la ficha ampliada del enemigo incorpora un botón centrado que encola una activación adicional de esa entidad sin cerrar el modal; su texto de ayuda explica que funciona como las activaciones de la carta Aceleración y respeta el orden de pulsación. | `src/components/ModalEnemyCard.jsx`, `src/pages/InitTracker.jsx`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Carrusel de turnos** | El selector de turnos visibles permite mostrar entre 3 y 8 tarjetas (anterior, actual y futuras); el carrusel se amplía automáticamente con los turnos adicionales en cola, que se etiquetan como Adicional y se insertan antes de los turnos normales. | `src/components/track/TurnCarousel.jsx`, `src/pages/InitTracker.jsx`, `src/utils/turnOrder.js` |
+| **Cola de turnos** | `addExtraTurn` sigue siendo la única fuente de turnos adicionales; `findUpcomingActiveEntities` extiende la previsualización normal sin cambiar el avance real de turnos. | `src/utils/turnOrder.js`, `src/pages/InitTracker.jsx` |
+| **Pruebas y manual** | Dos pruebas unitarias nuevas (430 en total) y tres E2E nuevas (348 en total); actualizados el registro de cambios, el README y los tutoriales ES/EN. | `src/utils/turnOrder.test.js`, `tests/e2e/turnos-adicionales.spec.js`, `src/data/changelog.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       430 tests
+E2E        348 tests
+```

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildTurnOrder, findNextActiveEntity, indexOfEntityInOrder } from '@/utils/turnOrder';
+import { buildTurnOrder, findNextActiveEntity, findUpcomingActiveEntities, indexOfEntityInOrder } from '@/utils/turnOrder';
 
 const ORDER = [
   { type: 'hero', role: 'defensor', index: 0 },
@@ -49,6 +49,37 @@ describe('findNextActiveEntity', () => {
   it('devuelve null sin entidades activas', () => {
     expect(findNextActiveEntity({ order: ORDER, startIndex: 0 })).toBeNull();
     expect(findNextActiveEntity({ order: [], startIndex: 0 })).toBeNull();
+  });
+});
+
+describe('findUpcomingActiveEntities', () => {
+  it('devuelve varios turnos consecutivos y da la vuelta', () => {
+    const enemies = [
+      { enemy: { id: 'skeleton_archer', uuid: 'e1', rune: 'naranja', position: 1, runePosition: 'arriba' } },
+    ];
+    const upcoming = findUpcomingActiveEntities({
+      order: ORDER,
+      startIndex: 0,
+      count: 3,
+      heroes: [hero],
+      enemies,
+    });
+
+    expect(upcoming.map((entity) => entity.type)).toEqual(['hero', 'enemy', 'hero']);
+    expect(upcoming[0]).toMatchObject({ id: 'vorn', type: 'hero' });
+    expect(upcoming[1]).toMatchObject({ id: 'skeleton_archer', type: 'enemy', uuid: 'e1' });
+  });
+
+  it('respeta el punto de inicio y devuelve lista vacía sin activos', () => {
+    const enemies = [
+      { enemy: { id: 'skeleton_archer', uuid: 'e1', rune: 'naranja', position: 1, runePosition: 'arriba' } },
+    ];
+    expect(
+      findUpcomingActiveEntities({ order: ORDER, startIndex: 2, count: 2, heroes: [hero], enemies })
+        .map((entity) => entity.type),
+    ).toEqual(['hero', 'enemy']);
+    expect(findUpcomingActiveEntities({ order: ORDER, startIndex: 0, count: 4 })).toEqual([]);
+    expect(findUpcomingActiveEntities({ order: ORDER, startIndex: 0, count: 0, heroes: [hero] })).toEqual([]);
   });
 });
 

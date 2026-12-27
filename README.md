@@ -16,7 +16,14 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
   superior con ronda, miniatura, tipo y nombre de la entidad, cronÃ³metro y acciones
   Siguiente/Deshacer. El selector Tablero/Lista es un Ãºnico icono dentro de los
   controles, junto a mostrar/ocultar y la bolsa; el carrusel inferior muestra
-  anterior, actual y siguiente con miniatura.
+  anterior, actual y siguiente con miniatura. El selector de turnos visibles
+  permite configurar cuántos turnos futuros se muestran (3 por defecto, hasta 8) y
+  el carrusel se amplía automáticamente para mostrar los turnos adicionales, que
+  se marcan como «Adicional».
+- **Turnos adicionales** desde la ficha ampliada de un enemigo con el botón
+  **Añadir Activación**, que encola una activación adicional del monstruo como
+  las de la carta **Aceleración**; la ficha permanece abierta y el orden de la
+  cola respeta el de las pulsaciones.
 - **CronÃ³metro** por turno (`mm:ss`, en rojo a partir de 5:00) y tiempo total por
   hÃ©roe, consultable en el historial.
 - **Historial** de hasta 300 eventos con filtros por tipo y bÃºsqueda.
@@ -262,8 +269,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      428 tests
-e2e       345 tests
+unit      430 tests
+e2e       348 tests
 build     OK
 ```
 
