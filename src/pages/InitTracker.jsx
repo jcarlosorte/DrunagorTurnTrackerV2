@@ -143,7 +143,7 @@ import { addHeroTurnTime, resetHeroForNewGame, stepHeroEstadoAlterado } from '@/
 import { formatClock } from '@/utils/turnTimer';
 import { findNextActiveEntity, buildTurnOrder, indexOfEntityInOrder } from '@/utils/turnOrder';
 import { getCompanion, getCompanionName, getCompanionBackground, createCompanionEntry, getCompanionGroup, getCompanionsForExpansions, getInteractionBackgroundAt } from '@/data/companions';
-import { FOLLOWERS, getFollower, getFollowerState, isCohortFollower } from '@/data/followers';
+import { getFollower, getFollowerState, isCohortFollower } from '@/data/followers';
 import { ROLE_POSITIONS, ROLES_ON_TOP as rolesOnTop, ROLES_ON_BOTTOM as rolesOnBottom, getRoleSide } from '@/data/roles';
 import { readCampFollowers } from '@/utils/campFollowers';
 import { normalizeCampRecord, withConsecuencia, withEstadoCompartido } from '@/utils/campRecord';
@@ -1440,9 +1440,7 @@ const InitTracker = () => {
     return Number.isFinite(parsed) ? parsed : 0;
   };
 
-  const handleFamineHorsemanEntry = async (selected) => {
-    if (!isFamineHorsemanEnemy(selected)) return;
-    resetFamineHorseman();
+  const askFamineHorsemanVentaja = async () => {
     if (hasVentajaStatus(trackerData.campRecord)) return;
     const tieneVentaja = await appConfirm(
       ti.famineVentajaQuestion || '¿El grupo tiene anotado el estado «Ventaja»? Si es así, se mostrará el contador de maniobras evasivas.',
@@ -1458,6 +1456,12 @@ const InitTracker = () => {
       campRecord: withEstadoCompartido(normalizeCampRecord(prev.campRecord), VENTAJA_ESTADO_ID, true),
     }));
     showScenarioToast(ti.famineVentajaRecorded || 'Ventaja anotada para este grupo.');
+  };
+
+  const handleFamineHorsemanEntry = async (selected, { askVentaja = false } = {}) => {
+    if (!isFamineHorsemanEnemy(selected)) return;
+    resetFamineHorseman();
+    if (askVentaja) await askFamineHorsemanVentaja();
   };
 
   const handleManualEnemyAdd = async (enemyId, behaviorType, category, ver = 'show', forcedColorId = null, forcedUUID = null, forcedPcValue = null, silentSummon = false, options = {}) => {
@@ -1849,7 +1853,9 @@ const InitTracker = () => {
           placeEnemyWithDarkness({ enemy });
           // 👉 Añadir cartas de ataque del jefe:
           placeBossCards(selected, uuid);
-          await handleFamineHorsemanEntry(selected);
+          await handleFamineHorsemanEntry(selected, {
+            askVentaja: Boolean(options.askFamineVentaja),
+          });
           // 4- Esbirros
           spawnBossEnemies(selected.numInvoca, selected.invoca, selected.catInvoca);
           // 5- Colocar Runas
@@ -7280,7 +7286,7 @@ const InitTracker = () => {
         null,
         null,
         false,
-        { preserveEnemyTrack: true, skipTurnRestart: true },
+        { preserveEnemyTrack: true, skipTurnRestart: true, askFamineVentaja: true },
       );
       advanceSceneToNextHero();
       return;

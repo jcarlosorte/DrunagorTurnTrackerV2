@@ -94,10 +94,14 @@ test.describe('Jinete del Hambre', () => {
     await expect(page.getByText('Aura Debilitada: Vorn manifiesta 1 runa.')).toBeVisible();
   });
 
-  test('al invocar al Jinete del Hambre pregunta por Ventaja y cuenta las maniobras evasivas', async ({ page }) => {
+  test('al invocar al Jinete del Hambre no pregunta por Ventaja y, si ya está anotada, cuenta las maniobras evasivas', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     const seed = buildSeed({
       expansions: JSON.stringify(['base', 'apocalypse_adventures']),
+      trackerData: JSON.stringify({
+        ...JSON.parse(buildSeed().trackerData),
+        campRecord: { estadosCompartidos: ['ventaja'] },
+      }),
     });
     await seedStorage(page, seed);
     await openTracker(page);
@@ -116,12 +120,11 @@ test.describe('Jinete del Hambre', () => {
     const ventajaDialog = page.getByRole('dialog').filter({
       hasText: /estado «Ventaja»|'Head Start' status/,
     });
-    await expect(ventajaDialog).toBeVisible();
-    await ventajaDialog.getByRole('button', { name: /^Sí$|^Yes$/ }).click();
     await page.getByTestId('close-menu').click();
 
     const panel = page.getByTestId('famine-evasive-panel');
     await expect(panel).toBeVisible();
+    await expect(ventajaDialog).toHaveCount(0);
     const count = panel.getByTestId('famine-evasive-count');
     await expect(count).toHaveText('0');
     await panel.getByTestId('famine-evasive-increment').click();

@@ -508,6 +508,16 @@ textarea:focus-visible {
 .layer-modal { z-index: 80; }
 .layer-dialog { z-index: 100; }
 
+/* En pantallas estrechas los menús del tablero se desplazan en horizontal
+   sin mostrar scrollbar ni cambiar la altura de la barra. */
+.track-menu-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.track-menu-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 /* Selector manual de enemigos: en pantallas bajas (móvil horizontal) la
    cabecera de filtros se compacta para que la lista conserve altura útil. */
 @media (max-height: 520px) {

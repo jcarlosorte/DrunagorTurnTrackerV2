@@ -161,6 +161,12 @@ test.describe('Escenas de Despertar', () => {
     await expect(page.getByTestId('history-summon-fixed').first()).toHaveAttribute('data-enemy-id', 'shadow_knight');
     await expect(page.getByTestId('history-summon-fixed').first()).toHaveAttribute('data-count', '1');
     await expect(page.getByTestId('history-summon-fixed').first().locator('svg')).toBeVisible();
+    const fixedEntry = page.getByTestId('history-summon-fixed-entry');
+    await expect(fixedEntry).toHaveCount(1);
+    const fixedName = fixedEntry.getByTestId('history-summon-name');
+    await expect(fixedName).toHaveText('Caballero Sombrío');
+    await expect(fixedName).toHaveAttribute('data-ring-color', 'amarillo');
+    await expect(fixedName).toHaveClass(/bg-yellow-400/);
   });
 
   test('Capítulo 4 añade runas al track y sus enemigos', async ({ page }) => {
@@ -209,6 +215,16 @@ test.describe('Escenas de Despertar', () => {
     await expect(page.getByTestId('history-summon-fixed').nth(0)).toHaveAttribute('data-count', '1');
     await expect(page.getByTestId('history-summon-fixed').nth(1)).toHaveAttribute('data-count', '2');
     await expect(page.getByTestId('history-summon-fixed').nth(1).getByTestId('history-summon-count')).toHaveText('2');
+    const fixedEntries = page.getByTestId('history-summon-fixed-entry');
+    await expect(fixedEntries).toHaveCount(2);
+    const firstFixedName = fixedEntries.nth(0).getByTestId('history-summon-name');
+    const secondFixedName = fixedEntries.nth(1).getByTestId('history-summon-name');
+    await expect(firstFixedName).toHaveText('Vampiro Sombrío');
+    await expect(firstFixedName).toHaveAttribute('data-ring-color', 'amarillo');
+    await expect(firstFixedName).toHaveClass(/bg-yellow-400/);
+    await expect(secondFixedName).toHaveText('Vampiro Sombrío');
+    await expect(secondFixedName).toHaveAttribute('data-ring-color', 'azul_marino');
+    await expect(secondFixedName).toHaveClass(/bg-indigo-700/);
   });
 
   test('Capítulo 5 coloca el Jabalí sin historial y añade sus enemigos', async ({ page }) => {

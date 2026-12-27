@@ -309,7 +309,6 @@ test.describe('Escenas de Apocalipsis — Acto 3 (Hambre)', () => {
     await activateScene(page, 'apocalypse_act3_chapter12', { sequential: true });
 
     await answerCubes(page);
-    await answerFamineAdvantage(page);
 
     await expect.poll(async () => {
       const runes = await readStorage(page, 'initRunesState', {});
@@ -331,6 +330,9 @@ test.describe('Escenas de Apocalipsis — Acto 3 (Hambre)', () => {
       boss: 'jefe',
       bossVida: 90,
     });
+    await expect(page.getByRole('dialog').filter({
+      hasText: /¿El grupo tiene anotado el estado «Ventaja»|'Head Start' status/,
+    })).toHaveCount(0);
 
     await activateScene(page, 'apocalypse_act3_chapter12b');
     await expect.poll(async () => {

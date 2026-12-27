@@ -755,13 +755,13 @@ const TopMenu = ({
     <>
     <div ref={containerRef} className="layer-track-bar fixed inset-x-0 top-0 border-b border-slate-700/70 bg-slate-900/95 shadow-lg backdrop-blur-xl">
       <div className="mx-auto flex max-w-screen-2xl items-center justify-between gap-2 px-3 py-2 sm:px-6">
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
           <span className="font-brand mr-1 hidden items-center gap-2 whitespace-nowrap text-sm font-semibold normal-case tracking-[0.04em] text-white lg:flex">
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" aria-hidden="true" />
             {translations?.home?.title_line1 || 'Crónicas de Drunagor'}
           </span>
           <div
-            className="flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-950/70 p-0.5"
+            className="track-menu-scroll flex min-w-0 items-center gap-1 overflow-x-auto overscroll-x-contain rounded-xl border border-slate-700 bg-slate-950/70 p-0.5"
             role="group"
             aria-label={t.menuGroup || 'Menús del tablero'}
           >

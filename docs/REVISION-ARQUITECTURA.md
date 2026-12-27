@@ -8228,3 +8228,17 @@ E2E        338 tests
 Unit       428 tests
 E2E        338 tests
 ```
+
+## Iteración 497 — Historial fijo, menú superior móvil y Ventaja del Jinete
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Historial de invocaciones fijas** | Las invocaciones fijas añaden al icono y su contador el nombre del enemigo sobre el color de fondo de su anillo, conservando la insignia de color; las invocaciones aleatorias no cambian. | `src/components/track/HistoryPanel.jsx` |
+| **Ventaja del Jinete** | La pregunta sobre el estado «Ventaja» solo se plantea al activar la escena 10B, que añade al Jinete del Hambre - Herido; las demás invocaciones del Jinete solo inicializan su estado especial. | `src/pages/InitTracker.jsx` |
+| **Barra superior en móvil** | Los botones de menús se desplazan horizontalmente en pantallas estrechas dentro de su propio contenedor, sin solaparse con el botón del menú de juego. | `src/components/TopMenu.jsx`, `src/index.css` |
+| **Pruebas y manual** | Tres E2E nuevas de la barra superior a 320, 360 y 390 px; actualizadas las E2E de historial fijo y de Ventaja; actualizados el registro de cambios, el README y los tutoriales ES/EN. | `tests/e2e/menu-superior-movil.spec.js`, `tests/e2e/escenas-nuevas.spec.js`, `tests/e2e/escenas-acto3.spec.js`, `tests/e2e/jinete-hambre.spec.js`, `src/data/changelog.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       428 tests
+E2E        341 tests
+```

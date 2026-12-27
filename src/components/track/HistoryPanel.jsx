@@ -219,13 +219,29 @@ export default function HistoryPanel({ limit = 60, labels = {}, refreshKey = 0 }
                             <span aria-hidden="true" className="mt-px shrink-0">{KIND_ICONS[entry.kind] || '✦'}</span>
                           )}
                           {isFixedSummon ? (
-                            <span className="min-w-0 flex-1">
+                            <span
+                              data-testid="history-summon-fixed-entry"
+                              className="flex min-w-0 flex-1 flex-wrap items-center gap-1 break-words"
+                            >
                               <FixedEnemySummonBadge
                                 enemyId={summon.enemyId}
                                 count={summon.count}
                                 name={summon.name}
                                 category={summon.category}
                               />
+                              {summon.name && (
+                                <span
+                                  data-testid="history-summon-name"
+                                  data-ring-color={summon.ringColor || ''}
+                                  title={summon.name}
+                                  className={`inline-block max-w-full break-words rounded border px-1 py-0.5 align-baseline text-[0.6rem] font-bold leading-none ${getSummonChipClass(summon, entry.badge?.color)}`}
+                                >
+                                  {summon.name}
+                                </span>
+                              )}
+                              {summon.category && (
+                                <span className="text-slate-300">· {summon.category}</span>
+                              )}
                             </span>
                           ) : summon?.name ? (
                             <span className="min-w-0 flex-1 break-words">
