@@ -1,22 +1,19 @@
 import { useGame } from '@/context/GameContext';
 import { useInitEnemies } from '@/context/InitEnemiesContext';
 import { useLanguage } from '@/context/LanguageContext';
-import { useTracker } from '@/context/TrackerContext';
-import { hasFamineHorseman, hasVentajaStatus } from '@/utils/famineHorseman';
+import { hasFamineHorseman } from '@/utils/famineHorseman';
 
 /**
  * Contador de maniobras evasivas del encuentro del Jinete del Hambre.
- * Solo se muestra mientras haya una variante del Jinete en juego y el grupo
- * tenga anotado el estado compartido «Ventaja».
+ * Se muestra siempre que haya una variante del Jinete en juego.
  */
 export default function FamineHorsemanPanel() {
   const { translations } = useLanguage();
   const { famineHorseman, changeFamineEvasiveManeuvers } = useGame();
   const { placedEnemies } = useInitEnemies();
-  const { trackerData } = useTracker();
   const ti = translations.trackerInit || {};
 
-  if (!hasFamineHorseman(placedEnemies) || !hasVentajaStatus(trackerData.campRecord)) {
+  if (!hasFamineHorseman(placedEnemies)) {
     return null;
   }
 

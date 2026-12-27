@@ -8242,3 +8242,15 @@ E2E        338 tests
 Unit       428 tests
 E2E        341 tests
 ```
+
+## Iteración 498 — Panel de maniobras evasivas en todas las variantes del Jinete
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Panel de maniobras evasivas** | El panel se muestra siempre que haya cualquier variante del Jinete del Hambre en juego, sin depender de que el grupo tenga anotado el estado compartido «Ventaja»; la pregunta sobre Ventaja sigue apareciendo solo al activar la escena 10B. | `src/components/track/FamineHorsemanPanel.jsx` |
+| **Pruebas y manual** | Tres E2E nuevas que comprueban el panel con las variantes Herido, Encuentro Final y Revancha sin Ventaja anotada; actualizados el registro de cambios, el README y los tutoriales ES/EN. | `tests/e2e/jinete-hambre.spec.js`, `src/data/changelog.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       428 tests
+E2E        344 tests
+```

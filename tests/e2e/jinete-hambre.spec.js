@@ -148,6 +148,17 @@ test.describe('Jinete del Hambre', () => {
     expect(boss?.enemy.commanderDeckOrigin).toHaveLength(5);
   });
 
+  for (const id of ['famine_horsemen', 'famine_horsemen_final', 'famine_horsemen_rematch']) {
+    test(`muestra el panel de maniobras evasivas con ${id} aunque no conste Ventaja`, async ({ page }) => {
+      const { seed, keepGameState } = buildSeedWithEnemies([famineBoss({ id })]);
+      await seedStorage(page, seed, { keepGameState });
+      await openTracker(page);
+
+      await expect(page.getByTestId('famine-evasive-panel')).toBeVisible();
+      await expect(page.getByTestId('famine-evasive-count')).toHaveText('0');
+    });
+  }
+
   test('las cartas del Jinete del Hambre calculan X y resaltan sus palabras clave', async ({ page }) => {
     const { seed } = buildSeedWithEnemies([
       famineBoss(),

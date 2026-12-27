@@ -88,8 +88,8 @@ export const CHANGELOG_ENTRIES = [
             en: 'The Famine Horseman variants show the Debilitating Aura in the boss auras panel, with a Manifest button to manifest 1 Rune; in addition, whenever a hero Recovers, the aura manifests 1 Rune and a notice appears on the track.',
           },
           {
-            es: 'Al invocar cualquiera de las variantes del Jinete del Hambre, la app comprueba el estado compartido Ventaja y pregunta por él si no consta. Si está activo, aparece un panel para contar las maniobras evasivas del grupo durante el encuentro; el contador se guarda con la partida.',
-            en: 'When any Famine Horseman variant is summoned, the app checks the shared Head Start status and asks about it if it is not recorded. If active, a panel counts the group evasive maneuvers during the encounter; the counter is saved with the game.',
+            es: 'Las variantes del Jinete del Hambre muestran un panel para contar las maniobras evasivas del grupo durante el encuentro siempre que haya alguna en juego; el contador se guarda con la partida. La pregunta sobre el estado compartido Ventaja solo aparece al activar la escena Una Sorpresa Arruinada del capítulo 10.',
+            en: 'The Famine Horseman variants show a panel counting the group evasive maneuvers during the encounter whenever any of them is in play; the counter is saved with the game. The question about the shared Head Start status appears only when activating the A Spoiled Surprise scene of Chapter 10.',
           },
           {
             es: 'Su mazo de cinco cartas (Subyugación, Mal de Ojo, Carga Torrencial, Golpe Demoledor y Matar de Hambre) usa la ilustración del Jinete del Hambre como fondo en el track, resalta las palabras clave, calcula las X según las runas y reutiliza Absorber Nodo en Subyugación y Carga Torrencial; Matar de Hambre resuelve las condiciones del jefe y permite indicar las Fichas de Recurso descartadas a Alcance 1 para ganar 2 de Salud por ficha.',
@@ -144,8 +144,8 @@ export const CHANGELOG_ENTRIES = [
             en: 'The top menu bar can be scrolled horizontally on narrow screens, so all buttons (including the last one) remain reachable without being covered by the game menu button.',
           },
           {
-            es: 'La pregunta sobre si el grupo tiene anotado el estado «Ventaja» del Jinete del Hambre solo aparece al activar la escena Una Sorpresa Arruinada del capítulo 10, que es la que añade al Jinete del Hambre - Herido; al invocar a ese monstruo por otras vías ya no se pregunta. El panel de maniobras evasivas sigue usando el estado anotado.',
-            en: 'The question about whether the group has the “Head Start” status recorded for the Famine Horsemen now appears only when activating the A Spoiled Surprise scene of Chapter 10, the one that adds the Famine Horsemen - Injured; summoning that monster in other ways no longer asks. The evasive maneuvers panel still uses the recorded status.',
+            es: 'La pregunta sobre si el grupo tiene anotado el estado «Ventaja» del Jinete del Hambre solo aparece al activar la escena Una Sorpresa Arruinada del capítulo 10, que es la que añade al Jinete del Hambre - Herido; al invocar a ese monstruo por otras vías ya no se pregunta. El panel de maniobras evasivas se muestra siempre que haya una variante del Jinete en juego, aunque no conste Ventaja.',
+            en: 'The question about whether the group has the “Head Start” status recorded for the Famine Horsemen now appears only when activating the A Spoiled Surprise scene of Chapter 10, the one that adds the Famine Horsemen - Injured; summoning that monster in other ways no longer asks. The evasive maneuvers panel appears whenever any Famine Horseman variant is in play, even if Head Start is not recorded.',
           },
           {
             es: 'El jefe Jinete del Hambre - Encuentro Inicial pasa a llamarse Jinete del Hambre - Herido. En inglés, las cartas de runa Ola Devoradora, Caída del Dominio, Corriente, Guarida de la Guerrera y Guarida del Hambre se llaman Consuming Tide, Fell Dominance, Flowing, Warrior’s Den y Famine\'s Den, respectivamente.',
