@@ -206,8 +206,9 @@ export default function HistoryPanel({ limit = 60, labels = {}, refreshKey = 0 }
                           key={`${entry.at}-${entry.message}`}
                           className={`flex items-start gap-1 rounded-md border px-1.5 py-1 text-[0.65rem] leading-snug ${KIND_CLASSES[entry.kind] || KIND_CLASSES.event}`}
                         >
-                          {!isFixedSummon && entry.badge?.label && (
+                          {entry.badge?.label && (
                             <span
+                              data-testid="history-summon-badge"
                               title={entry.badge.title || ''}
                               aria-label={entry.badge.title || entry.badge.label}
                               className={`mt-px inline-flex min-h-4 min-w-4 shrink-0 items-center justify-center rounded border px-1 text-[0.55rem] font-black leading-none ${getBadgeClass(entry.badge.color)}`}

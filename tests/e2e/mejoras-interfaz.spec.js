@@ -48,7 +48,7 @@ test('la tarjeta del track muestra el comportamiento y una vida más legible', a
   // La barra mide 16 px antes del zoom de la vista (76 % por defecto).
   expect(cardInfo.healthBarHeight).toBeGreaterThanOrEqual(10);
   expect(luminance(parseRgb(cardInfo.backgroundColor))).toBeGreaterThan(0.8);
-  expect(luminance(parseRgb(cardInfo.color))).toBeLessThan(0.25);
+  expect(cardInfo.color).toBe('rgb(255, 255, 255)');
   expect(cardInfo.nameColor).toBe('rgb(255, 255, 255)');
   expect(cardInfo.behaviorFontStyle).toBe('normal');
   expect(cardInfo.behaviorFontSize).toBeLessThan(cardInfo.nameFontSize);

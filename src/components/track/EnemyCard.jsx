@@ -6,7 +6,6 @@ import { useGame } from '@/context/GameContext';
 import {
   borderColorMap,
   categoryTextGlowMap,
-  getTextOnBgColorClass,
   textBgColorMap,
 } from './enemyVisuals';
 import FitText from './FitText';
@@ -77,7 +76,6 @@ export default function EnemyCard({
   const immunityLabels = translations.condiciones_d || {};
   const behaviors = translations.trackerSelect?.comportamientos || {};
   const behaviorLabel = comportamiento ? (behaviors[comportamiento] || comportamiento) : '';
-  const nameTextColorClass = color === 'blanco' ? 'text-white' : '';
   const isBoar = specialBehavior === 'flickering_boar' || id === 'flickering_boar';
   const boarCardSide = isBoar && cara === 'B';
 
@@ -208,14 +206,14 @@ export default function EnemyCard({
           aria-label={name}
           className={`enemy-text-wrapper absolute bottom-0 left-1/2 w-[94%] -translate-x-1/2 cursor-pointer rounded-lg border-2 px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
             borderColorMap[color] || ''
-          } ${textBgColorMap[color] || 'bg-black/60'} ${getTextOnBgColorClass(color)}`}
+          } ${textBgColorMap[color] || 'bg-black/60'} text-white`}
         >
           <span className="flex w-full flex-col items-center leading-none">
             <FitText
               text={name}
               max={12}
               min={6.5}
-              className={`enemy-text w-full text-center font-semibold leading-none ${categoryTextGlowMap[categoria] || ''} ${nameTextColorClass}`}
+              className={`enemy-text w-full text-center font-semibold leading-none ${categoryTextGlowMap[categoria] || ''}`}
             />
             {!isBoss && comportamiento && (
               <span

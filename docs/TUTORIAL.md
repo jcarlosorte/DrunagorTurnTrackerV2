@@ -408,7 +408,7 @@ El historial guarda hasta **300 eventos**:
 - Cambios relevantes.
 - Eventos de escenario.
 
-Las invocaciones de enemigos fijos muestran su icono, su contador y el nombre del enemigo sobre el color de su anillo; las invocaciones aleatorias conservan la insignia por color y el nombre.
+Las invocaciones de enemigos fijos muestran la insignia por color, su icono, su contador y el nombre del enemigo sobre el color de su anillo; las invocaciones aleatorias conservan la insignia por color y el nombre.
 
 Puedes filtrar por tipo o buscar texto.
 

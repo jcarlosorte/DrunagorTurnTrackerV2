@@ -2382,7 +2382,7 @@ const InitTracker = () => {
           const categoryLabel = tc?.[selected.categoria] || selected.categoria;
           const message = `${enemyName} · ${categoryLabel}`;
           const meta = {
-            badge: isFixed ? null : {
+            badge: {
               label: `${initial}${colorOrder}`,
               color,
               title: `${enemyName} · ${categoryLabel}`,

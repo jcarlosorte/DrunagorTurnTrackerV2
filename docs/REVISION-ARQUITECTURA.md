@@ -8254,3 +8254,16 @@ E2E        341 tests
 Unit       428 tests
 E2E        344 tests
 ```
+
+## Iteración 499 — Insignia de los enemigos fijos en el historial y texto blanco en las cartas del track
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Insignia de los fijos** | Las invocaciones fijas del historial recuperan la insignia por color (N1, G1, G2) junto al icono de tipo, el contador y el nombre sobre el color del anillo; las aleatorias no cambian. | `src/pages/InitTracker.jsx`, `src/components/track/HistoryPanel.jsx` |
+| **Texto de las cartas del track** | El interior de todas las cartas de enemigo usa texto blanco, incluidos los enemigos de escenario, comandantes, esbirros y blancos, con sombra oscura para conservar la lectura sobre fondos claros. | `src/components/track/EnemyCard.jsx`, `src/index.css` |
+| **Pruebas y manual** | Actualizadas las E2E de los capítulos 3 y 4 (insignias de fijos) y añadida una E2E de color de texto para escenario, comandante, esbirro y blanco; actualizados el registro de cambios y los tutoriales ES/EN. | `tests/e2e/escenas-nuevas.spec.js`, `tests/e2e/texto-cartas-track.spec.js`, `src/data/changelog.js`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       428 tests
+E2E        345 tests
+```

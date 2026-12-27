@@ -404,7 +404,7 @@ History stores up to **300 events**:
 - Relevant changes.
 - Scenario events.
 
-Fixed enemy summons show their icon, counter and the enemy’s name on the color of its ring; random summons keep the per-color badge and name.
+Fixed enemy summons show the per-color badge, their icon, counter and the enemy’s name on the color of its ring; random summons keep the per-color badge and name.
 
 You can filter by type or search text.
 

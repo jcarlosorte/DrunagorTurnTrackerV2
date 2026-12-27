@@ -153,7 +153,7 @@ test.describe('Escenas de Despertar', () => {
       used: 25,
       nodes: 1,
       enemies: 1,
-      fixedSummons: [{ enemyId: 'shadow_knight', count: 1, badge: null }],
+      fixedSummons: [{ enemyId: 'shadow_knight', count: 1, badge: 'N1' }],
       randomSummons: [],
     });
     await page.getByTestId('history-toggle').click();
@@ -167,6 +167,8 @@ test.describe('Escenas de Despertar', () => {
     await expect(fixedName).toHaveText('Caballero Sombrío');
     await expect(fixedName).toHaveAttribute('data-ring-color', 'amarillo');
     await expect(fixedName).toHaveClass(/bg-yellow-400/);
+    await expect(page.getByTestId('history-summon-badge')).toHaveCount(1);
+    await expect(page.getByTestId('history-summon-badge')).toHaveText('N1');
   });
 
   test('Capítulo 4 añade runas al track y sus enemigos', async ({ page }) => {
@@ -203,8 +205,8 @@ test.describe('Escenas de Despertar', () => {
       used: 25,
       enemies: 3,
       fixedSummons: [
-        { enemyId: 'dark_vampire', count: 1, badge: null },
-        { enemyId: 'dark_vampire', count: 2, badge: null },
+        { enemyId: 'dark_vampire', count: 1, badge: 'G1' },
+        { enemyId: 'dark_vampire', count: 2, badge: 'G2' },
       ],
       randomSummons: ['B1'],
       uniqueRings: 3,
@@ -225,6 +227,10 @@ test.describe('Escenas de Despertar', () => {
     await expect(secondFixedName).toHaveText('Vampiro Sombrío');
     await expect(secondFixedName).toHaveAttribute('data-ring-color', 'azul_marino');
     await expect(secondFixedName).toHaveClass(/bg-indigo-700/);
+    await expect(page.getByTestId('history-summon-badge')).toHaveCount(3);
+    await expect(page.getByTestId('history-summon-badge').nth(0)).toHaveText('G1');
+    await expect(page.getByTestId('history-summon-badge').nth(1)).toHaveText('G2');
+    await expect(page.getByTestId('history-summon-badge').nth(2)).toHaveText('B1');
   });
 
   test('Capítulo 5 coloca el Jabalí sin historial y añade sus enemigos', async ({ page }) => {

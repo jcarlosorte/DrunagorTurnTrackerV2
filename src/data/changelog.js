@@ -136,8 +136,12 @@ export const CHANGELOG_ENTRIES = [
             en: 'The scene history shows the summoned enemy’s name on the background color of its ring instead of “order N”; the per-color badge (N1, G1) is preserved.',
           },
           {
-            es: 'Las invocaciones de enemigos fijos de las escenas muestran en el historial un icono por tipo de enemigo seguido de su contador, con un icono y un color distintivos para cada tipo (y un icono genérico para los tipos sin icono propio), además del nombre del enemigo sobre el color de fondo de su anillo; las invocaciones aleatorias conservan la insignia por color y el nombre.',
-            en: 'Fixed enemy summons from scenes now show a per-enemy-type icon followed by its counter in the history, with a distinctive icon and color for each type (and a generic icon for types without a dedicated one), in addition to the enemy’s name on the background color of its ring; random summons keep their per-color badge and name.',
+            es: 'Las invocaciones de enemigos fijos de las escenas muestran en el historial la insignia por color (N1, G1), un icono por tipo de enemigo seguido de su contador, con un icono y un color distintivos para cada tipo (y un icono genérico para los tipos sin icono propio), además del nombre del enemigo sobre el color de fondo de su anillo; las invocaciones aleatorias conservan la insignia por color y el nombre.',
+            en: 'Fixed enemy summons from scenes now show the per-color badge (N1, G1), a per-enemy-type icon followed by its counter in the history, with a distinctive icon and color for each type (and a generic icon for types without a dedicated one), in addition to the enemy’s name on the background color of its ring; random summons keep their per-color badge and name.',
+          },
+          {
+            es: 'Todas las cartas del track usan texto interior blanco, también en los enemigos de escenario, comandantes, esbirros y blancos; un sombreado oscuro mejora la lectura sobre fondos claros.',
+            en: 'All track cards use white inner text, including scenario, commander, minion and white enemies; a dark shadow improves readability on light backgrounds.',
           },
           {
             es: 'La barra superior de menús se puede desplazar horizontalmente en pantallas estrechas, de modo que todos los botones (incluido el último) quedan accesibles sin quedar tapados por el botón del menú de juego.',
