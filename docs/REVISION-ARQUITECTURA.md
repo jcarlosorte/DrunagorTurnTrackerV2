@@ -8294,3 +8294,15 @@ E2E        348 tests
 Unit       431 tests
 E2E        348 tests
 ```
+
+## Iteración 502 — El primer turno adicional de un monstruo permanece como turno actual
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Turno adicional persistente** | El cursor de turnos distingue cuándo un turno adicional está en curso: mientras dura, el efecto del orden normal no reimpone la entidad del turno base. El estado se guarda en las instantáneas de deshacer y se limpia al reanudar la iniciativa, tras el Cañón o al reiniciar la partida. | `src/hooks/useTurnCursor.js`, `src/pages/InitTracker.jsx` |
+| **Pruebas y manual** | Nueva E2E del primer turno adicional (permanece tras resolver los efectos de inicio y luego continúa la iniciativa normal); actualizados el registro de cambios y el README. | `tests/e2e/turnos-adicionales.spec.js`, `src/data/changelog.js`, `README.md` |
+
+```text
+Unit       431 tests
+E2E        349 tests
+```

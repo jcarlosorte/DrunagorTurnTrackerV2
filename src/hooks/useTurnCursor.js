@@ -19,6 +19,9 @@ export default function useTurnCursor(session = {}) {
   const [extraTurnsQueue, setExtraTurnsQueue] = useState(() => session.extraTurnsQueue || []);
   const [extraTurnIndex, setExtraTurnIndex] = useState(() => session.extraTurnIndex || 0);
   const [extraTurnTotal, setExtraTurnTotal] = useState(() => session.extraTurnTotal || 0);
+  // Turno adicional en curso: es transitorio (no se persiste) para no dejar la
+  // página sin entidad actual si se recarga a mitad de un turno adicional.
+  const [extraTurnActive, setExtraTurnActive] = useState(false);
   const [undoCount, setUndoCount] = useState(0);
   const historyRef = useRef([]);
 
@@ -31,6 +34,7 @@ export default function useTurnCursor(session = {}) {
     extraTurnsQueue,
     extraTurnIndex,
     extraTurnTotal,
+    extraTurnActive,
   }), [
     turnIndex,
     roundNumber,
@@ -39,6 +43,7 @@ export default function useTurnCursor(session = {}) {
     extraTurnsQueue,
     extraTurnIndex,
     extraTurnTotal,
+    extraTurnActive,
   ]);
 
   const pushHistory = useCallback((extra = {}) => {
@@ -63,6 +68,7 @@ export default function useTurnCursor(session = {}) {
     setExtraTurnsQueue(entry.extraTurnsQueue);
     setExtraTurnIndex(entry.extraTurnIndex);
     setExtraTurnTotal(entry.extraTurnTotal);
+    setExtraTurnActive(Boolean(entry.extraTurnActive));
   }, []);
 
   const resetCursor = useCallback(() => {
@@ -73,6 +79,7 @@ export default function useTurnCursor(session = {}) {
     setExtraTurnsQueue([]);
     setExtraTurnIndex(0);
     setExtraTurnTotal(0);
+    setExtraTurnActive(false);
     historyRef.current = [];
     setUndoCount(0);
   }, []);
@@ -92,6 +99,8 @@ export default function useTurnCursor(session = {}) {
     setExtraTurnIndex,
     extraTurnTotal,
     setExtraTurnTotal,
+    extraTurnActive,
+    setExtraTurnActive,
     undoCount,
     setUndoCount,
     pushHistory,

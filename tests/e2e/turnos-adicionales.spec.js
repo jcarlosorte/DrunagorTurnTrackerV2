@@ -140,4 +140,27 @@ test.describe('Turnos adicionales y carrusel inferior', () => {
     await expect(future.nth(0)).toContainText('Carne podrida');
     await expect(future.nth(1)).toContainText('Arquero Esqueleto');
   });
+
+  test('el primer turno adicional de un enemigo permanece como turno actual', async ({ page }) => {
+    await openTracker(page);
+    await startFirstTurn(page);
+
+    const dialog = await openEnemy(page, 'extra-verde');
+    await dialog.getByTestId('enemy-add-activation').click();
+    await closeEnemyModal(page, dialog);
+    await expect.poll(async () => (
+      await readStorage(page, 'trackerSession', {})
+    ).extraTurnsQueue).toEqual(['extra-verde']);
+
+    await page.getByTestId('next-turn').click();
+    const carousel = page.locator('section[aria-label="Turnos"]');
+    const current = carousel.locator('[data-role="current"]');
+    await expect(current).toContainText('Carne podrida');
+    await page.waitForTimeout(1200);
+    await expect(current).toContainText('Carne podrida');
+
+    // Al terminar el turno adicional, la iniciativa normal continúa.
+    await page.getByTestId('next-turn').click();
+    await expect(carousel.locator('[data-role="current"]')).toContainText('Arquero Esqueleto');
+  });
 });

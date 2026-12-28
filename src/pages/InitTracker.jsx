@@ -4416,6 +4416,8 @@ const InitTracker = () => {
     setExtraTurnIndex,
     extraTurnTotal,
     setExtraTurnTotal,
+    extraTurnActive,
+    setExtraTurnActive,
     undoCount,
     pushHistory,
     popHistory,
@@ -4596,6 +4598,9 @@ const InitTracker = () => {
   };
 
   useEffect(() => {
+    // Un turno adicional no ocupa un hueco propio del orden normal. Mientras
+    // esté activo, este efecto no debe volver a imponer la entidad del turno base.
+    if (extraTurnActive) return;
 
     if (turnIndex < 0 || turnIndex >= effectiveTurnOrder.length) return;
     const step = effectiveTurnOrder[turnIndex];
@@ -5429,7 +5434,7 @@ const InitTracker = () => {
     setGroupTurnTracker({ group: [], index: 0 });
     // Efecto de turno: depende del cursor y de las pilas, no de cada callback.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [turnIndex, placedEnemies, placedRunes, effectiveTurnOrder, trackerData.companions]);
+  }, [turnIndex, placedEnemies, placedRunes, effectiveTurnOrder, trackerData.companions, extraTurnActive]);
 
   // Se declara después del efecto de turno para leer los conjuntos ya actualizados.
   useEffect(() => {
@@ -5441,6 +5446,7 @@ const InitTracker = () => {
     setExtraTurnsQueue([]);
     setExtraTurnIndex(0);
     setExtraTurnTotal(0);
+    setExtraTurnActive(false);
     setGroupTurnTracker({ group: [], index: 0 });
     const next = getNextActiveEntity(0);
     const idx = next ? indexOfEntityInOrder(effectiveTurnOrder, next) : -1;
@@ -5599,6 +5605,7 @@ const InitTracker = () => {
           return;
         }
         
+        setExtraTurnActive(true);
         setCurrentTurnEntity({ ...enemyEntry.enemy, type: 'enemy', group: [enemyEntry.enemy] });
 
         // Si la cola queda vacía, reiniciamos índices
@@ -5612,6 +5619,7 @@ const InitTracker = () => {
         setExtraTurnIndex(0);
         setExtraTurnTotal(0);
     }
+    setExtraTurnActive(false);
 
     if (turnIndex === -1) {
       const next = getNextActiveEntity(0);

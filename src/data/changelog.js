@@ -136,6 +136,10 @@ export const CHANGELOG_ENTRIES = [
         },
         items: [
           {
+            es: 'El primer turno adicional de un monstruo ya no termina al comenzar: los efectos de inicio de turno no devuelven el turno actual al héroe o entidad anterior. El turno adicional permanece hasta que se pulsa Siguiente Turno.',
+            en: 'A monster’s first extra turn no longer ends as soon as it begins: start-of-turn effects no longer switch the current turn back to the previous hero or entity. The extra turn remains until Next Turn is pressed.',
+          },
+          {
             es: 'Las inmunidades ganadas con cartas de ataque con capacidad PASIVA, como la inmunidad a Quemadura de Infierno, se muestran ahora también en la carta del track y en el banner del jefe.',
             en: 'Immunities gained from attack cards with a PASSIVE ability, such as immunity to Burn from Inferno, are now also shown on the track card and in the boss banner.',
           },
