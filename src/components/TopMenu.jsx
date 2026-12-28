@@ -38,7 +38,7 @@ import { getInteractionBackgroundAt } from '@/data/companions';
 import { saveCampFollower } from '@/utils/campFollowers';
 import { createId } from '@/utils/id';
 import { appNotify, appConfirm } from '@/utils/appDialogs';import { SCENES } from '@/data/scenes';
-import { buildSceneHierarchy } from '@/utils/sceneHierarchy';
+import { buildSceneHierarchy, getSequentialLeadSceneIds } from '@/utils/sceneHierarchy';
 import { EXPANSIONS } from '@/data/expansions';
 import SceneFollowerDialog from '@/components/track/SceneFollowerDialog';
 import SceneFollowerSelectionDialog from '@/components/track/SceneFollowerSelectionDialog';
@@ -193,15 +193,20 @@ function SceneMenuRow({
   compact = false,
   embedded = false,
   showSequentialIcon = false,
+  sequentialHalo = false,
   sequentialHelp = '',
 }) {
   const rowClass = compact
-    ? 'group relative flex min-h-8 items-start gap-2 rounded-md px-2 py-1 transition hover:bg-white/5'
+    ? 'group relative flex min-h-8 items-start gap-2 rounded-md border border-white/10 bg-white/10 px-2 py-1 transition hover:bg-white/15'
     : embedded
       ? 'group relative flex min-h-9 items-start gap-2 rounded-lg px-2 py-1.5 transition hover:bg-white/5'
       : `group relative flex min-h-9 items-start gap-2 rounded-lg border px-2 py-1.5 transition hover:border-white/50 hover:brightness-110 ${theme.card}`;
   return (
-    <div data-testid={`scene-${scene.id}`} className={rowClass}>
+    <div
+      data-testid={`scene-${scene.id}`}
+      data-scene-tone={compact ? 'lighter' : undefined}
+      className={rowClass}
+    >
       <button
         type="button"
         aria-label={`${title} · ${activateLabel}`}
@@ -218,11 +223,12 @@ function SceneMenuRow({
           title={sequentialHelp}
           aria-label={sequentialHelp}
           data-testid={`scene-sequential-icon-${scene.id}`}
+          data-sequential-halo={sequentialHalo ? 'true' : undefined}
           onClick={(event) => {
             event.stopPropagation();
             onActivate(scene);
           }}
-          className="relative z-20 ml-auto inline-flex h-5 w-5 shrink-0 cursor-help items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+          className={`relative z-20 ml-auto inline-flex h-5 w-5 shrink-0 cursor-help items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${sequentialHalo ? 'scene-sequential-halo' : ''}`}
         >
           <img
             src={secuencialIcon}
@@ -3040,6 +3046,7 @@ const TopMenu = ({
               {sceneGroups.map((group) => {
                 const apocAct = getApocalypseActThemeByGroupKey(group.key);
                 const theme = apocAct?.sceneTheme || getSceneGroupTheme(group.key);
+                const sequentialLeadIds = getSequentialLeadSceneIds(group.chapters);
                 const collapsed = !expandedSceneGroups[group.key];
                 const groupLabel = apocAct
                   ? (t[apocAct.nameKey] || apocAct.nameEn)
@@ -3094,6 +3101,11 @@ const TopMenu = ({
                       <div id={`scene-group-content-${group.key}`} className="mt-1 grid grid-cols-1 gap-1 pl-2 sm:grid-cols-2 xl:grid-cols-3">
                         {group.chapters.map(({ scene, children }) => {
                           const sceneTitle = getSceneDisplayTitle(t[scene.titleKey] || scene.titleEn, group.key);
+                          const isSequentialLead = sequentialLeadIds.has(scene.id);
+                          const showSequentialIcon = Boolean(scene.sequential || isSequentialLead);
+                          const sequentialHelp = scene.sequential
+                            ? (t.sequentialChapterInfo || 'Capítulo secuencial: conserva los recursos entre capítulos, aplica la limpieza de aventura secuencial y recoloca las runas contadas.')
+                            : (t.sequentialLeadChapterInfo || 'Capítulo previo a una sucesión secuencial: el siguiente capítulo inicia una aventura secuencial.');
                           if (children.length === 0) {
                             return (
                               <SceneMenuRow
@@ -3103,8 +3115,9 @@ const TopMenu = ({
                                 theme={theme}
                                 onActivate={activateScene}
                                 activateLabel={t.activateChapter || 'Activar capítulo'}
-                                showSequentialIcon={Boolean(scene.sequential)}
-                                sequentialHelp={t.sequentialChapterInfo || 'Capítulo secuencial: conserva los recursos entre capítulos, aplica la limpieza de aventura secuencial y recoloca las runas contadas.'}
+                                showSequentialIcon={showSequentialIcon}
+                                sequentialHalo={isSequentialLead}
+                                sequentialHelp={sequentialHelp}
                               />
                             );
                           }
@@ -3121,8 +3134,9 @@ const TopMenu = ({
                                 onActivate={activateScene}
                                 activateLabel={t.activateChapter || 'Activar capítulo'}
                                 embedded
-                                showSequentialIcon={Boolean(scene.sequential)}
-                                sequentialHelp={t.sequentialChapterInfo || 'Capítulo secuencial: conserva los recursos entre capítulos, aplica la limpieza de aventura secuencial y recoloca las runas contadas.'}
+                                showSequentialIcon={showSequentialIcon}
+                                sequentialHalo={isSequentialLead}
+                                sequentialHelp={sequentialHelp}
                               />
                               <div className="mt-1 ml-3 space-y-1 border-l border-white/15 pb-0.5 pl-2">
                                 {children.map((child) => (

@@ -50,7 +50,7 @@ partidas se guardan en el navegador y se pueden exportar como JSON.
 - **Inmunidades efectivas en el track**: las inmunidades otorgadas por cartas de ataque con capacidad PASIVA, como la inmunidad a Quemadura de Infierno, se muestran tanto en la carta del track como en la ficha ampliada y en el banner del jefe.
 - **Jinete de la Guerra - Encuentro Final** (Apocalipsis): al invocarlo comprueba las consecuencias compartidas **Ojo Herido** y **Pata Herida** (preguntando si no constan). Si se confirman, deja elegir un color para devolver a la bolsa sus runas del medidor: azul o verde por Ojo Herido, o naranja o rojo por Pata Herida. Solo se retiran las runas del color elegido y se elimina la consecuencia; cada opción es independiente y se puede rechazar.
 - **Escenas de Apocalipsis**: las escenas de la campaña Apocalipsis se agrupan por **actos** con la bandera de cada Jinete como icono y tema del jefe correspondiente. Incluye el **Acto 1: Peste** completo (capítulos 1, 2, 3, 4A, 4B y 5), el **Acto 2: Guerra** completo (capítulos 6 a 9 y sus cutscenes 7B y 8B) y el **Acto 3: Hambre** completo (capítulos 10 a 12 y sus cutscenes 10B, 11B, 12B, 12C y 12D), con runas de Oscuridad de Caza o Influencia Creciente, 5 o 6 runas de cada color, Nodos de Oscuridad activos, Incursión Atroz, Batalla por Gil Garoth, Llamada a las Armas, enemigos acumulativos por número de héroes y capítulos secuenciales. El Acto 3 añade además la retirada de enemigos y Nodos de Oscuridad en la cutscene 10B, los Hermanos Uldannor y Lorennor, el estado Fantasmas de Vidas Pasadas, HEMORRAGIA permanente y los estados compartidos «Tragarse el Orgullo».
-- **Jerarquía de capítulos y escenas**: el menú **Capítulos** organiza **Acto → Capítulo → Escena**. Solo Apocalipsis usa actos; en el resto, las escenas con letra (02b, 02c, 08b...) se anidan bajo su capítulo numérico. El capítulo principal y sus escenas hijas se activan por separado. Los capítulos secuenciales de cualquier expansión muestran un sello rojo con su explicación al pasar el ratón; las escenas hijas no lo muestran.
+- **Jerarquía de capítulos y escenas**: el menú **Capítulos** organiza **Acto → Capítulo → Escena**. Solo Apocalipsis usa actos; en el resto, las escenas con letra (02b, 02c, 08b...) se anidan bajo su capítulo numérico. El capítulo principal y sus escenas hijas se activan por separado. Los capítulos secuenciales (5, 11, 12 y 13 del juego base; 2 de La Ruina de Luccanor; y los indicados en Apocalipsis) muestran un sello rojo con su explicación al pasar el ratón; el capítulo no secuencial inmediatamente anterior al inicio de una sucesión secuencial muestra el mismo sello con un halo dorado que indica que el siguiente capítulo inicia la sucesión. Las escenas hijas no muestran sello y usan un tono de color más claro que su capítulo para distinguirse.
 - **Puerta con Rejas**: enemigo especial de Despertar con vida 6 × héroes, panel lateral bajo la bolsa de runas e inmune a todos los estados alterados.
 - **Menú Aliados**: el antiguo menú Compañeros se llama ahora **Aliados / Allies** y usa un icono de grupo para distinguirlo del tipo de unidad Compañero; reúne compañeros, mascotas, héroes de Daren, seguidores y Acompañantes (Cohort).
 - **Runas**: cartas de runa (oscuridad, asalto, rey redivivo, huÃ©sped, invadidos),
@@ -269,8 +269,8 @@ Suite esperada antes de cada entrega:
 
 ```text
 lint      0 errores / 0 avisos
-unit      431 tests
-e2e       349 tests
+unit      434 tests
+e2e       351 tests
 build     OK
 ```
 

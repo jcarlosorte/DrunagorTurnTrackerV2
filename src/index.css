@@ -828,3 +828,24 @@ textarea:focus-visible {
   font-family: 'Grenze Gotisch', 'Uncial Antiqua', serif;
   font-weight: 600;
 }
+
+/* Halo del icono secuencial en el capítulo que abre una sucesión secuencial. */
+.scene-sequential-halo {
+  filter: drop-shadow(0 0 4px rgba(253, 224, 71, 0.95)) drop-shadow(0 0 10px rgba(245, 158, 11, 0.65));
+  animation: scene-sequential-halo-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes scene-sequential-halo-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(253, 224, 71, 0.8)) drop-shadow(0 0 8px rgba(245, 158, 11, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 5px rgba(253, 224, 71, 1)) drop-shadow(0 0 14px rgba(245, 158, 11, 0.85));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-sequential-halo {
+    animation: none;
+  }
+}

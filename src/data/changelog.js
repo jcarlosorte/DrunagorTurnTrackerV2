@@ -131,6 +131,22 @@ export const CHANGELOG_ENTRIES = [
       },
       {
         heading: {
+          es: 'Capítulos secuenciales y menú de escenas',
+          en: 'Sequential chapters and scene menu',
+        },
+        items: [
+          {
+            es: 'Los capítulos 5, 11, 12 y 13 del juego base y el capítulo 2 de La Ruina de Luccanor aplican ahora las reglas de capítulo secuencial: preguntan por la distribución de runas y preparan la aventura secuencial.',
+            en: 'Chapters 5, 11, 12 and 13 of the base game and Chapter 2 of La Ruina de Luccanor now apply the sequential chapter rules: they ask about the rune distribution and prepare the sequential adventure.',
+          },
+          {
+            es: 'El capítulo no secuencial inmediatamente anterior al inicio de una sucesión secuencial muestra el sello rojo con un halo dorado y una explicación que indica que el siguiente capítulo inicia la sucesión. Las escenas hijas del menú Capítulos usan un tono de color más claro que su capítulo.',
+            en: 'The non-sequential chapter immediately before the start of a sequential succession shows the red seal with a golden halo and a tooltip explaining that the following chapter starts the succession. Nested cutscenes in the Chapters menu use a lighter color tone than their chapter.',
+          },
+        ],
+      },
+      {
+        heading: {
           es: 'Correcciones',
           en: 'Fixes',
         },

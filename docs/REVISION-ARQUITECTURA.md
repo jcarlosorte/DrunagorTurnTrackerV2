@@ -8306,3 +8306,17 @@ E2E        348 tests
 Unit       431 tests
 E2E        349 tests
 ```
+
+## Iteración 503 — Capítulos secuenciales de base y Luccanor, halo de sucesión y escenas más claras
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Nuevos capítulos secuenciales** | Se marcan `sequential: true` los capítulos 5, 11, 12 y 13 del juego base y el capítulo 2 de La Ruina de Luccanor; el resto queda normal y Apocalipsis conserva sus marcas. | `src/data/scenes.js` |
+| **Halo de inicio de sucesión** | Un capítulo no secuencial inmediatamente anterior al inicio de una racha secuencial muestra el sello rojo con halo dorado y un tooltip que indica que el siguiente capítulo inicia la sucesión; los secuenciales intermedios conservan el sello normal. Se añade el helper `getSequentialLeadSceneIds` y la animación respeta `prefers-reduced-motion`. | `src/utils/sceneHierarchy.js`, `src/components/TopMenu.jsx`, `src/index.css`, `src/i18n/es.json`, `src/i18n/en.json` |
+| **Escenas del menú** | Las escenas hijas del menú Capítulos usan un fondo translúcido más claro que su capítulo, conservan su comportamiento y quedan marcadas con `data-scene-tone="lighter"`. | `src/components/TopMenu.jsx` |
+| **Pruebas y manual** | Tres pruebas unitarias nuevas (434 en total) y dos E2E nuevas (351 en total); actualizados los helpers E2E de escenas base y Luccanor, la prueba de iconos secuenciales de Apocalipsis, el registro de cambios, el README y los tutoriales ES/EN. | `src/utils/sceneHierarchy.test.js`, `src/data/scenes.test.js`, `tests/e2e/escenas-base.spec.js`, `tests/e2e/escenas-luccanor.spec.js`, `tests/e2e/escenas-apocalipsis.spec.js`, `src/data/changelog.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       434 tests
+E2E        351 tests
+```

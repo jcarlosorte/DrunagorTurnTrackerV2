@@ -25,6 +25,23 @@ describe('base_chapter3 enemies', () => {
   });
 });
 
+describe('capítulos secuenciales de base y Luccanor', () => {
+  it('marca solo los capítulos indicados por el usuario', () => {
+    const sequentialCoreIds = SCENES
+      .filter((scene) => scene.campaign === 'core' && scene.sequential)
+      .map((scene) => scene.id)
+      .sort();
+
+    expect(sequentialCoreIds).toEqual([
+      'base_chapter11',
+      'base_chapter12',
+      'base_chapter13',
+      'base_chapter5',
+      'luccanor_chapter2',
+    ]);
+  });
+});
+
 describe('escenas de Apocalipsis — Acto 1', () => {
   const act1 = SCENES.filter((scene) => scene.campaign === 'apocalypse' && scene.act === 1);
   const byId = (id) => act1.find((scene) => scene.id === id);

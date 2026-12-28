@@ -31,3 +31,23 @@ export function buildSceneHierarchy(scenes = []) {
 
   return roots;
 }
+
+/**
+ * Devuelve los capítulos no secuenciales que preceden inmediatamente al inicio
+ * de una racha de capítulos secuenciales dentro de una misma lista de raíces.
+ * Su icono secuencial se muestra con un halo para señalar el inicio de la
+ * sucesión; los capítulos que ya forman parte de la racha no se incluyen.
+ */
+export function getSequentialLeadSceneIds(chapters = []) {
+  const leadIds = new Set();
+
+  for (let index = 0; index < chapters.length - 1; index += 1) {
+    const current = chapters[index]?.scene;
+    const next = chapters[index + 1]?.scene;
+    if (current && next?.sequential && !current.sequential) {
+      leadIds.add(current.id);
+    }
+  }
+
+  return leadIds;
+}

@@ -6,10 +6,13 @@ const luccanorSeed = () => buildSeed({
   expansions: JSON.stringify(['base', 'luccanor']),
 });
 
-async function activateScene(page, id) {
+async function activateScene(page, id, { sequential = false } = {}) {
   await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
   await expandAllSceneGroups(page);
   await page.getByTestId(`scene-${id}`).getByRole('button', { name: /Activar capítulo/ }).click();
+  if (sequential) {
+    await page.getByRole('button', { name: 'Misma distribución' }).click();
+  }
 }
 
 test.describe('Escenas de La Ruina de Luccanor', () => {
@@ -18,6 +21,25 @@ test.describe('Escenas de La Ruina de Luccanor', () => {
     await openTracker(page);
     await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expect(page.getByTestId('scene-luccanor_chapter1')).toHaveCount(0);
+  });
+
+  test('marca con halo el capítulo previo a la sucesión secuencial de Luccanor', async ({ page }) => {
+    await seedStorage(page, luccanorSeed());
+    await openTracker(page);
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
+    await expandAllSceneGroups(page);
+
+    const leadIcon = page.getByTestId('scene-luccanor_chapter1').getByTestId('scene-sequential-icon-luccanor_chapter1');
+    await expect(leadIcon).toBeVisible();
+    await expect(leadIcon).toHaveAttribute('data-sequential-halo', 'true');
+    await expect(leadIcon).toHaveAttribute('title', /sucesión secuencial/);
+
+    const sequentialIcon = page.getByTestId('scene-luccanor_chapter2').getByTestId('scene-sequential-icon-luccanor_chapter2');
+    await expect(sequentialIcon).toBeVisible();
+    await expect(sequentialIcon).not.toHaveAttribute('data-sequential-halo', 'true');
+
+    const childScene = page.getByTestId('scene-luccanor_chapter2b');
+    await expect(childScene).toHaveAttribute('data-scene-tone', 'lighter');
   });
 
   test('Capítulo 1 coloca Dama Marina y Expoliador', async ({ page }) => {
@@ -48,7 +70,7 @@ test.describe('Escenas de La Ruina de Luccanor', () => {
     });
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForSelector('.track-slot');
-    await activateScene(page, 'luccanor_chapter2');
+    await activateScene(page, 'luccanor_chapter2', { sequential: true });
 
     await expect.poll(async () => {
       const game = await readStorage(page, 'gameState', {});

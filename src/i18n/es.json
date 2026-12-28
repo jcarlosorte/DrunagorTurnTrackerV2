@@ -1234,6 +1234,7 @@
     "campPhaseSaveError": "No se pudo guardar la partida del campamento.",
     "sequentialAdventureMenu": "Aventura Secuencial",
     "sequentialChapterInfo": "Capítulo secuencial: limpia enemigos, cartas, nodos y mecánicas; conserva los recursos indicados, recupera salud y cubos de acción, reinicia el turno y recoloca las runas contadas.",
+    "sequentialLeadChapterInfo": "Capítulo previo a una sucesión secuencial: el siguiente capítulo inicia una aventura secuencial.",
     "sequentialAdventureTitle": "Aventura Secuencial",
     "sequentialAdventureDescription": "Se limpiará el track y se conservarán los recursos indicados. Después se preguntará cómo recolocar las runas contadas.",
     "sequentialAdventureAction": "Iniciar Aventura Secuencial",

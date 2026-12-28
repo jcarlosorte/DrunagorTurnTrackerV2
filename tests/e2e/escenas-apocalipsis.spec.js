@@ -201,6 +201,12 @@ test.describe('Escenas de Apocalipsis — Acto 1 (Peste)', () => {
       await expect(icon).toHaveAttribute('aria-label', /conserva los recursos indicados/);
     }
 
+    const leadIcon = page.getByTestId('scene-apocalypse_act1_chapter3')
+      .getByTestId('scene-sequential-icon-apocalypse_act1_chapter3');
+    await expect(leadIcon).toBeVisible();
+    await expect(leadIcon).toHaveAttribute('data-sequential-halo', 'true');
+    await expect(leadIcon).toHaveAttribute('title', /sucesión secuencial/);
+
     const normalChapter = page.getByTestId('scene-apocalypse_act1_chapter1');
     await expect(normalChapter.locator('[data-testid^="scene-sequential-icon-"]')).toHaveCount(0);
     await expect(page.getByTestId('scene-base_chapter2b').locator('[data-testid^="scene-sequential-icon-"]')).toHaveCount(0);

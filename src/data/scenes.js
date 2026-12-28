@@ -424,6 +424,7 @@ export const SCENES = [
     titleKey: 'sceneCoreChapter5',
     titleEn: 'Chapter 05 – The Sanctum of the Ancients',
     descriptionKey: 'sceneCoreChapter5Description',
+    sequential: true,
     runeCard: {
       id: 'runa_base_oscuridad_caza',
       cara: 'A',
@@ -592,6 +593,7 @@ export const SCENES = [
     titleKey: 'sceneCoreChapter11',
     titleEn: 'Chapter 11 – The Haunting',
     descriptionKey: 'sceneCoreChapter11Description',
+    sequential: true,
     preserveBoard: true,
     clearEnemiesBefore: true,
     runeCard: {
@@ -646,6 +648,7 @@ export const SCENES = [
     titleKey: 'sceneCoreChapter12',
     titleEn: 'Chapter 12 – The Closure',
     descriptionKey: 'sceneCoreChapter12Description',
+    sequential: true,
     preserveBoard: true,
     clearEnemiesBefore: true,
     runeCard: {
@@ -676,6 +679,7 @@ export const SCENES = [
     titleKey: 'sceneCoreChapter13',
     titleEn: 'Chapter 13 – The Ugly Truth',
     descriptionKey: 'sceneCoreChapter13Description',
+    sequential: true,
     preserveBoard: true,
     clearEnemiesBefore: true,
     runeCard: {
@@ -848,6 +852,7 @@ export const SCENES = [
     titleKey: 'sceneLuccanorChapter2',
     titleEn: 'Chapter 02 – The Ruin of Luccanor',
     descriptionKey: 'sceneLuccanorChapter2Description',
+    sequential: true,
     preserveRunesOnly: true,
     clearHeroStatesPreserving: true,
     removeAllCompanions: true,

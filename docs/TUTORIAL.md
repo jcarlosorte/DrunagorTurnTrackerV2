@@ -693,7 +693,9 @@ La app muestra un aviso/resumen cuando aplica la escena.
 
 En **Apocalipsis**, los capítulos secuenciales aplican las reglas de aventura secuencial: retiran nodos y pilas, recuperan cubos de acción y vida, conservan solo **Inspiración** y **Fragmento de Alma** entre los estados alterados, descartan mascotas y Acompañantes (Cohort), curan seguidores y compañeros que quedan, retiran cartas y mecánicas especiales, reinician el turno y permiten recolocar las runas del medidor. Las escenas de Apocalipsis solo aparecen al jugar esa campaña con la expansión activa.
 
-Los capítulos secuenciales de cualquier expansión llevan un **sello rojo** junto al título. Al pasar el ratón sobre el icono se muestra un resumen de lo que hace el capítulo; las escenas hijas no llevan este sello.
+Los capítulos secuenciales son el 5, 11, 12 y 13 del juego base, el 2 de La Ruina de Luccanor y los capítulos secuenciales de Apocalipsis (4A, 4B, 5, 8, 9, 11 y 12).
+
+Los capítulos secuenciales de cualquier expansión llevan un **sello rojo** junto al título. Al pasar el ratón sobre el icono se muestra un resumen de lo que hace el capítulo. El capítulo no secuencial inmediatamente anterior al inicio de una sucesión secuencial muestra el mismo sello con un **halo dorado** y una explicación que indica que el siguiente capítulo inicia la sucesión. Las escenas hijas no llevan este sello y aparecen en el menú con un tono de color más claro que su capítulo.
 
 #### Escenas anidadas con letra
 

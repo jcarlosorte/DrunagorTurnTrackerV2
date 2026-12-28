@@ -6,10 +6,13 @@ const baseSeed = () => buildSeed({
   expansions: JSON.stringify(['base']),
 });
 
-async function activateScene(page, id) {
+async function activateScene(page, id, { sequential = false } = {}) {
   await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
   await expandAllSceneGroups(page);
   await page.getByTestId(`scene-${id}`).getByRole('button', { name: /Activar (capítulo|escena)/ }).click();
+  if (sequential) {
+    await page.getByRole('button', { name: 'Misma distribución' }).click();
+  }
 }
 
 test.describe('Escenas del juego base', () => {
@@ -22,6 +25,34 @@ test.describe('Escenas del juego base', () => {
     await expect(page.getByTestId('scene-base_chapter2')).toBeVisible();
     await expect(page.getByTestId('scene-base_chapter2b')).toBeVisible();
     await expect(page.getByTestId('scene-chapter1')).toHaveCount(0);
+  });
+
+  test('marca con halo los capítulos que inician una sucesión secuencial y aclara sus escenas', async ({ page }) => {
+    await seedStorage(page, baseSeed());
+    await openTracker(page);
+    await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
+    await expandAllSceneGroups(page);
+
+    for (const id of ['base_chapter4', 'base_chapter10']) {
+      const icon = page.getByTestId(`scene-${id}`).getByTestId(`scene-sequential-icon-${id}`);
+      await expect(icon).toBeVisible();
+      await expect(icon).toHaveAttribute('data-sequential-halo', 'true');
+      await expect(icon).toHaveAttribute('title', /sucesión secuencial/);
+    }
+
+    for (const id of ['base_chapter5', 'base_chapter11', 'base_chapter12', 'base_chapter13']) {
+      const icon = page.getByTestId(`scene-${id}`).getByTestId(`scene-sequential-icon-${id}`);
+      await expect(icon).toBeVisible();
+      await expect(icon).not.toHaveAttribute('data-sequential-halo', 'true');
+    }
+
+    await expect(page.getByTestId('scene-base_chapter6').locator('[data-testid^="scene-sequential-icon-"]')).toHaveCount(0);
+    await expect(page.getByTestId('scene-base_chapter9').locator('[data-testid^="scene-sequential-icon-"]')).toHaveCount(0);
+
+    const childScene = page.getByTestId('scene-base_chapter2b');
+    await expect(childScene).toHaveAttribute('data-scene-tone', 'lighter');
+    const childBackground = await childScene.evaluate((element) => getComputedStyle(element).backgroundColor);
+    expect(childBackground).not.toBe('rgba(0, 0, 0, 0)');
   });
 
   test('Capítulo 1 coloca un arquero esqueleto para un héroe', async ({ page }) => {
@@ -72,6 +103,7 @@ test.describe('Escenas del juego base', () => {
     await page.getByRole('button', { name: 'Capítulos', exact: true }).click();
     await expandAllSceneGroups(page);
     await page.getByTestId('scene-base_chapter5').getByRole('button', { name: /Activar capítulo/ }).click();
+    await page.getByRole('button', { name: 'Misma distribución' }).click();
 
     const dialog = page.getByRole('dialog', { name: 'Elegir héroe para el compañero' });
     await expect(dialog).toBeVisible();
@@ -127,7 +159,7 @@ test.describe('Escenas del juego base', () => {
     });
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForSelector('.track-slot');
-    await activateScene(page, 'base_chapter12');
+    await activateScene(page, 'base_chapter12', { sequential: true });
 
     await expect.poll(async () => {
       const runes = await readStorage(page, 'initRunesState', {});
@@ -163,7 +195,7 @@ test.describe('Escenas del juego base', () => {
     });
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForSelector('.track-slot');
-    await activateScene(page, 'base_chapter13');
+    await activateScene(page, 'base_chapter13', { sequential: true });
 
     await expect.poll(async () => {
       const game = await readStorage(page, 'gameState', {});
@@ -407,7 +439,7 @@ test.describe('Escenas del juego base', () => {
     });
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForSelector('.track-slot');
-    await activateScene(page, 'base_chapter11');
+    await activateScene(page, 'base_chapter11', { sequential: true });
 
     await expect.poll(async () => {
       const runes = await readStorage(page, 'initRunesState', {});
@@ -567,7 +599,7 @@ test.describe('Escenas del juego base', () => {
   test('Capítulo 5 coloca Oscuridad de Caza, Tharmagar y enemigos', async ({ page }) => {
     await seedStorage(page, baseSeed());
     await openTracker(page);
-    await activateScene(page, 'base_chapter5');
+    await activateScene(page, 'base_chapter5', { sequential: true });
 
     await expect.poll(async () => {
       const runes = await readStorage(page, 'initRunesState', {});

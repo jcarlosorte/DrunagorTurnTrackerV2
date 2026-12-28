@@ -689,7 +689,9 @@ The app shows a summary after applying the cutscene.
 
 In **Apocalypse**, sequential chapters apply the sequential adventure rules: they remove nodes and piles, recover action cubes and health, keep only **Inspired** and **Soul Shard** among altered states, discard pets and Cohort companions, heal followers and remaining companions, remove cards and special mechanics, reset the turn and let you redeal the rune meter. Apocalypse cutscenes only appear when playing that campaign with the expansion enabled.
 
-Sequential chapters in any expansion show a **red seal** next to the title. Hovering over the icon shows a summary of what the sequential chapter does; nested cutscenes do not show this seal.
+The sequential chapters are chapters 5, 11, 12 and 13 of the base game, chapter 2 of La Ruina de Luccanor and the sequential chapters of Apocalypse (4A, 4B, 5, 8, 9, 11 and 12).
+
+Sequential chapters in any expansion show a **red seal** next to the title. Hovering over the icon shows a summary of what the sequential chapter does. The non-sequential chapter immediately before the start of a sequential succession shows the same seal with a **golden halo** and a tooltip explaining that the following chapter starts the succession. Nested cutscenes do not show this seal and use a lighter color tone than their chapter in the menu.
 
 #### Nested lettered cutscenes
 

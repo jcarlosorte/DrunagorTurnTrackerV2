@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SCENES } from '@/data/scenes';
-import { buildSceneHierarchy, getSceneParentId } from '@/utils/sceneHierarchy';
+import { buildSceneHierarchy, getSceneParentId, getSequentialLeadSceneIds } from '@/utils/sceneHierarchy';
 
 describe('jerarquía de escenas', () => {
   it('asocia las escenas especiales con su capítulo numérico', () => {
@@ -76,5 +76,29 @@ describe('jerarquía de escenas', () => {
     const hierarchy = buildSceneHierarchy(scenes);
     expect(hierarchy.map(({ scene }) => scene.id)).toEqual(['chapter1', 'special_a', 'custom']);
     expect(hierarchy[0].children.map(({ id }) => id)).toEqual(['chapter1b']);
+  });
+
+  it('marca solo el capítulo justo antes de cada racha secuencial', () => {
+    const chapters = ['normal1', 'normal2', 'seq1', 'seq2', 'normal3', 'normal4', 'seq3']
+      .map((id) => ({
+        scene: {
+          id,
+          sequential: id.startsWith('seq'),
+        },
+        children: [],
+      }));
+
+    expect([...getSequentialLeadSceneIds(chapters)]).toEqual(['normal2', 'normal4']);
+  });
+
+  it('detecta los predecesores reales de base, Luccanor y Apocalipsis', () => {
+    const baseHierarchy = buildSceneHierarchy(SCENES.filter((scene) => scene.campaign === 'core' && scene.expansionId !== 'luccanor'));
+    expect([...getSequentialLeadSceneIds(baseHierarchy)]).toEqual(['base_chapter4', 'base_chapter10']);
+
+    const luccanorHierarchy = buildSceneHierarchy(SCENES.filter((scene) => scene.expansionId === 'luccanor'));
+    expect([...getSequentialLeadSceneIds(luccanorHierarchy)]).toEqual(['luccanor_chapter1']);
+
+    const act1Hierarchy = buildSceneHierarchy(SCENES.filter((scene) => scene.campaign === 'apocalypse' && scene.act === 1));
+    expect([...getSequentialLeadSceneIds(act1Hierarchy)]).toEqual(['apocalypse_act1_chapter3']);
   });
 });
