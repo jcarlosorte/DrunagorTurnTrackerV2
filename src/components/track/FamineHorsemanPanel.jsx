@@ -1,11 +1,11 @@
 import { useGame } from '@/context/GameContext';
 import { useInitEnemies } from '@/context/InitEnemiesContext';
 import { useLanguage } from '@/context/LanguageContext';
-import { hasFamineHorseman } from '@/utils/famineHorseman';
+import { hasInjuredFamineHorseman } from '@/utils/famineHorseman';
 
 /**
  * Contador de maniobras evasivas del encuentro del Jinete del Hambre.
- * Se muestra siempre que haya una variante del Jinete en juego.
+ * Se muestra solo con el Jinete del Hambre - Herido en juego.
  */
 export default function FamineHorsemanPanel() {
   const { translations } = useLanguage();
@@ -13,7 +13,7 @@ export default function FamineHorsemanPanel() {
   const { placedEnemies } = useInitEnemies();
   const ti = translations.trackerInit || {};
 
-  if (!hasFamineHorseman(placedEnemies)) {
+  if (!hasInjuredFamineHorseman(placedEnemies)) {
     return null;
   }
 

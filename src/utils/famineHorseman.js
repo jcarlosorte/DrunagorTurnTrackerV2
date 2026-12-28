@@ -16,6 +16,14 @@ export function hasFamineHorseman(placedEnemies = []) {
   return (placedEnemies || []).some((entry) => isFamineHorsemanEnemy(entry?.enemy));
 }
 
+export function isInjuredFamineHorseman(enemy) {
+  return enemy?.id === 'famine_horsemen';
+}
+
+export function hasInjuredFamineHorseman(placedEnemies = []) {
+  return (placedEnemies || []).some((entry) => isInjuredFamineHorseman(entry?.enemy));
+}
+
 export function getFamineHorsemanDeckId(enemyId) {
   return FAMINE_HORSEMAN_IDS.includes(enemyId) ? 'famine_horsemen' : enemyId;
 }

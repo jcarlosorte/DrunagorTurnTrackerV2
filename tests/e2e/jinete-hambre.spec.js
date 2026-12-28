@@ -148,14 +148,22 @@ test.describe('Jinete del Hambre', () => {
     expect(boss?.enemy.commanderDeckOrigin).toHaveLength(5);
   });
 
-  for (const id of ['famine_horsemen', 'famine_horsemen_final', 'famine_horsemen_rematch']) {
-    test(`muestra el panel de maniobras evasivas con ${id} aunque no conste Ventaja`, async ({ page }) => {
+  test('muestra el panel de maniobras evasivas solo con el Jinete del Hambre - Herido aunque no conste Ventaja', async ({ page }) => {
+    const { seed, keepGameState } = buildSeedWithEnemies([famineBoss({ id: 'famine_horsemen' })]);
+    await seedStorage(page, seed, { keepGameState });
+    await openTracker(page);
+
+    await expect(page.getByTestId('famine-evasive-panel')).toBeVisible();
+    await expect(page.getByTestId('famine-evasive-count')).toHaveText('0');
+  });
+
+  for (const id of ['famine_horsemen_final', 'famine_horsemen_rematch']) {
+    test(`no muestra el panel de maniobras evasivas con ${id}`, async ({ page }) => {
       const { seed, keepGameState } = buildSeedWithEnemies([famineBoss({ id })]);
       await seedStorage(page, seed, { keepGameState });
       await openTracker(page);
 
-      await expect(page.getByTestId('famine-evasive-panel')).toBeVisible();
-      await expect(page.getByTestId('famine-evasive-count')).toHaveText('0');
+      await expect(page.getByTestId('famine-evasive-panel')).toHaveCount(0);
     });
   }
 

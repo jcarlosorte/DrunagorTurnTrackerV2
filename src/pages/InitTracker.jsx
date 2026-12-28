@@ -2378,12 +2378,13 @@ const InitTracker = () => {
           );
           const color = SCENE_BADGE_COLORS[selected.color] || selected.color;
           const initial = SCENE_BADGE_INITIALS[selected.color] || '?';
+          const badgeLabel = isFixed ? String(colorOrder) : `${initial}${colorOrder}`;
           const enemyName = getEnemyName(selected.id, selected.color, selected.nombre);
           const categoryLabel = tc?.[selected.categoria] || selected.categoria;
           const message = `${enemyName} · ${categoryLabel}`;
           const meta = {
             badge: {
-              label: `${initial}${colorOrder}`,
+              label: badgeLabel,
               color,
               title: `${enemyName} · ${categoryLabel}`,
             },

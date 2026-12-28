@@ -8281,3 +8281,16 @@ E2E        345 tests
 Unit       430 tests
 E2E        348 tests
 ```
+
+## Iteración 501 — Maniobras evasivas solo con el Jinete del Hambre - Herido e insignia sin letra para enemigos fijos
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Panel de maniobras evasivas** | El panel se muestra únicamente cuando en el track está el Jinete del Hambre - Herido (`famine_horsemen`), aunque no conste el estado Ventaja; las variantes Encuentro Final y La Revancha no lo muestran. | `src/utils/famineHorseman.js`, `src/components/track/FamineHorsemanPanel.jsx` |
+| **Insignia de enemigos fijos** | La insignia de color de las invocaciones fijas del historial muestra solo su número, sin la letra inicial del color (por ejemplo, 1 o 2 en lugar de N1 o G1); las invocaciones aleatorias mantienen la letra. | `src/pages/InitTracker.jsx` |
+| **Pruebas y manual** | Nueva prueba unitaria para la detección del Jinete Herido; actualizadas las E2E del panel (solo visible con Herido, oculto con Encuentro Final y La Revancha) y las de insignias de los capítulos 3 y 4; actualizados el registro de cambios, el README y los tutoriales ES/EN. | `src/utils/famineHorseman.test.js`, `tests/e2e/jinete-hambre.spec.js`, `tests/e2e/escenas-nuevas.spec.js`, `src/data/changelog.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       431 tests
+E2E        348 tests
+```

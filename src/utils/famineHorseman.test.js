@@ -9,6 +9,7 @@ import {
   getFamineHungerDamageBonus,
   getFamineHungerDamageBonusForCard,
   hasFamineHorseman,
+  hasInjuredFamineHorseman,
   hasVentajaStatus,
   isFamineHorsemanEnemy,
 } from '@/utils/famineHorseman';
@@ -31,6 +32,14 @@ describe('utilidades del Jinete del Hambre', () => {
     expect(isFamineHorsemanEnemy(other)).toBe(false);
     expect(hasFamineHorseman([{ enemy: other }, { enemy: famineFinal }])).toBe(true);
     expect(hasFamineHorseman([{ enemy: other }])).toBe(false);
+  });
+
+  it('limita el panel de maniobras evasivas al Jinete del Hambre - Herido', () => {
+    expect(hasInjuredFamineHorseman([{ enemy: other }])).toBe(false);
+    expect(hasInjuredFamineHorseman([{ enemy: famineFinal }])).toBe(false);
+    expect(hasInjuredFamineHorseman([{ enemy: famineRematch }])).toBe(false);
+    expect(hasInjuredFamineHorseman([{ enemy: famine }])).toBe(true);
+    expect(hasInjuredFamineHorseman([{ enemy: famineFinal }, { enemy: famine }])).toBe(true);
   });
 
   it('mapea las tres variantes al mazo del Jinete del Hambre', () => {
