@@ -2355,14 +2355,18 @@ const InitTracker = () => {
         for (let copy = 0; copy < (group.quantity || 1); copy += 1) {
           if (pool.length === 0) continue;
           const selected = pool[Math.floor(Math.random() * pool.length)];
-          const colorKey = selected.color || 'unknown';
-          orderByColor[colorKey] = (orderByColor[colorKey] || 0) + 1;
-          const colorOrder = orderByColor[colorKey];
           const isFixed = Boolean(group.enemyId);
           let fixedCount = null;
+          let colorOrder = null;
+          // Los enemigos fijos usan un contador por tipo; no consumen el contador
+          // por color reservado a las invocaciones aleatorias.
           if (isFixed) {
             fixedEnemyCounts[selected.id] = (fixedEnemyCounts[selected.id] || 0) + 1;
             fixedCount = fixedEnemyCounts[selected.id];
+          } else {
+            const colorKey = selected.color || 'unknown';
+            orderByColor[colorKey] = (orderByColor[colorKey] || 0) + 1;
+            colorOrder = orderByColor[colorKey];
           }
           const isBig = selected.size === 'grande';
           const ringColor = getNextAvailableColorSimulated(isBig, simulatedSmall, simulatedBig) || 'noColor';
@@ -2376,18 +2380,18 @@ const InitTracker = () => {
             'NoShow',
             ringColor,
           );
-          const color = SCENE_BADGE_COLORS[selected.color] || selected.color;
-          const initial = SCENE_BADGE_INITIALS[selected.color] || '?';
-          const badgeLabel = isFixed ? String(colorOrder) : `${initial}${colorOrder}`;
           const enemyName = getEnemyName(selected.id, selected.color, selected.nombre);
           const categoryLabel = tc?.[selected.categoria] || selected.categoria;
           const message = `${enemyName} · ${categoryLabel}`;
+          const color = SCENE_BADGE_COLORS[selected.color] || selected.color;
+          const initial = SCENE_BADGE_INITIALS[selected.color] || '?';
+          const badge = isFixed ? null : {
+            label: `${initial}${colorOrder}`,
+            color,
+            title: `${enemyName} · ${categoryLabel}`,
+          };
           const meta = {
-            badge: {
-              label: badgeLabel,
-              color,
-              title: `${enemyName} · ${categoryLabel}`,
-            },
+            badge,
             summon: {
               name: enemyName,
               ringColor: ringColor === 'noColor' ? null : ringColor,

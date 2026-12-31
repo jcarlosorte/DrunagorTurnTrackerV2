@@ -172,8 +172,8 @@ export const CHANGELOG_ENTRIES = [
             en: 'The scene history shows the summoned enemy’s name on the background color of its ring instead of “order N”; the per-color badge (N1, G1) is preserved for random summons.',
           },
           {
-            es: 'Las invocaciones de enemigos fijos de las escenas muestran en el historial una insignia de color con solo el número, un icono por tipo de enemigo seguido de su contador, con un icono y un color distintivos para cada tipo (y un icono genérico para los tipos sin icono propio), además del nombre del enemigo sobre el color de fondo de su anillo; las invocaciones aleatorias conservan la insignia por color (N1, G1) y el nombre.',
-            en: 'Fixed enemy summons from scenes now show in the history a per-color badge with only the number, a per-enemy-type icon followed by its counter, with a distinctive icon and color for each type (and a generic icon for types without a dedicated one), in addition to the enemy’s name on the background color of its ring; random summons keep their per-color badge (N1, G1) and name.',
+            es: 'Las invocaciones de enemigos fijos de las escenas muestran en el historial su icono por tipo, su contador y el nombre del enemigo sobre el color de fondo de su anillo, sin insignia de color; no consumen el contador por color (N1, G1) de las invocaciones aleatorias, que conservan su insignia y nombre. Los tipos sin icono propio usan un icono genérico.',
+            en: 'Fixed enemy summons from scenes now show in the history their per-enemy-type icon, their counter and the enemy’s name on the background color of their ring, without a per-color badge; they do not increment the per-color counter (N1, G1) of random summons, which keep their badge and name. Types without a dedicated icon use a generic icon.',
           },
           {
             es: 'Todas las cartas del track usan texto interior blanco, también en los enemigos de escenario, comandantes, esbirros y blancos; un sombreado oscuro mejora la lectura sobre fondos claros.',

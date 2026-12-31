@@ -8320,3 +8320,15 @@ E2E        349 tests
 Unit       434 tests
 E2E        351 tests
 ```
+
+## Iteración 504 — Los enemigos fijos no llevan insignia ni consumen el contador de los aleatorios
+
+| Cambio | Detalle | Archivos |
+|---|---|---|
+| **Historial de invocaciones** | Las invocaciones de enemigos fijos muestran icono, contador y nombre sobre el color de su anillo, sin lanzar la insignia de color; el historial oculta además la insignia de entradas fijas antiguas. Las invocaciones aleatorias conservan su insignia (N1, G1) y las invocaciones fijas ya no incrementan ese contador por color. | `src/pages/InitTracker.jsx`, `src/components/track/HistoryPanel.jsx` |
+| **Pruebas y manual** | Actualizadas las E2E de los capítulos 3 y 4 y añadida una E2E del capítulo 11 con un gris fijo seguido de un gris aleatorio (`G1`); actualizados el registro de cambios, el README y los tutoriales ES/EN. | `tests/e2e/escenas-nuevas.spec.js`, `tests/e2e/escenas-acto3.spec.js`, `src/data/changelog.js`, `README.md`, `docs/TUTORIAL.md`, `docs/TUTORIAL.en.md` |
+
+```text
+Unit       434 tests
+E2E        352 tests
+```

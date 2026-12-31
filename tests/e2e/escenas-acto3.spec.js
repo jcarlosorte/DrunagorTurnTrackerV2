@@ -126,6 +126,35 @@ test.describe('Escenas de Apocalipsis — Acto 3 (Hambre)', () => {
     });
   });
 
+  test('Capítulo 11 no cuenta al enemigo fijo en el contador por color de los aleatorios', async ({ page }) => {
+    await seedStorage(page, apocalypseSeed());
+    await openTracker(page);
+    await activateScene(page, 'apocalypse_act3_chapter11', { sequential: true });
+
+    await expect.poll(async () => {
+      const log = await readStorage(page, 'gameLog', []);
+      return log
+        .filter((entry) => entry.kind === 'summon')
+        .map((entry) => ({
+          fixed: Boolean(entry.summon?.fixed),
+          enemyId: entry.summon?.enemyId || null,
+          count: entry.summon?.count ?? null,
+          badge: entry.badge?.label ?? null,
+        }));
+    }).toEqual([
+      { fixed: true, enemyId: 'faceless_conjurer', count: 1, badge: null },
+      { fixed: false, enemyId: null, count: null, badge: 'G1' },
+    ]);
+
+    await page.getByTestId('history-toggle').click();
+    await expect(page.getByTestId('history-summon-fixed')).toHaveCount(1);
+    await expect(page.getByTestId('history-summon-fixed')).toHaveAttribute('data-enemy-id', 'faceless_conjurer');
+    await expect(page.getByTestId('history-summon-fixed')).toHaveAttribute('data-count', '1');
+    await expect(page.getByTestId('history-summon-count')).toHaveText('1');
+    await expect(page.getByTestId('history-summon-badge')).toHaveCount(1);
+    await expect(page.getByTestId('history-summon-badge')).toHaveText('G1');
+  });
+
   test('Escena 10B pregunta por enemigos y Nodos, conserva el medidor y pasa el turno al siguiente Héroe', async ({ page }) => {
     await seedStorage(page, apocalypseSeed({
       trackerData: twoHeroesTracker,

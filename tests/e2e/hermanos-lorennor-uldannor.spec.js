@@ -27,6 +27,8 @@ async function addLorennorAndConfirmPc(page) {
   await pc.getByLabel('PC', { exact: true }).fill('1');
   await pc.getByRole('button', { name: 'Confirmar' }).click();
   await expect(pc).toHaveCount(0);
+  const closeMenu = page.getByTestId('close-menu');
+  if (await closeMenu.isVisible()) await closeMenu.click();
   await expect.poll(async () => page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('initEnemiesState') || '{}');
     const ids = (state.placedEnemies || []).map((entry) => entry.enemy.id);

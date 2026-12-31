@@ -270,7 +270,7 @@ Suite esperada antes de cada entrega:
 ```text
 lint      0 errores / 0 avisos
 unit      434 tests
-e2e       351 tests
+e2e       352 tests
 build     OK
 ```
 

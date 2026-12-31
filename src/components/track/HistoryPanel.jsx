@@ -206,7 +206,7 @@ export default function HistoryPanel({ limit = 60, labels = {}, refreshKey = 0 }
                           key={`${entry.at}-${entry.message}`}
                           className={`flex items-start gap-1 rounded-md border px-1.5 py-1 text-[0.65rem] leading-snug ${KIND_CLASSES[entry.kind] || KIND_CLASSES.event}`}
                         >
-                          {entry.badge?.label && (
+                          {!isFixedSummon && entry.badge?.label && (
                             <span
                               data-testid="history-summon-badge"
                               title={entry.badge.title || ''}
